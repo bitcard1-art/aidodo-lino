@@ -70,12 +70,23 @@ case "${1:-}" in
     git add -A && git commit -q -m "deploy: 커스텀 도메인 $DOMAIN 연결" 2>/dev/null
     push_main || exit 1
     say "2) GitHub Pages 커스텀 도메인 설정"
-    gh api -X PUT "repos/$REPO/pages" -f "cname=$DOMAIN" >/dev/null && echo "  cname=$DOMAIN 설정됨"
-    gh api "repos/$REPO/pages" --jq '{status,cname,html_url,https_certificate:.https_certificate.state}'
-    say "3) DNS 확인"
+    if gh api "repos/$REPO/pages" >/dev/null 2>&1; then
+      gh api -X PUT "repos/$REPO/pages" -f "cname=$DOMAIN" >/dev/null && echo "  cname=$DOMAIN 설정됨"
+    else
+      gh api -X POST "repos/$REPO/pages" \
+        -f 'source[branch]=main' -f 'source[path]=/' -f "cname=$DOMAIN" >/dev/null \
+        && echo "  Pages 생성 + cname=$DOMAIN 설정됨" \
+        || echo "  Pages 생성 실패(권한 확인)"
+    fi
+    say "3) HTTPS 강제"
+    gh api -X PUT "repos/$REPO/pages" -F 'https_enforced=true' >/dev/null 2>&1 \
+      && echo "  https_enforced=true" \
+      || echo "  https_enforced 설정 실패(인증서 발급 전이면 나중에 재시도)"
+    gh api "repos/$REPO/pages" --jq '{status,cname,html_url,https_certificate:.https_certificate.state}' 2>&1
+    say "4) DNS 확인"
     echo "  A     @   185.199.108.153 / .109.153 / .110.153 / .111.153"
     echo "  CNAME www bitcard1-art.github.io"
-    echo "  확인: python3 -c \"import socket;print(socket.gethostbyname_ex('$DOMAIN'))\""
+    python3 -c "import socket;print('  now:',socket.gethostbyname_ex('$DOMAIN'))" 2>/dev/null
     ;;
 
   verify)
