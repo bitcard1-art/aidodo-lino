@@ -195,11 +195,17 @@
   }
   details.sample[open] > summary::after { content: "\2212"; }
   details.sample[open] > summary { border-bottom: 1px solid var(--border); }
+  details.sample:not([open]) > .sample-body { display: none; }
   details.sample .sample-body {
     padding: 12px 14px 14px;
     font-size: 13px;
     color: var(--muted);
     line-height: 1.62;
+  }
+  details.sample .sample-body em {
+    font-style: normal;
+    font-weight: 600;
+    color: var(--ink);
   }
   details.sample .sample-body p { margin: 0 0 10px; }
   details.sample .sample-body p:last-child { margin-bottom: 0; }
@@ -219,7 +225,7 @@
   details.sample ol.sample-steps li { margin-bottom: 6px; }
   details.sample ul.sample-check {
     list-style: none;
-    margin: 0;
+    margin: 0 0 10px;
     padding: 0;
   }
   details.sample ul.sample-check li {
