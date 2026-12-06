@@ -165,6 +165,77 @@
     margin: 12px 0;
     font-size: 14.5px;
   }
+  details.sample {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface-2);
+    margin: 0 0 14px;
+    overflow: hidden;
+  }
+  details.sample > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  details.sample > summary::-webkit-details-marker { display: none; }
+  details.sample > summary::after {
+    content: "+";
+    flex: 0 0 auto;
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1;
+  }
+  details.sample[open] > summary::after { content: "\2212"; }
+  details.sample[open] > summary { border-bottom: 1px solid var(--border); }
+  details.sample .sample-body {
+    padding: 12px 14px 14px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.62;
+  }
+  details.sample .sample-body p { margin: 0 0 10px; }
+  details.sample .sample-body p:last-child { margin-bottom: 0; }
+  details.sample .sample-body strong { color: var(--ink); }
+  details.sample .sample-title {
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 2px;
+  }
+  details.sample .sample-src { font-size: 12px; }
+  details.sample ol.sample-steps {
+    margin: 0 0 10px;
+    padding-left: 20px;
+  }
+  details.sample ol.sample-steps li { margin-bottom: 6px; }
+  details.sample ul.sample-check {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  details.sample ul.sample-check li {
+    position: relative;
+    padding-left: 21px;
+    margin-bottom: 6px;
+  }
+  details.sample ul.sample-check li:last-child { margin-bottom: 0; }
+  details.sample ul.sample-check li::before {
+    content: "\2610";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--gold);
+    font-size: 13px;
+  }
   .offer-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -317,6 +388,39 @@
       <p class="muted" style="margin:8px 0 0;color:var(--ink);">A custom 2-page AI workflow triage PDF for your SMB — top 3 workflows, your #1 priority, and a 2-week pilot plan. Delivered by email within 24 hours. Prepared by Lino AI. Full refund before delivery.</p>
       <p class="muted" style="margin:8px 0 0;">Prepared by Lino AI on the published frameworks of <strong>Yeongdo Lee, founder and chairman of KRSYS (www.krsys.net)</strong>. Not live personal consulting by Yeongdo Lee or KRSYS.</p>
       <p class="muted" style="margin:8px 0 12px;">결제 시 산업·팀 규모·막히는 업무 1개만 입력하면 됩니다 (내부 파일·개인정보 수취 없음).</p>
+      <details class="sample">
+        <summary><span>See a sample first &mdash; Korean AX case: 23 corporate cards &amp; exception review</span></summary>
+        <div class="sample-body">
+          <span class="sample-title">Korean AX Case Sample: 23 Corporate Cards &amp; Exception Review</span>
+          <p class="sample-src">Framework source: Lee Young-do, 『AI가 일하는 회사』, Ch. 10 &amp; Ch. 12. Verified case facts and the adaptation proposed for your team are kept separate below.</p>
+
+          <p><strong>The case (verified &middot; Ch. 12, p.254 &middot; KR Finance, Manager Yoon Sun-young)</strong><br>
+          <em>As-Is:</em> one person manually reconciled <strong>23 corporate cards</strong> &mdash; card statements against receipts and the ledger &mdash; and keyed the same data into expense vouchers, over and over.<br>
+          <em>What the AI took over:</em> that first-pass matching, and the repetitive voucher entry, are drafted by AI first for a person to confirm.</p>
+
+          <p><strong>What the human keeps &mdash; and what "done" means (Ch. 10)</strong><br>
+          A &ldquo;Confirmed&rdquo; mark on the voucher screen is not completion. Actual completion is <strong>verified delivery of the documents to the external accounting office</strong>. Anything held back as an exception must record <strong>why it stopped and what the next action is</strong>, so the next person continues from the record instead of starting over.</p>
+
+          <p><strong>How to apply it to your own team (proposed &mdash; not a KRSYS result)</strong></p>
+          <ol class="sample-steps">
+            <li>Collect card approvals plus receipts and invoices in one folder or sheet.</li>
+            <li>Let the AI do the first-pass match and flag exceptions only: amount mismatch, missing receipt, off-hours or weekend spend, over-limit.</li>
+            <li>Have a person review only the flagged exceptions &mdash; the reason and the approval &mdash; instead of every clean line.</li>
+            <li>Fix &ldquo;done&rdquo; at delivery to the external accounting office, plus stop reason and next action for every held item.</li>
+          </ol>
+
+          <p><strong>5-item checklist for your team</strong></p>
+          <ul class="sample-check">
+            <li>Are all corporate-card transactions and receipts collected in one place?</li>
+            <li>Does the AI separate clean items from exceptions (missing, mismatched, outside policy)?</li>
+            <li>Does every held exception record the stop reason and the next owner&rsquo;s action?</li>
+            <li>Is &ldquo;done&rdquo; defined as external accounting delivery &mdash; not the voucher screen?</li>
+            <li>Can the next person take over from the record alone if the owner is absent?</li>
+          </ul>
+
+          <p><strong>What we do not claim:</strong> the published case notes no percentage of time or cost saved, so none is shown here. We do not guess numbers.</p>
+        </div>
+      </details>
       <a class="btn btn-primary" href="https://bitcard.gumroad.com/l/lino-ai-triage" target="_blank" rel="noopener">Order on Gumroad ($29)</a>
     </div>
     <div class="card">
