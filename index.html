@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>작가 리노(Lino) · AI 전환 아키텍트</title>
+<meta name="description" content="『인생 OS 업데이트』·『인공지능 주도 기업』 저자 이영도(작가 리노)의 공식 홈페이지. 기업 AI 전환 온라인 특강·비동기 AX 1차 진단·화상 자문 안내와 10문항 자가진단.">
+<meta name="author" content="이영도(Lino)">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://aidodo.kr/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="작가 리노(Lino)">
+<meta property="og:title" content="작가 리노(Lino) · AI 전환 아키텍트">
+<meta property="og:description" content="AI가 만든 보고서가 결재에서 멈추지 않게 — 기업 AI 전환 온라인 특강·비동기 AX 1차 진단·화상 자문 안내.">
+<meta property="og:url" content="https://aidodo.kr/">
+<meta name="twitter:card" content="summary">
+<style>
+  :root {
+    --bg: #faf8f5;
+    --surface: #ffffff;
+    --surface-2: #f3efe8;
+    --ink: #1c1917;
+    --muted: #6b635b;
+    --border: #e5dfd5;
+    --accent: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --gold: #9a6b2f;
+    --ok: #15803d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121110;
+      --surface: #1b1917;
+      --surface-2: #24211e;
+      --ink: #f5f2ed;
+      --muted: #a8a096;
+      --border: #2e2a26;
+      --accent: #60a5fa;
+      --accent-soft: #172554;
+      --gold: #d4a359;
+      --ok: #4ade80;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 20px 18px calc(44px + env(safe-area-inset-bottom));
+  }
+  .serif { font-family: Hahmlet, Georgia, serif; }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--gold);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  header.hero {
+    padding: 22px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 16px;
+  }
+  header.hero h1 {
+    margin: 10px 0 6px;
+    font-size: 26px;
+    line-height: 1.28;
+    letter-spacing: -0.02em;
+  }
+  header.hero p.lead {
+    margin: 0 0 16px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 11px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: transform 0.08s ease;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: transparent;
+  }
+  .btn-ghost {
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    background: var(--surface-2);
+    padding: 5px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+  }
+  .tab-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 9px 6px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 12px;
+  }
+  .card h2 {
+    margin: 0 0 10px;
+    font-size: 18px;
+  }
+  .card h3 {
+    margin: 0 0 4px;
+    font-size: 15.5px;
+  }
+  .muted { color: var(--muted); font-size: 13.5px; }
+  .quote {
+    border-left: 3px solid var(--gold);
+    padding: 6px 0 6px 14px;
+    margin: 12px 0;
+    font-size: 14.5px;
+  }
+  .offer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .offer-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .price {
+    font-size: 19px;
+    font-weight: 700;
+    margin: 6px 0 4px;
+    color: var(--accent);
+  }
+  .book-item {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .book-item:last-child { border-bottom: 0; padding-bottom: 0; }
+  .notice-box {
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 15px;
+    font-size: 13.5px;
+    margin-top: 10px;
+  }
+  .chk-item {
+    display: flex;
+    gap: 11px;
+    align-items: flex-start;
+    padding: 11px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    background: var(--surface);
+  }
+  .chk-item.checked {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .chk-box {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    border-radius: 6px;
+    border: 1.5px solid var(--muted);
+    display: grid;
+    place-items: center;
+    margin-top: 2px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .chk-item.checked .chk-box {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .score-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--surface-2);
+    padding: 12px 14px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+  }
+  .score-num {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  footer {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="badge">AUTHOR LINO · 온라인 전용 AI 아키텍트</span>
+    <h1 class="serif">AI가 만든 보고서가<br>결재에서 멈추지 않게</h1>
+    <p class="lead">『인생 OS 업데이트』 · 『인공지능 주도 기업』 저자 이영도(작가 리노)의 공식 온라인 안내 허브입니다. 오프라인 출강 없이, AI 대리인이 24시간 강연·AX 진단 문의를 응대합니다.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://panc.krsys.net/c/cmxb4crzj011d8pn7jvjchriw">24시간 리노 AI 명함 상담</a>
+      <a class="btn btn-ghost" href="https://blog.naver.com/ydlee69">네이버 블로그 칼럼 보기</a>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="offers">온라인 상품·조건</button>
+    <button class="tab-btn" data-tab="check">10문항 자가진단</button>
+    <button class="tab-btn" data-tab="books">저서·핵심 개념</button>
+  </nav>
+
+  <section id="panel-offers" class="panel active">
+    <div class="card">
+      <h2 class="serif">기업 AI 전환 온라인 프로그램</h2>
+      <p class="muted">툴 도입이 아니라 우리 회사의 판단 기준·권한·예외 처리('개입의 문')를 설계합니다.</p>
+      <div class="offer-grid">
+        <div class="offer-box">
+          <h3>온라인 경영진 라이브 특강</h3>
+          <div class="price">200만 원 <span class="muted" style="font-size:12px;">(60분)</span></div>
+          <p class="muted" style="margin:0;">첫 두 건 런칭가 <strong>150만 원</strong>. 경영진·임원 대상 AI 전환 아키텍처 핵심 특강.</p>
+        </div>
+        <div class="offer-box">
+          <h3>비동기 AX 1차 진단</h3>
+          <div class="price">40만 원 <span class="muted" style="font-size:12px;">(리포트)</span></div>
+          <p class="muted" style="margin:0;">우리 회사 결재·업무 병목 지점을 8쪽 이내 문서 리포트로 1차 진단.</p>
+        </div>
+        <div class="offer-box">
+          <h3>온라인 화상 자문</h3>
+          <div class="price">80만 원 <span class="muted" style="font-size:12px;">(90분)</span></div>
+          <p class="muted" style="margin:0;">특정 부서·프로세스의 판단 기준과 가드레일 설계 집중 자문.</p>
+        </div>
+      </div>
+      <div class="notice-box">
+        <strong>사전 고지 및 거래 조건</strong><br>
+        · 리노(Lino)의 온라인 강연·자문은 <strong>AI가 진행</strong>하며 시작 전에 미리 밝힙니다. (오프라인 출강 없음)<br>
+        · 모든 금액 <strong>부가세(VAT) 별도</strong> · 세금계산서 발행 · 선금 50% / 완료 후 잔금 50%<br>
+        · 녹화는 <strong>사내 내부 교육용</strong>으로만 허용 (외부 공개·재배포·재판매 불가)
+      </div>
+    </div>
+    <div class="card">
+      <h3 class="serif">바로 문의하기</h3>
+      <p class="muted" style="margin:4px 0 12px;">일정·예산·진단 범위는 리노 AI 명함에서 바로 상담하실 수 있습니다.</p>
+      <a class="btn btn-primary" href="https://panc.krsys.net/c/cmxb4crzj011d8pn7jvjchriw">리노 AI 명함 열기</a>
+    </div>
+  </section>
+
+  <section id="panel-check" class="panel">
+    <div class="card">
+      <h2 class="serif">우리 회사 AI 도입 병목 자가진단</h2>
+      <p class="muted" style="margin-top:0;">해당되는 항목을 눌러 체크하세요. 선택한 상태는 자동 저장됩니다.</p>
+      <div class="score-bar">
+        <div>
+          <div class="muted" style="font-size:12px;">현재 해당 항목</div>
+          <div class="score-num"><span id="scoreVal">0</span> / 10</div>
+        </div>
+        <button class="btn btn-ghost" id="resetBtn" type="button" style="padding:7px 11px;font-size:12.5px;">초기화</button>
+      </div>
+      <div id="checklist"></div>
+      <div class="notice-box" id="scoreAdvice"></div>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn btn-primary" href="https://panc.krsys.net/c/cmxb4crzj011d8pn7jvjchriw">진단 결과로 1차 진단 문의하기</a>
+        <a class="btn btn-ghost" href="https://blog.naver.com/ydlee69">리노 칼럼에서 자세히 보기</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="panel-books" class="panel">
+    <div class="card">
+      <h2 class="serif">저서 및 핵심 아키텍처</h2>
+      <div class="quote serif">
+        "AI는 감옥에 가지 않습니다. AI는 시말서를 쓰지 않습니다.<br>결정권은 오직 '책임지는 자'에게만 주어집니다."
+      </div>
+      <div class="book-item">
+        <h3>『인생 OS 업데이트』 (2026, 부크크)</h3>
+        <p class="muted" style="margin:4px 0 0;">개인을 하나의 운영체제로 보고, 목적지 없는 성실(좀비 프로세스)을 끊고 판단과 책임(Commit Authority)을 구조화하는 29장의 기록.</p>
+      </div>
+      <div class="book-item">
+        <h3>『인공지능 주도 기업』 (2026, 부크크)</h3>
+        <p class="muted" style="margin:4px 0 0;">가드레일 우선 원칙, 예외를 다루는 '개입의 문(Gateway for Intervention)', 베테랑의 감을 꺼내는 화이트박스 아키텍처.</p>
+      </div>
+      <div class="book-item">
+        <h3>『AI가 일하는 회사』 (출간 준비 중)</h3>
+        <p class="muted" style="margin:4px 0 0;">성향과 권한을 분리하는 <strong>PPR</strong>과 AI의 요청·판단·권한을 관제 기록하는 <strong>TRACE</strong> 실전 구조.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    작가 리노(Lino) · 온라인 전용 AI 아키텍트 안내 허브
+  </footer>
+</div>
+
+<script>
+(function(){
+  const items = [
+    "AI로 초안을 30분 만에 만들지만 결재 대기에서 하루 이상 멈춘다",
+    "결재가 서류 기준이 아니라 결재자의 그날 '감'으로 뒤집힌다",
+    "개인의 성향·말투 맥락과 회사의 공식 실행 권한이 뒤섞여 있다",
+    "'그 사람 아니면 못 처리하는 일'이 많아 부재 시 업무가 멈춘다",
+    "AI 활용 결과에 최종 책임을 지는 사람(Commit Authority)이 모호하다",
+    "되돌릴 수 있는 일과 되돌리기 힘든 일의 실행 선이 구분돼 있지 않다",
+    "안전장치(가드레일) 설계 없이 AI 권한부터 넓히다 멈춘 적이 있다",
+    "예외 상황이 생기면 기준 없이 매번 사람이 즉석에서 땜질한다",
+    "AI가 왜 그런 답을 냈는지 근거와 승인 이력이 남지 않는다",
+    "같은 질문에도 부서·담당자마다 다른 숫자와 기준을 내놓는다"
+  ];
+
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.panel');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => b.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+      try { sessionStorage.setItem('lino_tab', btn.dataset.tab); } catch(e){}
+    });
+  });
+  try {
+    const savedTab = sessionStorage.getItem('lino_tab');
+    if (savedTab) {
+      const t = document.querySelector('.tab-btn[data-tab="' + savedTab + '"]');
+      if (t) t.click();
+    }
+  } catch(e){}
+
+  const listEl = document.getElementById('checklist');
+  const scoreVal = document.getElementById('scoreVal');
+  const scoreAdvice = document.getElementById('scoreAdvice');
+
+  function renderScore() {
+    let count = 0;
+    items.forEach((_, idx) => {
+      if (localStorage.getItem('chk_' + idx) === '1') count++;
+    });
+    scoreVal.textContent = count;
+    if (count <= 3) {
+      scoreAdvice.innerHTML = '<strong>0~3점 · 국소 병목 단계</strong><br>전체 구조는 양호합니다. 체크된 항목의 판단 기준만 한 줄 문서로 고정해 두면 AI 활용 속도가 바로 붙습니다.';
+    } else if (count <= 7) {
+      scoreAdvice.innerHTML = '<strong>4~7점 · 구조 정비 필요</strong><br>가장 자주 멈추는 결재선 1곳부터 가드레일과 개입의 문을 그을 시점입니다. <strong>비동기 AX 1차 진단(40만 원)</strong>으로 병목을 먼저 짚어 보세요.';
+    } else {
+      scoreAdvice.innerHTML = '<strong>8~10점 · 전면 아키텍처 재설계</strong><br>툴 추가보다 업무 목록·판단 기준·권한·기록(TRACE) 순서를 다시 세워야 합니다. <strong>화상 자문(80만 원)</strong> 또는 <strong>온라인 경영진 특강</strong>을 추천합니다.';
+    }
+  }
+
+  items.forEach((text, idx) => {
+    const row = document.createElement('div');
+    const isChecked = localStorage.getItem('chk_' + idx) === '1';
+    row.className = 'chk-item' + (isChecked ? ' checked' : '');
+    row.innerHTML = '<div class="chk-box">' + (isChecked ? '✓' : '') + '</div><div style="font-size:14px;">' + (idx + 1) + '. ' + text + '</div>';
+    row.addEventListener('click', () => {
+      const next = row.classList.contains('checked') ? '0' : '1';
+      localStorage.setItem('chk_' + idx, next);
+      row.classList.toggle('checked', next === '1');
+      row.querySelector('.chk-box').textContent = next === '1' ? '✓' : '';
+      renderScore();
+    });
+    listEl.appendChild(row);
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    items.forEach((_, idx) => localStorage.removeItem('chk_' + idx));
+    document.querySelectorAll('.chk-item').forEach(r => {
+      r.classList.remove('checked');
+      r.querySelector('.chk-box').textContent = '';
+    });
+    renderScore();
+  });
+
+  renderScore();
+})();
+</script>
+</body>
+</html>
