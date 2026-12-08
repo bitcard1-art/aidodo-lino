@@ -1040,6 +1040,9 @@
     .agree{padding:14px;}
     .docs-hint{padding:15px;}
   }
+  @media (max-width:430px){
+    .stepbar-prog{display:none;}
+  }
   @media (max-width:400px){
     .stepbtn{font-size:11px;padding:6px 8px;gap:5px;}
     .stepbtn b{width:16px;height:16px;font-size:9.5px;}
@@ -1137,9 +1140,9 @@
   <nav class="stepbar" id="stepbar" aria-label="Intake steps">
     <div class="stepbar-inner">
       <a class="stepbtn is-on" href="#step1" data-step="1"><b>1</b><span>Company</span></a>
-      <a class="stepbtn" href="#step2" data-step="2"><b>2</b><span>The workflow</span></a>
-      <a class="stepbtn" href="#step3" data-step="3"><b>3</b><span>Four axes</span></a>
-      <a class="stepbtn" href="#step4" data-step="4"><b>4</b><span>Scope &amp; consent</span></a>
+      <a class="stepbtn" href="#step2" data-step="2"><b>2</b><span>Workflow</span></a>
+      <a class="stepbtn" href="#step3" data-step="3"><b>3</b><span>4 axes</span></a>
+      <a class="stepbtn" href="#step4" data-step="4"><b>4</b><span>Scope</span></a>
       <div class="stepbar-prog" aria-hidden="true"><i id="topProg"></i></div>
       <span class="stepbar-save" id="saveState">Saved in this browser only</span>
     </div>
