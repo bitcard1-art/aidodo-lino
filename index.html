@@ -719,6 +719,9 @@
     table.doc-table td:first-child::before,table.div-table td.step::before{content:none;}
     table.div-table td:first-child{display:block;}
     .doc-table,.div-table{font-size:13px;}
+
+    /* long download labels must wrap instead of pushing the page sideways */
+    .sample-dl .btn{white-space:normal;text-align:left;line-height:1.55;padding:12px 16px;justify-content:flex-start;}
   }
   @media (max-width:420px){
     .hero-facts{grid-template-columns:1fr 1fr;}
