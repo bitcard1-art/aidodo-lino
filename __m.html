@@ -23,6 +23,7 @@
   var w = parseInt(p.get('w') || '390', 10);
   var h = parseInt(p.get('h') || '844', 10);
   var elName = p.get('el') || '';
+  var dy = parseInt(p.get('dy') || '0', 10);
   var f = document.getElementById('f');
   f.src = 'https://aidodo.kr' + path;
   f.width = w; f.height = h;
@@ -71,7 +72,7 @@
           var target = d.getElementById(elName) || d.querySelector('.' + elName);
           if (target) {
             var tr = target.getBoundingClientRect();
-            win.scrollTo(0, tr.top + win.scrollY - 8);
+            win.scrollTo(0, tr.top + win.scrollY - 8 + dy);
             out.textContent += '\ntarget=' + elName + ' top=' + Math.round(tr.top + win.scrollY);
           } else { out.textContent += '\ntarget ' + elName + ' NOT FOUND'; }
         }
