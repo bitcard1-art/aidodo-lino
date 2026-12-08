@@ -137,7 +137,7 @@ def build_og(out=OUT_OG, w=1200, h=630):
     text(d, (62, 224), "결재에서 멈추지 않게", f_h1, WHITE)
     text(d, (62, 224), "결재에서 멈추지 않게", f_h1, WHITE)
     text(d, (64, 306), "밤 11시에 떠오른 질문에도 그 자리에서 답하는", ImageFont.truetype(F_REG, 22), MUTED)
-    text(d, (64, 340), "무인 AX 경영진단 · 2쪽 맞춤 진단서", ImageFont.truetype(F_REG, 22), MUTED)
+    text(d, (64, 340), "무인 AX 경영진단 · 4쪽 맞춤 진단서", ImageFont.truetype(F_REG, 22), MUTED)
     text(d, (64, h - 96), "케이알시스 창업자이자 의장 이영도(작가 리노)", ImageFont.truetype(F_REG, 21), (200, 209, 222))
     img.save(out, quality=90, optimize=True, progressive=True)
     return out
