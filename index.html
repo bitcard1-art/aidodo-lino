@@ -157,7 +157,7 @@
     margin:22px 0 0;font-size:clamp(34px,4.15vw,56px);font-weight:800;line-height:1.22;letter-spacing:-0.042em;
   }
   .hero h1 .hl{
-    background:linear-gradient(180deg,transparent 62%, rgba(176,131,68,.34) 62%);
+    background:linear-gradient(180deg,transparent 64%, rgba(176,131,68,.26) 64%);
     padding-bottom:2px;
   }
   .hero-lead{
@@ -189,7 +189,7 @@
   }
   .video-shell video{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#0b1220;}
   .video-cap{
-    margin:14px 0 0;font-size:13px;color:#93A2B6;line-height:1.6;display:flex;gap:8px;align-items:flex-start;
+    margin:14px 0 0;font-size:13px;color:#93A2B6;line-height:1.65;
   }
   .video-cap b{color:#E8EDF5;font-weight:650;}
   .video-badge{
@@ -421,6 +421,29 @@
   .tier .tier-cta{margin-top:auto;padding-top:24px;}
   .price-note{margin:26px 0 0;font-size:12.5px;color:var(--muted-2);line-height:1.75;}
 
+  /* ---------- offline track ---------- */
+  .offline{
+    margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:16px;
+    box-shadow:var(--shadow-sm);overflow:hidden;
+  }
+  .offline-head{padding:28px 28px 0;}
+  .offline-head h3{margin-top:12px;font-size:clamp(19px,2vw,23px);font-weight:800;letter-spacing:-0.035em;color:var(--navy);line-height:1.4;}
+  .offline-grid{display:grid;grid-template-columns:1fr 52px 1fr;align-items:stretch;padding:24px 28px 22px;}
+  .ob-card{border:1px solid var(--line);border-radius:12px;padding:22px 22px 20px;}
+  .ob-card.ob-off{background:#FBF7F1;border-color:#E7D6C1;}
+  .ob-card.ob-on{background:#F5F8FD;border-color:#D8E2F0;}
+  .ob-k{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;}
+  .ob-off .ob-k{color:#8A5B12;}
+  .ob-on .ob-k{color:var(--accent);}
+  .ob-card h4{margin:10px 0 0;font-size:16px;font-weight:750;letter-spacing:-0.03em;color:var(--navy);line-height:1.45;}
+  .ob-price{margin:16px 0 0;font-size:clamp(23px,2.6vw,29px);font-weight:800;letter-spacing:-0.045em;color:var(--navy);line-height:1.2;}
+  .ob-sub{margin:6px 0 0;font-size:12px;font-weight:600;color:var(--muted-2);letter-spacing:-0.005em;}
+  .ob-card ul{margin-top:16px;display:grid;gap:7px;}
+  .ob-card li{position:relative;padding-left:14px;font-size:13px;color:var(--slate);line-height:1.62;}
+  .ob-card li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:1px;background:#C3CDD9;transform:rotate(45deg);}
+  .ob-vs{display:grid;place-items:center;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--muted-2);}
+  .offline-note{margin:0;padding:0 28px 26px;font-size:12.5px;color:var(--muted);line-height:1.75;}
+
   /* ---------- scope / terms ---------- */
   .scope{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:44px;}
   .scope-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 26px 22px;}
@@ -586,6 +609,10 @@
     .axis-grid{grid-template-columns:1fr;gap:14px;margin-top:32px;}
     .axis-card{padding:22px 20px;}
     .ladder{grid-template-columns:1fr;gap:14px;margin-top:32px;}
+    .offline-grid{grid-template-columns:1fr;gap:0;padding:20px 20px 18px;}
+    .offline-head{padding:22px 20px 0;}
+    .ob-vs{height:34px;}
+    .offline-note{padding:0 20px 22px;}
     .tier{padding:24px 20px 20px;}
     .section h2{font-size:clamp(24px,6.6vw,30px);}
     .section-lead{font-size:15.5px;}
@@ -799,7 +826,7 @@
               <tr>
                 <th scope="row">가격</th>
                 <td data-l="무료 설문">무료</td>
-                <td data-l="사람 컨설팅">업체·범위별 협의 (일반적으로 수백만 원대)</td>
+                <td data-l="사람 컨설팅">업체·범위별 협의 (예: 오프라인 방문 전면 진단 2,000만 원)</td>
                 <td data-l="리노 진단" class="is-lino">$29 런칭가 · 정가 $49</td>
               </tr>
               <tr>
@@ -1108,9 +1135,45 @@
             <li>경영진·임원 대상 60분 라이브</li>
             <li>진단 문항이 강연의 질문과 동일</li>
             <li>AI 리노가 진행 · 사내 교육용 녹화</li>
+            <li>대면 출강은 별도 트랙 (2,000만 원)</li>
           </ul>
           <div class="tier-cta"><a class="btn btn-outline btn-block" href="https://panc.krsys.net/c/cmxb4crzj011d8pn7jvjchriw" target="_blank" rel="noopener">일정 문의</a></div>
         </article>
+      </div>
+
+      <div class="offline">
+        <div class="offline-head">
+          <p class="eyebrow">오프라인 트랙</p>
+          <h3>사람이 방문하는 전면 진단은 2,000만 원입니다</h3>
+        </div>
+        <div class="offline-grid">
+          <article class="ob-card ob-off">
+            <p class="ob-k">오프라인 · 사람이 직접</p>
+            <h4>기업 방문 전면 AX 진단 · 대면 출강</h4>
+            <p class="ob-price">2,000만 원</p>
+            <p class="ob-sub">일정·범위 별도 협의 · 부가세 별도</p>
+            <ul>
+              <li>대면 방문 · 현장 업무 확인과 임원 인터뷰</li>
+              <li>네 축 전체 진단과 보고서 (범위 협의)</li>
+              <li>경영진 대상 대면 출강 포함 가능</li>
+              <li>기간·인원·일정은 별도 협의로 확정</li>
+            </ul>
+          </article>
+          <div class="ob-vs" aria-hidden="true">VS</div>
+          <article class="ob-card ob-on">
+            <p class="ob-k">온라인 · AI(리노) 진행</p>
+            <h4>리노 온라인 진단·특강 (전 단계)</h4>
+            <p class="ob-price">무료 ~ 200만 원</p>
+            <p class="ob-sub">$29 · 40만 원 · 80만 원 · 200만 원</p>
+            <ul>
+              <li>1단계 $29 — 병목 1건 · 2쪽 진단서 · 24시간 내 납품</li>
+              <li>2단계 40만 원 비동기 심화 / 80만 원 화상 자문 90분</li>
+              <li>3단계 200만 원 — 60분 온라인 경영진 라이브 특강</li>
+              <li>먼저 무료 소견으로 방향 확인</li>
+            </ul>
+          </article>
+        </div>
+        <p class="offline-note">오프라인은 사람이 방문해 현장을 보고 임원을 직접 만납니다. 온라인은 대화와 문서로 같은 구조(네 축 점검 · 일 나누기 표)를 먼저 확인하고, 현장 확인이 꼭 필요한 부분만 오프라인으로 넘깁니다. $29로 방향을 먼저 확인한 뒤 오프라인을 결정하셔도 됩니다.</p>
       </div>
 
       <p class="price-note">원화 금액은 부가세(VAT) 별도이며 세금계산서를 발행합니다. 선금 50% · 잔금 50%로 진행합니다. $29는 Gumroad 카드 결제 기준이며, 해외·영문 SMB 대상 <em style="font-style:normal;color:var(--slate);">AI Workflow Triage Report</em>와 같은 상품입니다. 가격과 구성은 상담에서 최종 확인합니다.</p>
@@ -1162,7 +1225,7 @@
         </div>
         <div class="notice">
           <b>거래 조건</b>
-          <p>원화 금액은 부가세 별도, 세금계산서 발행, 선금 50% · 잔금 50%입니다. 달러 결제는 Gumroad를 통해 카드로 진행됩니다.</p>
+          <p>원화 금액은 부가세 별도, 세금계산서 발행, 선금 50% · 잔금 50%입니다. 오프라인 방문 전면 진단·대면 출강은 2,000만 원으로, 일정·기간·인원·범위를 별도 협의해 확정합니다. 달러 결제는 Gumroad를 통해 카드로 진행됩니다.</p>
         </div>
         <div class="notice">
           <b>녹화와 자료</b>
@@ -1433,7 +1496,8 @@
       "areaServed": "KR",
       "offers": [
         {"@type": "Offer", "name": "AX 경영진단 기본", "price": "29", "priceCurrency": "USD", "description": "병목 1건 2쪽 맞춤 진단서 · 24시간 내 이메일 납품 · 납품 전 전액 환불"},
-        {"@type": "Offer", "name": "무료 소견", "price": "0", "priceCurrency": "KRW", "description": "대화 끝 한 줄 진단 + 2분 37초 맛보기 영상"}
+        {"@type": "Offer", "name": "무료 소견", "price": "0", "priceCurrency": "KRW", "description": "대화 끝 한 줄 진단 + 2분 37초 맛보기 영상"},
+        {"@type": "Offer", "name": "오프라인 기업 방문 전면 AX 진단·대면 출강", "price": "20000000", "priceCurrency": "KRW", "description": "사람이 직접 방문하는 전면 AX 진단과 대면 출강. 일정·기간·인원·범위 별도 협의, 부가세 별도."}
       ]
     }
   ]
