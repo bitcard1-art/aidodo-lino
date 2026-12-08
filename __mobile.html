@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>layout check (temporary)</title>
+<style>
+  body{margin:0;background:#e9edf2;font:12px/1.5 -apple-system,system-ui,sans-serif;color:#111}
+  #m{padding:8px 10px;background:#fff;border-bottom:1px solid #ccc;white-space:pre-wrap}
+  iframe{border:0;background:#fff;display:block}
+</style>
+</head>
+<body>
+<div id="m">loading…</div>
+<iframe id="f" src="https://aidodo.kr/?v=m1" width="390" height="844"></iframe>
+<script>
+(function(){
+  var p = new URLSearchParams(location.search);
+  var y = parseInt(p.get('y') || '0', 10);
+  var f = document.getElementById('f');
+  var out = document.getElementById('m');
+  f.addEventListener('load', function(){
+    setTimeout(function(){
+      try {
+        var d = f.contentDocument, w = f.contentWindow, de = d.documentElement;
+        var body = d.body;
+        var prev = body.style.overflowX;
+        body.style.overflowX = 'visible';           // reveal true overflow
+        var sw = de.scrollWidth, cw = de.clientWidth;
+        var offenders = [];
+        var all = d.querySelectorAll('body *');
+        for (var i = 0; i < all.length && offenders.length < 6; i++) {
+          var el = all[i];
+          var r = el.getBoundingClientRect();
+          if (r.right > cw + 1 && r.width > 0) {
+            var clipped = false, n = el.parentElement;
+            while (n) {
+              var ox = w.getComputedStyle(n).overflowX;
+              if (ox === 'auto' || ox === 'scroll' || ox === 'hidden') { clipped = true; break; }
+              n = n.parentElement;
+            }
+            if (!clipped) offenders.push(el.tagName.toLowerCase() + '.' + (el.className || '-') + ' right=' + Math.round(r.right));
+          }
+        }
+        body.style.overflowX = prev;
+        out.textContent =
+          'innerWidth=' + w.innerWidth + '  scrollWidth=' + sw + '  clientWidth=' + cw +
+          '  pageHeight=' + de.scrollHeight + '  y=' + y +
+          '\nhorizontal overflow: ' + (sw > cw + 1 ? 'YES (+' + (sw - cw) + 'px)' : 'none') +
+          '\nunclipped wide elements: ' + (offenders.length ? offenders.join('\n  ') : 'none') +
+          '\nimages: ' + Array.prototype.map.call(d.images, function(im){ return im.complete && im.naturalWidth ? 'ok' : 'BROKEN'; }).join(',') +
+          '  video poster=' + getComputedStyle(d.querySelector('video')).backgroundImage;
+        w.scrollTo(0, y);
+      } catch (e) { out.textContent = 'ERR ' + e.message; }
+    }, 1500);
+  });
+})();
+</script>
+</body>
+</html>
