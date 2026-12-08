@@ -1160,12 +1160,15 @@
 
         <article class="tier">
           <p class="tier-step">2단계 · 심화</p>
-          <h3>심화 진단·자문</h3>
-          <p class="price">40만 원<span style="font-size:16px;font-weight:700;color:var(--muted-2);"> / </span>80만 원<small>비동기 심화 리포트 · 화상 자문 90분</small></p>
+          <h3>심화 진단·자문 · AI 리노 런치 패키지</h3>
+          <p class="price">40만 원<span style="font-size:16px;font-weight:700;color:var(--muted-2);"> / </span>80만 원<small>비동기 심화 리포트 · AI 리노 런치 패키지 90분</small></p>
           <ul>
-            <li>비동기 AX 심화 리포트 — 40만 원</li>
-            <li>온라인 화상 자문 90분 — 80만 원</li>
-            <li>네 축 전체 진단 · 도입 순서</li>
+            <li>비동기 AX 심화 리포트 — 40만 원 (네 축 전체 진단 · 서류 1~3종 반영)</li>
+            <li><strong>AI 리노 런치 패키지 — 80만 원</strong> (40만 원 심화 리포트 전량 포함)</li>
+            <li><strong>AI 리노 실시간 온라인 워크숍 90분</strong> — 임원·실무진 최대 4인, 첫 2개 업무와 승인 경계선 확정</li>
+            <li><strong>바로 쓰는 실행 키트 3종</strong> — 확정 업무 2건 복붙용 AI 지침 · 예외/결재선 원페이지 규칙표 · 직원 공유용 1장 안내문</li>
+            <li><strong>2주 파일럿 서면 보정 2회</strong> — 실제 적용 중 이메일·판크로 2회 질의하면 지침을 서면으로 수정</li>
+            <li>영도 님 직접 미팅 없이 AI 리노가 진행 (대면 출장·창업자 직접 자문은 2,000만 원 오프라인 트랙)</li>
           </ul>
           <div class="tier-cta"><a class="btn btn-outline btn-block" href="https://panc.krsys.net/c/cmxb4crzj011d8pn7jvjchriw" target="_blank" rel="noopener">명함으로 문의</a></div>
         </article>
@@ -1176,6 +1179,7 @@
           <p class="price">200만 원<small>런칭 2건 · 150만 원</small></p>
           <ul>
             <li>경영진·임원 대상 60분 라이브</li>
+            <li><strong>AX 심화 진단보고서(40만 원 상당) 포함</strong> — 강의 전 진단서 먼저 받고, 강의는 그 진단을 기준으로 진행</li>
             <li>진단 문항이 강연의 질문과 동일</li>
             <li>AI 리노가 진행 · 사내 교육용 녹화</li>
             <li>대면 출강은 별도 트랙 (2,000만 원)</li>
@@ -1207,11 +1211,11 @@
             <p class="ob-k">온라인 · AI(리노) 진행</p>
             <h4>리노 온라인 진단·특강 (전 단계)</h4>
             <p class="ob-price">무료 ~ 200만 원</p>
-            <p class="ob-sub">$149 · 40만 원 · 80만 원 · 200만 원</p>
+            <p class="ob-sub">$149 · 40만 원 · 80만 원(런치 패키지) · 200만 원</p>
             <ul>
               <li>1단계 $149 — 병목 1건 · 4쪽 진단서 · 24시간 내 납품</li>
-              <li>2단계 40만 원 비동기 심화 / 80만 원 화상 자문 90분</li>
-              <li>3단계 200만 원 — 60분 온라인 경영진 라이브 특강</li>
+              <li>2단계 40만 원 비동기 심화 / 80만 원 AI 리노 런치 패키지(워크숍 90분 + 실행 키트 3종 + 서면 보정 2회)</li>
+              <li>3단계 200만 원 — 60분 온라인 경영진 라이브 특강 + AX 심화 진단보고서(40만 원 상당) 포함</li>
               <li>먼저 무료 소견으로 방향 확인</li>
             </ul>
           </article>
@@ -1239,7 +1243,7 @@
             <a class="btn btn-primary btn-block btn-sm" href="/intake/">진단 설문 작성하기</a>
           </article>
           <article class="doc-step">
-            <p class="ds-k">2단계 · 40만 원 심화 리포트 / 80만 원 화상 자문</p>
+            <p class="ds-k">2단계 · 40만 원 심화 리포트 / 80만 원 AI 리노 런치 패키지</p>
             <p class="ds-h">서류 1~3종</p>
             <ol>
               <li><b>양식·문서 샘플 1~2종</b> — 실제 멈추는 업무의 견적서 · 품의서 · 발주서 · 보고서 양식</li>
@@ -1558,7 +1562,7 @@
     } else if (count <= 7) {
       scoreAdvice.innerHTML = '<b>4~7점 · 구조 정비가 필요한 지점</b><br>가장 자주 멈추는 업무 하나를 골라 설계할 시점입니다. <b>1단계 AX 경영진단($149)</b>으로 그 업무의 일 나누기 표를 먼저 받아 보세요.';
     } else {
-      scoreAdvice.innerHTML = '<b>8~10점 · 전면 재설계 구간</b><br>툴을 더 넣기보다 업무 목록·판단 기준·권한·기록의 순서를 다시 세워야 합니다. <b>심화 진단(40만 원)</b> 또는 <b>화상 자문 90분(80만 원)</b>을 권합니다.';
+      scoreAdvice.innerHTML = '<b>8~10점 · 전면 재설계 구간</b><br>툴을 더 넣기보다 업무 목록·판단 기준·권한·기록의 순서를 다시 세워야 합니다. <b>심화 진단(40만 원)</b> 또는 <b>AI 리노 런치 패키지 90분(80만 원)</b>을 권합니다.';
     }
   }
 
