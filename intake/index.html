@@ -1754,7 +1754,15 @@
   var DASH = '— 확인 필요';
 
   function el(name){ return form.querySelector('[name="' + name + '"]'); }
-  function val(name){ var e = el(name); if (!e) return ''; return (e.value || '').replace(/\s+$/,'').replace(/^\s+/,''); }
+  function val(name){
+    var e = el(name);
+    if (!e) return '';
+    if (e.type === 'radio'){
+      var c = form.querySelector('[name="' + name + '"]:checked');
+      return c ? (c.value || '') : '';
+    }
+    return (e.value || '').replace(/^\s+|\s+$/g, '');
+  }
   function picked(name){ var out = []; form.querySelectorAll('[name="' + name + '"]:checked').forEach(function(c){ out.push(c.value); }); return out; }
   function join(a){ return a && a.length ? a.join(' · ') : ''; }
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
