@@ -57,7 +57,7 @@ def build(w=1200, h=630):
     text(d, (62, 158), "AI writes the draft.", f_h1, WHITE)
     text(d, (62, 214), "Approval is where it stops.", f_h1, WHITE)
     text(d, (64, 296), "A two-page brief for SMBs, from one workflow you name.", ImageFont.truetype(FR, 21), MUTED)
-    text(d, (64, 328), "$29 · delivered by email within 24 hours", ImageFont.truetype(FR, 21), MUTED)
+    text(d, (64, 328), "$149 · delivered by email within 24 hours", ImageFont.truetype(FR, 21), MUTED)
     text(d, (64, h - 92), "Youngdo Lee (Lino)  ·  Founder & Chairman, KRSYS", ImageFont.truetype(FR, 19), (200, 209, 222))
     img.save(OUT, quality=90, optimize=True, progressive=True)
     return OUT
