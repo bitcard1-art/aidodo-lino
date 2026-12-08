@@ -242,6 +242,8 @@
     font-size:13.5px;color:var(--muted);display:inline-flex;align-items:center;gap:9px;font-weight:500;
   }
   .band-inner span::before{content:"";width:5px;height:5px;background:var(--gold);display:block;transform:rotate(45deg);}
+  .band-inner .band-num{font-weight:600;color:var(--slate);letter-spacing:0;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .band-inner .band-patent i{font-style:normal;display:inline;}
 
   /* ---------- section shell ---------- */
   .section{padding:92px 0;}
@@ -581,6 +583,20 @@
   }
   .quote cite{display:block;margin-top:14px;font-style:normal;font-size:12.5px;font-weight:600;color:var(--muted-2);letter-spacing:0;}
 
+  /* ---------- patents ---------- */
+  .patents{
+    margin-top:22px;display:grid;grid-template-columns:.86fr 1.9fr;gap:26px 32px;align-items:start;
+    background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:26px 28px;
+  }
+  .patents-k{font-size:11px;font-weight:750;letter-spacing:.1em;color:var(--gold);text-transform:uppercase;}
+  .patents-head h4{margin:10px 0 0;font-size:17.5px;font-weight:800;letter-spacing:-0.03em;color:var(--navy);line-height:1.45;}
+  .patents-head p{margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.72;}
+  .patents-list{display:grid;gap:10px;}
+  .patent{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 18px;box-shadow:var(--shadow-sm);}
+  .patent .pt-n{font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--gold);font-variant-numeric:tabular-nums;}
+  .patent h5{margin:5px 0 0;font-size:14.5px;font-weight:750;letter-spacing:-0.022em;color:var(--navy);line-height:1.5;}
+  .patent .pt-m{margin:7px 0 0;font-size:11.5px;color:var(--muted-2);line-height:1.6;}
+
   /* ---------- final cta ---------- */
   .final{
     background:
@@ -617,6 +633,7 @@
     .architect{grid-template-columns:1fr;gap:32px;}
     .portrait{max-width:420px;}
     .books{grid-template-columns:1fr 1fr;}
+    .patents{grid-template-columns:1fr;gap:20px;}
     .check-grid{grid-template-columns:1fr;gap:26px;}
   }
   @media (max-width:1000px){
@@ -649,6 +666,8 @@
     .hero-facts b{font-size:19px;}
     .band-inner{padding:16px 20px;gap:10px 20px;}
     .band-inner span{font-size:12.5px;}
+    .patents{padding:22px 20px;}
+    .patent{padding:14px 15px;}
     .axis-grid{grid-template-columns:1fr;gap:14px;margin-top:32px;}
     .axis-card{padding:22px 20px;}
     .ladder{grid-template-columns:1fr;gap:14px;margin-top:32px;}
@@ -822,6 +841,7 @@
       <span>저서 3권 · 878쪽 학습자료</span>
       <span>60분 온라인 경영진 라이브 특강</span>
       <span>판크 AI 명함 24시간 응대</span>
+      <span class="band-patent"><i>특허출원 2건 · <b class="band-num">10-2026-0142305</b> · <b class="band-num">10-2026-0142332</b></i></span>
     </div>
   </div>
 
@@ -1222,6 +1242,26 @@
           <p>성향과 권한을 분리하는 PPR, AI의 요청·판단·권한을 관제 기록하는 TRACE. 이 사이트 진단의 뼈대가 된 책.</p>
           <p class="bk-meta">출간 준비 중 · 342쪽</p>
         </article>
+      </div>
+
+      <div class="patents" aria-labelledby="patentsTitle">
+        <div class="patents-head">
+          <p class="patents-k">특허출원 현황</p>
+          <h4 id="patentsTitle">출원인 주식회사 케이알시스 · 2건</h4>
+          <p>케이알시스가 직접 설계한 디지털 페르소나 구조를 특허로 출원했습니다. 두 건 모두 <strong>특허청 출원 단계</strong>이며, 등록 여부는 심사 결과에 따릅니다.</p>
+        </div>
+        <div class="patents-list">
+          <article class="patent">
+            <p class="pt-n">특허출원 10-2026-0142305</p>
+            <h5>디지털 페르소나 에이전트 시스템 및 그 동작 방법</h5>
+            <p class="pt-m">출원일 2026.07.31 · 출원인 주식회사 케이알시스</p>
+          </article>
+          <article class="patent">
+            <p class="pt-n">특허출원 10-2026-0142332</p>
+            <h5>디지털 페르소나 패키지를 머신 런타임에 이식하는 시스템 및 방법</h5>
+            <p class="pt-m">출원일 2026.07.31 · 출원인 주식회사 케이알시스</p>
+          </article>
+        </div>
       </div>
 
       <blockquote class="quote">

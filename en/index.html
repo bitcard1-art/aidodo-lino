@@ -243,6 +243,8 @@
     font-size:13.5px;color:var(--muted);display:inline-flex;align-items:center;gap:9px;font-weight:500;
   }
   .band-inner span::before{content:"";width:5px;height:5px;background:var(--gold);display:block;transform:rotate(45deg);}
+  .band-inner .band-num{font-weight:600;color:var(--slate);letter-spacing:0;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .band-inner .band-patent i{font-style:normal;display:inline;}
 
   /* ---------- section shell ---------- */
   .section{padding:92px 0;}
@@ -582,6 +584,20 @@
   }
   .quote cite{display:block;margin-top:14px;font-style:normal;font-size:12.5px;font-weight:600;color:var(--muted-2);letter-spacing:0;}
 
+  /* ---------- patents ---------- */
+  .patents{
+    margin-top:22px;display:grid;grid-template-columns:.86fr 1.9fr;gap:26px 32px;align-items:start;
+    background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:26px 28px;
+  }
+  .patents-k{font-size:11px;font-weight:750;letter-spacing:.1em;color:var(--gold);text-transform:uppercase;}
+  .patents-head h4{margin:10px 0 0;font-size:17.5px;font-weight:800;letter-spacing:-0.03em;color:var(--navy);line-height:1.45;}
+  .patents-head p{margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.72;}
+  .patents-list{display:grid;gap:10px;}
+  .patent{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 18px;box-shadow:var(--shadow-sm);}
+  .patent .pt-n{font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--gold);font-variant-numeric:tabular-nums;}
+  .patent h5{margin:5px 0 0;font-size:14.5px;font-weight:750;letter-spacing:-0.022em;color:var(--navy);line-height:1.5;}
+  .patent .pt-m{margin:7px 0 0;font-size:11.5px;color:var(--muted-2);line-height:1.6;}
+
   /* ---------- final cta ---------- */
   .final{
     background:
@@ -618,6 +634,7 @@
     .architect{grid-template-columns:1fr;gap:32px;}
     .portrait{max-width:420px;}
     .books{grid-template-columns:1fr 1fr;}
+    .patents{grid-template-columns:1fr;gap:20px;}
     .check-grid{grid-template-columns:1fr;gap:26px;}
   }
   @media (max-width:1000px){
@@ -650,6 +667,8 @@
     .hero-facts b{font-size:19px;}
     .band-inner{padding:16px 20px;gap:10px 20px;}
     .band-inner span{font-size:12.5px;}
+    .patents{padding:22px 20px;}
+    .patent{padding:14px 15px;}
     .axis-grid{grid-template-columns:1fr;gap:14px;margin-top:32px;}
     .axis-card{padding:22px 20px;}
     .ladder{grid-template-columns:1fr;gap:14px;margin-top:32px;}
@@ -838,6 +857,7 @@
       <span>3 books · 878 pages of framework notes</span>
       <span>AI-assisted and framework-backed</span>
       <span>Card answers around the clock</span>
+      <span class="band-patent"><i>2 KR patent applications · <b class="band-num">10-2026-0142305</b> · <b class="band-num">10-2026-0142332</b></i></span>
     </div>
   </div>
 
@@ -1164,6 +1184,26 @@
           <p>PPR separates disposition from authority; TRACE records what AI asked, what it decided and what it was allowed to do. The backbone of this triage.</p>
           <p class="bk-meta">Forthcoming · 342 pp</p>
         </article>
+      </div>
+
+      <div class="patents" aria-labelledby="patentsTitle">
+        <div class="patents-head">
+          <p class="patents-k">Patent applications</p>
+          <h4 id="patentsTitle">Applicant KRSYS Inc. · 2 filings</h4>
+          <p>KRSYS designed this digital persona structure and filed it as two Korean patent applications. Both are at the <strong>application stage</strong>; registration depends on examination.</p>
+        </div>
+        <div class="patents-list">
+          <article class="patent">
+            <p class="pt-n">KR Patent Appl. 10-2026-0142305</p>
+            <h5>Digital Persona Agent System and Operating Method</h5>
+            <p class="pt-m">Filed July 31, 2026 · Applicant KRSYS Inc.</p>
+          </article>
+          <article class="patent">
+            <p class="pt-n">KR Patent Appl. 10-2026-0142332</p>
+            <h5>System and Method for Implanting a Digital Persona Package into a Machine Runtime</h5>
+            <p class="pt-m">Filed July 31, 2026 · Applicant KRSYS Inc.</p>
+          </article>
+        </div>
       </div>
 
       <blockquote class="quote">
