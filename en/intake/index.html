@@ -1856,8 +1856,8 @@
   }
 
   fields.forEach(function(e){
-    e.addEventListener('input', function(){ scheduleSave(); renderProgress(); e.classList.remove('is-bad'); });
-    e.addEventListener('change', function(){ scheduleSave(); renderProgress(); });
+    e.addEventListener('input', function(){ scheduleSave(); renderProgress(); e.classList.remove('is-bad'); if (built) build(false); });
+    e.addEventListener('change', function(){ scheduleSave(); renderProgress(); if (built) build(false); });
   });
   renderProgress();
 
@@ -2030,7 +2030,8 @@
   }
 
   var built = false;
-  function build(){
+  function build(scroll){
+    scroll = (scroll !== false);
     var d = read();
     document.getElementById('sumTitle').textContent = d.company || 'Company not entered';
     document.getElementById('sumSub').textContent = d.task ? ('Stalling workflow · ' + d.task) : 'Workflow not entered';
@@ -2043,7 +2044,7 @@
     var s = document.getElementById('summary');
     s.hidden = false;
     built = true;
-    s.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (scroll) s.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   document.getElementById('buildBtn').addEventListener('click', function(){
