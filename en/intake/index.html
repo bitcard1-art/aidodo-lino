@@ -794,7 +794,7 @@
   }
   .in-hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:52px;align-items:start;padding:70px 28px 76px;}
   .in-hero h1{margin:20px 0 0;font-size:clamp(30px,3.7vw,50px);font-weight:800;line-height:1.24;letter-spacing:-0.042em;}
-  .in-hero h1 .hl{background:linear-gradient(180deg,transparent 62%, rgba(176,131,68,.26) 62%);padding-bottom:2px;}
+  .in-hero h1 .hl{background:none;color:#EFD2A6;border-bottom:2px solid rgba(216,182,137,.42);padding-bottom:1px;}
   .in-hero .cta-row{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px;}
   .in-hero .hero-facts{max-width:none;}
 
@@ -1047,22 +1047,29 @@
 
   /* ---------- print: only the summary ---------- */
   @media print{
-    @page{size:A4;margin:14mm 13mm;}
+    @page{size:A4;margin:12mm 12mm 10mm;}
     html,body{background:#fff !important;}
-    body{font-size:10.5pt;color:#111;}
+    body{font-size:9.5pt;color:#111;}
     .site-header,.stepbar,.in-hero,.in-main,footer.site,.sum-actions,.live,.sum-note,.no-print{display:none !important;}
     .in-summary{padding:0 !important;border:0 !important;}
     .in-summary .section-head{display:none !important;}
     .sum-doc{border:0 !important;box-shadow:none !important;margin:0 !important;max-width:none !important;border-radius:0 !important;}
-    .sum-top{background:#0F172A !important;color:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:10px 16px !important;}
-    .sum-body{padding:0 !important;}
-    .sum-title{font-size:19pt !important;}
-    .sum-sec{break-inside:avoid;page-break-inside:avoid;padding:12px 0 !important;}
-    .sum-t{font-size:9.5pt !important;}
-    .sum-t th{width:120px !important;font-size:8.8pt !important;}
-    .sum-t td{font-size:9.5pt !important;}
-    .sum-axis{color:#8A5B12 !important;font-size:8.5pt !important;}
-    .sum-foot{font-size:8pt !important;}
+    .sum-top{background:#0F172A !important;color:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:8px 12px !important;font-size:8.5pt !important;}
+    .sum-body{padding:8px 0 0 !important;}
+    .sum-eyebrow{font-size:7.5pt !important;}
+    .sum-title{font-size:17pt !important;margin:4px 0 0 !important;}
+    .sum-sub{font-size:9pt !important;margin:3px 0 0 !important;}
+    .sum-sec{break-inside:auto;page-break-inside:auto;padding:7px 0 !important;border-top:0 !important;margin:0 !important;}
+    .sum-sec:first-of-type{margin-top:8px !important;}
+    .sum-sec h4{font-size:10.5pt !important;padding-bottom:4px !important;margin-bottom:2px !important;}
+    .sum-sec h4 span{font-size:8pt !important;}
+    .sum-axis{font-size:7.5pt !important;margin:7px 0 2px !important;}
+    .sum-t{font-size:8.4pt !important;}
+    .sum-t th{width:104px !important;font-size:7.8pt !important;padding:2.5px 8px 2.5px 0 !important;line-height:1.4 !important;}
+    .sum-t td{padding:2.5px 0 !important;line-height:1.45 !important;font-size:8.4pt !important;}
+    .sum-t tr{break-inside:avoid;page-break-inside:avoid;}
+    .sum-t-flow{margin-top:5px !important;}
+    .sum-foot{font-size:7.2pt !important;margin:8px 0 0 !important;padding-top:6px !important;line-height:1.5 !important;}
   }
 
 </style>
