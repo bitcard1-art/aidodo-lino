@@ -198,6 +198,21 @@
     background:rgba(15,23,42,.72);color:#F0D9BC;border:1px solid rgba(240,217,188,.32);
     padding:5px 9px;border-radius:5px;backdrop-filter:blur(6px);
   }
+  .hero-video{scroll-margin-top:96px;}
+  .hero-video [hidden]{display:none !important;}
+  .video-lang{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin:0 0 10px;}
+  .video-lang .lang-k{font-size:11px;font-weight:700;letter-spacing:.12em;color:#6F8199;text-transform:uppercase;margin-right:auto;}
+  .lang-btn{
+    font:inherit;font-size:12px;font-weight:700;letter-spacing:.01em;line-height:1;
+    color:#A9B7C8;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);
+    padding:8px 14px;border-radius:999px;cursor:pointer;
+    transition:color .16s ease,background .16s ease,border-color .16s ease;
+  }
+  .lang-btn em{font-style:normal;font-size:10px;letter-spacing:.1em;opacity:.65;margin-left:5px;}
+  .lang-btn:hover{color:#fff;border-color:rgba(240,217,188,.45);}
+  .lang-btn.is-active{color:#0B1220;background:#F0D9BC;border-color:#F0D9BC;}
+  .lang-btn.is-active em{opacity:.6;}
+  .lang-btn:focus-visible{outline:2px solid #F0D9BC;outline-offset:2px;}
 
   /* ---------- band ---------- */
   .band{background:#fff;border-bottom:1px solid var(--line);}
@@ -742,18 +757,34 @@
           <li><b>₩0</b><span>먼저 무료 소견</span></li>
         </ul>
       </div>
-      <div class="hero-video">
-        <div class="video-shell">
+      <div class="hero-video" id="ax-preview">
+        <div class="video-lang">
+          <span class="lang-k">Preview</span>
+          <button type="button" class="lang-btn is-active" data-lang="kr" aria-pressed="true" aria-controls="axPreviewKr">한국어<em>KR</em></button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" aria-controls="axPreviewEn">English<em>EN</em></button>
+        </div>
+        <div class="video-shell" id="axPreviewKr">
           <span class="video-badge">2:37 PREVIEW</span>
           <video controls playsinline preload="none"
                  poster="assets/lino-ax-preview-poster.jpg"
                  width="1280" height="720"
-                 aria-label="리노의 60분 AX 강의 1장 1절 맛보기 영상 2분 37초">
+                 aria-label="리노의 60분 AX 강의 1장 1절 맛보기 영상 2분 37초 (한국어)">
             <source src="video/lino-ax-60min-ch1-1.mp4" type="video/mp4">
             브라우저가 영상 재생을 지원하지 않습니다. <a href="video/lino-ax-60min-ch1-1.mp4">맛보기 영상 MP4 내려받기</a>
           </video>
         </div>
-        <p class="video-cap"><b>맛보기 · 리노의 60분 AX 강의 1장 1절</b> “나만 뒤처지고 있나?” — AI 강연자 음성과 자막으로 만든 2분 37초.</p>
+        <div class="video-shell" id="axPreviewEn" hidden>
+          <span class="video-badge">2:41 PREVIEW · EN</span>
+          <video controls playsinline preload="none"
+                 poster="assets/lino-ax-preview-poster-en.jpg"
+                 width="1280" height="720" lang="en"
+                 aria-label="Lino's 60-minute AX lecture, Chapter 1 Section 1 — English preview, 2 min 41 sec">
+            <source src="video/lino-ax-60min-ch1-1-en.mp4" type="video/mp4">
+            Your browser cannot play this video. <a href="video/lino-ax-60min-ch1-1-en.mp4">Download the MP4</a>
+          </video>
+        </div>
+        <p class="video-cap" data-cap="kr"><b>맛보기 · 리노의 60분 AX 강의 1장 1절</b> “나만 뒤처지고 있나?” — AI 강연자 음성과 자막으로 만든 2분 37초.</p>
+        <p class="video-cap" data-cap="en" hidden><b>English preview · Lino's 60-minute AX lecture, Ch.1 Sec.1</b> “Am I the only one falling behind?” — 2 min 41 sec with English subtitles, voiced by AI.</p>
       </div>
     </div>
   </section>
@@ -940,7 +971,7 @@
           <p class="price">₩0<small>결제 없음</small></p>
           <ul>
             <li>대화 끝에 드리는 한 줄 진단</li>
-            <li>2분 37초 맛보기 영상</li>
+            <li>2분 37초 한국어 · 2분 41초 영어 맛보기 영상</li>
             <li>진단이 도움이 될지 먼저 판단</li>
           </ul>
           <div class="tier-cta"><a class="btn btn-outline btn-block" href="https://panc.krsys.net/c/cmxb4crzj011d8pn7jvjchriw" target="_blank" rel="noopener">AI 명함에서 시작</a></div>
@@ -1240,6 +1271,32 @@
     });
   }
 
+  var langBtns = document.querySelectorAll('.lang-btn[data-lang]');
+  if (langBtns.length) {
+    var langPanels = { kr: document.getElementById('axPreviewKr'), en: document.getElementById('axPreviewEn') };
+    var langCaps = document.querySelectorAll('.video-cap[data-cap]');
+    var selectLang = function(lang){
+      langBtns.forEach(function(b){
+        var on = b.getAttribute('data-lang') === lang;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      Object.keys(langPanels).forEach(function(k){
+        var panel = langPanels[k];
+        if (!panel) return;
+        panel.hidden = (k !== lang);
+        if (k !== lang) {
+          var v = panel.querySelector('video');
+          if (v && !v.paused) v.pause();
+        }
+      });
+      langCaps.forEach(function(c){ c.hidden = (c.getAttribute('data-cap') !== lang); });
+    };
+    langBtns.forEach(function(b){
+      b.addEventListener('click', function(){ selectLang(b.getAttribute('data-lang')); });
+    });
+  }
+
   var items = [
     "AI로 초안을 30분 만에 만들지만 결재 대기에서 하루 이상 멈춘다",
     "결재가 서류 기준이 아니라 결재자의 그날 '감'으로 뒤집힌다",
@@ -1341,7 +1398,7 @@
       "areaServed": "KR",
       "offers": [
         {"@type": "Offer", "name": "AX 경영진단 기본", "price": "29", "priceCurrency": "USD", "description": "병목 1건 2쪽 맞춤 진단서 · 24시간 내 이메일 납품 · 납품 전 전액 환불"},
-        {"@type": "Offer", "name": "무료 소견", "price": "0", "priceCurrency": "KRW", "description": "대화 끝 한 줄 진단 + 2분 37초 맛보기 영상"},
+        {"@type": "Offer", "name": "무료 소견", "price": "0", "priceCurrency": "KRW", "description": "대화 끝 한 줄 진단 + 2분 37초 한국어 · 2분 41초 영어 맛보기 영상"},
         {"@type": "Offer", "name": "오프라인 기업 방문 전면 AX 진단·대면 출강", "price": "20000000", "priceCurrency": "KRW", "description": "사람이 직접 방문하는 전면 AX 진단과 대면 출강. 일정·기간·인원·범위 별도 협의, 부가세 별도."}
       ]
     }
