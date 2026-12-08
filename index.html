@@ -443,6 +443,48 @@
   .details .body ul.chk li{padding-left:22px;position:relative;}
   .details .body ul.chk li::before{content:"□";position:absolute;left:0;color:var(--gold);}
 
+  /* ---------- sales & quoting AI summary (generalized B2B example) ---------- */
+  .xsum{margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden;}
+  .xsum-top{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;background:var(--navy);color:#fff;padding:12px 24px;}
+  .xsum-k{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:750;letter-spacing:.07em;}
+  .xsum-k::before{content:"";flex:0 0 auto;width:7px;height:7px;border-radius:2px;background:var(--gold);}
+  .xsum-m{font-size:10.5px;font-weight:650;letter-spacing:.12em;text-transform:uppercase;color:#A9B6C8;}
+  .xsum-body{padding:26px 24px 22px;}
+  .xsum-body h3{font-size:21px;font-weight:800;letter-spacing:-0.035em;color:var(--navy);line-height:1.4;}
+  .xsum-lead{margin:10px 0 0;font-size:14.5px;line-height:1.75;color:var(--muted);max-width:84ch;}
+  .xsum-lead strong{color:var(--navy);font-weight:700;}
+  .xsum-roles{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:14px;position:relative;}
+  .xsum-roles::before{content:"";position:absolute;left:15px;top:12px;bottom:12px;width:1px;background:var(--line);}
+  .xsum-roles li{position:relative;display:grid;grid-template-columns:32px 1fr;gap:14px;align-items:start;}
+  .xsum-roles .rn{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:31px;height:31px;border-radius:50%;background:#fff;border:1px solid var(--line);color:var(--gold);font-size:12.5px;font-weight:800;line-height:1;}
+  .xsum-roles li:first-child .rn{background:var(--navy);border-color:var(--navy);color:#fff;}
+  .xsum-roles b{display:block;font-size:14.5px;font-weight:750;letter-spacing:-0.02em;color:var(--navy);line-height:1.5;}
+  .xsum-roles p{margin:3px 0 0;font-size:13.5px;line-height:1.68;color:var(--muted);}
+  .xsum-rules{margin:26px 0 0;padding:20px 0 0;border-top:1px solid var(--line);}
+  .xsum-rt{font-size:11px;font-weight:800;letter-spacing:.11em;color:var(--gold);text-transform:uppercase;}
+  .xsum-rules ol{margin:14px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  .xsum-rules li{background:var(--soft);border:1px solid var(--line-2);border-radius:10px;padding:15px 16px 17px;}
+  .xsum-rules .rno{display:block;font-size:10px;font-weight:800;letter-spacing:.14em;color:var(--muted-2);}
+  .xsum-rules b{display:block;margin:6px 0 0;font-size:14px;font-weight:750;letter-spacing:-0.025em;color:var(--navy);line-height:1.5;}
+  .xsum-rules p{margin:6px 0 0;font-size:12.8px;line-height:1.68;color:var(--muted);}
+  .xsum-note{margin:16px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:11.5px;line-height:1.72;color:var(--muted-2);}
+  @media (max-width:900px){
+    .xsum-rules ol{grid-template-columns:1fr;}
+  }
+  @media (max-width:640px){
+    .xsum-top{padding:11px 18px;}
+    .xsum-body{padding:22px 18px 18px;}
+    .xsum-body h3{font-size:18px;}
+    .xsum-lead{font-size:13.5px;}
+    .xsum-roles{gap:12px;}
+    .xsum-roles li{grid-template-columns:27px 1fr;gap:11px;}
+    .xsum-roles::before{left:13px;}
+    .xsum-roles .rn{width:27px;height:27px;font-size:11px;}
+    .xsum-roles b{font-size:13.5px;}
+    .xsum-roles p{font-size:12.8px;}
+    .xsum-rules p{font-size:12.3px;}
+  }
+
   /* ---------- pricing ---------- */
   .ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:50px;align-items:stretch;}
   .tier{
@@ -1034,6 +1076,34 @@
           <p><strong>What we do not claim:</strong> the published case notes no percentage of time or cost saved, so none is shown here. We do not guess numbers.</p>
         </div>
       </details>
+
+      <!-- internal sales & quoting AI summary (generalized; no product codes, client names or cost formulas) -->
+      <article class="xsum" aria-labelledby="xsum-h">
+        <div class="xsum-top">
+          <p class="xsum-k">케이알시스 사내 적용 구조 요약</p>
+          <p class="xsum-m">Internal Sales &amp; Quoting AI · 5-way split</p>
+        </div>
+        <div class="xsum-body">
+          <h3 id="xsum-h">영업·견적은 다섯 AI가 나눠 맡고, 세 개의 규칙이 사고를 막습니다</h3>
+          <p class="xsum-lead">케이알시스가 사내에서 쓰는 영업·견적 구조를 제품명 없이 일반화한 예시입니다. 견적 한 건이 담당자 한 사람의 기억에 얹히지 않고, 역할이 나뉜 다섯 AI와 사람의 결재를 거쳐 흐릅니다. 대표가 확인할 것은 <strong>‘누가 계산했는가’가 아니라 ‘확인하지 못한 것을 문서에 남겼는가’</strong>입니다.</p>
+          <ol class="xsum-roles">
+            <li><span class="rn">①</span><div><b>제품·견적 AI</b><p>표준 구성과 옵션을 검증하고 원가와 가격 하한을 계산합니다. 확인되지 않은 값은 확정값으로 바꾸지 않고 조건부로 표시해 넘깁니다.</p></div></li>
+            <li><span class="rn">②</span><div><b>거래처관리 AI</b><p>기존 도입 제품과 담당자, 접촉 이력의 맥락을 붙여 견적이 매번 처음부터 시작하지 않게 합니다.</p></div></li>
+            <li><span class="rn">③</span><div><b>영업지원 AI</b><p>고객 요구를 정리하고 제안 초안과 미팅 준비를 맡습니다. 정리된 요구가 ①의 계산 입력이 됩니다.</p></div></li>
+            <li><span class="rn">④</span><div><b>유지보수관리 AI</b><p>계약별 지원 범위와 실제 투입 공수를 기록해 갱신 견적에 넘깁니다. 납품 뒤의 초과가 다음 견적의 근거가 됩니다.</p></div></li>
+            <li><span class="rn">⑤</span><div><b>영업기획·수주관리 AI</b><p>추가 개발의 사업성을 판단해 수주 단계로 넘기고, 승인된 견적만 계약·납품·청구 담당에게 인계합니다.</p></div></li>
+          </ol>
+          <div class="xsum-rules">
+            <p class="xsum-rt">대표가 먼저 확인하는 세 가지</p>
+            <ol>
+              <li><span class="rno">규칙 01</span><b>가견적과 확정 견적을 나눕니다</b><p>확인되지 않은 원가·연동·수수료를 0원으로 처리하면 수익성이 과대평가됩니다. 미확인 값은 조건부 가견적으로 표시하고 확정 전에는 고객용으로 발행하지 않습니다.</p></li>
+              <li><span class="rno">규칙 02</span><b>고객용과 내부 결재용 출력을 분리합니다</b><p>고객용에는 품목·수량·단가·총액·조건만 담고, 원가·이익률·병목 직무가 들어간 결재서는 안에 둡니다. 두 문서의 필드를 따로 정의해 정보 유출을 막습니다.</p></li>
+              <li><span class="rno">규칙 03</span><b>예외는 개입의 문으로 올리고 Trace에 남깁니다</b><p>할인, 가격 하한 미달, 납기 충돌은 전결권자 승인 없이 넘어가지 않습니다. 단가 버전과 입력 출처, 승인·변경 이력을 기록해 다음 사람이 같은 자리에서 다시 시작하지 않게 합니다.</p></li>
+            </ol>
+          </div>
+          <p class="xsum-note">이 블록은 케이알시스 사내 적용 구조를 고객사명·내부 제품 코드·원가 산식 없이 일반화한 B2B 예시입니다. 우리 회사 업무에 옮길 때 무엇부터 손대야 하는지는 위 4쪽 진단서에서 같은 형식으로 다룹니다.</p>
+        </div>
+      </article>
     </div>
   </section>
 

@@ -444,6 +444,48 @@
   .details .body ul.chk li{padding-left:22px;position:relative;}
   .details .body ul.chk li::before{content:"□";position:absolute;left:0;color:var(--gold);}
 
+  /* ---------- sales & quoting AI summary (generalized B2B example) ---------- */
+  .xsum{margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden;}
+  .xsum-top{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;background:var(--navy);color:#fff;padding:12px 24px;}
+  .xsum-k{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:750;letter-spacing:.07em;}
+  .xsum-k::before{content:"";flex:0 0 auto;width:7px;height:7px;border-radius:2px;background:var(--gold);}
+  .xsum-m{font-size:10.5px;font-weight:650;letter-spacing:.12em;text-transform:uppercase;color:#A9B6C8;}
+  .xsum-body{padding:26px 24px 22px;}
+  .xsum-body h3{font-size:21px;font-weight:800;letter-spacing:-0.035em;color:var(--navy);line-height:1.4;}
+  .xsum-lead{margin:10px 0 0;font-size:14.5px;line-height:1.75;color:var(--muted);max-width:84ch;}
+  .xsum-lead strong{color:var(--navy);font-weight:700;}
+  .xsum-roles{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:14px;position:relative;}
+  .xsum-roles::before{content:"";position:absolute;left:15px;top:12px;bottom:12px;width:1px;background:var(--line);}
+  .xsum-roles li{position:relative;display:grid;grid-template-columns:32px 1fr;gap:14px;align-items:start;}
+  .xsum-roles .rn{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:31px;height:31px;border-radius:50%;background:#fff;border:1px solid var(--line);color:var(--gold);font-size:12.5px;font-weight:800;line-height:1;}
+  .xsum-roles li:first-child .rn{background:var(--navy);border-color:var(--navy);color:#fff;}
+  .xsum-roles b{display:block;font-size:14.5px;font-weight:750;letter-spacing:-0.02em;color:var(--navy);line-height:1.5;}
+  .xsum-roles p{margin:3px 0 0;font-size:13.5px;line-height:1.68;color:var(--muted);}
+  .xsum-rules{margin:26px 0 0;padding:20px 0 0;border-top:1px solid var(--line);}
+  .xsum-rt{font-size:11px;font-weight:800;letter-spacing:.11em;color:var(--gold);text-transform:uppercase;}
+  .xsum-rules ol{margin:14px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  .xsum-rules li{background:var(--soft);border:1px solid var(--line-2);border-radius:10px;padding:15px 16px 17px;}
+  .xsum-rules .rno{display:block;font-size:10px;font-weight:800;letter-spacing:.14em;color:var(--muted-2);}
+  .xsum-rules b{display:block;margin:6px 0 0;font-size:14px;font-weight:750;letter-spacing:-0.025em;color:var(--navy);line-height:1.5;}
+  .xsum-rules p{margin:6px 0 0;font-size:12.8px;line-height:1.68;color:var(--muted);}
+  .xsum-note{margin:16px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:11.5px;line-height:1.72;color:var(--muted-2);}
+  @media (max-width:900px){
+    .xsum-rules ol{grid-template-columns:1fr;}
+  }
+  @media (max-width:640px){
+    .xsum-top{padding:11px 18px;}
+    .xsum-body{padding:22px 18px 18px;}
+    .xsum-body h3{font-size:18px;}
+    .xsum-lead{font-size:13.5px;}
+    .xsum-roles{gap:12px;}
+    .xsum-roles li{grid-template-columns:27px 1fr;gap:11px;}
+    .xsum-roles::before{left:13px;}
+    .xsum-roles .rn{width:27px;height:27px;font-size:11px;}
+    .xsum-roles b{font-size:13.5px;}
+    .xsum-roles p{font-size:12.8px;}
+    .xsum-rules p{font-size:12.3px;}
+  }
+
   /* ---------- pricing ---------- */
   .ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:50px;align-items:stretch;}
   .tier{
@@ -1025,6 +1067,34 @@
       </div>
 
       <p class="tnote" style="margin-top:24px;">The sample carries a <strong>SAMPLE</strong> mark. A paid brief is built from your three answers, names your workflow, and arrives without the mark. Longer reports in Korean (four A4 pages, the same KRSYS case) are at <a href="https://aidodo.kr/#sample">aidodo.kr/#sample</a>. No client names, personal data or internal documents are used in either.</p>
+
+      <!-- internal sales & quoting AI summary (generalized; no product codes, client names or cost formulas) -->
+      <article class="xsum" aria-labelledby="xsum-h">
+        <div class="xsum-top">
+          <p class="xsum-k">KRSYS internal setup · summary</p>
+          <p class="xsum-m">Internal Sales &amp; Quoting AI · 5-way split</p>
+        </div>
+        <div class="xsum-body">
+          <h3 id="xsum-h">Five AI roles share the sales and quoting work. Three rules keep it from going wrong.</h3>
+          <p class="xsum-lead">A generalized, product-name-free view of the sales and quoting setup KRSYS runs internally. One quote does not live in one person's memory: it moves through five role-specific AI agents and a human approval. What an owner should check is not <strong>who calculated it, but whether the document records what could not be confirmed</strong>.</p>
+          <ol class="xsum-roles">
+            <li><span class="rn">1</span><div><b>Product &amp; quoting AI</b><p>Validates standard configurations and options, then works out cost and the price floor. Anything unconfirmed stays conditional instead of becoming a confirmed figure.</p></div></li>
+            <li><span class="rn">2</span><div><b>Account AI</b><p>Attaches existing deployments, contacts and contact history, so a quote never starts from zero.</p></div></li>
+            <li><span class="rn">3</span><div><b>Sales support AI</b><p>Turns the customer's request into a written summary, a proposal draft and meeting prep. That summary becomes the input to the costing in role 1.</p></div></li>
+            <li><span class="rn">4</span><div><b>Maintenance AI</b><p>Records the contracted support scope and the effort actually spent, and hands it to the renewal quote. What overran last time becomes the basis for the next one.</p></div></li>
+            <li><span class="rn">5</span><div><b>Sales planning &amp; order AI</b><p>Decides whether custom development is worth pursuing, then passes only the approved quote to contract, delivery and billing.</p></div></li>
+          </ol>
+          <div class="xsum-rules">
+            <p class="xsum-rt">The three rules an owner checks first</p>
+            <ol>
+              <li><span class="rno">Rule 01</span><b>Conditional quote and confirmed quote stay apart</b><p>Setting an unconfirmed cost, integration or fee to zero overstates the margin. Keep it as a conditional estimate, and do not issue it to the customer as final.</p></li>
+              <li><span class="rno">Rule 02</span><b>Customer copy and internal approval copy are separated</b><p>The customer quote carries items, quantities, unit prices, total and terms. Cost, margin and the bottleneck role stay in the internal approval sheet, with the two documents' fields defined separately.</p></li>
+              <li><span class="rno">Rule 03</span><b>Exceptions go through the door — and into the trace</b><p>Discounts, prices below the floor and delivery conflicts do not move without the authorised signer's approval. Unit-price version, input source and approval history are recorded, so the next person does not start from the same place.</p></li>
+            </ol>
+          </div>
+          <p class="xsum-note">A generalized B2B example of the internal KRSYS setup, with no client names, internal product codes or cost formulas. What your team should touch first is covered in the same format in the four-page diagnostic at <a href="https://aidodo.kr/#sample">aidodo.kr/#sample</a>.</p>
+        </div>
+      </article>
     </div>
   </section>
 
