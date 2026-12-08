@@ -266,6 +266,14 @@
 
   /* ---------- document (sample) ---------- */
   .docs{display:grid;gap:30px;margin-top:50px;max-width:1000px;}
+  .docs.pages{grid-template-columns:repeat(2,1fr);gap:22px 20px;}
+  .doc-page{margin:0;background:#fff;border:1px solid #DCE3EC;border-radius:8px;overflow:hidden;box-shadow:var(--shadow-lg);}
+  .doc-page img{display:block;width:100%;height:auto;}
+  .doc-page figcaption{padding:9px 13px;font-size:12px;font-weight:650;color:var(--muted);background:#FCFDFF;border-top:1px solid var(--line-2);letter-spacing:.01em;}
+  @media (max-width:760px){
+    .docs.pages{grid-template-columns:1fr;gap:16px;}
+    .doc-page figcaption{font-size:11.5px;padding:8px 11px;}
+  }
   .sample-dl{margin:20px 0 0;}
   .sample-dl .btn{display:inline-flex;align-items:center;gap:8px;}
   .doc{
@@ -861,205 +869,29 @@
   <section class="section" id="sample">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">견본 진단서 · 2쪽</p>
-        <h2>두 쪽이 전부입니다. 우리 사례로 먼저 보여 드립니다</h2>
-        <p class="section-lead">결제 전에 무엇을 받는지 먼저 보셔야 합니다. 아래는 <strong>케이알시스(KRSYS)가 실제로 운영 중인 AX 구조</strong> — 판크(PANC) AI 명함의 24시간 1차 응대, PPR의 성향·권한 분리, TRACE 기록 — 를 진단서 형식 그대로 옮긴 <strong>견본</strong>입니다. 가상 회사나 타사 사례를 쓰지 않았습니다. 1쪽은 진단, 2쪽은 내일 할 일과 직원에게 건넬 말까지 들어갑니다. 금액 추정은 하지 않습니다.</p>
-        <p class="sample-dl"><a class="btn btn-primary btn-sm" href="assets/lino-ax-sample-krsys.pdf" download="리노_AX_경영진단서_샘플_케이알시스.pdf">📄 견본 진단서 PDF 내려받기 (A4 2쪽 · 케이알시스 사례)</a></p>
+        <p class="eyebrow">견본 진단서 · 4쪽</p>
+        <h2>네 쪽이 전부입니다. 우리 사례로 먼저 보여 드립니다</h2>
+        <p class="section-lead">결제 전에 무엇을 받는지 먼저 보셔야 합니다. 아래는 <strong>케이알시스(KRSYS)가 실제로 운영 중인 AX 구조</strong> — 판크(PANC) AI 명함의 24시간 1차 응대, PPR의 성향·권한 분리, TRACE 기록 — 를 진단서 형식 그대로 옮긴 <strong>견본</strong>입니다. 가상 회사나 타사 사례를 쓰지 않았습니다. 1쪽은 한 줄 진단과 실제로 겪은 네 가지 상황, 2쪽은 네 축 병목 진단과 As-Is→To-Be 업무 흐름, 3쪽은 5단계 일 나누기와 ‘개입의 문’ 예외 판정 기준, 4쪽은 그대로 붙이는 운영 지침과 2주 파일럿입니다. 금액 추정은 하지 않습니다.</p>
+        <p class="sample-dl"><a class="btn btn-primary btn-sm" href="assets/lino-ax-sample-krsys.pdf" download="리노_AX_경영진단서_샘플_케이알시스.pdf">📄 견본 진단서 PDF 내려받기 (A4 4쪽 풀 리포트 · 케이알시스 사례)</a></p>
       </div>
 
-      <div class="docs">
-
-        <!-- PAGE 1 -->
-        <article class="doc" aria-label="견본 진단서 1쪽 경영진단">
-          <div class="doc-top">
-            <div class="dt-l"><b>AIDODO</b> <i>AX 경영진단 · 맞춤 진단서</i></div>
-            <div class="dt-r"><span>견본 · SAMPLE</span><span>ORDER LAI-2026-1208-KRSYS</span><span>2026-12-08 발행</span></div>
-          </div>
-          <div class="doc-strip">
-            <span>케이알시스 자체 운영 사례</span>
-            <span>가상 회사·타사 사례 아님</span>
-            <span>2쪽 · 업무 1건</span>
-            <span>AI 작성 · 사람 검수 전</span>
-          </div>
-
-          <div class="doc-body">
-            <div class="doc-client">
-              <span class="dc-name">주식회사 케이알시스 <span style="font-size:13px;font-weight:600;color:var(--muted-2);letter-spacing:0;">KRSYS · 견본</span></span>
-              <span class="dc-sub">공공·지자체 AI 민원·업무 소통 솔루션 · IT 아키텍처 · 30년 차 IT 솔루션 아키텍트 이영도 의장</span>
-            </div>
-
-            <dl class="doc-facts">
-              <div><dt>업종</dt><dd>공공·지자체 AI 민원·업무 소통 · IT 아키텍처</dd></div>
-              <div><dt>진단한 업무</dt><dd>문의 접수 → 1차 응대 → 담당자 인계</dd></div>
-              <div><dt>기준이 흩어진 곳</dt><dd>신규 영업 / 유지보수 / 강연 창구</dd></div>
-            </dl>
-
-            <section class="doc-sec">
-              <div class="doc-num"><b>01</b><h3>한 줄 진단</h3></div>
-              <div class="verdict">
-                <span class="vlabel">VERDICT</span>
-                <p>문의가 들어와도 담당자와 기준이 나뉘어 있지 않으면, 대표와 실무자가 같은 설명을 반복하게 됩니다.</p>
-              </div>
-            </section>
-
-            <section class="doc-sec">
-              <div class="doc-num"><b>02</b><h3>의장이 실제로 겪은 상황</h3></div>
-              <ul class="said">
-                <li>업무시간 외·해외 출장 중에도 지자체·기업 문의가 들어오면 담당자 연결까지 대기가 발생합니다.</li>
-                <li>신규 영업·견적(전략영업본부), 유지보수·계약(김나리 차장 · 1544-7668 · cs@krsys.net), 개인 저서·강연(리노) 창구가 섞여 들어오면 응대가 지연되거나 오안내 위험이 있습니다.</li>
-                <li>본사(7층)·연구소(10층) 안내, 임직원 명함의 대외 공개 범위 같은 공통 기준을 AI가 일관되게 지켜야 하는데, 그 기준이 사람마다 다릅니다.</li>
-                <li>“AI는 성향(Persona)과 권한(Permission)을 분리해, 준비·안내만 맡고 최종 견적·계약·확정은 사람이 결정한다”는 PPR 원칙을 이미 세워 두었습니다.</li>
-              </ul>
-              <p class="said-src">케이알시스가 실제로 운영 중인 판크 명함·PPR·KAMF 1차안 기록과 공개 홈페이지(krsys.net)를 근거로 했습니다. 재무자료·급여·고객 명단은 받지 않았습니다.</p>
-            </section>
-
-            <section class="doc-sec">
-              <div class="doc-num"><b>03</b><h3>네 축 점검</h3></div>
-              <div class="table-scroll">
-                <table class="doc-table">
-                  <thead>
-                    <tr><th>축</th><th>상태</th><th>운영 기록에서 확인된 근거</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>고객</td>
-                      <td data-l="상태"><span class="state s-see">보인다</span></td>
-                      <td data-l="근거">판크 AI 명함으로 24시간 1차 응대·솔루션 안내가 됩니다. 단, 상세 견적·계약은 담당자 인계입니다.</td>
-                    </tr>
-                    <tr>
-                      <td>사람</td>
-                      <td data-l="상태"><span class="state s-ask">기준 명문화</span></td>
-                      <td data-l="근거">신규 영업·유지보수·강연 창구 분리와 예외 기준을 PPR·5축 기준으로 글로 남겨야 합니다.</td>
-                    </tr>
-                    <tr>
-                      <td>자원</td>
-                      <td data-l="상태"><span class="state s-see">보인다</span></td>
-                      <td data-l="근거">판크 대화·요청함·메일 기록이 남아 있습니다. 다만 주기적으로 확인하지 않으면 누락 위험이 있습니다.</td>
-                    </tr>
-                    <tr>
-                      <td>비용</td>
-                      <td data-l="상태"><span class="state s-ask">물어봐야 안다</span></td>
-                      <td data-l="근거">출장·야간 시간대에 인력을 더 두지 않고 AI 1차 응대로 공백을 메웁니다. 기획서 원칙대로 금액 추정은 하지 않습니다.</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </section>
-
-            <section class="doc-sec">
-              <div class="doc-num"><b>04</b><h3>이대로 두면</h3></div>
-              <ul class="impact">
-                <li><b>다음 계약</b><span>초기 응대가 늦으면 견적·도입 문의가 다른 곳으로 먼저 갑니다. 지자체 사업은 일정이 공고로 정해져 있어 대기 자체가 손실입니다.<span class="noest">금액 추정 없음</span></span></li>
-                <li><b>응답 속도</b><span>담당자가 비었거나 시차가 날 때 문의가 멈춥니다. 창구가 섞여 들어오면 누가 답할지 매번 대표가 정해야 합니다.<span class="noest">금액 추정 없음</span></span></li>
-                <li><b>인건비 · 조직</b><span>반복되는 1차 응대에 핵심 인력의 시간이 쓰입니다. 사람을 늘릴지 판단할 근거도 기록으로 남지 않습니다.<span class="noest">금액 추정 없음</span></span></li>
-              </ul>
-            </section>
-
-            <p class="doc-note">이 진단은 케이알시스가 실제로 운영 중인 기록을 근거로 했으며, 성과를 보장하지 않습니다. 경영과 업무 방식만 다루며, AI가 작성했습니다.</p>
-          </div>
-          <div class="doc-foot">
-            <span>케이알시스(www.krsys.net) 실제 운영 구조 기반 견본 · AI가 작성했습니다.</span>
-            <span class="pg">01 / 02</span>
-          </div>
-        </article>
-
-        <!-- PAGE 2 -->
-        <article class="doc" id="sample-2" aria-label="견본 진단서 2쪽 AX 전환">
-          <div class="doc-top">
-            <div class="dt-l"><b>AIDODO</b> <i>AX 경영진단 · 맞춤 진단서</i></div>
-            <div class="dt-r"><span>주식회사 케이알시스(KRSYS) · 견본</span><span>AX 전환 · 2주 실험</span></div>
-          </div>
-
-          <div class="doc-body">
-            <section class="doc-sec" style="padding-top:6px;">
-              <div class="doc-num"><b>05</b><h3>일 나누기 표 — 문의 응대와 담당자 인계</h3></div>
-              <p style="font-size:13px;color:var(--muted);margin:-6px 0 14px;line-height:1.7;">이 표가 상품의 핵심입니다. ‘AI는 준비·안내, 최종 결정은 사람’이라는 PPR 원칙을 단계마다 나눠 적었습니다.</p>
-              <div class="table-scroll">
-                <table class="div-table">
-                  <thead>
-                    <tr>
-                      <th>업무 단계</th>
-                      <th class="ai">AI가 준비할 일</th>
-                      <th class="human">사람이 확인할 일</th>
-                      <th class="decide">사람이 결정할 일</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td class="step">1. 1차 문의·요청 접수<i>판크 AI 명함</i></td>
-                      <td data-l="AI 준비">질문 응대·기본 안내·희망 일정과 연락처 접수</td>
-                      <td data-l="사람 확인">신규 영업·유지보수·강연 구분</td>
-                      <td data-l="사람 결정">미팅 수락 여부</td>
-                    </tr>
-                    <tr>
-                      <td class="step">2. 창구 분류·인계<i>전략영업 / 유지보수 / 의장</i></td>
-                      <td data-l="AI 준비">요약 후 공식 창구(1544-7668 · cs@krsys.net) 안내</td>
-                      <td data-l="사람 확인">기존 계약·고객 여부</td>
-                      <td data-l="사람 결정">상세 견적·계약 조건</td>
-                    </tr>
-                    <tr>
-                      <td class="step">3. 내부 사전 협의<i>의장·이사 AI 비서 (PPR)</i></td>
-                      <td data-l="AI 준비">관련 메일·문서·일정 조회 및 요약안 작성</td>
-                      <td data-l="사람 확인">우선순위·대외비 범위</td>
-                      <td data-l="사람 결정">대응 방향·실증 범위 확정</td>
-                    </tr>
-                    <tr>
-                      <td class="step">4. 미팅·후속 회신<i>일정 · 안내 메일</i></td>
-                      <td data-l="AI 준비">후보 일정 정리·안내 메일 초안 작성</td>
-                      <td data-l="사람 확인">확정 문구·수신자</td>
-                      <td data-l="사람 결정">최종 발송·일정 확정</td>
-                    </tr>
-                    <tr>
-                      <td class="step">5. 이력 기록·추적<i>PANC · TRACE</i></td>
-                      <td data-l="AI 준비">대화·요청 상태 기록 및 30분 단위 새 요청 점검</td>
-                      <td data-l="사람 확인">장기 미결·예외 건</td>
-                      <td data-l="사람 결정">후속 영업 계속 여부</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <p class="said-src">AI는 응대·정리·요약까지만 합니다. 견적·계약 조건과 일정 확정은 지금처럼 사람이 합니다. ‘창구 구분’과 ‘예외 기준’은 시작값이며, 2주 실험에서 이 회사의 기준으로 바꿉니다.</p>
-            </section>
-
-            <section class="doc-sec">
-              <div class="doc-num"><b>06</b><h3>내일 해 볼 한 건</h3></div>
-              <div class="box-quiet">
-                <p class="bk">Action · 30분 · 도구도 결제도 필요 없음</p>
-                <p class="big">내일 오전, 판크 요청함·대화 목록에서 최근 문의 5건만 펼쳐 놓고 ‘AI가 끝낼 수 있는 1차 안내’와 ‘사람이 직접 결정해야 하는 예외 기준’ 1가지를 종이 한 장에 적습니다.</p>
-                <p>그 한 장이 2주 뒤 비교 기준이 됩니다. 기준이 글로 남으면 담당자가 바뀌어도 응대가 흔들리지 않습니다.</p>
-              </div>
-            </section>
-
-            <section class="doc-sec">
-              <div class="doc-num"><b>07</b><h3>직원에게 건넬 첫 말</h3></div>
-              <div class="box-quiet" style="border-left:2px solid var(--gold);">
-                <p class="bk">대표가 그대로 읽어도 되는 문장</p>
-                <p class="speech">“AI가 1차 응대와 자료 정리를 먼저 해 두면, 우리는 견적·계약·예외 판단에만 집중하면 됩니다. 반복 응대를 덜어내는 것이니 AI가 틀리거나 애매해한 부분만 2주 동안 알려 주세요.”</p>
-              </div>
-            </section>
-
-            <section class="doc-sec">
-              <div class="doc-num"><b>08</b><h3>2주 뒤 확인할 질문</h3></div>
-              <div class="twocol">
-                <div class="box-quiet">
-                  <p class="bk">Question</p>
-                  <p class="big">“지난 2주간 들어온 문의 중 AI가 1차 정리해 둔 덕분에 담당자가 바로 결정만 내린 건이 몇 건이었나요?”</p>
-                </div>
-                <div class="box-quiet">
-                  <p class="bk">성패 기준은 하나</p>
-                  <p class="big">응대가 빨라졌는지가 아니라, 결정만 하면 되는 건이 기록으로 남았는지.</p>
-                  <p>남은 건을 세어 보면 다음 2주에 손볼 창구가 하나로 좁혀집니다.</p>
-                </div>
-              </div>
-            </section>
-
-            <p class="doc-note">이 진단서는 견본입니다. 케이알시스(www.krsys.net) 실제 운영 구조를 근거로 작성했고, 성과를 보장하지 않으며, 경영과 업무 방식만 다루고 AI가 작성했습니다. 가상 회사·타사 사례가 아닙니다.</p>
-          </div>
-          <div class="doc-foot">
-            <span>일 나누기 · 내일 할 한 건 · 2주 점검 · 케이알시스 사례</span>
-            <span class="pg">02 / 02</span>
-          </div>
-        </article>
+      <div class="docs pages">
+        <figure class="doc-page">
+          <img src="assets/lino-ax-v2-page1.jpg" width="1241" height="1754" alt="견본 AX 경영진단 리포트 1쪽 — 마스트헤드, 한 줄 진단, 경영진이 겪은 네 가지 상황, 영향 3축" loading="lazy" decoding="async">
+          <figcaption>01쪽 · 한 줄 진단과 네 가지 상황</figcaption>
+        </figure>
+        <figure class="doc-page">
+          <img src="assets/lino-ax-v2-page2.jpg" width="1241" height="1754" alt="견본 AX 경영진단 리포트 2쪽 — 네 축 병목 스코어카드와 가시성·병목 위험 차트, As-Is와 To-Be 업무 흐름도" loading="lazy" decoding="async">
+          <figcaption>02쪽 · 네 축 진단과 As-Is→To-Be 흐름</figcaption>
+        </figure>
+        <figure class="doc-page">
+          <img src="assets/lino-ax-v2-page3.jpg" width="1241" height="1754" alt="견본 AX 경영진단 리포트 3쪽 — 5단계 일 나누기 표와 개입의 문 예외 판정 기준표" loading="lazy" decoding="async">
+          <figcaption>03쪽 · 5단계 일 나누기와 개입의 문</figcaption>
+        </figure>
+        <figure class="doc-page">
+          <img src="assets/lino-ax-v2-page4.jpg" width="1241" height="1754" alt="견본 AX 경영진단 리포트 4쪽 — 1차 응대 운영 지침, 2주 파일럿 로드맵, 직원에게 건넬 첫 말과 확인 질문" loading="lazy" decoding="async">
+          <figcaption>04쪽 · 운영 지침과 2주 파일럿</figcaption>
+        </figure>
       </div>
 
       <!-- existing English case -->
