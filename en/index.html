@@ -465,6 +465,8 @@
   .tier li{position:relative;padding-left:17px;font-size:13.5px;color:var(--slate);line-height:1.62;}
   .tier li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:#CBD5E1;}
   .tier .tier-cta{margin-top:auto;padding-top:24px;}
+  .tier-link{display:block;margin-top:10px;text-align:center;font-size:12.5px;font-weight:650;color:var(--muted);text-decoration:none;}
+  .tier-link:hover{color:var(--navy);text-decoration:underline;}
   .price-note{margin:26px 0 0;font-size:12.5px;color:var(--muted-2);line-height:1.75;}
 
   /* ---------- offline track ---------- */
@@ -489,6 +491,37 @@
   .ob-card li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:1px;background:#C3CDD9;transform:rotate(45deg);}
   .ob-vs{display:grid;place-items:center;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--muted-2);}
   .offline-note{margin:0;padding:0 28px 26px;font-size:12.5px;color:var(--muted);line-height:1.75;}
+
+  /* ---------- documents per step ---------- */
+  .docs-block{
+    margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px 28px 26px;
+    box-shadow:var(--shadow-sm);scroll-margin-top:78px;
+  }
+  .docs-head{max-width:800px;}
+  .docs-head h3{margin-top:12px;font-size:clamp(20px,2.1vw,25px);font-weight:800;letter-spacing:-0.035em;color:var(--navy);line-height:1.4;}
+  .docs-lead{margin:14px 0 0;font-size:14px;color:var(--muted);line-height:1.75;}
+  .docs-grid{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:16px;margin-top:24px;align-items:stretch;}
+  .doc-step{border:1px solid var(--line);border-radius:12px;padding:20px 18px;display:flex;flex-direction:column;background:#FCFDFF;}
+  .doc-step .ds-k{font-size:10.5px;font-weight:800;letter-spacing:.09em;color:var(--gold);text-transform:uppercase;line-height:1.5;}
+  .doc-step .ds-h{margin:9px 0 0;font-size:16.5px;font-weight:750;letter-spacing:-0.025em;color:var(--navy);line-height:1.4;}
+  .doc-step ul,.doc-step ol{margin-top:13px;display:grid;gap:8px;}
+  .doc-step ol{padding-left:17px;list-style:decimal;}
+  .doc-step li{font-size:13px;color:var(--slate);line-height:1.65;position:relative;padding-left:14px;}
+  .doc-step ol li{padding-left:2px;}
+  .doc-step ul li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:1px;background:#C3CDD9;transform:rotate(45deg);}
+  .doc-step li b{color:var(--navy);font-weight:700;}
+  .doc-step > .btn{margin-top:18px;white-space:normal;text-align:center;}
+  .doc-mask{background:#FBF7F1;border-color:#E7D6C1;}
+  .ds-note{margin:14px 0 0;font-size:11.5px;color:#8A5B12;line-height:1.6;background:#fff;border:1px dashed #E7D6C1;border-radius:8px;padding:9px 10px;}
+  @media (max-width:1080px){
+    .docs-grid{grid-template-columns:1fr 1fr;}
+    .doc-mask{grid-column:1 / -1;}
+  }
+  @media (max-width:720px){
+    .docs-block{padding:22px 18px;}
+    .docs-grid{grid-template-columns:1fr;}
+    .doc-step{padding:18px;}
+  }
 
   /* ---------- scope / terms ---------- */
   .scope{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:44px;}
@@ -794,6 +827,7 @@
       <a href="#difference">Difference</a>
       <a href="#sample">Sample brief</a>
       <a href="#pricing">Pricing</a>
+      <a href="#documents">Documents</a>
       <a href="#terms">Scope</a>
       <a href="#check">Self-check</a>
       <a href="#books">Author</a>
@@ -819,6 +853,7 @@
         <p class="hero-cred">Built on the frameworks of <a href="https://www.krsys.net" target="_blank" rel="noopener">Youngdo Lee (Lino)</a> — <strong>Founder &amp; Chairman of KRSYS</strong>, a 30-year IT solution architect and the author of three books.</p>
         <div class="cta-row">
           <a class="btn btn-light" href="https://bitcard.gumroad.com/l/lino-ai-triage" target="_blank" rel="noopener">Get the $29 report</a>
+          <a class="btn btn-ghost-light" href="/en/intake/">Intake form (12 min · no files)</a>
           <a class="btn btn-ghost-light" href="#sample">Read a sample first</a>
         </div>
         <ul class="hero-facts">
@@ -1018,6 +1053,7 @@
           </ul>
           <div class="tier-cta">
             <a class="btn btn-primary btn-block" href="https://bitcard.gumroad.com/l/lino-ai-triage" target="_blank" rel="noopener">Get the report on Gumroad</a>
+            <a class="tier-link" href="/en/intake/">Or fill in the intake first (no files) →</a>
             <p style="margin:12px 0 0;font-size:11.5px;line-height:1.6;color:var(--muted-2);">AI-assisted and framework-backed. The disclosure is printed on page 2 of every report, and it is not live consulting by Youngdo Lee or KRSYS.</p>
           </div>
         </article>
@@ -1051,6 +1087,47 @@
 
       <p class="price-note"><strong>No-cost first take.</strong> Describe one workflow on the <a href="https://panc.krsys.net/c/cmxb4crzj011d8pn7jvjchriw" target="_blank" rel="noopener" style="color:var(--slate);">AI card</a>, at any hour, and the first reply carries a one-line diagnosis before you buy anything.<br>
       The $29 report is charged in USD by Gumroad and can be paid in your own currency at checkout. KRW engagements are invoiced in Korea, VAT extra, 50% on start and 50% on delivery, with a tax invoice. An on-site diagnosis in Korea — a day with the leadership team — starts at KRW 20,000,000, scoped separately. Nothing here is an estimate of what AI will save you: no figure appears unless it was measured.</p>
+
+      <div class="docs-block" id="documents">
+        <div class="docs-head">
+          <p class="eyebrow">What to prepare, step by step</p>
+          <h3>Each step asks for a different amount — usually none</h3>
+          <p class="docs-lead">More paper does not make a better diagnosis. The $29 brief needs no attachments at all; the deeper steps read two or three real templates. You do not have to prepare anything in advance — the intake tells you where the line is.</p>
+        </div>
+        <div class="docs-grid">
+          <article class="doc-step">
+            <p class="ds-k">Step 1 · $29 brief</p>
+            <p class="ds-h">No attachments</p>
+            <ul>
+              <li>The intake form (four steps, about twelve minutes) is enough</li>
+              <li>Or answer the original three questions: industry, size, the workflow that stalls</li>
+              <li>Delivered by email within 24 hours · full refund before delivery</li>
+            </ul>
+            <a class="btn btn-primary btn-block btn-sm" href="/en/intake/">Open the intake form</a>
+          </article>
+          <article class="doc-step">
+            <p class="ds-k">Step 2 · KRW 400,000 deep-dive / KRW 800,000 briefing</p>
+            <p class="ds-h">One to three files</p>
+            <ol>
+              <li><b>One or two templates</b> — the quote, purchase requisition, PO or report the workflow actually uses</li>
+              <li><b>One request or approval flow</b> — a screen capture, or one anonymised email or chat thread</li>
+              <li><b>Existing SOPs, checklists or price list</b> — only if they exist</li>
+            </ol>
+            <a class="btn btn-outline btn-block btn-sm" href="/en/intake/">See the attachment notes in step 4</a>
+          </article>
+          <article class="doc-step doc-mask">
+            <p class="ds-k">Every step</p>
+            <p class="ds-h">Mask anything you like</p>
+            <ul>
+              <li>Customer names, national ID and account numbers: mask them</li>
+              <li>Rates, customer names and contract values too — masking does not reduce the quality</li>
+              <li>Nothing is used outside the diagnosis, and it is deleted on request</li>
+              <li>People are described by role (“sales lead”), never by name</li>
+            </ul>
+            <p class="ds-note">Masking example: Ridgeline Freight → Customer A · $3,200 → ●●●</p>
+          </article>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1142,6 +1219,7 @@
           <p>Pick one line you ticked and describe it in your own words. That one workflow becomes the two-page brief — where it stalls, what AI should draft, and the sentence you hand to the person who signs.</p>
           <div class="cta-row">
             <a class="btn btn-light btn-block" href="https://bitcard.gumroad.com/l/lino-ai-triage" target="_blank" rel="noopener">Get the $29 brief</a>
+            <a class="btn btn-ghost-light btn-block" href="/en/intake/">Write the intake</a>
             <a class="btn btn-ghost-light btn-block" href="#sample">Read the sample again</a>
           </div>
         </aside>
@@ -1231,6 +1309,7 @@
       </div>
       <div class="cta-row">
         <a class="btn btn-light" href="https://bitcard.gumroad.com/l/lino-ai-triage" target="_blank" rel="noopener">Get the $29 report</a>
+        <a class="btn btn-ghost-light" href="/en/intake/">Fill in the intake</a>
         <a class="btn btn-ghost-light" href="#sample">Read the sample first</a>
       </div>
     </div>
@@ -1258,6 +1337,8 @@
         </div>
         <div class="foot-col">
           <b>On this page</b>
+          <a href="/en/intake/">Intake form (12 min)</a>
+          <a href="#documents">What to prepare</a>
           <a href="#sample">Sample brief</a>
           <a href="#pricing">Pricing</a>
           <a href="/" hreflang="ko" lang="ko">한국어 페이지</a>
