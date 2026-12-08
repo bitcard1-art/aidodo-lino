@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>layout check (temporary)</title>
+<style>
+  body{margin:0;background:#e9edf2;font:12px/1.5 -apple-system,system-ui,sans-serif;color:#111}
+  #m{padding:8px 10px;background:#fff;border-top:1px solid #ccc;white-space:pre-wrap;margin-top:0}
+  #f{position:absolute;top:0;left:0;border:0;background:#fff;display:block}
+  #m{position:absolute;left:0;width:1900px}
+</style>
+</head>
+<body>
+<iframe id="f" aria-hidden="true"></iframe>
+<div id="m">loading…</div>
+<script>
+(function(){
+  var p = new URLSearchParams(location.search);
+  var path = p.get('path') || '/';
+  var y = parseInt(p.get('y') || '0', 10);
+  var w = parseInt(p.get('w') || '390', 10);
+  var h = parseInt(p.get('h') || '844', 10);
+  var elName = p.get('el') || '';
+  var f = document.getElementById('f');
+  f.src = 'https://aidodo.kr' + path;
+  f.width = w; f.height = h;
+  var out = document.getElementById('m');
+  out.style.top = (h + 6) + 'px';
+  f.addEventListener('load', function(){
+    setTimeout(function(){
+      try {
+        var d = f.contentDocument, win = f.contentWindow, de = d.documentElement;
+        var body = d.body;
+        var prev = body.style.overflowX;
+        body.style.overflowX = 'visible';
+        var sw = de.scrollWidth, cw = de.clientWidth;
+        var offenders = [];
+        var all = d.querySelectorAll('body *');
+        for (var i = 0; i < all.length && offenders.length < 8; i++) {
+          var el = all[i];
+          var r = el.getBoundingClientRect();
+          if (r.right > cw + 1 && r.width > 0) {
+            var clipped = false, n = el.parentElement;
+            while (n) {
+              var ox = win.getComputedStyle(n).overflowX;
+              if (ox === 'auto' || ox === 'scroll' || ox === 'hidden') { clipped = true; break; }
+              n = n.parentElement;
+            }
+            if (!clipped) offenders.push(el.tagName.toLowerCase() + '.' + (el.className || '-') + ' right=' + Math.round(r.right));
+          }
+        }
+        body.style.overflowX = prev;
+        var blk = d.querySelector('.xsum');
+        var binfo = 'none';
+        if (blk) {
+          var b = blk.getBoundingClientRect();
+          binfo = 'x=' + Math.round(b.left) + ' w=' + Math.round(b.width) + ' h=' + Math.round(b.height);
+        }
+        out.textContent =
+          'path=' + path + '  w=' + w + ' h=' + h + '  innerWidth=' + win.innerWidth +
+          '  scrollWidth=' + sw + '  clientWidth=' + cw +
+          '  pageHeight=' + de.scrollHeight +
+          '\nhorizontal overflow: ' + (sw > cw + 1 ? 'YES (+' + (sw - cw) + 'px)' : 'none') +
+          '\n.xsum: ' + binfo +
+          '\nunclipped wide elements: ' + (offenders.length ? offenders.join(' | ') : 'none') +
+          '\nimages: ' + Array.prototype.map.call(d.images, function(im){ return im.complete && im.naturalWidth ? 'ok' : 'BROKEN'; }).join(',');
+        win.scrollTo(0, y);
+        if (elName) {
+          var target = d.getElementById(elName) || d.querySelector('.' + elName);
+          if (target) {
+            var tr = target.getBoundingClientRect();
+            win.scrollTo(0, tr.top + win.scrollY - 8);
+            out.textContent += '\ntarget=' + elName + ' top=' + Math.round(tr.top + win.scrollY);
+          } else { out.textContent += '\ntarget ' + elName + ' NOT FOUND'; }
+        }
+      } catch (e) { out.textContent = 'ERR ' + e.message; }
+    }, 1800);
+  });
+})();
+</script>
+</body>
+</html>
