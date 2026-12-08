@@ -26,11 +26,9 @@
     --accent-soft: #eff6ff;
     --gold: #9a6b2f;
     --ok: #15803d;
-    color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      color-scheme: dark;
       --bg: #121110;
       --surface: #1b1917;
       --surface-2: #24211e;
@@ -267,42 +265,6 @@
     border-bottom: 1px solid var(--border);
   }
   .book-item:last-child { border-bottom: 0; padding-bottom: 0; }
-  .preview-link {
-    display: inline-block;
-    margin-top: 6px;
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--accent);
-    text-decoration: none;
-    border-bottom: 1px solid currentColor;
-  }
-  .audio-list {
-    display: grid;
-    gap: 10px;
-    margin-top: 4px;
-  }
-  .audio-item {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 12px 14px;
-  }
-  .audio-label {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 8px;
-    margin-bottom: 9px;
-    font-size: 13.5px;
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .audio-len { font-size: 12px; font-weight: 500; color: var(--muted); }
-  .audio-item audio {
-    width: 100%;
-    height: 40px;
-    display: block;
-  }
   .notice-box {
     background: var(--accent-soft);
     border: 1px solid var(--border);
@@ -405,7 +367,6 @@
           <h3>온라인 경영진 라이브 특강</h3>
           <div class="price">200만 원 <span class="muted" style="font-size:12px;">(60분)</span></div>
           <p class="muted" style="margin:0;">첫 두 건 런칭가 <strong>150만 원</strong>. 경영진·임원 대상 AI 전환 아키텍처 핵심 특강.</p>
-          <a class="preview-link" href="#ax-preview">▷ 특강 도입부 음성 맛보기</a>
         </div>
         <div class="offer-box">
           <h3>비동기 AX 1차 진단</h3>
@@ -423,25 +384,6 @@
         · 리노(Lino)의 온라인 강연·자문은 <strong>AI가 진행</strong>하며 시작 전에 미리 밝힙니다. (오프라인 출강 없음)<br>
         · 모든 금액 <strong>부가세(VAT) 별도</strong> · 세금계산서 발행 · 선금 50% / 완료 후 잔금 50%<br>
         · 녹화는 <strong>사내 내부 교육용</strong>으로만 허용 (외부 공개·재배포·재판매 불가)
-      </div>
-    </div>
-    <div class="card" id="ax-preview">
-      <span class="badge">PREVIEW · 60분 AX 특강</span>
-      <h3 class="serif" style="margin-top:10px;">특강 도입부 음성 맛보기</h3>
-      <p class="muted" style="margin:4px 0 12px;">온라인 경영진 특강(60분)의 도입부를 약 2분 분량으로 먼저 들어 보세요. 실제 특강은 <strong style="color:var(--ink);">AI(리노)가 진행</strong>하며, 시작 전에 이 사실을 미리 밝힙니다.</p>
-      <div class="audio-list">
-        <div class="audio-item">
-          <div class="audio-label"><span>맛보기 1</span><span class="audio-len">1분 48초</span></div>
-          <audio controls preload="metadata" src="audio/lino-ax-preview-1.mp3">
-            브라우저가 오디오 재생을 지원하지 않습니다. <a href="audio/lino-ax-preview-1.mp3">맛보기 1 MP3 내려받기</a>
-          </audio>
-        </div>
-        <div class="audio-item">
-          <div class="audio-label"><span>맛보기 2</span><span class="audio-len">1분 50초</span></div>
-          <audio controls preload="metadata" src="audio/lino-ax-preview-2.mp3">
-            브라우저가 오디오 재생을 지원하지 않습니다. <a href="audio/lino-ax-preview-2.mp3">맛보기 2 MP3 내려받기</a>
-          </audio>
-        </div>
       </div>
     </div>
     <div class="card">
@@ -573,10 +515,6 @@
       if (t) t.click();
     }
   } catch(e){}
-  if (location.hash === '#ax-preview') {
-    const t = document.querySelector('.tab-btn[data-tab="offers"]');
-    if (t) t.click();
-  }
 
   const listEl = document.getElementById('checklist');
   const scoreVal = document.getElementById('scoreVal');
