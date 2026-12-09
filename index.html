@@ -442,6 +442,8 @@
   .details .body ul.chk{padding:0;list-style:none;margin:0 0 12px;}
   .details .body ul.chk li{padding-left:22px;position:relative;}
   .details .body ul.chk li::before{content:"□";position:absolute;left:0;color:var(--gold);}
+  .faq-list .details{margin-top:10px;}
+  .faq-list .details:first-child{margin-top:34px;}
 
   /* ---------- sales & quoting AI summary (generalized B2B example) ---------- */
   .xsum{margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden;}
@@ -834,6 +836,325 @@
     *{transition:none !important;}
   }
 </style>
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt (AI용 사이트 안내)">
+<meta name="keywords" content="AX 전환, AI 전환, 중소기업 AX 진단, AI 업무 전환 컨설팅, AI 에이전트 업무 설계, AI 워크플로 진단, 무인 AX 경영진단, AI workflow transformation, SMB AI transition, AI workflow triage">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://aidodo.kr/#website",
+      "url": "https://aidodo.kr/",
+      "name": "AIDODO · 무인 AX 경영진단",
+      "alternateName": [
+        "AIDODO",
+        "리노(Lino) 무인 AX 경영진단"
+      ],
+      "inLanguage": [
+        "ko",
+        "en"
+      ],
+      "publisher": {
+        "@id": "https://aidodo.kr/#business"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://aidodo.kr/#webpage",
+      "url": "https://aidodo.kr/",
+      "name": "aidodo.kr · 무인 AX 경영진단 | 리노(Lino) — 케이알시스 창업자 이영도",
+      "description": "중소·중견기업 오너가 말한 업무 하나를 네 쪽 맞춤 진단서로 정리하는 중소기업 AX 진단(AI 전환). 1차 소견은 즉시, 진단서는 24시간 내 이메일 납품.",
+      "isPartOf": {
+        "@id": "https://aidodo.kr/#website"
+      },
+      "about": {
+        "@id": "https://aidodo.kr/#service"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://aidodo.kr/assets/og-aidodo.jpg"
+      },
+      "inLanguage": "ko",
+      "dateModified": "2026-12-09",
+      "keywords": "AX 전환, AI 전환, 중소기업 AX 진단, AI 업무 전환 컨설팅, AI 에이전트 업무 설계, AI 워크플로 진단, 무인 AX 경영진단, AI workflow transformation, SMB AI transition, AI workflow triage"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://www.krsys.net/#organization",
+      "name": "주식회사 케이알시스",
+      "alternateName": [
+        "KRSYS",
+        "케이알시스"
+      ],
+      "url": "https://www.krsys.net",
+      "founder": {
+        "@id": "https://aidodo.kr/#lino"
+      },
+      "description": "IT 솔루션 기업. AI 페르소나 명함(PANC), 성향과 권한을 분리하는 PPR, 요청·판단·권한을 기록하는 TRACE 등 AI 전환 아키텍처를 설계하고 운영합니다. 디지털 페르소나 관련 특허를 2026-07-31에 2건 출원했습니다(출원 단계)."
+    },
+    {
+      "@type": "Person",
+      "@id": "https://aidodo.kr/#lino",
+      "name": "이영도",
+      "alternateName": [
+        "리노",
+        "Lino",
+        "Youngdo Lee"
+      ],
+      "jobTitle": "주식회사 케이알시스 창업자이자 의장 · IT 솔루션 아키텍트",
+      "description": "IT 솔루션 기업 케이알시스의 창업자이자 의장. 『인생 OS 업데이트』·『인공지능 주도 기업』·『AI가 일하는 회사』의 저자이며, 온라인에서 리노(Lino)라는 이름으로 중소기업 AX 전환(AI 전환) 진단과 AI 업무 전환 컨설팅, AI 에이전트 업무 설계를 진행합니다.",
+      "url": "https://aidodo.kr/",
+      "image": "https://aidodo.kr/assets/lino-portrait.jpg",
+      "worksFor": {
+        "@id": "https://www.krsys.net/#organization"
+      },
+      "sameAs": [
+        "https://www.krsys.net",
+        "https://blog.naver.com/ydlee69",
+        "https://panc.krsys.net/c/cmxb4crzj011d8pn7jvjchriw"
+      ],
+      "knowsAbout": [
+        "AX 전환",
+        "AI 전환",
+        "중소기업 AX 진단",
+        "AI 업무 전환 컨설팅",
+        "AI 에이전트 업무 설계",
+        "AI 워크플로 진단",
+        "PPR",
+        "TRACE",
+        "개입의 문",
+        "업무 일 나누기",
+        "AI workflow transformation",
+        "SMB AI transition"
+      ]
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://aidodo.kr/#business",
+      "name": "AIDODO",
+      "alternateName": [
+        "에이도도",
+        "리노(Lino) 무인 AX 경영진단"
+      ],
+      "description": "온라인 전용 중소기업 AX 진단(AI 전환) 서비스. 대표가 말한 업무 하나를 네 쪽 맞춤 진단서로 정리해 24시간 내 이메일로 납품합니다. 상담·진단서 작성·특강은 AI(리노)가 진행합니다.",
+      "url": "https://aidodo.kr/",
+      "image": "https://aidodo.kr/assets/og-aidodo.jpg",
+      "founder": {
+        "@id": "https://aidodo.kr/#lino"
+      },
+      "employee": {
+        "@id": "https://aidodo.kr/#lino"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "대한민국"
+        },
+        {
+          "@type": "Place",
+          "name": "Worldwide (English edition)"
+        }
+      ],
+      "serviceType": [
+        "AX 전환 진단",
+        "AI 업무 전환 컨설팅",
+        "AI 워크플로 진단"
+      ],
+      "keywords": "AX 전환, AI 전환, 중소기업 AX 진단, AI 업무 전환 컨설팅, AI 에이전트 업무 설계, AI 워크플로 진단, 무인 AX 경영진단, AI workflow transformation, SMB AI transition, AI workflow triage",
+      "priceRange": "$149 – ₩20,000,000",
+      "currenciesAccepted": [
+        "USD",
+        "KRW"
+      ],
+      "paymentAccepted": "신용카드 (Gumroad), 세금계산서 · 계좌이체",
+      "availableLanguage": [
+        "ko",
+        "en"
+      ],
+      "sameAs": [
+        "https://bitcard.gumroad.com/l/lino-ai-triage"
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://aidodo.kr/#service",
+      "name": "무인 AX 경영진단",
+      "alternateName": [
+        "AI Workflow Triage Report for SMBs",
+        "중소기업 AX 진단",
+        "AI 업무 전환 컨설팅"
+      ],
+      "serviceType": "AX 전환 진단 · AI 업무 전환 컨설팅",
+      "category": "경영 컨설팅",
+      "description": "대표가 말한 업무 하나를 네 쪽 맞춤 진단서로 정리하는 무인 AX 경영진단입니다. AX 전환(AI 전환)에서 일이 멈추는 지점을 고객·사람·자원·비용 네 축으로 진단하고, AI 에이전트 업무 설계와 사람의 승인 경계(개입의 문), 예외·승인 기록(Trace)을 문서로 정리해 24시간 내 이메일로 납품합니다. 법률·세무·노무 판단과 시스템 구축은 포함하지 않으며, 측정하지 않은 성과 수치를 만들지 않습니다.",
+      "provider": {
+        "@id": "https://aidodo.kr/#business"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "대한민국"
+      },
+      "availableLanguage": [
+        "ko",
+        "en"
+      ],
+      "audience": {
+        "@type": "BusinessAudience",
+        "name": "중소·중견기업 오너와 경영진",
+        "audienceType": "중소·중견기업 오너·경영진"
+      },
+      "keywords": "AX 전환, AI 전환, 중소기업 AX 진단, AI 업무 전환 컨설팅, AI 에이전트 업무 설계, AI 워크플로 진단, 무인 AX 경영진단, AI workflow transformation, SMB AI transition, AI workflow triage",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "AIDODO 상품 목록 (2026년 12월 기준)",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "name": "무료 소견",
+            "price": "0",
+            "priceCurrency": "KRW",
+            "description": "AI 명함에서 업무 하나를 말하면 첫 응답에 한 줄 진단. 결제 없음. 2분 37초 한국어·2분 41초 영어 맛보기 영상 포함.",
+            "url": "https://panc.krsys.net/c/cmxb4crzj011d8pn7jvjchriw",
+            "availability": "https://schema.org/InStock"
+          },
+          {
+            "@type": "Offer",
+            "name": "AX 경영진단 기본 — $149 네 쪽 진단서",
+            "price": "149",
+            "priceCurrency": "USD",
+            "description": "병목 1건 · 네 쪽 맞춤 진단서 · 24시간 내 이메일 납품 · 납품 전 전액 환불. 영문 상품명 AI Workflow Triage Report for SMBs.",
+            "url": "https://bitcard.gumroad.com/l/lino-ai-triage",
+            "availability": "https://schema.org/InStock"
+          },
+          {
+            "@type": "Offer",
+            "name": "비동기 AX 심화 리포트",
+            "price": "400000",
+            "priceCurrency": "KRW",
+            "description": "네 축 전체 진단 · 서류 1~3종 반영 · 통화 없이 서면 진행 · 범위 확정 후 1주 이내 납품. 부가세 별도.",
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "price": "400000",
+              "priceCurrency": "KRW",
+              "valueAddedTaxIncluded": false
+            },
+            "availability": "https://schema.org/InStock"
+          },
+          {
+            "@type": "Offer",
+            "name": "AI 리노 런치 패키지",
+            "price": "800000",
+            "priceCurrency": "KRW",
+            "description": "40만 원 심화 리포트 전량 포함 · AI 리노가 진행하는 온라인 워크숍 90분(임원·실무진 최대 4인) · 실행 키트 3종 · 2주 파일럿 서면 보정 2회. 부가세 별도.",
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "price": "800000",
+              "priceCurrency": "KRW",
+              "valueAddedTaxIncluded": false
+            },
+            "availability": "https://schema.org/InStock"
+          },
+          {
+            "@type": "Offer",
+            "name": "60분 온라인 경영진 라이브 특강",
+            "price": "2000000",
+            "priceCurrency": "KRW",
+            "description": "경영진·임원 대상 60분 라이브 특강 · AX 심화 진단보고서(40만 원 상당) 포함 · AI 리노 진행 · 사내 교육용 녹화. 부가세 별도.",
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "price": "2000000",
+              "priceCurrency": "KRW",
+              "valueAddedTaxIncluded": false
+            },
+            "availability": "https://schema.org/InStock"
+          },
+          {
+            "@type": "Offer",
+            "name": "60분 온라인 경영진 라이브 특강 — 런칭가(2건 한정)",
+            "price": "1500000",
+            "priceCurrency": "KRW",
+            "description": "런칭 2건에 한해 적용되는 특강 가격. 구성은 정가와 같습니다. 부가세 별도.",
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "price": "1500000",
+              "priceCurrency": "KRW",
+              "valueAddedTaxIncluded": false
+            },
+            "availability": "https://schema.org/LimitedAvailability"
+          },
+          {
+            "@type": "Offer",
+            "name": "오프라인 기업 방문 전면 AX 진단 · 대면 출강",
+            "price": "20000000",
+            "priceCurrency": "KRW",
+            "description": "사람이 방문하는 전면 AX 진단과 대면 출강. 현장 업무 확인·임원 인터뷰·네 축 전체 진단과 보고서. 일정·기간·인원·범위 별도 협의, 부가세 별도.",
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "price": "20000000",
+              "priceCurrency": "KRW",
+              "valueAddedTaxIncluded": false
+            },
+            "availability": "https://schema.org/InStock"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://aidodo.kr/#faq",
+      "url": "https://aidodo.kr/#faq",
+      "inLanguage": "ko",
+      "isPartOf": {
+        "@id": "https://aidodo.kr/#webpage"
+      },
+      "keywords": "AX 전환, AI 전환, 중소기업 AX 진단, AI 업무 전환 컨설팅, AI 에이전트 업무 설계, AI 워크플로 진단, 무인 AX 경영진단, AI workflow transformation, SMB AI transition, AI workflow triage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "$149에 정확히 무엇을 받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "대표가 말한 업무 하나에 대한 네 쪽 맞춤 진단서입니다. 1쪽 한 줄 진단과 네 가지 상황, 2쪽 네 축 병목 스코어카드와 As-Is→To-Be 흐름, 3쪽 5단계 일 나누기와 개입의 문 기준표, 4쪽 복붙용 운영 지침과 2주 파일럿 계획을 24시간 내 이메일로 보냅니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "정말 24시간 안에 오나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 결제와 설문(또는 3문항)이 끝난 시점부터 24시간 내 이메일 납품을 기준으로 합니다. 늦어지면 먼저 알리고, 납품 전에는 전액 환불합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI가 만든다면서요. 믿을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "진단서 작성과 상담·특강 진행은 AI(리노)가 맡고, 사람이 최종 검수하지 않은 초안일 수 있습니다. 이 사실을 첫 응답과 진단서에 먼저 밝힙니다. 근거는 케이알시스가 실제로 운영하는 구조와 세 권 878쪽의 공개 개념이며, 측정하지 않은 수치를 만들지 않습니다. 결정과 승인은 대표가 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "우리 업종도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "제조·물류·세무/법무·치과/클리닉·SaaS·유통처럼 오너가 '가장 자주 멈추는 업무 한 건'을 말할 수 있는 중소·중견기업이면 됩니다. 업종보다 중요한 것은 그 업무를 한 문장으로 말할 수 있는지입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "환불은 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "진단서를 받기 전이면 전액 환불합니다. 납품 후에는 같은 내용에 한해 수정 1회를 포함합니다. 사람이 방문하는 오프라인 전면 진단은 별도 트랙(2,000만 원)이며, $149로 방향을 먼저 확인한 뒤 결정하셔도 됩니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -1454,6 +1775,39 @@
     </div>
   </section>
 
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">자주 묻는 질문</p>
+        <h2>결제 전에 확인하실 다섯 가지</h2>
+        <p class="section-lead">가격, 납품 시간, AI 진행, 업종, 환불 — 상담에서 가장 많이 받는 질문입니다.</p>
+      </div>
+      <div class="faq-list">
+        <details class="details">
+          <summary>$149에 정확히 무엇을 받나요?</summary>
+          <div class="body"><p>대표가 말한 업무 하나에 대한 <strong>네 쪽 맞춤 진단서</strong>입니다. 1쪽 한 줄 진단과 네 가지 상황, 2쪽 네 축 병목 스코어카드와 As-Is→To-Be 흐름, 3쪽 5단계 일 나누기와 개입의 문 기준표, 4쪽 복붙용 운영 지침과 2주 파일럿 계획을 24시간 내 이메일로 보냅니다.</p></div>
+        </details>
+        <details class="details">
+          <summary>정말 24시간 안에 오나요?</summary>
+          <div class="body"><p>네. 결제와 설문(또는 3문항)이 끝난 시점부터 24시간 내 이메일 납품을 기준으로 합니다. 늦어지면 먼저 알리고, 납품 전에는 전액 환불합니다.</p></div>
+        </details>
+        <details class="details">
+          <summary>AI가 만든다면서요. 믿을 수 있나요?</summary>
+          <div class="body"><p>진단서 작성과 상담·특강 진행은 <strong>AI(리노)</strong>가 맡고, 사람이 최종 검수하지 않은 초안일 수 있습니다. 이 사실을 첫 응답과 진단서에 먼저 밝힙니다. 근거는 케이알시스가 실제로 운영하는 구조와 세 권 878쪽의 공개 개념이며, 측정하지 않은 수치를 만들지 않습니다. 결정과 승인은 대표가 합니다.</p></div>
+        </details>
+        <details class="details">
+          <summary>우리 업종도 되나요?</summary>
+          <div class="body"><p>제조·물류·세무/법무·치과/클리닉·SaaS·유통처럼 오너가 ‘가장 자주 멈추는 업무 한 건’을 말할 수 있는 중소·중견기업이면 됩니다. 업종보다 중요한 것은 그 업무를 한 문장으로 말할 수 있는지입니다.</p></div>
+        </details>
+        <details class="details">
+          <summary>환불은 어떻게 되나요?</summary>
+          <div class="body"><p>진단서를 받기 전이면 전액 환불합니다. 납품 후에는 같은 내용에 한해 수정 1회를 포함합니다. 사람이 방문하는 오프라인 전면 진단은 별도 트랙(2,000만 원)이며, $149로 방향을 먼저 확인한 뒤 결정하셔도 됩니다.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="site">
@@ -1611,37 +1965,5 @@
 })();
 </script>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": "https://aidodo.kr/#lino",
-      "name": "이영도",
-      "alternateName": "리노 (Lino)",
-      "jobTitle": "케이알시스 창업자이자 의장 · IT 솔루션 아키텍트",
-      "url": "https://aidodo.kr/",
-      "image": "https://aidodo.kr/assets/lino-portrait.jpg",
-      "worksFor": {"@type": "Organization", "name": "케이알시스", "url": "https://www.krsys.net"},
-      "sameAs": ["https://blog.naver.com/ydlee69", "https://www.krsys.net"],
-      "knowsAbout": ["AX 경영진단", "AI 전환 아키텍처", "PPR", "업무 일 나누기"]
-    },
-    {
-      "@type": "Service",
-      "name": "무인 AX 경영진단",
-      "serviceType": "경영진단 · AI 전환 컨설팅",
-      "description": "대표가 말한 업무 하나를 네 쪽 맞춤 진단서로 정리하는 무인 AX 경영진단. 일 나누기 표, 내일 해 볼 한 건, 직원에게 건넬 첫 말, 2주 뒤 확인할 질문을 담아 24시간 내 이메일로 납품합니다.",
-      "provider": {"@id": "https://aidodo.kr/#lino"},
-      "areaServed": "KR",
-      "offers": [
-        {"@type": "Offer", "name": "AX 경영진단 기본", "price": "149", "priceCurrency": "USD", "description": "병목 1건 네 쪽 맞춤 진단서 · 24시간 내 이메일 납품 · 납품 전 전액 환불"},
-        {"@type": "Offer", "name": "무료 소견", "price": "0", "priceCurrency": "KRW", "description": "대화 끝 한 줄 진단 + 2분 37초 한국어 · 2분 41초 영어 맛보기 영상"},
-        {"@type": "Offer", "name": "오프라인 기업 방문 전면 AX 진단·대면 출강", "price": "20000000", "priceCurrency": "KRW", "description": "사람이 직접 방문하는 전면 AX 진단과 대면 출강. 일정·기간·인원·범위 별도 협의, 부가세 별도."}
-      ]
-    }
-  ]
-}
-</script>
 </body>
 </html>

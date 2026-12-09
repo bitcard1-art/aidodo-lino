@@ -1,4 +1,66 @@
+# robots.txt — aidodo.kr
+# AI 검색·추천(GEO/AEO)을 위해 주요 AI 크롤러와 검색 봇에 전체 공개합니다.
+# 사업자용 내부 페이지(/admin/)만 제외합니다.
+
+# ── OpenAI (ChatGPT, Search) ──
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin/
+
+# ── Anthropic (Claude) ──
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-Web
+User-agent: anthropic-ai
+Allow: /
+Disallow: /admin/
+
+# ── Google (Gemini, Search) ──
+User-agent: Googlebot
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin/
+
+# ── Perplexity ──
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+Disallow: /admin/
+
+# ── xAI (Grok) — xAI가 공식 문서로 크롤러명을 밝히지 않아 통용 표기를 함께 둡니다 ──
+User-agent: GrokBot
+User-agent: xAI-SearchBot
+User-agent: Grok
+Allow: /
+Disallow: /admin/
+
+# ── Microsoft (Copilot, Bing) ──
+User-agent: bingbot
+Allow: /
+Disallow: /admin/
+
+# ── Meta (AI) ──
+User-agent: Meta-ExternalAgent
+User-agent: Meta-ExternalFetcher
+Allow: /
+Disallow: /admin/
+
+# ── Apple (Siri, Spotlight, Apple Intelligence) ──
+User-agent: Applebot
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /admin/
+
+# ── Naver (Yeti) ──
+User-agent: Yeti
+Allow: /
+Disallow: /admin/
+
+# ── 그 밖의 크롤러 ──
 User-agent: *
 Allow: /
+Disallow: /admin/
 
 Sitemap: https://aidodo.kr/sitemap.xml
