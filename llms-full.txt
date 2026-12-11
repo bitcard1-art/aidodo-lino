@@ -15,7 +15,7 @@
 | 시작 가격 | 무료 소견 ₩0 → $149(약 20만 원대) 네 쪽 진단서 |
 | 납품 | 24시간 내 이메일 (국문·영문) |
 | 방식 | 온라인 전용. 사람이 방문하는 전면 진단은 별도 오프라인 트랙(2,000만 원) |
-| 실행 연결 | 진단 뒤 실행은 AIDODO 5대 플랫폼(B2B·Cloud·BPO·Pay)과 케이알시스 엔터프라이즈(KR OFFICE·PANC·KAMF·TRACE·AI DODO)의 별도 계약 |
+| 실행 연결 | 진단 뒤 실행은 AIDODO 6대 플랫폼(B2B·Cloud·BPO·Pay·KAMF)과 케이알시스 엔터프라이즈(KR OFFICE·PANC·KAMF·TRACE·AI DODO)의 별도 계약 |
 | 보증 | 납품 전 전액 환불, 납품 후 같은 내용 수정 1회 |
 | 고지 | 진단서 작성·상담·특강 진행은 AI가 하며 사람의 최종 검수를 거치지 않습니다 |
 
@@ -58,6 +58,34 @@ AI로 초안을 만드는 일은 이제 어렵지 않습니다. 멈추는 곳은
 리노는 이 네 가지를 **하나의 업무 흐름 위에서** 진단하고, 네 쪽 진단서로 돌려드립니다. 시스템을 구축해 드리는 일이 아니라, 대표가 판단할 수 있게 구조와 순서를 정리해 드리는 일입니다.
 
 **EN** — AIDEODO is a remote **AI workflow transformation** service for SMBs. It starts from one workflow the owner names and diagnoses where work actually stops: approval, the person who is absent, what gets recorded, and whether to hire. The output is a four-page brief, not a system build.
+
+---
+
+## 2-1. AI DODO의 사명과 두 고객 / The AI DODO mission and its two customers
+
+> **사명** — 소상공인·중소기업은 본업(좋은 제품과 서비스 만들기)에만 집중하세요. 그다음 홍보·마케팅·영업·정산은 AI DODO가 맡습니다.
+
+aidodo.kr은 AI DODO 플랫폼의 온라인 AX 컨설팅 접점입니다. AI DODO는 고객을 둘로 나눠 준비합니다.
+
+| 고객 | 무엇을 쓰나 | 접점 |
+|---|---|---|
+| **사람 고객** | 여섯 개 웹 플랫폼(aidodo·b2b·cloud·bpo·pay·kamf)을 **통합 회원** 하나로. 카드·계좌이체, 기업은 정산 완료 건 기준 **0.5% 월말 인보이스** | https://cloud.aidodo.kr/account/ |
+| **AI 고객** | **공식 MCP** · **llms.txt** · **Verified by KAMF** · **x402 초소액 자동결제** | https://b2b-aidodo-api.onrender.com/mcp · 각 사이트 `/llms.txt` |
+
+- **사람 고객** — 진단·실행·정산이 같은 계정에서 이어집니다. AI가 실행하고, 계약·가격·승인은 사장님이 확정합니다.
+- **AI 고객** — 사람이 화면을 열지 않아도 AI가 매장·서비스를 찾고 비교하고 호출합니다. AI가 읽는 쪽(llms.txt·MCP)에는 사람이 읽는 쪽과 같은 사실과 같은 제한만 적습니다.
+- **x402 초소액 결제** — AI가 API·검증 호출 단위로 스스로 지불하는 레일입니다. 사람의 현장 결제(카드·계좌이체·현금)와 다른 레일이며, 국내 결제는 카드·계좌이체·국내 PG로 처리하고 초소액 USDC 레일은 해외(홍콩) 정산에서만 씁니다.
+
+### 역할 분리 — KAMF ≠ PANC
+
+| 접점 | 제품 | 역할 |
+|---|---|---|
+| **손님 ↔ 매장** | **KAMF** (https://kamf.aidodo.kr/) | 동네 매장·소상공인의 AI 매니저. 예약·안내·메뉴·주차, 실방문·무조작 검증(Verified by KAMF), 매장 안쪽의 SNS 홍보물·세무/정산 비서 |
+| **사람·사장님 ↔ 에이전시·기업** | **PANC** (https://panc.krsys.net/) | B2B 영업, 전문가·영업 담당자의 신뢰 신원 보증, 제휴·에이전시 간 AI 사전 협상. 매장 안내가 아니라 사람과 사람 사이 거래의 접점 |
+
+같은 예약도 손님이 자기 AI 비서에게 맡기면 KAMF가 받고, 단체 제휴 조건 협상은 사장님 명의의 PANC가 나섭니다. 두 제품을 섞어 쓰지 않으며, **사람이 확정하는 자리에 AI가 대신 서지 않습니다.**
+
+**EN** — AI DODO serves two kinds of customer. People use six web platforms (aidodo, b2b, cloud, bpo, pay, kamf) under one membership at https://cloud.aidodo.kr/account/, paying by card or bank transfer, with companies invoiced 0.5% monthly on settled volume. AI agents use the official MCP server, each site's llms.txt, Verified by KAMF proof-of-visit data and x402 micro-payments, which are a separate rail from a person paying at the counter. KAMF is the guest ↔ store touchpoint; PANC is the person/owner ↔ agency/company touchpoint. An AI never stands where a person must confirm.
 
 ---
 
@@ -315,6 +343,8 @@ $149는 Gumroad에서 USD 카드 결제, 현지 통화 결제가 가능합니다
 - KR AX Cloud — https://cloud.aidodo.kr/
 - AIDODO AI 아웃소싱(BPO) — https://bpo.aidodo.kr/
 - AIDODO B2B 글로벌 소싱 — https://b2b.aidodo.kr/
+- KAMF(손님 ↔ 매장 AI 매니저 · Verified by KAMF) — https://kamf.aidodo.kr/
+- AIDODO 통합 회원(여섯 사이트 한 계정) — https://cloud.aidodo.kr/account/
 - 작가 리노 블로그 — https://blog.naver.com/ydlee69
 
 ---

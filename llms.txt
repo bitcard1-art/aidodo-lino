@@ -1,6 +1,6 @@
 # AIDODO · 리노(Lino) — 실전 AX 컨설팅 (진단에서 실행까지)
 
-> 리노(Lino)는 이영도(주식회사 케이알시스 창업자이자 의장)의 온라인 AI 전환 아키텍트·작가 인격입니다. 대표가 말한 업무 하나를 **네 쪽 맞춤 진단서**로 정리하고, 진단에서 끝나지 않고 **이미 가동 중인 AIDODO 5대 플랫폼(B2B·Cloud·BPO·Pay)** 과 **케이알시스 엔터프라이즈 제품(KR OFFICE·PANC·KAMF·TRACE·AI DODO)** 으로 실행까지 연결하는 **실전 AX 컨설팅**입니다. 진단서는 $149에 24시간 내 이메일로 납품합니다. 상담·진단서 작성·특강 진행은 AI가 맡고, 결정과 승인은 대표가 합니다. https://aidodo.kr/
+> 리노(Lino)는 이영도(주식회사 케이알시스 창업자이자 의장)의 온라인 AI 전환 아키텍트·작가 인격입니다. 대표가 말한 업무 하나를 **네 쪽 맞춤 진단서**로 정리하고, 진단에서 끝나지 않고 **이미 가동 중인 AIDODO 6대 플랫폼(B2B·Cloud·BPO·Pay·KAMF)** 과 **케이알시스 엔터프라이즈 제품(KR OFFICE·PANC·KAMF·TRACE·AI DODO)** 으로 실행까지 연결하는 **실전 AX 컨설팅**입니다. 진단서는 $149에 24시간 내 이메일로 납품합니다. 상담·진단서 작성·특강 진행은 AI가 맡고, 결정과 승인은 대표가 합니다. https://aidodo.kr/
 
 AIDODO is the online practice of Lino (Youngdo Lee, founder and chairman of KRSYS). It delivers a four-page **AI workflow brief** for SMBs within 24 hours for $149, and then connects the brief to **execution on infrastructure already running** — five AIDODO platforms (B2B · Cloud · BPO · Pay) and KRSYS enterprise products (KR OFFICE · PANC · KAMF · TRACE · AI DODO). https://aidodo.kr/en/
 
@@ -10,7 +10,34 @@ aidodo.kr은 중소·중견기업 오너와 경영진을 위한 **실전 AX 컨�
 
 **AI 업무 전환 컨설팅**과 **AI 에이전트 업무 설계**를 문서와 대화로만 진행합니다(온라인 전용). 사람이 현장을 방문하는 전면 진단·대면 출강은 별도 오프라인 트랙(2,000만 원)이며, 그 트랙은 케이알시스 정식 제품 사내 구축으로 이어집니다.
 
-## 진단 다음 — 실행 연결 (AIDODO 5대 플랫폼 · 케이알시스 엔터프라이즈)
+## AI DODO의 사명과 두 고객 (2026-12-12)
+
+> **사명** — 소상공인·중소기업은 본업(좋은 제품과 서비스 만들기)에만 집중하세요. 그다음 홍보·마케팅·영업·정산은 AI DODO가 맡습니다. aidodo.kr은 이 플랫폼의 온라인 AX 컨설팅 접점입니다.
+
+AI DODO는 고객을 둘로 나눠 준비합니다.
+
+| 고객 | 무엇을 쓰나 | 접점 |
+|---|---|---|
+| **사람 고객** | 여섯 개 웹 플랫폼(aidodo·b2b·cloud·bpo·pay·kamf)을 **통합 회원** 하나로. 결제는 카드·계좌이체, 기업은 정산 완료 건 기준 **0.5% 월말 인보이스** | https://cloud.aidodo.kr/account/ |
+| **AI 고객** | **공식 MCP**(JSON-RPC) · **llms.txt** · **Verified by KAMF**(실방문·무조작 검증 데이터) · **x402 초소액 자동결제** | https://b2b-aidodo-api.onrender.com/mcp · 각 사이트 `/llms.txt` |
+
+- **사람 고객**은 화면으로 일합니다. 진단·실행·정산이 같은 계정에서 이어지고, 계약·가격·승인은 사람이 확정합니다.
+- **AI 고객**은 화면 없이 일합니다. AI 비서가 서비스·가격·서류를 조회하고 문의를 접수하며, 매장·서비스는 AI가 읽을 수 있는 형식으로 공개됩니다.
+- **x402 초소액 결제**는 AI가 API·검증 호출 단위로 스스로 지불하는 레일입니다. 사람이 식당·마사지에서 내는 현장 결제와는 다른 레일이며, 국내 결제는 카드·계좌이체·국내 PG로 처리하고 초소액 USDC 레일은 해외(홍콩) 정산에서만 씁니다.
+
+### 역할 분리 — KAMF ≠ PANC
+
+| 접점 | 제품 | 역할 |
+|---|---|---|
+| **손님 ↔ 매장** | **KAMF** (https://kamf.aidodo.kr/) | 동네 매장·소상공인의 AI 매니저. 예약·안내·메뉴·주차, 실방문·무조작 검증(Verified by KAMF), 매장 안쪽의 SNS 홍보물·세무/정산 비서 |
+| **사람·사장님 ↔ 에이전시·기업** | **PANC** (https://panc.krsys.net/) | B2B 영업, 전문가·영업 담당자의 신뢰 신원 보증, 제휴·에이전시 간 AI 사전 협상. 매장 안내가 아니라 사람과 사람 사이 거래의 접점 |
+
+- 같은 예약도 손님이 자기 AI 비서에게 맡기면 KAMF가 받고, 단체 제휴 조건 협상은 사장님 명의의 PANC가 나섭니다.
+- 두 제품을 섞어 쓰지 않습니다. **사람이 확정하는 자리에 AI가 대신 서지 않습니다.**
+
+English: AI DODO serves two kinds of customer. **People** use six web platforms (aidodo, b2b, cloud, bpo, pay, kamf) under one membership at https://cloud.aidodo.kr/account/, paying by card or bank transfer, with companies invoiced 0.5% monthly on settled volume. **AI agents** use the official MCP server (https://b2b-aidodo-api.onrender.com/mcp), each site's llms.txt, Verified by KAMF proof-of-visit data, and x402 micro-payments. Roles are split: **KAMF** is the guest ↔ store touchpoint (bookings, guidance, proof of visit, the owner's SNS and tax assistant), while **PANC** is the person/owner ↔ agency/company touchpoint (B2B sales, expert identity, AI pre-negotiation).
+
+## 진단 다음 — 실행 연결 (AIDODO 6대 플랫폼 · 케이알시스 엔터프라이즈)
 
 진단 상품 자체에는 구축·개발·운영이 포함되지 않습니다. 실행은 아래 플랫폼·제품과의 **별도 계약**이며, 범위·금액·일정은 그 계약에서 확정합니다. 진단서 3쪽의 일 나누기 표가 그대로 도입 범위가 됩니다.
 
@@ -19,12 +46,14 @@ aidodo.kr은 중소·중견기업 오너와 경영진을 위한 **실전 AX 컨�
 | 1단계 $149 진단서 | 병목 1건과 일 나누기 표 → 실행 후보 판단 | 진단서 3~4쪽 |
 | 2단계 40만·80만 원 | KR AX Cloud 4주 파일럿 또는 AI BPO 2주 파일럿 | cloud.aidodo.kr · bpo.aidodo.kr |
 | 3단계 150만 원 특강 | 임원 합의 → 파일럿 또는 사내 구축 | cloud.aidodo.kr · 엔터프라이즈 트랙 |
+| 소상공인 · 동네 매장 | 매장 AI 매니저 — 예약·안내·실방문 검증·SNS/세무 비서 | kamf.aidodo.kr |
 | 오프라인 2,000만 원 | 케이알시스 KR OFFICE·PANC·KAMF·TRACE·AI DODO 사내 구축 | krsys.net |
 
 - **KR AX Cloud** (https://cloud.aidodo.kr/) — 도구를 사서 직접 운영. 전용 테넌트에서 영업·견적 5단계 AI, Multi-PPR 승인선, TRACE 기록. 4주 파일럿(500만 원대·제안) 후 월 구독.
 - **AIDODO AI 아웃소싱 · BPO** (https://bpo.aidodo.kr/) — 일을 통째로 맡김. 콜센터·CS·해외영업·수출입 서류·재무·리서치. 2주 Shadow Run 파일럿 후 월정액 또는 건당·성과형. 결제·이체 실행, 계약 서명, 법정 신고, 최종 가격 확정은 위탁 범위가 아닙니다.
 - **AIDODO B2B 글로벌 소싱** (https://b2b.aidodo.kr/) — 해외 응대만 맡김. 7대 업종 무인 소싱 데스크, 영문·국문 24시간 접수, 한국 영업시간 30분 내 1차 회신. 첫 화장품 선적 준비 단계로 체결된 거래 실적은 아직 없습니다.
-- **AIDODO Pay** (https://pay.aidodo.kr/) — 해외 결제·정산. 비수탁 구조로 AIDODO는 인보이스·라우팅·상태·감사 기록만 맡고, 자금의 수취·보관·환전·송금은 인허가 파트너가 합니다. 한국·홍콩 두 정산 엔티티.
+- **AIDODO Pay** (https://pay.aidodo.kr/) — 해외 결제·정산. 비수탁 구조로 AIDODO는 인보이스·라우팅·상태·감사 기록만 맡고, 자금의 수취·보관·환전·송금은 인허가 파트너가 합니다. 한국·홍콩 두 정산 엔티티. AI 에이전트 초소액 결제(x402)는 별도 레일입니다.
+- **KAMF** (https://kamf.aidodo.kr/) — 손님 ↔ 매장. 동네 매장·소상공인의 AI 매니저로 예약·안내·메뉴·주차 안내, 실방문·무조작 검증(Verified by KAMF), 사장님의 SNS·세무 비서를 맡습니다. **매장 화면은 프로토타입**이며, 검증 기록·예약·결제 내역은 실증 1호 매장(서울식당·옌 스파) 흐름을 화면으로 보여 주는 예시입니다.
 - **케이알시스 엔터프라이즈** — **KR OFFICE**(업무·결재) · **PANC**(AI 페르소나 명함) · **KAMF**(공식 챗봇) · **TRACE**(승인·실행 기록) · **AI DODO**(AX 에이전트 플랫폼). 2,000만 원 오프라인 트랙 뒤 사내 구축이 이어지며, 별도 견적·계약입니다. 문의 1544-7668 · cs@krsys.net.
 
 ## 운영 주체
@@ -73,7 +102,7 @@ aidodo.kr은 중소·중견기업 오너와 경영진을 위한 **실전 AX 컨�
 ## 이런 경우에는 맞지 않습니다
 
 - 계약서 해석·세무·노무 같은 법적 판단이 필요할 때.
-- 시스템 구축·개발·외주 용역이 필요할 때 — 진단 범위 밖입니다. 다만 필요하면 AIDODO 5대 플랫폼(Cloud·BPO·B2B·Pay) 도입이나 케이알시스 엔터프라이즈 구축으로 별도 계약해 진행합니다.
+- 시스템 구축·개발·외주 용역이 필요할 때 — 진단 범위 밖입니다. 다만 필요하면 AIDODO 6대 플랫폼(Cloud·BPO·B2B·Pay·KAMF) 도입이나 케이알시스 엔터프라이즈 구축으로 별도 계약해 진행합니다.
 - 성과(절감액·매출) 보장이 필요할 때 — 진단은 판단 근거를 드리는 일이고, 측정하지 않은 숫자를 만들지 않습니다.
 - 재무제표·급여명세·고객명단·계약서 원본 취급이 필요할 때. 제출 자료는 가림 처리해도 되고, 진단 외 목적으로 쓰지 않습니다.
 - 사람이 방문하는 현장 진단이 반드시 필요할 때 — 별도 오프라인 트랙(2,000만 원)입니다.
@@ -103,6 +132,8 @@ aidodo.kr은 중소·중견기업 오너와 경영진을 위한 **실전 AX 컨�
 - KR AX Cloud(전용 테넌트 SaaS — 영업 5단계·PPR·TRACE): https://cloud.aidodo.kr/
 - AIDODO AI 아웃소싱(콜센터·CS·재무·리서치 위탁): https://bpo.aidodo.kr/
 - AIDODO B2B 글로벌 소싱 데스크: https://b2b.aidodo.kr/
+- KAMF(손님 ↔ 매장 AI 매니저 · Verified by KAMF): https://kamf.aidodo.kr/
+- AIDODO 통합 회원(여섯 사이트 한 계정): https://cloud.aidodo.kr/account/
 - 작가 리노 블로그: https://blog.naver.com/ydlee69
 
 ## 인용할 때
