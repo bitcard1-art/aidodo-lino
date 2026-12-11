@@ -112,7 +112,7 @@
     background-size:64px 64px;mask-image:radial-gradient(circle at 50% 0%,#000 0%,transparent 78%);
     -webkit-mask-image:radial-gradient(circle at 50% 0%,#000 0%,transparent 78%);
   }
-  .hero-in{position:relative;z-index:1;padding:76px 0 0;}
+  .hero-in{position:relative;z-index:1;padding:76px 28px 0;}
   .eyebrow{
     display:inline-flex;align-items:center;gap:9px;font-size:11.5px;font-weight:700;
     letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 18px;
@@ -135,7 +135,7 @@
   /* ---------- trust strip ---------- */
   .trust{background:#0B1220;border-bottom:1px solid rgba(255,255,255,.08);}
   .trust-in{
-    display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:15px 0;
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:15px 28px;
     font-size:12.5px;color:#A9B6C9;letter-spacing:.005em;
   }
   .trust-in b{color:#fff;font-weight:640;}
@@ -380,7 +380,7 @@
     .hero-cta .btn{width:100%;}
     .board > div{padding:16px 14px 18px;}
     .board dd{font-size:14px;}
-    .trust-in{font-size:11.5px;gap:6px 14px;padding:12px 0;}
+    .trust-in{font-size:11.5px;gap:6px 14px;padding:12px 18px;}
     .trust-sep{display:none;}
     .prin{grid-template-columns:1fr;}
     .form-card{padding:20px 16px;}
@@ -431,7 +431,7 @@
   .ind-card--req h3{font-size:15.5px;}
 
   /* ---------- vertical hero ---------- */
-  .hero--ind .hero-in{padding:34px 0 0;}
+  .hero--ind .hero-in{padding:34px 28px 0;}
   .crumb{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:11.5px;letter-spacing:.02em;color:#8FA0BA;margin:0 0 20px;}
   .crumb a{color:#B9C6D9;text-decoration:none;border-bottom:1px solid transparent;}
   .crumb a:hover{color:#fff;border-bottom-color:rgba(255,255,255,.4);}
@@ -495,7 +495,7 @@
     .industries{padding:44px 0 4px;}
     .related{grid-template-columns:1fr;}
     .row{grid-template-columns:1fr;gap:6px;padding:16px 0;}
-    .hero--ind .hero-in{padding-top:26px;}
+    .hero--ind .hero-in{padding:26px 18px 0;}
   }
   @media (max-width:620px){
     .ind-grid{grid-template-columns:1fr;}

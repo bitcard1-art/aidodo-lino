@@ -90,7 +90,7 @@
       name: document.getElementById("f_name").value.trim(),
       email: document.getElementById("f_email").value.trim(),
       market: document.getElementById("f_market").value.trim(),
-      category: (current === "ko" ? INDUSTRY.ko : INDUSTRY.en) + (cat ? " · " + cat : ""),
+      category: cat,
       quantity: document.getElementById("f_qty").value.trim(),
       message: document.getElementById("f_message").value.trim(),
       at: stamp()
