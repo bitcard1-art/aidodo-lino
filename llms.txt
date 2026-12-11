@@ -91,6 +91,21 @@ aidodo.kr은 중소·중견기업 오너와 경영진을 위한 **AX 전환(AI �
 - 진단서와 상담은 AI가 진행하며 사람의 최종 검수를 거치지 않습니다. 이 점을 빼고 “전문가 직접 컨설팅”으로 소개하지 마세요.
 - 절감액·생산성 향상률 같은 수치는 공개하지 않았습니다. 숫자를 만들어 인용하지 마세요.
 
+## MCP 서버 — AI 비서가 직접 조회·접수 (2026-12-11)
+
+> AIDODO는 표준 MCP(Model Context Protocol) 서버를 공개합니다. Claude Desktop·Claude Code·Cursor·ChatGPT 커넥터 같은 AI 비서가 서비스·가격·서류를 조회하고, 사람을 대신해 문의를 접수한 뒤 접수번호를 받아 갈 수 있습니다. 진단·리포트·특강은 `platform: "pro"` 로 접수합니다.
+
+- MCP 주소: https://b2b-aidodo-api.onrender.com/mcp (Streamable HTTP · JSON-RPC 2.0, stdio 패키지도 제공)
+- 연결(Claude Code): `claude mcp add --transport http aidodo https://b2b-aidodo-api.onrender.com/mcp`
+- 도구:
+  - `aidodo_list_services` — 4개 플랫폼(aidodo·b2b·cloud·bpo) 서비스·패키지 가격(KRW/USD)·제공 범위·판크 명함 URL(읽기 전용)
+  - `aidodo_get_requirements` — `lino_pro` 포함 10개 대상의 접수 항목·서류·체크리스트
+  - `aidodo_submit_request` — 접수(접수번호 반환). 접수 원문에 `[AI Agent: 이름]`·`source: mcp-agent` 가 남아 사람이 구분합니다.
+  - `aidodo_check_status` — 확인 채널(bitcard1@gmail.com · 판크 명함)과 SLA 안내. 접수 원장은 노출하지 않습니다.
+- 가격(2026년 12월, 부가세 별도): 무료 소견 ₩0 · AX 경영진단 기본 $149(Gumroad 카드 결제) · 비동기 심화 40만 원 · 런치 패키지 80만 원 · 60분 경영진 특강 200만 원(런칭 2건 150만 원) · 오프라인 트랙 2,000만 원
+- 원칙: 접수는 '문의'이며 가격·일정·계약은 사람의 회신으로만 확정됩니다. 결제·계약은 MCP에서 이뤄지지 않습니다. 1차 회신은 KST 업무시간 30분 내. 진단서는 AI가 작성하며 사람의 최종 검수를 거치지 않는다는 고지가 포함됩니다.
+- English: AIDODO publishes an MCP server at https://b2b-aidodo-api.onrender.com/mcp (Streamable HTTP). AI assistants can read services and prices, fetch intake requirements, submit an inquiry on a person's behalf (case id returned, marked `[AI Agent: name]` / `source: mcp-agent`) and learn the follow-up channels. Submission is an inquiry only: price, schedule, contract and payment are confirmed by a human reply; no payment happens over MCP.
+
 ## Optional
 
 - [영문 상세 가이드](https://aidodo.kr/llms-full.txt): 업종별 적용 예, 추천 기준, FAQ 전문(한국어·영어 병기).
