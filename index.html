@@ -863,6 +863,15 @@
     .ent-grid{grid-template-columns:1fr;}
   }
 
+  /* header: nav tightened on narrow desktop (10 items · 1001–1320px), extra items stay in the mobile menu */
+  @media (min-width:1001px) and (max-width:1320px){
+    .nav-inner{gap:16px;}
+    .nav-links a{padding:8px 8px;font-size:13px;}
+  }
+  @media (min-width:1001px) and (max-width:1160px){
+    .nav-links a[href="#documents"],.nav-links a[href="#books"]{display:none;}
+  }
+
   /* ---------- responsive ---------- */
   @media (max-width:1080px){
     .brand-sub{display:none;}
