@@ -118,6 +118,8 @@ aidodo.kr은 중소·중견기업 오너와 경영진을 위한 **실전 AX 컨�
 > AIDODO는 표준 MCP(Model Context Protocol) 서버를 공개합니다. Claude Desktop·Claude Code·Cursor·ChatGPT 커넥터 같은 AI 비서가 서비스·가격·서류를 조회하고, 사람을 대신해 문의를 접수한 뒤 접수번호를 받아 갈 수 있습니다. 진단·리포트·특강은 `platform: "pro"` 로 접수합니다.
 
 - MCP 주소: https://b2b-aidodo-api.onrender.com/mcp (Streamable HTTP · JSON-RPC 2.0, stdio 패키지도 제공)
+- 사람용 안내 페이지: https://aidodo.kr/mcp/ — 연결 방법·도구·지켜지는 선
+- 공식 MCP Registry 등록명: `kr.aidodo/aidodo-mcp` (v1.0.0, active) — https://registry.modelcontextprotocol.io/v0.1/servers?search=kr.aidodo
 - 연결(Claude Code): `claude mcp add --transport http aidodo https://b2b-aidodo-api.onrender.com/mcp`
 - 도구:
   - `aidodo_list_services` — 4개 플랫폼(aidodo·b2b·cloud·bpo) 서비스·패키지 가격(KRW/USD)·제공 범위·판크 명함 URL(읽기 전용)
