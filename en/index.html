@@ -488,6 +488,79 @@
     .xsum-rules p{font-size:12.3px;}
   }
 
+  /* ---------- field AX cases / industry design models ---------- */
+  .case-legend{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px;}
+  .cl-item{border:1px solid var(--line);border-radius:12px;padding:18px 20px 19px;}
+  .cl-item.cl-live{background:#F5F8FD;border-color:#D8E2F0;}
+  .cl-item.cl-model{background:#FBF7F1;border-color:#E7D6C1;}
+  .cl-k{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;}
+  .cl-live .cl-k{color:var(--accent);}
+  .cl-model .cl-k{color:#8A5B12;}
+  .cl-k::before{content:"";flex:0 0 auto;width:7px;height:7px;border-radius:2px;background:currentColor;}
+  .cl-item p{margin:8px 0 0;font-size:13px;line-height:1.7;color:var(--slate);}
+  .cl-item p b{color:var(--navy);font-weight:750;}
+  .case-filter{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px;}
+  .cf-btn{
+    appearance:none;display:inline-flex;align-items:center;gap:8px;cursor:pointer;
+    font-family:inherit;font-size:13px;font-weight:700;letter-spacing:-0.01em;
+    padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted);
+    transition:background .16s ease,color .16s ease,border-color .16s ease;
+  }
+  .cf-btn:hover{border-color:#C9D4E2;color:var(--navy);}
+  .cf-btn.is-active{background:var(--navy);border-color:var(--navy);color:#fff;}
+  .cf-btn .cf-dot{flex:0 0 auto;width:7px;height:7px;border-radius:2px;background:var(--accent);}
+  .cf-btn .cf-dot--model{background:var(--gold);}
+  .cf-btn.is-active .cf-dot{background:var(--gold);}
+  .cf-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px;}
+  .case-card{
+    position:relative;display:flex;flex-direction:column;
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px;
+    box-shadow:var(--shadow-sm);
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .case-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#D5DEE9;}
+  .case-card.is-hidden{display:none;}
+  .case-card--model{background:#FFFDFA;}
+  .case-top{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+  .case-badge{font-size:10px;font-weight:800;letter-spacing:.06em;padding:5px 9px;border-radius:5px;white-space:nowrap;}
+  .case-badge--live{background:#E8EFFB;color:#1E40AF;}
+  .case-badge--model{background:var(--gold-soft);color:#8A5B12;}
+  .case-no{
+    display:flex;align-items:center;justify-content:center;flex:0 0 auto;width:26px;height:26px;
+    border-radius:50%;border:1px solid var(--line);color:var(--gold);font-size:12px;font-weight:800;line-height:1;
+  }
+  .case-field{margin:18px 0 0;font-size:11.5px;font-weight:800;letter-spacing:.1em;color:var(--muted-2);text-transform:uppercase;}
+  .case-card h3{margin:7px 0 0;font-size:16.5px;font-weight:750;letter-spacing:-0.03em;line-height:1.45;color:var(--navy);}
+  .case-where{margin:8px 0 0;font-size:11.5px;font-weight:700;color:var(--gold);line-height:1.55;}
+  .case-card--model .case-where{color:#8A5B12;}
+  .case-lead{margin:12px 0 0;font-size:13.2px;line-height:1.72;color:var(--muted);}
+  .case-points{margin:16px 0 0;padding:16px 0 0;list-style:none;display:grid;gap:11px;border-top:1px solid var(--line-2);}
+  .case-points li{position:relative;padding-left:15px;font-size:12.8px;line-height:1.66;color:var(--slate);}
+  .case-points li::before{content:"";position:absolute;left:0;top:6px;width:5px;height:5px;border-radius:1px;background:#C3CDD9;transform:rotate(45deg);}
+  .case-points b{display:block;font-size:13px;font-weight:750;color:var(--navy);line-height:1.5;}
+  .case-foot{margin:16px 0 0;padding-top:13px;border-top:1px dashed var(--line);font-size:12px;line-height:1.65;color:var(--muted-2);}
+  .case-card > .case-points + .case-foot{margin-top:16px;}
+  .case-foot a{color:var(--accent);font-weight:700;text-decoration:none;}
+  .case-foot a:hover{text-decoration:underline;}
+  .case-foot .fn{display:block;margin-top:5px;font-size:11.5px;color:var(--muted-2);}
+  .case-note{margin:26px 0 0;font-size:12px;line-height:1.78;color:var(--muted-2);max-width:92ch;}
+  .case-note a{color:var(--muted);font-weight:650;}
+  @media (max-width:1000px){
+    .case-grid{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:900px){
+    .case-legend{grid-template-columns:1fr;}
+  }
+  @media (max-width:640px){
+    .case-grid{grid-template-columns:1fr;gap:14px;margin-top:18px;}
+    .case-card{padding:20px 18px 18px;}
+    .case-card h3{font-size:15.5px;}
+    .case-filter{gap:6px;margin-top:24px;}
+    .cf-btn{font-size:12px;padding:8px 12px;}
+    .cl-item{padding:16px 17px;}
+    .cl-item p{font-size:12.5px;}
+  }
   /* ---------- pricing ---------- */
   .ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:50px;align-items:stretch;}
   .tier{
@@ -1166,6 +1239,7 @@
       <a href="#problem">Problem</a>
       <a href="#difference">Difference</a>
       <a href="#sample">Sample brief</a>
+      <a href="#cases">AX cases</a>
       <a href="#pricing">Pricing</a>
       <a href="#documents">Documents</a>
       <a href="#terms">Scope</a>
@@ -1401,6 +1475,142 @@
           <p class="xsum-note">A generalized B2B example of the internal KRSYS setup, with no client names, internal product codes or cost formulas. What your team should touch first is covered in the same format in the four-page diagnostic at <a href="https://aidodo.kr/#sample">aidodo.kr/#sample</a>.</p>
         </div>
       </article>
+    </div>
+  </section>
+
+  <!-- FIELD CASES · industry design models -->
+  <section class="section" id="cases">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Field cases · six industries</p>
+        <h2>Three fields we run today — and design standards for three we have not served yet</h2>
+        <p class="section-lead">The six cards below are two different things. The first three are structures <strong>running today</strong> at KRSYS and AIDODO. The last three are <strong>design standards for your first brief</strong> in industries where we have no client yet. Neither group contains a fictional client or an invented performance figure.</p>
+      </div>
+
+      <div class="case-legend">
+        <div class="cl-item cl-live">
+          <span class="cl-k">Operating case</span>
+          <p><b>Running today.</b> KRSYS internal work and the AIDODO sourcing desk. Each card states what is live and what is still being prepared.</p>
+        </div>
+        <div class="cl-item cl-model">
+          <span class="cl-k">Industry design model</span>
+          <p><b>The design standard for your first brief.</b> No client yet in this industry. It applies page 3 of the brief — the five-step work split and the gate — to that industry's structure, with no invented numbers or savings percentages.</p>
+        </div>
+      </div>
+
+      <div class="case-filter" role="group" aria-label="Filter cases">
+        <button type="button" class="cf-btn is-active" data-filter="all" aria-pressed="true">All 6</button>
+        <button type="button" class="cf-btn" data-filter="live" aria-pressed="false"><span class="cf-dot" aria-hidden="true"></span>Operating cases 3</button>
+        <button type="button" class="cf-btn" data-filter="model" aria-pressed="false"><span class="cf-dot cf-dot--model" aria-hidden="true"></span>Design models 3</button>
+      </div>
+
+      <div class="case-grid" id="caseGrid">
+
+        <article class="case-card" data-group="live">
+          <div class="case-top">
+            <span class="case-badge case-badge--live">Operating case</span>
+            <span class="case-no" aria-hidden="true">①</span>
+          </div>
+          <p class="case-field">IT · Sales &amp; quoting</p>
+          <h3>One quote passes five roles and three rules</h3>
+          <p class="case-where">KRSYS internal · running</p>
+          <p class="case-lead">The sales and quoting structure KRSYS actually uses. Five AI roles — product/quote, account, sales support, maintenance, planning — share one quote, and a person sees only the exceptions.</p>
+          <ul class="case-points">
+            <li><b>A five-way split</b>The record shows who calculated what. No quote rests on one person's memory.</li>
+            <li><b>Provisional kept apart from confirmed</b>Unverified cost, integration and fee values are marked provisional, never entered as zero, and never issued to the customer before confirmation.</li>
+            <li><b>The gate and the trace</b>Discounts, prices under the floor and delivery conflicts stop for the authorised approver, and the price version and approval history stay on record.</li>
+          </ul>
+          <p class="case-foot"><a href="#sales-ai">See the five roles and three rules ↓</a></p>
+        </article>
+
+        <article class="case-card" data-group="live">
+          <div class="case-top">
+            <span class="case-badge case-badge--live">Operating case</span>
+            <span class="case-no" aria-hidden="true">②</span>
+          </div>
+          <p class="case-field">Finance · bookkeeping</p>
+          <h3>Reconciling 23 corporate cards — and redefining “done”</h3>
+          <p class="case-where">KRSYS published case · book Ch. 10 &amp; 12</p>
+          <p class="case-lead">One person matched 23 corporate cards against receipts and the ledger, then keyed the same figures into vouchers. The AI takes the first pass and the repetitive entry; a person reviews the exceptions.</p>
+          <ul class="case-points">
+            <li><b>First-pass matching</b>Amount mismatch, missing receipt, weekend or late-night spend and over-limit items are the only things raised. Clean lines are not read twice.</li>
+            <li><b>“Done” redefined</b>Not the “confirmed” mark on the voucher screen — completion is verified delivery to the external accounting office.</li>
+            <li><b>Stop reason on the record</b>Every held item says why it stopped and what happens next, so the work continues without its owner.</li>
+          </ul>
+          <p class="case-foot">The published case states no time or cost saving, so none is converted into a number here.</p>
+        </article>
+
+        <article class="case-card" data-group="live">
+          <div class="case-top">
+            <span class="case-badge case-badge--live">Operating case</span>
+            <span class="case-no" aria-hidden="true">③</span>
+          </div>
+          <p class="case-field">Global B2B trade · sourcing</p>
+          <h3>Four industry desks, documents checked before price</h3>
+          <p class="case-where">AIDODO B2B desk · b2b.aidodo.kr</p>
+          <p class="case-lead">A staffing-free sourcing desk with four verticals: K-beauty, semiconductor parts and materials, functional ingredients, healthcare. Destination documents and rules are checked before any price reaches a buyer, and inquiries are answered in English around the clock.</p>
+          <ul class="case-points">
+            <li><b>Four verticals</b>Cosmetics, semiconductor and ingredients are open; healthcare is prepared to open after the first cosmetics shipment.</li>
+            <li><b>PANC trained on 30 years of trade and sourcing practice</b>Regulation and document rules for the four verticals, the guards against sample hunters, exclusivity and credit demands, and the negotiation limits are registered as learning material and used in 24-hour replies.</li>
+            <li><b>Documents and rules first</b>MoCRA, CPNP, CFS and CoA requirements are checked before a price, and no drawing or formula leaves the desk without a 24-month NCNDA.</li>
+          </ul>
+          <p class="case-foot"><a href="https://b2b.aidodo.kr/" target="_blank" rel="noopener">Open the B2B sourcing desk ↗</a><span class="fn">Preparing the first shipment: no closed transaction and no performance figure yet.</span></p>
+        </article>
+
+        <article class="case-card case-card--model" data-group="model">
+          <div class="case-top">
+            <span class="case-badge case-badge--model">Industry design model</span>
+            <span class="case-no" aria-hidden="true">④</span>
+          </div>
+          <p class="case-field">Manufacturing · parts</p>
+          <h3>Drawing revisions and missing certificates stop a quote</h3>
+          <p class="case-where">Design model · no client in this industry yet</p>
+          <p class="case-lead">When a customer drawing, its CTQs and a Mill Sheet or CoA point at different revisions, the price and the liability flip after delivery. This is the standard that catches it before the quote leaves.</p>
+          <ul class="case-points">
+            <li><b>Drawing and specification match</b>Revision number, CTQs, material and heat-treatment condition are read in one table; a mismatch stops the quote.</li>
+            <li><b>Missing certificates blocked</b>No Mill Sheet, CoA or inspection report, or a different lot, stops the item before shipment and is recorded as a named gap.</li>
+            <li><b>The gate</b>Lead-time shortening and prices under the floor go to the principal; the rest is settled by the owner of the work.</li>
+          </ul>
+          <p class="case-foot">No client in this industry yet. Your first brief designs the work split on this structure.</p>
+        </article>
+
+        <article class="case-card case-card--model" data-group="model">
+          <div class="case-top">
+            <span class="case-badge case-badge--model">Industry design model</span>
+            <span class="case-no" aria-hidden="true">⑤</span>
+          </div>
+          <p class="case-field">Distribution · wholesale · logistics</p>
+          <h3>Repeat orders and slipping shipments surface first</h3>
+          <p class="case-where">Design model · no client in this industry yet</p>
+          <p class="case-lead">A repeated order for the same item, a shipment that keeps slipping, a claim that comes back — risks that otherwise live only in one person's memory. This is the standard that pulls them up first.</p>
+          <ul class="case-points">
+            <li><b>Repeat and unusual orders</b>The same item and quantity ordered again, a sudden jump in volume or a cancellation pattern is flagged, so someone asks the question.</li>
+            <li><b>Late shipments detected</b>Only orders past their promised date are collected and handed to an owner, with the reason to call before it becomes a claim.</li>
+            <li><b>Claim grading and TRACE</b>Change of mind, short quantity, damage and quality are graded, and the handover to the next owner is recorded so the same claim does not repeat.</li>
+          </ul>
+          <p class="case-foot">No client in this industry yet. Your first brief designs the work split on this structure.</p>
+        </article>
+
+        <article class="case-card case-card--model" data-group="model">
+          <div class="case-top">
+            <span class="case-badge case-badge--model">Industry design model</span>
+            <span class="case-no" aria-hidden="true">⑥</span>
+          </div>
+          <p class="case-field">Professional services · CS · admin</p>
+          <h3>Inquiries are sorted; confirmation stays with a person</h3>
+          <p class="case-where">Design model · no client in this industry yet</p>
+          <p class="case-lead">Service, complaint and administrative inquiries come in many kinds, and the handling rule differs by person. First-pass triage and precedent lookup go to the AI; confirmation and exceptions stay with the person who holds the right.</p>
+          <ul class="case-points">
+            <li><b>First-pass triage and precedent</b>Inquiry type and urgency are sorted, and how the same type was handled before is attached to a draft reply.</li>
+            <li><b>Confirmation and exception rights split (PPR)</b>Tone and personality context are kept apart from the company's authority to act, so answers the AI must not confirm are separated out.</li>
+            <li><b>Handover record in an absence</b>Progress and the next action stay on the record, so another person continues from there.</li>
+          </ul>
+          <p class="case-foot">No client in this industry yet. Your first brief designs the work split on this structure.</p>
+        </article>
+
+      </div>
+
+      <p class="case-note">All six use the same frame — the work split, the definition of “done”, and the gate that exceptions pass through with a record. Which field is closest to your company is settled first in the <a href="/en/intake/">12-minute intake</a>, and then one piece of work is broken into the four-page brief.</p>
     </div>
   </section>
 
@@ -1751,6 +1961,7 @@
           <a href="/en/intake/">Intake form (12 min)</a>
           <a href="#documents">What to prepare</a>
           <a href="#sample">Sample brief</a>
+          <a href="#cases">AX cases</a>
           <a href="#pricing">Pricing</a>
           <a href="/" hreflang="ko" lang="ko">한국어 페이지</a>
         </div>
@@ -1881,6 +2092,28 @@
   });
 
   renderScore();
+})();
+</script>
+
+<script>
+(function(){
+  var btns = document.querySelectorAll('.cf-btn[data-filter]');
+  var cards = document.querySelectorAll('#caseGrid .case-card');
+  if (!btns.length || !cards.length) return;
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var f = b.getAttribute('data-filter');
+      btns.forEach(function(o){
+        var on = o === b;
+        o.classList.toggle('is-active', on);
+        o.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      cards.forEach(function(c){
+        var keep = (f === 'all') || (c.getAttribute('data-group') === f);
+        c.classList.toggle('is-hidden', !keep);
+      });
+    });
+  });
 })();
 </script>
 
