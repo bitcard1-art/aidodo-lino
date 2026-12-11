@@ -839,11 +839,13 @@
     resultEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
-  function showSuccess(d, id) {
+  function showSuccess(d, id, mailOk) {
     lastSummary = readableSummary(d) + (id ? "\n접수 번호 : " + id : "");
     var lines = [
       "접수 번호 <span class=\"ref\">" + (id || "—") + "</span>",
-      "확인 메일은 <strong>" + escapeHtml(d.email) + "</strong> 주소로 발송됩니다. 몇 분 안에 오지 않으면 스팸함을 확인해 주세요.",
+      mailOk === false
+        ? "확인 메일 발송이 지연되고 있습니다. 접수는 저장되었으니 아래 내용을 복사해 두시고, 메일이 오지 않으면 " + MAIL_TO + " 으로 알려 주세요."
+        : "확인 메일은 <strong>" + escapeHtml(d.email) + "</strong> 주소로 발송됩니다. 몇 분 안에 오지 않으면 스팸함을 확인해 주세요.",
       "다음 순서: AI 리노가 고민 업무를 읽고 <strong>범위·일정·세금계산서 정보</strong>를 회신합니다. 그 회신에서 금액과 일정이 확정되고, 그 뒤에 세금계산서 발행과 선금 50%가 진행됩니다. 이 화면에서는 결제하지 않았습니다."
     ];
     showResult("ok", "신청이 접수되었습니다", lines.join("<br>"), lastSummary);
@@ -933,7 +935,8 @@
       if (timer) clearTimeout(timer);
       errEl.textContent = "";
       if (r.ok && r.json && r.json.ok) {
-        showSuccess(d, r.json.id);
+        var mailOk = (r.json.mail && typeof r.json.mail.confirmation === "boolean") ? r.json.mail.confirmation : null;
+        showSuccess(d, r.json.id, mailOk);
       } else if (r.json && r.json.fields) {
         showFallback(d, "입력값 확인이 필요합니다 (" + Object.keys(r.json.fields).join(", ") + ").");
       } else {
