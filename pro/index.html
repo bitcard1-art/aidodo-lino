@@ -32,6 +32,8 @@
 <style>
   /* ---------- /pro/ 전용 ---------- */
   .hero--pro .hero-grid{padding-bottom:72px;}
+  .hero--pro h1{font-size:clamp(30px,3.55vw,48px);word-break:keep-all;}
+  .hero--pro .hero-lead,.hero--pro .hero-cred,.prod h3,.flow-step h3,.apply-side h2,.form-head h3,.section h2,.prod li,.notice p,.section-lead,.flow-step p,.apply-facts li,.prod-note,.tnote,.form-head p,.consent,.field .hint,.result p,.prod .prod-price small{word-break:keep-all;}
 
   /* hero 요약 카드 */
   .pro-card{
@@ -233,7 +235,7 @@
     <div class="container hero-grid">
       <div class="hero-copy">
         <p class="eyebrow">2단계 · 심화 · 런치 패키지 · 특강</p>
-        <h1>40만·80만 원 패키지,<br><span class="hl">신청서 한 장</span>으로 접수합니다</h1>
+        <h1>40만·80만 원 패키지,<br><span class="hl">신청서로 접수</span>합니다</h1>
         <p class="hero-lead">본문 가격표에 적힌 2단계 상품을 그대로 신청하는 페이지입니다. 상품을 고르고 <strong>회사·담당자·고민 업무</strong>만 적어 주시면, AI 리노가 범위와 일정, 세금계산서 정보를 회신으로 확정합니다. <strong>이 화면에서는 결제하지 않습니다.</strong></p>
         <p class="hero-cred">IT 솔루션 기업 <a href="https://www.krsys.net" target="_blank" rel="noopener">케이알시스(www.krsys.net)</a> <strong>창업자이자 의장 이영도</strong> · 작가 리노(Lino)</p>
         <div class="cta-row">
@@ -303,7 +305,7 @@
         </article>
 
         <article class="prod is-main" id="p80">
-          <span class="prod-flag">가장 많이 선택하는 단계</span>
+          <span class="prod-flag">40만 원 리포트 전량 포함</span>
           <p class="prod-step" style="margin-top:6px;">2단계 · 런치 패키지</p>
           <h3>AI 리노 런치 패키지 <span style="font-weight:650;font-size:15px;color:var(--muted);">90분</span></h3>
           <p class="prod-price">80만 원<small>40만 원 심화 리포트 전량 포함 · 부가세 별도</small></p>
@@ -841,7 +843,7 @@
     lastSummary = readableSummary(d) + (id ? "\n접수 번호 : " + id : "");
     var lines = [
       "접수 번호 <span class=\"ref\">" + (id || "—") + "</span>",
-      "확인 메일이 <strong>" + escapeHtml(d.email) + "</strong>로 발송됩니다. 몇 분 안에 오지 않으면 스팸함을 확인해 주세요.",
+      "확인 메일은 <strong>" + escapeHtml(d.email) + "</strong> 주소로 발송됩니다. 몇 분 안에 오지 않으면 스팸함을 확인해 주세요.",
       "다음 순서: AI 리노가 고민 업무를 읽고 <strong>범위·일정·세금계산서 정보</strong>를 회신합니다. 그 회신에서 금액과 일정이 확정되고, 그 뒤에 세금계산서 발행과 선금 50%가 진행됩니다. 이 화면에서는 결제하지 않았습니다."
     ];
     showResult("ok", "신청이 접수되었습니다", lines.join("<br>"), lastSummary);

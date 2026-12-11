@@ -73,6 +73,7 @@ aidodo.kr은 중소·중견기업 오너와 경영진을 위한 **AX 전환(AI �
 - 국문 홈: https://aidodo.kr/
 - 영문 홈: https://aidodo.kr/en/
 - 국문 진단 설문(약 12분 · 서류 없음): https://aidodo.kr/intake/
+- 국문 고액 패키지 신청서(40만·80만 원 심화·런치, 150만 원 특강 — 접수 후 회신으로 금액·일정 확정): https://aidodo.kr/pro/
 - 영문 인테이크: https://aidodo.kr/en/intake/
 - 분야별 AX 사례(실제 운영 3 · 표준 설계 모델 3): https://aidodo.kr/#cases
 - 국문 견본 진단서 PDF(케이알시스 실제 구조): https://aidodo.kr/assets/lino-ax-sample-krsys.pdf
