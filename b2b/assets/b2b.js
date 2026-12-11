@@ -27,6 +27,9 @@
   var enDesc = descEl ? descEl.getAttribute("content") : "";
 
   var current = "en";
+  /* 접수 API: 기본값은 Render 에 배포된 b2b-aidodo-api. 페이지에서 window.B2B_ENDPOINT 를
+     먼저 선언하면 그 값이 우선한다(스테이징 등). */
+  var ENDPOINT = window.B2B_ENDPOINT || "https://b2b-aidodo-api.onrender.com/api/rfq";
   var result = document.getElementById("result");
   var summaryEl = document.getElementById("summary");
   var mailBtn = document.getElementById("mailBtn");
@@ -83,16 +86,18 @@
   function collect() {
     var roleEl = form.querySelector('input[name="role"]:checked');
     var catSel = document.getElementById("f_category");
-    var cat = catSel ? catSel.options[catSel.selectedIndex].text : "";
     return {
       role: roleEl ? roleEl.value : "",
       company: document.getElementById("f_company").value.trim(),
       name: document.getElementById("f_name").value.trim(),
       email: document.getElementById("f_email").value.trim(),
       market: document.getElementById("f_market").value.trim(),
-      category: cat,
+      category: catSel ? catSel.options[catSel.selectedIndex].text : "",
       quantity: document.getElementById("f_qty").value.trim(),
       message: document.getElementById("f_message").value.trim(),
+      vertical: INDUSTRY.en || "",
+      source: location.pathname,
+      lang: current,
       at: stamp()
     };
   }
@@ -162,6 +167,18 @@
       lastData = d;
       renderSummary(d);
       result.hidden = false;
+
+      /* 접수 API 로 전송 (실패해도 화면의 요약·메일 버튼은 그대로 쓸 수 있다) */
+      if (ENDPOINT) {
+        try {
+          fetch(ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(d)
+          }).catch(function () {});
+        } catch (err) {}
+      }
+
       result.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
   }
