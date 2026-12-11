@@ -958,6 +958,19 @@
     .band-inner{gap:10px 14px;}
   }
 
+  /* header account button · AIDODO unified account (cloud.aidodo.kr/account/) */
+  .nav-account{
+    display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;white-space:nowrap;
+    text-decoration:none;font-size:13px;font-weight:700;line-height:1;color:var(--navy);
+    padding:9px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;
+    box-shadow:var(--shadow-sm);transition:border-color .15s ease,background .15s ease;
+  }
+  .nav-account:hover{border-color:var(--navy);background:var(--soft-2);}
+  .nav-account .nav-acc-ico{width:14px;height:14px;flex:0 0 auto;opacity:.8;}
+  @media (max-width:640px){
+    .nav-account{padding:9px 10px;gap:0;}
+    .nav-account .lbl{display:none;}
+  }
 </style>
 <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt (AI용 사이트 안내)">
 <meta name="keywords" content="AI workflow transformation, SMB AI transition, AI workflow triage, AI agent workflow design, AI transformation consulting for SMBs, AX transition, AI adoption diagnosis">
@@ -1280,6 +1293,10 @@
       <a href="/" hreflang="ko" lang="ko">KR</a>
       <a href="/en/" hreflang="en" lang="en" aria-current="page">EN</a>
     </div>
+    <a class="nav-account" href="https://cloud.aidodo.kr/account/" aria-label="Account · 내 계정">
+      <svg class="nav-acc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.9 20a7.1 7.1 0 0 1 14.2 0"/></svg>
+      <span class="lbl">Account</span>
+    </a>
     <a class="btn btn-primary btn-sm nav-cta" href="https://bitcard.gumroad.com/l/lino-ai-triage" target="_blank" rel="noopener">$149 Report</a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
   </div>
