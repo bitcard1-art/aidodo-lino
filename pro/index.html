@@ -201,6 +201,12 @@
     .notice-grid.wide{grid-template-columns:1fr;}
   }
 
+  /* 헤더: 8개 메뉴가 1001~1180px에서 넘치지 않게 압축 */
+  @media (min-width:1001px) and (max-width:1180px){
+    .nav-inner{gap:14px;}
+    .brand-sub{display:none;}
+    .nav-links a{padding:8px 8px;font-size:13px;}
+  }
   /* ---------- PANC 전문가 마켓 (프로토타입) ---------- */
   .section h2 .mkt-hl{background:linear-gradient(180deg,transparent 62%, rgba(176,131,68,.24) 62%);padding-bottom:2px;}
   .mkt-note{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:8px 13px;border:1px solid #E7D6C1;background:#FBF7F1;border-radius:999px;font-size:12px;font-weight:650;color:#8A5B12;line-height:1.4;}
