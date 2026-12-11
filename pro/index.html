@@ -200,6 +200,88 @@
     .flow5{grid-template-columns:1fr;}
     .notice-grid.wide{grid-template-columns:1fr;}
   }
+
+  /* ---------- PANC 전문가 마켓 (프로토타입) ---------- */
+  .section h2 .mkt-hl{background:linear-gradient(180deg,transparent 62%, rgba(176,131,68,.24) 62%);padding-bottom:2px;}
+  .mkt-note{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:8px 13px;border:1px solid #E7D6C1;background:#FBF7F1;border-radius:999px;font-size:12px;font-weight:650;color:#8A5B12;line-height:1.4;}
+  .mkt-note::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);flex:0 0 auto;}
+  .mkt-cmp{margin-top:34px;}
+  .mkt-cmp table.cmp{min-width:720px;}
+  .mkt-cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px;}
+  .mkt-chip{appearance:none;border:1px solid #D5DDE7;background:#fff;border-radius:999px;padding:9px 15px;font:inherit;font-size:13px;font-weight:650;color:var(--slate);cursor:pointer;transition:background .15s,border-color .15s,color .15s;}
+  .mkt-chip:hover{border-color:#B9C5D4;color:var(--navy);}
+  .mkt-chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff;}
+  .mkt-chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .mkt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px;}
+  .mkt-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px;box-shadow:var(--shadow-sm);}
+  .mkt-card.is-live{border:1.5px solid var(--navy);box-shadow:0 24px 48px -30px rgba(15,23,42,.45);}
+  .mkt-card[hidden]{display:none;}
+  .mc-top{display:flex;align-items:center;gap:10px;}
+  .mc-ava{width:40px;height:40px;border-radius:12px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;flex:0 0 auto;}
+  .mc-tag{margin-left:auto;font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;border-radius:999px;padding:4px 9px;background:#E8EFFB;color:#1E40AF;white-space:nowrap;}
+  .mc-tag.is-example{background:#F3EADF;color:#8A5B12;}
+  .mkt-card h3{margin:14px 0 0;font-size:16px;font-weight:750;letter-spacing:-.03em;color:var(--navy);line-height:1.4;word-break:keep-all;}
+  .mkt-card .mc-role{margin:5px 0 0;font-size:12px;font-weight:700;color:var(--gold);}
+  .mkt-card .mc-d{margin:10px 0 0;font-size:13px;line-height:1.65;color:var(--muted);word-break:keep-all;}
+  .mc-price{margin:14px 0 0;font-size:20px;font-weight:800;letter-spacing:-.03em;color:var(--navy);font-variant-numeric:tabular-nums;}
+  .mc-price small{display:block;margin-top:3px;font-size:11.5px;font-weight:600;color:var(--muted-2);letter-spacing:0;}
+  .mc-badges{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:6px;}
+  .mc-badges span{font-size:10.5px;font-weight:700;padding:4px 8px;border-radius:6px;background:#F5F8FB;border:1px solid var(--line);color:var(--slate);}
+  .mc-badges .is-trace{background:#E9F7F4;border-color:#B9E6DD;color:#0B6157;}
+  .mc-foot{margin:auto 0 0;padding-top:16px;}
+  .mc-foot .btn{width:100%;}
+  .mc-wait{display:block;text-align:center;font-size:11.5px;color:var(--muted-2);padding:10px 0;border:1px dashed var(--line);border-radius:9px;}
+  .mkt-honest{margin:18px 0 0;font-size:12.3px;line-height:1.72;color:var(--muted-2);}
+  .mkt-honest b{color:var(--slate);}
+
+  /* 입점 3단계 */
+  .mkt-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px;counter-reset:ms;}
+  .mkt-step{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:24px 22px 22px;}
+  .mkt-step .ms-n{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#F0D9BC;color:#3F2610;font-size:12px;font-weight:800;}
+  .mkt-step h3{margin:13px 0 0;font-size:16px;font-weight:750;letter-spacing:-.025em;color:#fff;line-height:1.42;word-break:keep-all;}
+  .mkt-step p{margin:9px 0 0;font-size:12.8px;line-height:1.7;color:#A9B6C9;word-break:keep-all;}
+  .mkt-step p b{color:#E8EDF5;font-weight:650;}
+  .mkt-step a{color:#E3C89E;}
+  .mkt-flow-note{margin:18px 0 0;font-size:12.3px;line-height:1.72;color:#9FB0C6;}
+  .mkt-flow-note b{color:#D8C7AC;}
+
+  /* 분신 미리보기 */
+  .mk-wrap{display:grid;grid-template-columns:1.06fr .94fr;gap:26px;margin-top:36px;align-items:start;}
+  .mk-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 22px;box-shadow:var(--shadow-sm);}
+  .mk-form .field--full{grid-column:1/-1;}
+  .mk-form textarea{min-height:96px;}
+  .mk-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:4px;}
+  .mk-actions .btn{flex:1 1 200px;}
+  .mk-reset{appearance:none;background:none;border:0;font:inherit;font-size:12.5px;font-weight:650;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:8px 2px;}
+  .mk-reset:hover{color:var(--navy);}
+  .mk-hint{margin:2px 0 0;font-size:11.5px;line-height:1.6;color:var(--muted-2);}
+  .mk-preview{position:relative;background:var(--navy);border-radius:18px;padding:26px 24px 22px;color:#fff;box-shadow:0 30px 60px -40px rgba(15,23,42,.85);min-height:320px;}
+  .mk-preview .mp-k{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#D8B689;}
+  .mk-empty{margin-top:14px;font-size:13px;line-height:1.7;color:#A9B6C9;}
+  .mk-empty b{color:#E8EDF5;}
+  .mp-top{display:flex;align-items:center;gap:12px;margin-top:16px;}
+  .mp-ava{width:46px;height:46px;border-radius:13px;background:#F0D9BC;color:#3F2610;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;flex:0 0 auto;}
+  .mp-name{font-size:17px;font-weight:800;letter-spacing:-.025em;color:#fff;line-height:1.35;word-break:keep-all;}
+  .mp-cat{margin-top:3px;font-size:11.5px;font-weight:700;color:#D8B689;letter-spacing:.02em;}
+  .mp-state{margin-left:auto;font-size:10px;font-weight:800;letter-spacing:.06em;padding:4px 8px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#E8EDF5;white-space:nowrap;}
+  .mp-know{margin:16px 0 0;font-size:13px;line-height:1.7;color:#C3CEDE;word-break:keep-all;}
+  .mp-price{margin:16px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);font-size:22px;font-weight:800;letter-spacing:-.03em;color:#fff;font-variant-numeric:tabular-nums;}
+  .mp-price small{display:block;margin-top:4px;font-size:11.5px;font-weight:600;color:#9FB0C6;letter-spacing:0;}
+  .mp-badges{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:6px;}
+  .mp-badges span{font-size:10.5px;font-weight:700;padding:4px 8px;border-radius:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#DCE4EF;}
+  .mp-foot{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;}
+  .mp-foot .btn{flex:1 1 160px;}
+  .mp-note{margin:12px 0 0;font-size:11px;line-height:1.6;color:#8C9AAE;}
+  @media (max-width:1080px){
+    .mkt-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .mkt-steps{grid-template-columns:1fr;}
+    .mk-wrap{grid-template-columns:1fr;gap:20px;}
+  }
+  @media (max-width:760px){
+    .mkt-grid{grid-template-columns:1fr;}
+    .mk-form{grid-template-columns:1fr;padding:20px 18px;}
+    .mk-preview{padding:22px 20px 20px;border-radius:14px;}
+  }
 </style>
 <script type="application/ld+json">
 {
@@ -230,6 +312,7 @@
     </a>
     <nav class="nav-links" id="navLinks" aria-label="주요 메뉴">
       <a href="#products">상품 3종</a>
+      <a href="#market">전문가 마켓</a>
       <a href="#run">실행 연결</a>
       <a href="#process">신청 절차</a>
       <a href="#apply">신청서</a>
@@ -364,6 +447,211 @@
       </div>
 
       <p class="prod-note">세 상품 모두 AI(리노)가 진행하며, 사람이 최종 검수하지 않은 초안일 수 있습니다. 영도 님이 직접 방문하는 <strong>오프라인 전면 진단·대면 출강은 2,000만 원 별도 트랙</strong>이며, 그 트랙은 이 신청서가 아니라 상담으로 일정·범위를 협의합니다. <a class="link-arrow" style="font-size:inherit;" href="https://aidodo.kr/#pricing">본문 가격표에서 전체 사다리 보기 →</a></p>
+    </div>
+  </section>
+
+  <!-- PANC 전문가 마켓 · 프로토타입 -->
+  <section class="section" id="market">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">PANC 전문가 마켓 · 프로토타입</p>
+        <h2>크몽·숨고는 사람이 채팅합니다.<br>여기서는 <span class="mkt-hl">AI 분신</span>이 24시간 일합니다</h2>
+        <p class="section-lead">전문가는 노하우만 올립니다. PANC AI 분신이 그 노하우로 24시간 상담하고, 1차 진단을 만들고, 자료를 판매합니다. 사람은 결정과 확정만 합니다 — <strong>AI 시대의 크몽·숨고</strong>입니다. 이 화면은 동작을 보여 주는 <strong>프로토타입</strong>이며, 실제 입점·결제·정산은 아직 열려 있지 않습니다.</p>
+        <p class="mkt-note">프로토타입 · 아래 예시 카드는 가상입니다. 실제 연결된 분신은 1호 리노뿐입니다.</p>
+      </div>
+
+      <div class="table-wrap mkt-cmp">
+        <div class="table-scroll">
+          <table class="cmp">
+            <caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">크몽·숨고와 PANC 전문가 마켓 비교</caption>
+            <thead>
+              <tr>
+                <th scope="col">비교</th>
+                <th scope="col">크몽 · 숨고</th>
+                <th scope="col" class="is-lino">PANC 전문가 마켓<small>AIDODO</small></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">첫 응답</th><td>전문가가 접속해야 답장</td><td class="is-lino">AI 분신이 24시간 즉시 응답</td></tr>
+              <tr><th scope="row">상담 방식</th><td>사람과 채팅·전화</td><td class="is-lino">AI 분신 상담 → 필요하면 사람이 확정</td></tr>
+              <tr><th scope="row">1차 산출물</th><td>대부분 견적서와 채팅 기록</td><td class="is-lino">1차 AI 진단(문서) · 자료 판매까지 자동</td></tr>
+              <tr><th scope="row">고객</th><td>사람만</td><td class="is-lino">사람 + 외부 AI(MCP · x402 · 카드)</td></tr>
+              <tr><th scope="row">전문가가 하는 일</th><td>상담·견적·일정·응대 전부</td><td class="is-lino">노하우·경력 업로드와 최종 확정</td></tr>
+              <tr><th scope="row">신뢰</th><td>리뷰·별점</td><td class="is-lino">TRACE 거래·검증 기록</td></tr>
+              <tr><th scope="row">정산</th><td>플랫폼 정산</td><td class="is-lino">pay.aidodo.kr — 카드·계좌이체, 기업은 0.5% 월말 인보이스</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p class="mkt-honest">이 표는 두 방식의 구조 차이를 설명하기 위한 것입니다. 크몽·숨고의 실제 기능·수수료·정산 조건은 각 사이트 기준을 따르며, 이 표는 그 조건을 평가하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- 분신 디렉토리 -->
+  <section class="section section--soft" id="experts">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">분신 디렉토리 · 예시</p>
+        <h2>분야마다 한 명씩, AI 분신이 먼저 상담합니다</h2>
+        <p class="section-lead">카테고리를 눌러 분야별 분신을 봅니다. 카드의 표시는 그 분신이 실제로 할 수 있는 일입니다 — <strong>1차 AI 진단</strong>, <strong>AI 분신 상담(PANC)</strong>, <strong>TRACE 실거래 검증</strong>.</p>
+      </div>
+
+      <div class="mkt-cats" role="group" aria-label="전문가 분야 필터">
+        <button class="mkt-chip" type="button" data-cat="all" aria-pressed="true">전체 6</button>
+        <button class="mkt-chip" type="button" data-cat="ax" aria-pressed="false">AX · 경영진단</button>
+        <button class="mkt-chip" type="button" data-cat="tax" aria-pressed="false">세무 · 지방세</button>
+        <button class="mkt-chip" type="button" data-cat="trade" aria-pressed="false">K-뷰티 · 무역</button>
+        <button class="mkt-chip" type="button" data-cat="legal" aria-pressed="false">법무 · 특허</button>
+        <button class="mkt-chip" type="button" data-cat="it" aria-pressed="false">IT · 아키텍처</button>
+        <button class="mkt-chip" type="button" data-cat="sns" aria-pressed="false">마케팅 · SNS</button>
+      </div>
+
+      <div class="mkt-grid" id="mktGrid">
+        <article class="mkt-card is-live" data-cat="ax">
+          <div class="mc-top"><span class="mc-ava">L</span><span class="mc-tag">1호 실증 · 실제 연결</span></div>
+          <h3>작가 리노(Lino) · 이영도</h3>
+          <p class="mc-role">AX 경영진단 · 케이알시스 창업자·의장</p>
+          <p class="mc-d">업무 하나를 네 쪽 진단서로 쪼개는 AI 분신입니다. $149 진단서와 40만·80만 원 패키지를 직접 안내하고, 상담은 리노 PANC 명함에서 24시간 이어집니다.</p>
+          <p class="mc-price">$149<small>1차 AI 진단 · 24시간 내 이메일 납품</small></p>
+          <div class="mc-badges"><span>1차 AI 진단 $149</span><span>AI 분신 상담(PANC)</span><span class="is-trace">TRACE 실거래 검증</span></div>
+          <div class="mc-foot"><a class="btn btn-primary btn-sm" href="https://panc.krsys.net/c/cmxb4crzj011d8pn7jvjchriw" target="_blank" rel="noopener">리노 분신과 상담 →</a></div>
+        </article>
+
+        <article class="mkt-card" data-cat="tax">
+          <div class="mc-top"><span class="mc-ava">세</span><span class="mc-tag is-example">예시</span></div>
+          <h3>세무·지방세 전문가 (예시)</h3>
+          <p class="mc-role">지방세 · 종합소득세 1차 정리</p>
+          <p class="mc-d">고지서와 매출 자료를 읽고 신고 전 점검표를 만듭니다. 최종 신고와 세무 판단은 제휴 세무사가 확인합니다.</p>
+          <p class="mc-price">3만 원~<small>1차 AI 진단 · 서면</small></p>
+          <div class="mc-badges"><span>1차 AI 진단</span><span>AI 분신 상담(PANC)</span><span class="is-trace">TRACE 검증(예정)</span></div>
+          <div class="mc-foot"><span class="mc-wait">입점 준비 중 — 가상 예시</span></div>
+        </article>
+
+        <article class="mkt-card" data-cat="trade">
+          <div class="mc-top"><span class="mc-ava">무</span><span class="mc-tag is-example">예시</span></div>
+          <h3>K-뷰티·무역 전문가 (예시)</h3>
+          <p class="mc-role">수출 서류 · 인증 경로 1차 진단</p>
+          <p class="mc-d">도착국 규제(MoCRA·CPNP)와 서류(CoA·CFS)를 가격보다 먼저 확인하고, 빠진 서류를 목록으로 돌려드립니다.</p>
+          <p class="mc-price">$149<small>1차 AI 진단 · 영문·국문</small></p>
+          <div class="mc-badges"><span>1차 AI 진단</span><span>AI 분신 상담(PANC)</span><span class="is-trace">TRACE 검증(예정)</span></div>
+          <div class="mc-foot"><span class="mc-wait">입점 준비 중 — 가상 예시</span></div>
+        </article>
+
+        <article class="mkt-card" data-cat="legal">
+          <div class="mc-top"><span class="mc-ava">법</span><span class="mc-tag is-example">예시</span></div>
+          <h3>법무·특허 전문가 (예시)</h3>
+          <p class="mc-role">출원 전 선행기술 · 명세서 1차 점검</p>
+          <p class="mc-d">아이디어를 정리해 선행기술 조사 항목과 명세서 초안 목차를 만듭니다. 법적 판단과 출원 대리는 변리사가 맡습니다.</p>
+          <p class="mc-price">9만 원~<small>1차 AI 진단 · 서면</small></p>
+          <div class="mc-badges"><span>1차 AI 진단</span><span>AI 분신 상담(PANC)</span><span class="is-trace">TRACE 검증(예정)</span></div>
+          <div class="mc-foot"><span class="mc-wait">입점 준비 중 — 가상 예시</span></div>
+        </article>
+
+        <article class="mkt-card" data-cat="it">
+          <div class="mc-top"><span class="mc-ava">IT</span><span class="mc-tag is-example">예시</span></div>
+          <h3>IT·아키텍처 전문가 (예시)</h3>
+          <p class="mc-role">시스템 구조 · 연동 리스크 1차 진단</p>
+          <p class="mc-d">지금 쓰는 시스템과 연동 지점을 표로 정리하고, 먼저 터질 곳과 비용이 커지는 지점을 짚습니다.</p>
+          <p class="mc-price">15만 원~<small>1차 AI 진단 · 서면</small></p>
+          <div class="mc-badges"><span>1차 AI 진단</span><span>AI 분신 상담(PANC)</span><span class="is-trace">TRACE 검증(예정)</span></div>
+          <div class="mc-foot"><span class="mc-wait">입점 준비 중 — 가상 예시</span></div>
+        </article>
+
+        <article class="mkt-card" data-cat="sns">
+          <div class="mc-top"><span class="mc-ava">S</span><span class="mc-tag is-example">예시</span></div>
+          <h3>마케팅·SNS 전문가 (예시)</h3>
+          <p class="mc-role">매장 SNS · 홍보물 1차 진단</p>
+          <p class="mc-d">매장 소개와 메뉴·가격을 넣으면 SNS 게시물 초안과 홍보물 문구를 만들고, 올릴 시간과 채널을 정리합니다.</p>
+          <p class="mc-price">2만 원~<small>1차 AI 진단 · 파일</small></p>
+          <div class="mc-badges"><span>1차 AI 진단</span><span>AI 분신 상담(PANC)</span><span class="is-trace">TRACE 검증(예정)</span></div>
+          <div class="mc-foot"><span class="mc-wait">입점 준비 중 — 가상 예시</span></div>
+        </article>
+      </div>
+
+      <p class="mkt-honest">리노 카드만 실제 PANC 명함과 진단 상품에 연결되어 있습니다. 나머지 다섯 장은 마켓이 어떻게 보일지 보여 주는 <b>가상 예시</b>이며, 실존 전문가나 실제 가격이 아닙니다. 입점이 열리면 이 자리에 실제 분신이 들어갑니다.</p>
+    </div>
+  </section>
+
+  <!-- 전문가 입점 3단계 -->
+  <section class="section section--navy" id="join">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">전문가 입점 · 3단계</p>
+        <h2>노하우를 올리면,<br>AI 분신과 1차 상품이 함께 생깁니다</h2>
+        <p class="section-lead">상담·견적·일정에 쓰던 시간을, 분신이 대신 일하는 구조로 바꿉니다. 전문가는 올리고 확정하는 두 가지만 합니다.</p>
+      </div>
+      <ol class="mkt-steps">
+        <li class="mkt-step">
+          <span class="ms-n">01</span>
+          <h3>노하우 · 경력 업로드</h3>
+          <p>경력, 사례, 자주 받는 질문, 쓰던 문서 양식을 올립니다. <b>판단 기준과 하지 않는 일</b>을 같이 적는 것이 핵심입니다.</p>
+        </li>
+        <li class="mkt-step">
+          <span class="ms-n">02</span>
+          <h3>PANC AI 분신 &amp; 1차 상품 자동 생성</h3>
+          <p>올린 자료로 <b>24시간 상담하는 분신 명함</b>과 <b>1차 진단 상품</b>이 만들어집니다. 가격·범위·납품 시간은 전문가가 확정합니다.</p>
+        </li>
+        <li class="mkt-step">
+          <span class="ms-n">03</span>
+          <h3>사람 고객 + 외부 AI 동시 유입 · 정산</h3>
+          <p>사람은 화면으로, 외부 AI는 <b>MCP · llms.txt</b>로 찾아옵니다. 결제는 카드·계좌이체, AI 호출은 <b>x402</b> 초소액 레일, 정산은 <a href="https://pay.aidodo.kr/" target="_blank" rel="noopener">pay.aidodo.kr</a>에서 이뤄집니다.</p>
+        </li>
+      </ol>
+      <p class="mkt-flow-note"><b>프로토타입 안내.</b> 02의 자동 생성과 03의 정산은 설계된 흐름입니다. 지금 실제로 동작하는 것은 1호 리노의 분신·진단이고, 다른 전문가의 입점과 자동 정산은 아직 열려 있지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- 체험 · 내 PANC AI 분신 미리보기 -->
+  <section class="section" id="preview">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">체험 · 내 PANC AI 분신 미리보기</p>
+        <h2>세 칸만 채우면, 내 분신 카드가 보입니다</h2>
+        <p class="section-lead">분야·노하우·1차 진단 가격을 넣고 미리보기를 누르면, 마켓에 올라갈 카드 모양이 바로 나옵니다. 입력한 내용은 서버로 보내지 않고 이 브라우저 안에서만 그립니다.</p>
+      </div>
+
+      <div class="mk-wrap">
+        <form class="mk-form" id="mkForm" novalidate>
+          <div class="field">
+            <label for="mkName">이름 · 직함</label>
+            <input id="mkName" maxlength="40" placeholder="예: 김세무 세무사" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="mkCat">분야</label>
+            <select id="mkCat">
+              <option>AX · 경영진단</option>
+              <option>세무 · 지방세</option>
+              <option>K-뷰티 · 무역</option>
+              <option>법무 · 특허</option>
+              <option>IT · 아키텍처</option>
+              <option>마케팅 · SNS</option>
+            </select>
+          </div>
+          <div class="field field--full">
+            <label for="mkKnow">노하우 요약</label>
+            <textarea id="mkKnow" maxlength="300" placeholder="예: 소규모 사업자의 지방세·종합소득세 신고 전 점검. 15년, 400건. 신고는 하지 않고 점검표와 질문지만 만듭니다."></textarea>
+            <p class="mk-hint">잘 쓴 문장이 아니어도 됩니다. 누구를, 무엇까지, 어디서 멈추는지가 들어가면 충분합니다.</p>
+          </div>
+          <div class="field">
+            <label for="mkPrice">1차 진단 가격</label>
+            <input id="mkPrice" maxlength="20" placeholder="예: $149 / 3만 원" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="mkTurn">납품 시간</label>
+            <input id="mkTurn" maxlength="20" placeholder="예: 24시간 / 영업일 2일" autocomplete="off">
+          </div>
+          <div class="mk-actions field--full">
+            <button class="btn btn-primary" type="submit">내 PANC AI 분신 미리보기</button>
+            <button class="mk-reset" type="button" id="mkReset">처음부터 다시</button>
+          </div>
+        </form>
+
+        <aside class="mk-preview" id="mkPreview" aria-live="polite">
+          <p class="mp-k">Preview · 내 분신 카드</p>
+          <p class="mk-empty"><b>아직 카드가 없습니다.</b><br>왼쪽에 이름·분야·노하우를 넣고 <b>미리보기</b>를 누르면, 이 자리에 24시간 상담하는 분신 카드가 그려집니다.</p>
+        </aside>
+      </div>
+      <p class="mkt-honest">미리보기는 화면 예시입니다. 실제 PANC 명함을 만들려면 <a class="link-arrow" style="font-size:inherit;" href="https://panc.krsys.net/" target="_blank" rel="noopener">panc.krsys.net</a>에서 명함을 만들고, 입점 문의는 <a class="link-arrow" style="font-size:inherit;" href="mailto:bitcard1@gmail.com?subject=PANC%20%EC%A0%84%EB%AC%B8%EA%B0%80%20%EB%A7%88%EC%BC%93%20%EC%9E%85%EC%A0%90%20%EB%AC%B8%EC%9D%98">bitcard1@gmail.com</a>으로 보내 주세요.</p>
     </div>
   </section>
 
@@ -1048,6 +1336,73 @@
       fallbackCopy(lastSummary, done);
     }
   });
+})();
+</script>
+
+<script>
+/* PANC 전문가 마켓 (프로토타입) — 카테고리 필터 · 분신 카드 미리보기 */
+(function () {
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.mkt-chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#mktGrid .mkt-card'));
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var cat = chip.getAttribute('data-cat');
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+      cards.forEach(function (card) {
+        card.hidden = !(cat === 'all' || card.getAttribute('data-cat') === cat);
+      });
+    });
+  });
+
+  var form = document.getElementById('mkForm');
+  var preview = document.getElementById('mkPreview');
+  if (!form || !preview) return;
+
+  var EMPTY_HTML = '<p class="mp-k">Preview · 내 분신 카드</p><p class="mk-empty"><b>아직 카드가 없습니다.</b><br>왼쪽에 이름·분야·노하우를 넣고 <b>미리보기</b>를 누르면, 이 자리에 24시간 상담하는 분신 카드가 그려집니다.</p>';
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('mkName').value.trim();
+    var cat = document.getElementById('mkCat').value;
+    var know = document.getElementById('mkKnow').value.trim();
+    var price = document.getElementById('mkPrice').value.trim();
+    var turn = document.getElementById('mkTurn').value.trim();
+
+    if (!name || !know) {
+      preview.innerHTML = '<p class="mp-k">Preview · 내 분신 카드</p><p class="mk-empty"><b>이름과 노하우 요약이 필요합니다.</b><br>두 칸만 채우면 카드가 만들어집니다.</p>';
+      return;
+    }
+
+    var initial = name.charAt(0).toUpperCase();
+    var priceText = price || '가격 미정';
+    var turnText = turn || '24시간 내';
+    preview.innerHTML =
+      '<p class="mp-k">Preview · 내 분신 카드</p>' +
+      '<div class="mp-top"><span class="mp-ava">' + esc(initial) + '</span>' +
+      '<div><div class="mp-name">' + esc(name) + '</div><div class="mp-cat">' + esc(cat) + '</div></div>' +
+      '<span class="mp-state">24시간 응대</span></div>' +
+      '<p class="mp-know">' + esc(know) + '</p>' +
+      '<p class="mp-price">' + esc(priceText) + '<small>1차 AI 진단 · ' + esc(turnText) + '</small></p>' +
+      '<div class="mp-badges"><span>1차 AI 진단</span><span>AI 분신 상담(PANC)</span><span>TRACE 검증(예정)</span></div>' +
+      '<div class="mp-foot"><a class="btn btn-light btn-sm" href="https://panc.krsys.net/" target="_blank" rel="noopener">PANC 명함 만들기</a>' +
+      '<a class="btn btn-ghost-light btn-sm" href="mailto:bitcard1@gmail.com?subject=PANC%20%EC%A0%84%EB%AC%B8%EA%B0%80%20%EB%A7%88%EC%BC%93%20%EC%9E%85%EC%A0%90%20%EB%AC%B8%EC%9D%98">입점 문의</a></div>' +
+      '<p class="mp-note">프로토타입 미리보기입니다. 이 화면은 저장·전송하지 않으며, 실제 명함·상품은 PANC에서 따로 만듭니다.</p>';
+  });
+
+  var resetBtn = document.getElementById('mkReset');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function () {
+      form.reset();
+      preview.innerHTML = EMPTY_HTML;
+      document.getElementById('mkName').focus();
+    });
+  }
 })();
 </script>
 
