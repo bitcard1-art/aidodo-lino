@@ -278,6 +278,7 @@
   }
   .modes button[aria-pressed="true"]{background:var(--navy);color:#fff;}
   .modes button .m-ai{color:inherit;}
+  .modes button span[aria-hidden]{font-size:13px;}
   .toolbar{margin-top:22px;background:#fff;border:1px solid #E3E9F0;border-radius:16px;padding:14px;box-shadow:var(--shadow-sm);}
   .tb-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
   .tabs{display:flex;gap:4px;flex-wrap:wrap;}
@@ -678,7 +679,7 @@
         </div>
         <div class="modes" role="group" aria-label="보기 방식">
           <button type="button" data-mode="human" aria-pressed="true">👤 사람 보기</button>
-          <button type="button" class="mode-split" data-mode="split" aria-pressed="false">◫ 나란히 보기</button>
+          <button type="button" class="mode-split" data-mode="split" aria-pressed="false"><span aria-hidden="true">◫</span> 나란히 보기</button>
           <button type="button" data-mode="ai" aria-pressed="false">🤖 AI 정리 보기</button>
         </div>
       </div>
