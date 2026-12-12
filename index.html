@@ -1387,6 +1387,15 @@
   ]
 }
 </script>
+<style>
+  /* 사람 디렉터리(/directory/) 연결 카드 */
+  .dir-promo{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;
+    background:linear-gradient(180deg,#FBF7F0,#F6F0E5);border:1px solid #E7DAC4;border-radius:14px;padding:20px 22px;}
+  .dir-promo .dp-k{font-size:10.5px;font-weight:850;letter-spacing:.13em;text-transform:uppercase;color:#9A6B3E;}
+  .dir-promo .dp-t{margin-top:6px;font-size:13.5px;line-height:1.7;color:#4E5A66;max-width:58em;word-break:keep-all;}
+  .dir-promo .dp-t b{color:#1B2A3A;}
+  @media (max-width:640px){.dir-promo .btn{width:100%;white-space:normal;text-align:center;}}
+</style>
 <link rel="stylesheet" href="/assets/legal.css?v=20261212a">
 </head>
 <body>
@@ -1676,6 +1685,14 @@
       <div class="fixed-line">
         <span class="fl-k">이 데이터가 붙는 곳</span>
         <p class="fn"><a href="https://b2b.aidodo.kr/" target="_blank" rel="noopener">b2b.aidodo.kr</a> 해외 바이어·공급사 매칭 · <a href="https://cloud.aidodo.kr/" target="_blank" rel="noopener">cloud.aidodo.kr</a> 사내 참조 데이터 계층 · <a href="https://bpo.aidodo.kr/" target="_blank" rel="noopener">bpo.aidodo.kr</a> CS·해외영업·리서치 위탁 · <a href="https://kamf.aidodo.kr/" target="_blank" rel="noopener">kamf.aidodo.kr</a> 전국 소상공인 DB. 사이트에는 집계 수치와 국가·업종 분포만 올리고, 개인 이름·전화번호·원본 이메일은 공개하지 않습니다. 데이터를 재판매하지 않습니다.</p>
+      </div>
+      <div class="dir-promo">
+        <div>
+          <p class="dp-k">새 화면 — 사람과 AI가 같은 데이터를 봅니다</p>
+          <p class="dp-t">국내 기업 <b>108,358</b> · 해외 바이어 <b>32,379</b> · 해외 법인 <b>31,693</b> · 실증 매장을 한 화면에서.
+            카드를 밀면 AI가 미리 정리해 둔 근거와 다음 단계가 보이고, <b>연락과 결정은 사람이 합니다.</b></p>
+        </div>
+        <a class="btn btn-primary btn-sm" href="/directory/">사람 디렉터리 열기 →</a>
       </div>
     </div>
   </section>
@@ -2437,6 +2454,7 @@
           <a href="#documents">필요 서류·준비물</a>
           <a href="#sample">진단서 견본</a>
           <a href="#cases">AX 사례</a>
+          <a href="/directory/">사람 디렉터리 (데이터)</a>
           <a href="#run">실행 연결 (6대 플랫폼)</a>
           <a href="#pricing">상품·가격</a>
         </div>

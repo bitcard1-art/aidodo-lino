@@ -71,6 +71,17 @@ AI로 초안을 만드는 일은 이제 어렵지 않습니다. 멈추는 곳은
 - 소상공인 상가업소 / Storefronts **2,753,776** — 상가(상권)정보(15083033), 247개 업종, KAMF와 17개 시·도 순차 적재 중 / being loaded province by province, not complete.
 - 연결 / Connects to: b2b.aidodo.kr · cloud.aidodo.kr · bpo.aidodo.kr · kamf.aidodo.kr
 
+### 2-0-1. 공개 디렉터리 / Public directory — https://aidodo.kr/directory/
+
+사람과 AI가 같은 데이터를 각자의 방식으로 봅니다. 화면과 구조화 피드가 **하나의 JSON**(`/directory/data/ai-feed.json`)에서 나오므로 숫자가 갈라지지 않습니다. AI는 후보 정리·근거 부착·사전 조율까지, **연락·조건·계약 확정은 사람**이 맡습니다(PPR · 개입의 문). / People choose with cards; AI assistants read the same records as structured data. The screen and the feed come from one JSON, so the numbers cannot diverge. AI prepares and pre-negotiates; **people contact, agree and sign.**
+
+- 보이는 항목 / Published fields: 기업·바이어명, 업종, 지역·국가, 공식 웹사이트(확인된 경우), 출처, 연결 플랫폼(b2b·cloud·bpo·pay·kamf).
+- 공개하지 않는 항목 / Never published: 담당자 개인 이메일, 휴대폰·전화번호, 대표자명, 사업자등록번호, 상세 도로명주소, 원본 연락 이력. 빌드 시 정규식 검사를 통과해야 배포됩니다.
+- 공개 표본 / Public sample: 국내 기업 84 · 해외 바이어 62 · 해외 진출 법인 42 · KAMF 실증 매장 2 = **190건**. 집계는 전체 DB(212,662 레코드) 기준이며 표본은 업종·지역·국가가 겹치지 않게 골랐습니다.
+- 정직 표기 / Honest zeros: KAMF 전국 매장 수집 **0건**(매일 03:30 적재 예정), 소상공인 상가 2,753,776곳은 **구축 예정 규모**(수집 완료 아님).
+- 피드 / Feed: https://aidodo.kr/directory/data/ai-feed.json (`schema: aidodo.directory.feed/1.0`, `totals` · `distributions` · `sources` · `presets` · `items`).
+- JSON-LD: 항목별 `Organization`(기업·바이어·해외법인) / `LocalBusiness`·`Restaurant`(실증 매장), 페이지 단위 `Dataset` + `ItemList`.
+
 ## 2-1. AI DODO의 사명과 두 고객 / The AI DODO mission and its two customers
 
 > **사명** — 소상공인·중소기업은 본업(좋은 제품과 서비스 만들기)에만 집중하세요. 그다음 홍보·마케팅·영업·정산은 AI DODO가 맡습니다.

@@ -58,6 +58,18 @@ English: AI DODO serves two kinds of customer. **People** use six web platforms 
 - **AIDODO Showcase · 생애·판단 기록** (https://showcase.aidodo.kr/) — 메모 한 줄을 남기면 태그·시간축으로 정리되고, 같은 기록이 모이면 기업의 시장조사·우선 채용·먼저 겪은 사람의 경험으로 이어집니다. 5개국어·PWA.
 - **케이알시스 엔터프라이즈** — **KR OFFICE**(업무·결재) · **PANC**(AI 페르소나 명함) · **KAMF**(공식 챗봇) · **TRACE**(승인·실행 기록) · **AI DODO**(AX 에이전트 플랫폼). 2,000만 원 오프라인 트랙 뒤 사내 구축이 이어지며, 별도 견적·계약입니다. 문의 1544-7668 · cs@krsys.net.
 
+## 공개 디렉터리 — 사람과 AI가 같은 데이터를 봅니다 (https://aidodo.kr/directory/)
+
+> 사람은 카드로 고르고, AI 비서는 구조로 읽습니다. **같은 피드 하나**(`/directory/data/ai-feed.json`)에서 화면과 정리가 함께 나오므로 두 화면의 숫자가 어긋나지 않습니다. AI는 후보 정리·근거 부착·사전 조율까지 맡고, **연락·조건·계약은 사람이 확정합니다**(PPR · 개입의 문).
+
+- 화면: https://aidodo.kr/directory/ — 상단 실시간 집계 바, 데이터군 탭(국내 기업·해외 바이어·해외 진출 법인·소상공인 매장), 업종·국가 필터, 사람 보기 / 나란히 보기 / AI 정리 보기.
+- 카드에서 보이는 것: 기업·바이어명, 업종, 지역·국가, 공식 웹사이트(확인된 경우), 데이터 출처, 연결 플랫폼(b2b·cloud·bpo·pay·kamf).
+- 보이지 않는 것: 담당자 개인 이메일·휴대폰·전화번호·대표자명·사업자등록번호·상세 도로명주소. 공개 정적 JSON은 빌드 시 개인정보 패턴 검사를 통과해야 배포됩니다.
+- 구조화 피드: https://aidodo.kr/directory/data/ai-feed.json — 전체 집계(totals)·분포(distributions)·출처(sources)·프리셋(presets)·공개 표본(items 190건). 각 항목에 `provenance.dataset`·`record_id`·`as_of`가 붙습니다.
+- 표본: 국내 기업 84 · 해외 바이어 62 · 해외 진출 법인 42 · KAMF 실증 매장 2 = 190건. 업종·지역·국가가 겹치지 않게 골랐고, 집계 수치는 전체 DB 기준입니다.
+- 정직하게 표기한 것: KAMF 전국 매장 수집은 **0건**(매일 03:30 적재 예정), 소상공인 상가 2,753,776곳은 **구축 예정 규모**이며 수집 완료가 아닙니다.
+- AI 비서용: JSON-LD(`Organization`·`LocalBusiness`·`ItemList`)를 항목마다 만들 수 있고, 사람이 읽는 한 문단은 llms.txt 형식으로도 복사됩니다. 접수·가격·일정은 사람의 회신으로만 확정됩니다.
+
 ## 보유 데이터 네트워크 (2026-12-12 기준 · 자체 조회)
 
 진단서는 이 데이터 위에서 씁니다. 사이트에는 집계 수치와 국가·업종 분포만 공개하며, 개인 이름·전화번호·원본 이메일은 게재하지 않고 재판매하지 않습니다.
@@ -128,6 +140,7 @@ English: AI DODO serves two kinds of customer. **People** use six web platforms 
 
 ## 주요 URL
 
+- 사람 디렉터리(사람·AI 공용): https://aidodo.kr/directory/ · 구조화 피드 https://aidodo.kr/directory/data/ai-feed.json
 - 국문 홈: https://aidodo.kr/
 - 영문 홈: https://aidodo.kr/en/
 - 국문 진단 설문(약 12분 · 서류 없음): https://aidodo.kr/intake/

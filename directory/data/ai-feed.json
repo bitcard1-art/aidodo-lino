@@ -1,0 +1,6806 @@
+{
+ "schema": "aidodo.directory.feed/1.0",
+ "name": "AIDODO Directory — 공개 데이터 인덱스",
+ "description": "사람과 AI 비서가 같은 데이터를 각자의 방식으로 읽는 공용 디렉터리. 집계는 전체 DB, 카드 표본은 업종·지역·국가가 겹치지 않게 고른 공개 항목입니다. 담당자 개인 이메일·휴대폰·대표자명은 공개하지 않습니다.",
+ "url": "https://aidodo.kr/directory/",
+ "generated_at": "2026-12-12T16:51:20+09:00",
+ "license": "공개 데이터 인덱스. 재판매하지 않습니다. 출처 표기: AIDODO (aidodo.kr/directory/).",
+ "privacy": {
+  "excluded_fields": [
+   "담당자 개인 이메일",
+   "휴대폰·전화번호",
+   "대표자명",
+   "사업자등록번호",
+   "상세 도로명주소",
+   "원본 연락 이력"
+  ],
+  "included_fields": [
+   "기업·바이어명",
+   "업종",
+   "지역·국가",
+   "공식 웹사이트",
+   "데이터 출처",
+   "연결 플랫폼"
+  ],
+  "note": "공개 정적 JSON에는 개인 연락처가 한 건도 없습니다. 빌드 시 정규식 검사로 확인합니다."
+ },
+ "totals": {
+  "domestic_companies": 108358,
+  "domestic_pool": 108255,
+  "domestic_verified": 103,
+  "domestic_with_website": 26303,
+  "overseas_corporations": 31693,
+  "buyers": 32379,
+  "buyer_countries": 190,
+  "inquiries": 40230,
+  "inquiry_countries": 121,
+  "kbeauty_target_buyers": 11756,
+  "vn_kbeauty_buyers": 630,
+  "g2b_manufacturing": 765,
+  "g2b_manufacturing_with_website": 215,
+  "kamf_collected": 0,
+  "kamf_pilot_stores": 2,
+  "kamf_scope": 2753776,
+  "records_total": 212662
+ },
+ "distributions": {
+  "buyer_countries": [
+   {
+    "label": "인도",
+    "value": 6797
+   },
+   {
+    "label": "미국",
+    "value": 3195
+   },
+   {
+    "label": "파키스탄",
+    "value": 1866
+   },
+   {
+    "label": "필리핀",
+    "value": 1784
+   },
+   {
+    "label": "인도네시아",
+    "value": 1177
+   },
+   {
+    "label": "나이지리아",
+    "value": 1107
+   },
+   {
+    "label": "베트남",
+    "value": 1081
+   },
+   {
+    "label": "중화인민공화국",
+    "value": 900
+   },
+   {
+    "label": "아르헨티나",
+    "value": 729
+   },
+   {
+    "label": "가나",
+    "value": 681
+   }
+  ],
+  "domestic_industries": [
+   {
+    "label": "기타 서비스",
+    "value": 50599
+   },
+   {
+    "label": "기타 제조",
+    "value": 16964
+   },
+   {
+    "label": "IT·소프트웨어",
+    "value": 8920
+   },
+   {
+    "label": "건설·엔지니어링",
+    "value": 6742
+   },
+   {
+    "label": "유통·도매",
+    "value": 6471
+   },
+   {
+    "label": "제조·정밀가공",
+    "value": 4353
+   },
+   {
+    "label": "반도체·부품·소재",
+    "value": 3436
+   },
+   {
+    "label": "마케팅·커머스",
+    "value": 2469
+   }
+  ],
+  "overseas_countries": [
+   {
+    "label": "베트남",
+    "value": 9437
+   },
+   {
+    "label": "중국",
+    "value": 6640
+   },
+   {
+    "label": "인도네시아",
+    "value": 2252
+   },
+   {
+    "label": "미국",
+    "value": 1977
+   },
+   {
+    "label": "일본",
+    "value": 1173
+   },
+   {
+    "label": "태국",
+    "value": 1060
+   },
+   {
+    "label": "인도",
+    "value": 837
+   },
+   {
+    "label": "말레이시아",
+    "value": 557
+   }
+  ],
+  "overseas_entry": [
+   {
+    "label": "생산법인",
+    "value": 10844
+   },
+   {
+    "label": "서비스법인",
+    "value": 6970
+   },
+   {
+    "label": "판매법인",
+    "value": 4408
+   },
+   {
+    "label": "해외지사",
+    "value": 1977
+   },
+   {
+    "label": "지사/지점",
+    "value": 1846
+   },
+   {
+    "label": "기타",
+    "value": 1364
+   },
+   {
+    "label": "연락사무소",
+    "value": 1284
+   }
+  ],
+  "domestic_sources": [
+   {
+    "label": "나라장터",
+    "value": 39002,
+    "id": "g2b"
+   },
+   {
+    "label": "중기부 벤처확인",
+    "value": 25964,
+    "id": "venture-smes"
+   },
+   {
+    "label": "중기부 메인비즈",
+    "value": 18389,
+    "id": "mainbiz"
+   },
+   {
+    "label": "이노비즈",
+    "value": 15881,
+    "id": "innobiz-products"
+   },
+   {
+    "label": "KOTRA 해외진출",
+    "value": 4769,
+    "id": "kotra-overseas"
+   },
+   {
+    "label": "창업보육센터",
+    "value": 4029,
+    "id": "bi-center"
+   },
+   {
+    "label": "고비즈코리아",
+    "value": 221,
+    "id": "gobiz-exporters"
+   },
+   {
+    "label": "직접 검증",
+    "value": 103,
+    "id": "verified"
+   }
+  ],
+  "platforms": [
+   {
+    "label": "AX 컨설팅",
+    "value": 77626,
+    "id": "aidodo"
+   },
+   {
+    "label": "KR AX Cloud",
+    "value": 16187,
+    "id": "cloud"
+   },
+   {
+    "label": "B2B 글로벌 소싱",
+    "value": 11062,
+    "id": "b2b"
+   },
+   {
+    "label": "AIDODO Pay",
+    "value": 1544,
+    "id": "pay"
+   },
+   {
+    "label": "AI 아웃소싱",
+    "value": 930,
+    "id": "bpo"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "g2b",
+   "label": "나라장터",
+   "portal": "조달청 나라장터",
+   "note": "공고·계약 이력 기반 기업 39,002곳"
+  },
+  {
+   "id": "venture-smes",
+   "label": "중기부 벤처확인",
+   "portal": "중소벤처기업부",
+   "note": "벤처기업확인 25,964곳"
+  },
+  {
+   "id": "mainbiz",
+   "label": "중기부 메인비즈",
+   "portal": "중소벤처기업부",
+   "note": "경영혁신형 중소기업 18,389곳"
+  },
+  {
+   "id": "innobiz-products",
+   "label": "이노비즈",
+   "portal": "중소벤처기업부",
+   "note": "기술혁신형 중소기업 15,881곳"
+  },
+  {
+   "id": "kotra-overseas",
+   "label": "KOTRA 해외진출",
+   "portal": "KOTRA",
+   "note": "해외진출 한국기업 현지 법인 4,769곳(기업 풀) · 법인 31,693건"
+  },
+  {
+   "id": "bi-center",
+   "label": "창업보육센터",
+   "portal": "중소벤처기업부",
+   "note": "입주기업 4,029곳"
+  },
+  {
+   "id": "gobiz-exporters",
+   "label": "고비즈코리아",
+   "portal": "KOTRA",
+   "note": "수출기업 221곳"
+  },
+  {
+   "id": "verified",
+   "label": "직접 검증",
+   "portal": "AIDODO",
+   "note": "홈페이지·사업 내용 확인 103곳"
+  },
+  {
+   "id": "kotra-buyer",
+   "label": "KOTRA 바이어정보",
+   "portal": "공공데이터포털 15155497",
+   "note": "원본 47,073행 → 중복 제거 32,379곳, 190개국(국가 미상 23곳 별도)"
+  },
+  {
+   "id": "kotra-inquiry",
+   "label": "KOTRA 인콰이어리",
+   "portal": "공공데이터포털 15155499",
+   "note": "수입 문의 40,230건, 121개국"
+  },
+  {
+   "id": "kamf-pilot",
+   "label": "KAMF 실증 1호",
+   "portal": "KAMF",
+   "note": "매장 확인 2곳. 전국 수집 DB는 아직 0건(매일 03:30 수집 예정)"
+  }
+ ],
+ "presets": [
+  {
+   "id": "vn-kbeauty",
+   "label": "베트남 K-뷰티 수입 바이어",
+   "filter": {
+    "kind": "buyer",
+    "country": "베트남",
+    "category": "K-뷰티·화장품"
+   },
+   "count": 351,
+   "count_note": "베트남 K-뷰티·건기식·웰니스 630곳 중 화장품 351곳",
+   "path": [
+    "KOTRA 바이어정보 15155497",
+    "HS 코드 업종 분류",
+    "b2b.aidodo.kr 매칭",
+    "PANC 사전 상담"
+   ]
+  },
+  {
+   "id": "g2b-manufacturing",
+   "label": "나라장터 조달 제조사",
+   "filter": {
+    "kind": "domestic",
+    "source": "나라장터",
+    "category": "제조"
+   },
+   "count": 765,
+   "count_note": "나라장터 조달 이력 제조사 765곳 · 홈페이지 확인 215곳",
+   "path": [
+    "나라장터 공고·계약 이력",
+    "업종·규모 정규화",
+    "cloud.aidodo.kr 파일럿",
+    "PANC 견적 상담"
+   ]
+  },
+  {
+   "id": "overseas-corp",
+   "label": "해외 진출 한국 법인",
+   "filter": {
+    "kind": "overseas"
+   },
+   "count": 31693,
+   "count_note": "KOTRA 해외진출 한국기업 현지 법인 31,693건",
+   "path": [
+    "KOTRA 해외진출 법인",
+    "국가·진출형태 분류",
+    "b2b.aidodo.kr 현지 연결",
+    "현지 바이어 교차 매칭"
+   ]
+  },
+  {
+   "id": "iksan-seoul",
+   "label": "익산 신동 서울식당",
+   "filter": {
+    "kind": "store",
+    "region": "전북 익산 신동"
+   },
+   "count": 1,
+   "count_note": "KAMF 실증 1호 서울식당(전북 익산) · 전국 수집 0건(매일 03:30 수집 예정)",
+   "path": [
+    "매장 확인 정보",
+    "실방문 검증",
+    "kamf.aidodo.kr 안내",
+    "예약·메뉴 응대 5개국어"
+   ]
+  }
+ ],
+ "sample_counts": {
+  "domestic": 84,
+  "buyer": 62,
+  "overseas": 42,
+  "store": 2
+ },
+ "items": [
+  {
+   "id": "kr-1",
+   "kind": "domestic",
+   "name": "코스메카코리아",
+   "category": "화장품",
+   "sub_category": "화장품 OEM/ODM/OGM 제조",
+   "region": "충북",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.e3ogm.com",
+   "domain": "e3ogm.com",
+   "source": {
+    "id": "verified",
+    "label": "직접 검증",
+    "note": "담당자가 홈페이지·사업 내용을 직접 확인한 기업"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "화장품",
+    "충북",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "companies",
+    "record_id": 1,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-2",
+   "kind": "domestic",
+   "name": "나우코스",
+   "category": "화장품",
+   "sub_category": "화장품 ODM/OEM 제조",
+   "region": "서울",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "https://www.nowcos.com/ko",
+   "domain": "nowcos.com",
+   "source": {
+    "id": "verified",
+    "label": "직접 검증",
+    "note": "담당자가 홈페이지·사업 내용을 직접 확인한 기업"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "화장품",
+    "서울",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "companies",
+    "record_id": 2,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-3",
+   "kind": "domestic",
+   "name": "에바스코스메틱",
+   "category": "화장품",
+   "sub_category": "화장품 ODM/OEM 제조",
+   "region": "경기",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "https://www.evasbiz.com",
+   "domain": "evasbiz.com",
+   "source": {
+    "id": "verified",
+    "label": "직접 검증",
+    "note": "담당자가 홈페이지·사업 내용을 직접 확인한 기업"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "화장품",
+    "경기",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "companies",
+    "record_id": 3,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-4",
+   "kind": "domestic",
+   "name": "알티에스코스메틱",
+   "category": "화장품",
+   "sub_category": "화장품 ODM/OEM 제조",
+   "region": "인천",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "https://rtscosmetic.com",
+   "domain": "rtscosmetic.com",
+   "source": {
+    "id": "verified",
+    "label": "직접 검증",
+    "note": "담당자가 홈페이지·사업 내용을 직접 확인한 기업"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "화장품",
+    "인천",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "companies",
+    "record_id": 4,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-5",
+   "kind": "domestic",
+   "name": "영친",
+   "category": "화장품",
+   "sub_category": "화장품 ODM/OEM 제조",
+   "region": "광주",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "https://www.youngchin.co.kr",
+   "domain": "youngchin.co.kr",
+   "source": {
+    "id": "verified",
+    "label": "직접 검증",
+    "note": "담당자가 홈페이지·사업 내용을 직접 확인한 기업"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "화장품",
+    "광주",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "companies",
+    "record_id": 5,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-6",
+   "kind": "domestic",
+   "name": "지니네이쳐",
+   "category": "화장품",
+   "sub_category": "더마코스메틱 ODM/OEM 제조",
+   "region": "경기",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "https://www.binu123.com",
+   "domain": "binu123.com",
+   "source": {
+    "id": "verified",
+    "label": "직접 검증",
+    "note": "담당자가 홈페이지·사업 내용을 직접 확인한 기업"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "화장품",
+    "경기",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "companies",
+    "record_id": 6,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-7",
+   "kind": "domestic",
+   "name": "한솔바이오",
+   "category": "화장품",
+   "sub_category": "화장품 ODM/OEM 제조",
+   "region": "경기",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "https://lab.hansolbio.com",
+   "domain": "lab.hansolbio.com",
+   "source": {
+    "id": "verified",
+    "label": "직접 검증",
+    "note": "담당자가 홈페이지·사업 내용을 직접 확인한 기업"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "화장품",
+    "경기",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "companies",
+    "record_id": 7,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-8",
+   "kind": "domestic",
+   "name": "티에이치테크",
+   "category": "반도체·부품·소재",
+   "sub_category": "SiC·세라믹·쿼츠·실리콘 정밀가공",
+   "region": "경기",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.th-tech.co.kr",
+   "domain": "th-tech.co.kr",
+   "source": {
+    "id": "verified",
+    "label": "직접 검증",
+    "note": "담당자가 홈페이지·사업 내용을 직접 확인한 기업"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "반도체·부품·소재",
+    "경기",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "companies",
+    "record_id": 8,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-9",
+   "kind": "domestic",
+   "name": "에스티아이",
+   "category": "반도체·부품·소재",
+   "sub_category": "반도체·LCD용 쿼츠웨어",
+   "region": "경북",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "https://sti-quartz.com",
+   "domain": "sti-quartz.com",
+   "source": {
+    "id": "verified",
+    "label": "직접 검증",
+    "note": "담당자가 홈페이지·사업 내용을 직접 확인한 기업"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "반도체·부품·소재",
+    "경북",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "companies",
+    "record_id": 9,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-10",
+   "kind": "domestic",
+   "name": "금강쿼츠",
+   "category": "반도체·부품·소재",
+   "sub_category": "반도체용 쿼츠 부품",
+   "region": "경기",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "https://www.kkquartz.co.kr",
+   "domain": "kkquartz.co.kr",
+   "source": {
+    "id": "verified",
+    "label": "직접 검증",
+    "note": "담당자가 홈페이지·사업 내용을 직접 확인한 기업"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "반도체·부품·소재",
+    "경기",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "companies",
+    "record_id": 10,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-26430",
+   "kind": "domestic",
+   "name": "주식회사 우주글로벌",
+   "category": "기타 서비스",
+   "sub_category": "화장품 및 화장용품 도매업",
+   "region": "서울",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.woojooglobal.com",
+   "domain": "woojooglobal.com",
+   "source": {
+    "id": "g2b",
+    "label": "나라장터",
+    "note": "조달청 나라장터 공고·계약 이력"
+   },
+   "platforms": [
+    "aidodo"
+   ],
+   "tags": [
+    "기타 서비스",
+    "서울",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 26430,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-20405",
+   "kind": "domestic",
+   "name": "파인디지털헬스 주식회사",
+   "category": "기타 서비스",
+   "sub_category": "컴퓨터 프로그래밍 서비스업",
+   "region": "서울",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.pinedh.com",
+   "domain": "pinedh.com",
+   "source": {
+    "id": "g2b",
+    "label": "나라장터",
+    "note": "조달청 나라장터 공고·계약 이력"
+   },
+   "platforms": [
+    "aidodo"
+   ],
+   "tags": [
+    "기타 서비스",
+    "서울",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 20405,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-20693",
+   "kind": "domestic",
+   "name": "주식회사 폴리곰",
+   "category": "기타 서비스",
+   "sub_category": "응용 소프트웨어 개발 및 공급업",
+   "region": "대전",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.into3.studio",
+   "domain": "into3.studio",
+   "source": {
+    "id": "g2b",
+    "label": "나라장터",
+    "note": "조달청 나라장터 공고·계약 이력"
+   },
+   "platforms": [
+    "aidodo"
+   ],
+   "tags": [
+    "기타 서비스",
+    "대전",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 20693,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-20923",
+   "kind": "domestic",
+   "name": "주식회사 리피치",
+   "category": "기타 서비스",
+   "sub_category": "응용 소프트웨어 개발 및 공급업",
+   "region": "기타",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://repeach.net",
+   "domain": "repeach.net",
+   "source": {
+    "id": "g2b",
+    "label": "나라장터",
+    "note": "조달청 나라장터 공고·계약 이력"
+   },
+   "platforms": [
+    "aidodo"
+   ],
+   "tags": [
+    "기타 서비스",
+    "기타",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 20923,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-81",
+   "kind": "domestic",
+   "name": "엔시큐어 주식회사",
+   "category": "IT·소프트웨어",
+   "sub_category": "시스템 소프트웨어 개발 및 공급업",
+   "region": "서울",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.ensecure.co.kr",
+   "domain": "ensecure.co.kr",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "cloud"
+   ],
+   "tags": [
+    "IT·소프트웨어",
+    "서울",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 81,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-111",
+   "kind": "domestic",
+   "name": "주식회사 마이베네핏",
+   "category": "IT·소프트웨어",
+   "sub_category": "컴퓨터 프로그래밍 서비스업",
+   "region": "대전",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.mybenefit.co.kr",
+   "domain": "mybenefit.co.kr",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "cloud"
+   ],
+   "tags": [
+    "IT·소프트웨어",
+    "대전",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 111,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-148",
+   "kind": "domestic",
+   "name": "주식회사 에이아이오투오",
+   "category": "IT·소프트웨어",
+   "sub_category": "응용 소프트웨어 개발 및 공급업",
+   "region": "대구",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://o2o.kr",
+   "domain": "o2o.kr",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "cloud"
+   ],
+   "tags": [
+    "IT·소프트웨어",
+    "대구",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 148,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-209",
+   "kind": "domestic",
+   "name": "주식회사 첫눈",
+   "category": "IT·소프트웨어",
+   "sub_category": "컴퓨터시스템 통합 자문 및 구축 서비스업",
+   "region": "기타",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.1stnoon.co.kr",
+   "domain": "1stnoon.co.kr",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "cloud"
+   ],
+   "tags": [
+    "IT·소프트웨어",
+    "기타",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 209,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-23807",
+   "kind": "domestic",
+   "name": "주식회사 소마",
+   "category": "기타 제조",
+   "sub_category": "배합 사료 제조업",
+   "region": "기타",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.ssoma.co.kr",
+   "domain": "ssoma.co.kr",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "aidodo"
+   ],
+   "tags": [
+    "기타 제조",
+    "기타",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 23807,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-24347",
+   "kind": "domestic",
+   "name": "주식회사 에스에스테크",
+   "category": "기타 제조",
+   "sub_category": "기타 비철금속 압연, 압출 및 연신 제품 제조업",
+   "region": "경기",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "aidodo"
+   ],
+   "tags": [
+    "기타 제조",
+    "경기",
+    "웹사이트 미확인"
+   ],
+   "verified": false,
+   "verified_label": "웹사이트 미확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 24347,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-22784",
+   "kind": "domestic",
+   "name": "성광테크",
+   "category": "기타 제조",
+   "sub_category": "특수사 및 코드직물 제조업",
+   "region": "부산",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.skltd.kr",
+   "domain": "skltd.kr",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "aidodo"
+   ],
+   "tags": [
+    "기타 제조",
+    "부산",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 22784,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-23859",
+   "kind": "domestic",
+   "name": "주식회사 송원이엔지",
+   "category": "기타 제조",
+   "sub_category": "그 외 기타 나무제품 제조업",
+   "region": "전남·광주",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.sw1585.com",
+   "domain": "sw1585.com",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "aidodo"
+   ],
+   "tags": [
+    "기타 제조",
+    "전남·광주",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 23859,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-22732",
+   "kind": "domestic",
+   "name": "주식회사 에스지솔루션",
+   "category": "제조·정밀가공",
+   "sub_category": "유압기기 제조업",
+   "region": "기타",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://sgsolution.co.kr",
+   "domain": "sgsolution.co.kr",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "제조·정밀가공",
+    "기타",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 22732,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-23619",
+   "kind": "domestic",
+   "name": "(주)에스엠에스",
+   "category": "제조·정밀가공",
+   "sub_category": "그 외 기타 일반목적용 기계 제조업",
+   "region": "경기",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://sms21.co.kr",
+   "domain": "sms21.co.kr",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "제조·정밀가공",
+    "경기",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 23619,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-25",
+   "kind": "domestic",
+   "name": "한국방진방음(주)",
+   "category": "제조·정밀가공",
+   "sub_category": "구조용 금속 판제품 및 공작물 제조업",
+   "region": "인천",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.kvceng.com",
+   "domain": "kvceng.com",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "제조·정밀가공",
+    "인천",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 25,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-49",
+   "kind": "domestic",
+   "name": "(주)케이지에스",
+   "category": "제조·정밀가공",
+   "sub_category": "기타 전기 변환장치 제조업",
+   "region": "부산",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.k-gstar.com",
+   "domain": "k-gstar.com",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "제조·정밀가공",
+    "부산",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 49,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-40",
+   "kind": "domestic",
+   "name": "주식회사 비알씨테크",
+   "category": "반도체·부품·소재",
+   "sub_category": "컴퓨터 모니터 제조업",
+   "region": "서울",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.brctech.co.kr",
+   "domain": "brctech.co.kr",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "반도체·부품·소재",
+    "서울",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 40,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-87",
+   "kind": "domestic",
+   "name": "주식회사 원방하이테크",
+   "category": "반도체·부품·소재",
+   "sub_category": "배전반 및 전기 자동제어반 제조업",
+   "region": "경기",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.wonbanghightech.com",
+   "domain": "wonbanghightech.com",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "반도체·부품·소재",
+    "경기",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 87,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-116",
+   "kind": "domestic",
+   "name": "바치코리아",
+   "category": "반도체·부품·소재",
+   "sub_category": "그 외 기타 전자부품 제조업",
+   "region": "인천",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.bachikorea.com",
+   "domain": "bachikorea.com",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "반도체·부품·소재",
+    "인천",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 116,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-220",
+   "kind": "domestic",
+   "name": "(주)아모센스",
+   "category": "반도체·부품·소재",
+   "sub_category": "그 외 기타 전자부품 제조업",
+   "region": "기타",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.amosense.co.kr",
+   "domain": "amosense.co.kr",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "반도체·부품·소재",
+    "기타",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 220,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-22386",
+   "kind": "domestic",
+   "name": "(주)에스씨티",
+   "category": "건설·엔지니어링",
+   "sub_category": "기타 엔지니어링 서비스업",
+   "region": "기타",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.scteng.co.kr",
+   "domain": "scteng.co.kr",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "aidodo"
+   ],
+   "tags": [
+    "건설·엔지니어링",
+    "기타",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 22386,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-24924",
+   "kind": "domestic",
+   "name": "시스템 엔지니어링주식회사",
+   "category": "건설·엔지니어링",
+   "sub_category": "컴퓨터시스템 통합 자문 및 구축 서비스업",
+   "region": "서울",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.se2u.com",
+   "domain": "se2u.com",
+   "source": {
+    "id": "g2b",
+    "label": "나라장터",
+    "note": "조달청 나라장터 공고·계약 이력"
+   },
+   "platforms": [
+    "aidodo"
+   ],
+   "tags": [
+    "건설·엔지니어링",
+    "서울",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 24924,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-23354",
+   "kind": "domestic",
+   "name": "주식회사 식스코엔지니어링",
+   "category": "건설·엔지니어링",
+   "sub_category": "그 외 기타 특수목적용 기계 제조업",
+   "region": "경기",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "https://www.endlesspools.co.kr",
+   "domain": "endlesspools.co.kr",
+   "source": {
+    "id": "g2b",
+    "label": "나라장터",
+    "note": "조달청 나라장터 공고·계약 이력"
+   },
+   "platforms": [
+    "aidodo"
+   ],
+   "tags": [
+    "건설·엔지니어링",
+    "경기",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 23354,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-222",
+   "kind": "domestic",
+   "name": "주식회사 우리문화",
+   "category": "건설·엔지니어링",
+   "sub_category": "기타 비주거용 건물 건설업",
+   "region": "강원",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.urimunwha.co.kr",
+   "domain": "urimunwha.co.kr",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "aidodo"
+   ],
+   "tags": [
+    "건설·엔지니어링",
+    "강원",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 222,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-53",
+   "kind": "domestic",
+   "name": "주식회사 모두의컴퍼니",
+   "category": "마케팅·커머스",
+   "sub_category": "광고 대행업",
+   "region": "서울",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://moducompany.com",
+   "domain": "moducompany.com",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "aidodo"
+   ],
+   "tags": [
+    "마케팅·커머스",
+    "서울",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 53,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-108",
+   "kind": "domestic",
+   "name": "큐알티 주식회사",
+   "category": "마케팅·커머스",
+   "sub_category": "그 외 기타 분류 안된 전문, 과학 및 기술 서비스업",
+   "region": "경기",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.qrtkr.com",
+   "domain": "qrtkr.com",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "aidodo"
+   ],
+   "tags": [
+    "마케팅·커머스",
+    "경기",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 108,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-1567",
+   "kind": "domestic",
+   "name": "주식회사 애드",
+   "category": "마케팅·커머스",
+   "sub_category": "그 외 기타 분류 안된 전문, 과학 및 기술 서비스업",
+   "region": "대전",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.dalgo.run",
+   "domain": "dalgo.run",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "aidodo"
+   ],
+   "tags": [
+    "마케팅·커머스",
+    "대전",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 1567,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-1584",
+   "kind": "domestic",
+   "name": "(주)하룹",
+   "category": "마케팅·커머스",
+   "sub_category": "광고 대행업",
+   "region": "기타",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://haroop.com",
+   "domain": "haroop.com",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "aidodo"
+   ],
+   "tags": [
+    "마케팅·커머스",
+    "기타",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 1584,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-24174",
+   "kind": "domestic",
+   "name": "㈜에스피텍",
+   "category": "인증·시험·규제",
+   "sub_category": "기타 측정, 시험, 항해, 제어 및 정밀기기 제조업",
+   "region": "경기",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.sp-t.com",
+   "domain": "sp-t.com",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "인증·시험·규제",
+    "경기",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 24174,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-60",
+   "kind": "domestic",
+   "name": "주식회사 신영엘에스티",
+   "category": "인증·시험·규제",
+   "sub_category": "물질 검사, 측정 및 분석기구 제조업",
+   "region": "경기",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.sy-lab.co.kr",
+   "domain": "sy-lab.co.kr",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "인증·시험·규제",
+    "경기",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 60,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-429",
+   "kind": "domestic",
+   "name": "㈜쓰리샤인",
+   "category": "인증·시험·규제",
+   "sub_category": "물질 검사, 측정 및 분석기구 제조업",
+   "region": "대전",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.threeshine.com",
+   "domain": "threeshine.com",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "인증·시험·규제",
+    "대전",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 429,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-633",
+   "kind": "domestic",
+   "name": "주식회사 벡스",
+   "category": "인증·시험·규제",
+   "sub_category": "전자기 측정, 시험 및 분석기구 제조업",
+   "region": "서울",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.becscorp.co.kr",
+   "domain": "becscorp.co.kr",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "인증·시험·규제",
+    "서울",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 633,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-126",
+   "kind": "domestic",
+   "name": "㈜우성초음파",
+   "category": "제조·로봇",
+   "sub_category": "그 외 기타 특수목적용 기계 제조업",
+   "region": "경기",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.green-sonic.co.kr",
+   "domain": "green-sonic.co.kr",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "pay"
+   ],
+   "tags": [
+    "제조·로봇",
+    "경기",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 126,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-172",
+   "kind": "domestic",
+   "name": "주식회사 제이엘(JL)",
+   "category": "제조·로봇",
+   "sub_category": "그 외 기타 특수목적용 기계 제조업",
+   "region": "대구",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://jlines.co.kr/wp",
+   "domain": "jlines.co.kr",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "pay"
+   ],
+   "tags": [
+    "제조·로봇",
+    "대구",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 172,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-217",
+   "kind": "domestic",
+   "name": "(주)케디엠",
+   "category": "제조·로봇",
+   "sub_category": "산업용 로봇 제조업",
+   "region": "기타",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.ekdm.co.kr",
+   "domain": "ekdm.co.kr",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "pay"
+   ],
+   "tags": [
+    "제조·로봇",
+    "기타",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 217,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-350",
+   "kind": "domestic",
+   "name": "(주)대륙정공",
+   "category": "제조·로봇",
+   "sub_category": "주형 및 금형 제조업",
+   "region": "충남",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.drml.co.kr",
+   "domain": "drml.co.kr",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "pay"
+   ],
+   "tags": [
+    "제조·로봇",
+    "충남",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 350,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-80",
+   "kind": "domestic",
+   "name": "주식회사 에이치피앤씨",
+   "category": "화장품",
+   "sub_category": "화장품 제조업",
+   "region": "서울",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.ihpnc.co.kr",
+   "domain": "ihpnc.co.kr",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "화장품",
+    "서울",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 80,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-248",
+   "kind": "domestic",
+   "name": "주식회사 와이제이비앤",
+   "category": "화장품",
+   "sub_category": "화장품 제조업",
+   "region": "경기",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "https://www.cellreborn.co.kr",
+   "domain": "cellreborn.co.kr",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "화장품",
+    "경기",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 248,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-809",
+   "kind": "domestic",
+   "name": "(주)코빅스",
+   "category": "화장품",
+   "sub_category": "화장품 제조업",
+   "region": "기타",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.covix.kr",
+   "domain": "covix.kr",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "화장품",
+    "기타",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 809,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-900",
+   "kind": "domestic",
+   "name": "제너럴바이오주식회사",
+   "category": "화장품",
+   "sub_category": "화장품 제조업",
+   "region": "전북",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.generalbio.co.kr",
+   "domain": "generalbio.co.kr",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "화장품",
+    "전북",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 900,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-294",
+   "kind": "domestic",
+   "name": "(주)알엔알",
+   "category": "제조·통신장비",
+   "sub_category": "기타 광학기기 및 사진기 제조업",
+   "region": "서울",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.rnrvh.com",
+   "domain": "rnrvh.com",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "aidodo"
+   ],
+   "tags": [
+    "제조·통신장비",
+    "서울",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 294,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-412",
+   "kind": "domestic",
+   "name": "쓰리지에프 (3GF)",
+   "category": "제조·통신장비",
+   "sub_category": "산업처리공정 제어장비 제조업",
+   "region": "부산",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.3gf.co.kr",
+   "domain": "3gf.co.kr",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "aidodo"
+   ],
+   "tags": [
+    "제조·통신장비",
+    "부산",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 412,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-462",
+   "kind": "domestic",
+   "name": "주식회사 브릴스(BRILS Corp.)",
+   "category": "제조·통신장비",
+   "sub_category": "기기용 자동측정 및 제어장치 제조업",
+   "region": "인천",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.brils.co.kr",
+   "domain": "brils.co.kr",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "aidodo"
+   ],
+   "tags": [
+    "제조·통신장비",
+    "인천",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 462,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-738",
+   "kind": "domestic",
+   "name": "(주)에이디티",
+   "category": "제조·통신장비",
+   "sub_category": "기기용 자동측정 및 제어장치 제조업",
+   "region": "경기",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.adigitec.com",
+   "domain": "adigitec.com",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "aidodo"
+   ],
+   "tags": [
+    "제조·통신장비",
+    "경기",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 738,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-106",
+   "kind": "domestic",
+   "name": "㈜엔에스유통",
+   "category": "유통·도매",
+   "sub_category": "빵류 제조업",
+   "region": "경기",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://nsco.co.kr",
+   "domain": "nsco.co.kr",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "cloud"
+   ],
+   "tags": [
+    "유통·도매",
+    "경기",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 106,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-260",
+   "kind": "domestic",
+   "name": "(주)에스엠인포메이션",
+   "category": "유통·도매",
+   "sub_category": "통신.방송장비 및 부품 도매업",
+   "region": "서울",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.smi.kr",
+   "domain": "smi.kr",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "cloud"
+   ],
+   "tags": [
+    "유통·도매",
+    "서울",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 260,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-299",
+   "kind": "domestic",
+   "name": "(주)276홀딩스",
+   "category": "유통·도매",
+   "sub_category": "상품 종합 도매업",
+   "region": "인천",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.276holdings.com",
+   "domain": "276holdings.com",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "cloud"
+   ],
+   "tags": [
+    "유통·도매",
+    "인천",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 299,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-871",
+   "kind": "domestic",
+   "name": "주식회사 유토",
+   "category": "유통·도매",
+   "sub_category": "그 외 기타 건축자재 도매업",
+   "region": "대구",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://utodefense.com",
+   "domain": "utodefense.com",
+   "source": {
+    "id": "g2b",
+    "label": "나라장터",
+    "note": "조달청 나라장터 공고·계약 이력"
+   },
+   "platforms": [
+    "cloud"
+   ],
+   "tags": [
+    "유통·도매",
+    "대구",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 871,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-122",
+   "kind": "domestic",
+   "name": "㈜명신기연",
+   "category": "기능성 원료·소재",
+   "sub_category": "접착제 및 젤라틴 제조업",
+   "region": "경기",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.adhesive.co.kr",
+   "domain": "adhesive.co.kr",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "기능성 원료·소재",
+    "경기",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 122,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-732",
+   "kind": "domestic",
+   "name": "주식회사 알엠",
+   "category": "기능성 원료·소재",
+   "sub_category": "비금속류 원료 재생업",
+   "region": "경기",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://rmeco.kr",
+   "domain": "rmeco.kr",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "기능성 원료·소재",
+    "경기",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 732,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-1112",
+   "kind": "domestic",
+   "name": "(주)에스쓰리알",
+   "category": "기능성 원료·소재",
+   "sub_category": "금속류 원료 재생업",
+   "region": "인천",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://s3r.co.kr",
+   "domain": "s3r.co.kr",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "기능성 원료·소재",
+    "인천",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 1112,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-1175",
+   "kind": "domestic",
+   "name": "(주)태서식품",
+   "category": "기능성 원료·소재",
+   "sub_category": "과실 및 그 외 채소 절임식품 제조업",
+   "region": "강원",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://taeseofood.com",
+   "domain": "taeseofood.com",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "기능성 원료·소재",
+    "강원",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 1175,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-1331",
+   "kind": "domestic",
+   "name": "에이비씨에너지 주식회사",
+   "category": "물류·포워딩",
+   "sub_category": "운송장비용 이차전지 제조업",
+   "region": "서울",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://abcenergy.co.kr",
+   "domain": "abcenergy.co.kr",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "물류·포워딩",
+    "서울",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 1331,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-2540",
+   "kind": "domestic",
+   "name": "아르고마린토탈(주)",
+   "category": "물류·포워딩",
+   "sub_category": "화물 포장, 검수 및 계량 서비스업",
+   "region": "기타",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.argomarine.co.kr",
+   "domain": "argomarine.co.kr",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "물류·포워딩",
+    "기타",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 2540,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-2858",
+   "kind": "domestic",
+   "name": "주식회사 애짓다",
+   "category": "물류·포워딩",
+   "sub_category": "운송장비용 조명장치 제조업",
+   "region": "경기",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://azita.co.kr",
+   "domain": "azita.co.kr",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "물류·포워딩",
+    "경기",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 2858,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-4743",
+   "kind": "domestic",
+   "name": "주식회사 칼라런트코리아",
+   "category": "물류·포워딩",
+   "sub_category": "무기안료용 금속 산화물 및 관련 제품 제조업",
+   "region": "울산",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://cccworld.co.kr",
+   "domain": "cccworld.co.kr",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "물류·포워딩",
+    "울산",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 4743,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-323",
+   "kind": "domestic",
+   "name": "주식회사 투에이치플러스",
+   "category": "회계·세무·노무",
+   "sub_category": "건축물 일반 청소업",
+   "region": "경기",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://2hplus.co.kr",
+   "domain": "2hplus.co.kr",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "cloud"
+   ],
+   "tags": [
+    "회계·세무·노무",
+    "경기",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 323,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-2080",
+   "kind": "domestic",
+   "name": "아미쿠스렉스 주식회사",
+   "category": "회계·세무·노무",
+   "sub_category": "기타 법무관련 서비스업",
+   "region": "서울",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "https://www.lawform.io",
+   "domain": "lawform.io",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "cloud"
+   ],
+   "tags": [
+    "회계·세무·노무",
+    "서울",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 2080,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-7802",
+   "kind": "domestic",
+   "name": "디와이산업개발 주식회사",
+   "category": "회계·세무·노무",
+   "sub_category": "사업시설 유지관리 서비스업",
+   "region": "울산",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://dyid.co.kr",
+   "domain": "dyid.co.kr",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "cloud"
+   ],
+   "tags": [
+    "회계·세무·노무",
+    "울산",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 7802,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-8147",
+   "kind": "domestic",
+   "name": "주식회사 에스비제이",
+   "category": "회계·세무·노무",
+   "sub_category": "경영 컨설팅업",
+   "region": "기타",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.sbjedu.com",
+   "domain": "sbjedu.com",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "cloud"
+   ],
+   "tags": [
+    "회계·세무·노무",
+    "기타",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 8147,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-358",
+   "kind": "domestic",
+   "name": "기린종합건설 주식회사",
+   "category": "공공·교육기관",
+   "sub_category": "사무.상업용 및 공공기관용 건물 건설업",
+   "region": "경기",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.kirinenc.com",
+   "domain": "kirinenc.com",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "aidodo"
+   ],
+   "tags": [
+    "공공·교육기관",
+    "경기",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 358,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-878",
+   "kind": "domestic",
+   "name": "이쿠얼키 주식회사",
+   "category": "공공·교육기관",
+   "sub_category": "초등학교",
+   "region": "서울",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.quebon.tv",
+   "domain": "quebon.tv",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "aidodo"
+   ],
+   "tags": [
+    "공공·교육기관",
+    "서울",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 878,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-31895",
+   "kind": "domestic",
+   "name": "칠서일반산업단지관리공단",
+   "category": "공공·교육기관",
+   "sub_category": null,
+   "region": "기타",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.chilseo.or.kr",
+   "domain": "chilseo.or.kr",
+   "source": {
+    "id": "g2b",
+    "label": "나라장터",
+    "note": "조달청 나라장터 공고·계약 이력"
+   },
+   "platforms": [
+    "aidodo"
+   ],
+   "tags": [
+    "공공·교육기관",
+    "기타",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 31895,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-37886",
+   "kind": "domestic",
+   "name": "동아대학교 글로벌재난안전연구센터",
+   "category": "공공·교육기관",
+   "sub_category": null,
+   "region": "부산",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "https://donga.kodsi.kr",
+   "domain": "donga.kodsi.kr",
+   "source": {
+    "id": "g2b",
+    "label": "나라장터",
+    "note": "조달청 나라장터 공고·계약 이력"
+   },
+   "platforms": [
+    "aidodo"
+   ],
+   "tags": [
+    "공공·교육기관",
+    "부산",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 37886,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-1227",
+   "kind": "domestic",
+   "name": "주식회사 위랩",
+   "category": "건강기능식품",
+   "sub_category": "건강기능식품 제조업",
+   "region": "대구",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.wilaboratory.com",
+   "domain": "wilaboratory.com",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "건강기능식품",
+    "대구",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 1227,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-1553",
+   "kind": "domestic",
+   "name": "주식회사 어나더데이",
+   "category": "에듀테크·온라인 교육",
+   "sub_category": "기타 교육지원 서비스업",
+   "region": "부산",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": "http://www.blenkit.co.kr",
+   "domain": "blenkit.co.kr",
+   "source": {
+    "id": "venture-smes",
+    "label": "중기부 벤처확인",
+    "note": "중소벤처기업부 벤처기업확인 명단"
+   },
+   "platforms": [
+    "bpo"
+   ],
+   "tags": [
+    "에듀테크·온라인 교육",
+    "부산",
+    "웹사이트 확인"
+   ],
+   "verified": true,
+   "verified_label": "홈페이지 확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 1553,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-97",
+   "kind": "domestic",
+   "name": "㈜에스와이시스템",
+   "category": "제조·로봇",
+   "sub_category": "그 외 기타 특수목적용 기계 제조업",
+   "region": "기타",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "g2b",
+    "label": "나라장터",
+    "note": "조달청 나라장터 공고·계약 이력"
+   },
+   "platforms": [
+    "pay"
+   ],
+   "tags": [
+    "제조·로봇",
+    "기타",
+    "웹사이트 미확인"
+   ],
+   "verified": false,
+   "verified_label": "웹사이트 미확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 97,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-352",
+   "kind": "domestic",
+   "name": "주식회사 라인",
+   "category": "제조·로봇",
+   "sub_category": "그 외 기타 특수목적용 기계 제조업",
+   "region": "대전",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "g2b",
+    "label": "나라장터",
+    "note": "조달청 나라장터 공고·계약 이력"
+   },
+   "platforms": [
+    "pay"
+   ],
+   "tags": [
+    "제조·로봇",
+    "대전",
+    "웹사이트 미확인"
+   ],
+   "verified": false,
+   "verified_label": "웹사이트 미확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 352,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-600",
+   "kind": "domestic",
+   "name": "주식회사 타스코",
+   "category": "제조·로봇",
+   "sub_category": "그 외 기타 특수목적용 기계 제조업",
+   "region": "서울",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "g2b",
+    "label": "나라장터",
+    "note": "조달청 나라장터 공고·계약 이력"
+   },
+   "platforms": [
+    "pay"
+   ],
+   "tags": [
+    "제조·로봇",
+    "서울",
+    "웹사이트 미확인"
+   ],
+   "verified": false,
+   "verified_label": "웹사이트 미확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 600,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-984",
+   "kind": "domestic",
+   "name": "주식회사진영정공",
+   "category": "제조·로봇",
+   "sub_category": "그 외 기타 특수목적용 기계 제조업",
+   "region": "전남·광주",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "g2b",
+    "label": "나라장터",
+    "note": "조달청 나라장터 공고·계약 이력"
+   },
+   "platforms": [
+    "pay"
+   ],
+   "tags": [
+    "제조·로봇",
+    "전남·광주",
+    "웹사이트 미확인"
+   ],
+   "verified": false,
+   "verified_label": "웹사이트 미확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 984,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-2488",
+   "kind": "domestic",
+   "name": "주식회사 아라",
+   "category": "제조·로봇",
+   "sub_category": "산업용 로봇 제조업",
+   "region": "기타",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "g2b",
+    "label": "나라장터",
+    "note": "조달청 나라장터 공고·계약 이력"
+   },
+   "platforms": [
+    "pay"
+   ],
+   "tags": [
+    "제조·로봇",
+    "기타",
+    "웹사이트 미확인"
+   ],
+   "verified": false,
+   "verified_label": "웹사이트 미확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 2488,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-2852",
+   "kind": "domestic",
+   "name": "주식회사 에이요쿡",
+   "category": "제조·로봇",
+   "sub_category": "산업용 로봇 제조업",
+   "region": "기타",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "g2b",
+    "label": "나라장터",
+    "note": "조달청 나라장터 공고·계약 이력"
+   },
+   "platforms": [
+    "pay"
+   ],
+   "tags": [
+    "제조·로봇",
+    "기타",
+    "웹사이트 미확인"
+   ],
+   "verified": false,
+   "verified_label": "웹사이트 미확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 2852,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-2870",
+   "kind": "domestic",
+   "name": "㈜원터치",
+   "category": "제조·로봇",
+   "sub_category": "그 외 기타 특수목적용 기계 제조업",
+   "region": "부산",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "g2b",
+    "label": "나라장터",
+    "note": "조달청 나라장터 공고·계약 이력"
+   },
+   "platforms": [
+    "pay"
+   ],
+   "tags": [
+    "제조·로봇",
+    "부산",
+    "웹사이트 미확인"
+   ],
+   "verified": false,
+   "verified_label": "웹사이트 미확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 2870,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "kr-3771",
+   "kind": "domestic",
+   "name": "주식회사 블루로보",
+   "category": "제조·로봇",
+   "sub_category": "산업용 로봇 제조업",
+   "region": "경기",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "g2b",
+    "label": "나라장터",
+    "note": "조달청 나라장터 공고·계약 이력"
+   },
+   "platforms": [
+    "pay"
+   ],
+   "tags": [
+    "제조·로봇",
+    "경기",
+    "웹사이트 미확인"
+   ],
+   "verified": false,
+   "verified_label": "웹사이트 미확인",
+   "provenance": {
+    "dataset": "company_pool",
+    "record_id": 3771,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "buyer-31206",
+   "kind": "buyer",
+   "name": "Công ty TNHH Phát Triển Thực Phẩm Ifood Việt Nam",
+   "category": "K-뷰티·화장품",
+   "sub_category": "화장용(약용을 포함한다)",
+   "region": "베트남",
+   "country": "베트남",
+   "country_code": "VN",
+   "city": "Danang",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "K-뷰티·화장품",
+    "베트남",
+    "Danang"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 31206,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-31201",
+   "kind": "buyer",
+   "name": "Công ty TNHH MTV Đầu tư Phát triển Minh Đức Anh",
+   "category": "K-뷰티·화장품",
+   "sub_category": "화장용(약용을 포함한다)",
+   "region": "베트남",
+   "country": "베트남",
+   "country_code": "VN",
+   "city": "Danang",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "K-뷰티·화장품",
+    "베트남",
+    "Danang"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 31201,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-31168",
+   "kind": "buyer",
+   "name": "Công ty cổ phần điện thông minh Biển Phúc",
+   "category": "K-뷰티·화장품",
+   "sub_category": "화장용(약용을 포함한다)",
+   "region": "베트남",
+   "country": "베트남",
+   "country_code": "VN",
+   "city": "Danang",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "K-뷰티·화장품",
+    "베트남",
+    "Danang"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 31168,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-31197",
+   "kind": "buyer",
+   "name": "Công ty TNHH khí công nghiệp Messer Hải Phòng",
+   "category": "K-뷰티·화장품",
+   "sub_category": "화장용(약용을 포함한다)",
+   "region": "베트남",
+   "country": "베트남",
+   "country_code": "VN",
+   "city": "Danang",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "K-뷰티·화장품",
+    "베트남",
+    "Danang"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 31197,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-31208",
+   "kind": "buyer",
+   "name": "Công ty TNHH Sinh Dược phẩm Hera-Herabiopharm",
+   "category": "K-뷰티·화장품",
+   "sub_category": "화장용(약용을 포함한다)",
+   "region": "베트남",
+   "country": "베트남",
+   "country_code": "VN",
+   "city": "Danang",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "K-뷰티·화장품",
+    "베트남",
+    "Danang"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 31208,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-31463",
+   "kind": "buyer",
+   "name": "HOANG GIA VIET IMPORT EXPORT COMPANY LIMITED",
+   "category": "K-뷰티·화장품",
+   "sub_category": "매니큐어용 제품류와 페디큐어(pedicure)용 제품류",
+   "region": "베트남",
+   "country": "베트남",
+   "country_code": "VN",
+   "city": "Ho Chi Minh City",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "K-뷰티·화장품",
+    "베트남",
+    "Ho Chi Minh City"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 31463,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-31582",
+   "kind": "buyer",
+   "name": "LONG DUONG GENERAL TRADING COMPANY LIMITED",
+   "category": "K-뷰티·화장품",
+   "sub_category": "화장용(약용을 포함한다)",
+   "region": "베트남",
+   "country": "베트남",
+   "country_code": "VN",
+   "city": "Danang",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "K-뷰티·화장품",
+    "베트남",
+    "Danang"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 31582,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-31191",
+   "kind": "buyer",
+   "name": "Công ty TNHH CHUỖI CỬA HÀNG TIỆN LỢI NHẤT",
+   "category": "K-뷰티·화장품",
+   "sub_category": "화장용(약용을 포함한다)",
+   "region": "베트남",
+   "country": "베트남",
+   "country_code": "VN",
+   "city": "Danang",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "K-뷰티·화장품",
+    "베트남",
+    "Danang"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 31191,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-31103",
+   "kind": "buyer",
+   "name": "Bimore Company Limited - 더 많이 구매 더 많이 저장",
+   "category": "K-뷰티·화장품",
+   "sub_category": "화장용(약용을 포함한다)",
+   "region": "베트남",
+   "country": "베트남",
+   "country_code": "VN",
+   "city": "Danang",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "K-뷰티·화장품",
+    "베트남",
+    "Danang"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 31103,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-31956",
+   "kind": "buyer",
+   "name": "TRUNG MINH THANH TRADING COMPANY LIMITED",
+   "category": "K-뷰티·화장품",
+   "sub_category": "화장용(약용을 포함한다)",
+   "region": "베트남",
+   "country": "베트남",
+   "country_code": "VN",
+   "city": "Danang",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "K-뷰티·화장품",
+    "베트남",
+    "Danang"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 31956,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-31088",
+   "kind": "buyer",
+   "name": "Bee Logistics Corp - Khu vực miền Trung",
+   "category": "K-뷰티·화장품",
+   "sub_category": "화장용(약용을 포함한다)",
+   "region": "베트남",
+   "country": "베트남",
+   "country_code": "VN",
+   "city": "Danang",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "K-뷰티·화장품",
+    "베트남",
+    "Danang"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 31088,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-31284",
+   "kind": "buyer",
+   "name": "DONG DO FOOD PROCESSING COMPANY LIMITED",
+   "category": "K-뷰티·화장품",
+   "sub_category": "화장용(약용을 포함한다)",
+   "region": "베트남",
+   "country": "베트남",
+   "country_code": "VN",
+   "city": "Danang",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "K-뷰티·화장품",
+    "베트남",
+    "Danang"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 31284,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-31952",
+   "kind": "buyer",
+   "name": "Trong tien precision mechanical Company",
+   "category": "K-뷰티·화장품",
+   "sub_category": "화장용(약용을 포함한다)",
+   "region": "베트남",
+   "country": "베트남",
+   "country_code": "VN",
+   "city": "Danang",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "K-뷰티·화장품",
+    "베트남",
+    "Danang"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 31952,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-31233",
+   "kind": "buyer",
+   "name": "cty tnhh thương mại và tổng hợp An Phú",
+   "category": "K-뷰티·화장품",
+   "sub_category": "화장용(약용을 포함한다)",
+   "region": "베트남",
+   "country": "베트남",
+   "country_code": "VN",
+   "city": "Danang",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "K-뷰티·화장품",
+    "베트남",
+    "Danang"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 31233,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-31240",
+   "kind": "buyer",
+   "name": "DA HAE INTERNATIONAL COMPANY LIMITED",
+   "category": "K-뷰티·화장품",
+   "sub_category": "화장용(약용을 포함한다)",
+   "region": "베트남",
+   "country": "베트남",
+   "country_code": "VN",
+   "city": "Ho Chi Minh",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "K-뷰티·화장품",
+    "베트남",
+    "Ho Chi Minh"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 31240,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-31813",
+   "kind": "buyer",
+   "name": "Seagifood (CÔNG TY TNHH TM HẢI LỘC)",
+   "category": "K-뷰티·화장품",
+   "sub_category": "화장용(약용을 포함한다)",
+   "region": "베트남",
+   "country": "베트남",
+   "country_code": "VN",
+   "city": "Danang",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "K-뷰티·화장품",
+    "베트남",
+    "Danang"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 31813,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-30435",
+   "kind": "buyer",
+   "name": "Timeless Treasure Healing Facial Skincare",
+   "category": "K-뷰티·화장품",
+   "sub_category": "피부세척용 유기계면활성제품과 조제품(액체나 크림 형태의 소매용으로 한정하며, 비누를",
+   "region": "미국",
+   "country": "미국",
+   "country_code": "US",
+   "city": "Brooklyn",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "K-뷰티·화장품",
+    "미국",
+    "Brooklyn"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 30435,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-30233",
+   "kind": "buyer",
+   "name": "Spa Saturday ( Korean/Asian Skincare)",
+   "category": "K-뷰티·화장품",
+   "sub_category": "틀이 붙은 것",
+   "region": "미국",
+   "country": "미국",
+   "country_code": "US",
+   "city": "Scottsdale",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "K-뷰티·화장품",
+    "미국",
+    "Scottsdale"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 30233,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-30438",
+   "kind": "buyer",
+   "name": "TK DYNAMIC COMPONENTS DANVILLE LLC",
+   "category": "K-뷰티·화장품",
+   "sub_category": "화장용(약용을 포함한다)",
+   "region": "미국",
+   "country": "미국",
+   "country_code": "US",
+   "city": "Detroit",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "K-뷰티·화장품",
+    "미국",
+    "Detroit"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 30438,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-29545",
+   "kind": "buyer",
+   "name": "Neosource Product Enterprises LLC",
+   "category": "K-뷰티·화장품",
+   "sub_category": "틀이 붙은 것",
+   "region": "미국",
+   "country": "미국",
+   "country_code": "US",
+   "city": "Cathedral City",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "K-뷰티·화장품",
+    "미국",
+    "Cathedral City"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 29545,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-28191",
+   "kind": "buyer",
+   "name": "Curerated International Inc",
+   "category": "건강기능식품",
+   "sub_category": null,
+   "region": "미국",
+   "country": "미국",
+   "country_code": "US",
+   "city": "Atlanta",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "건강기능식품",
+    "미국",
+    "Atlanta"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 28191,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-28537",
+   "kind": "buyer",
+   "name": "Florida imports experts inc",
+   "category": "건강기능식품",
+   "sub_category": null,
+   "region": "미국",
+   "country": "미국",
+   "country_code": "US",
+   "city": "Hallandale",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "건강기능식품",
+    "미국",
+    "Hallandale"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 28537,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-29917",
+   "kind": "buyer",
+   "name": "Reginakingsley mum Llc",
+   "category": "건강기능식품",
+   "sub_category": null,
+   "region": "미국",
+   "country": "미국",
+   "country_code": "US",
+   "city": "Wilmington",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "건강기능식품",
+    "미국",
+    "Wilmington"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 29917,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-27773",
+   "kind": "buyer",
+   "name": "Atlantic Laboratory Group Corp.",
+   "category": "의료·웰니스",
+   "sub_category": "기타(항생물질을 함유한 것으로 한정한다)",
+   "region": "미국",
+   "country": "미국",
+   "country_code": "US",
+   "city": "Portsmouth",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "의료·웰니스",
+    "미국",
+    "Portsmouth"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 27773,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-28351",
+   "kind": "buyer",
+   "name": "East West Marble company",
+   "category": "의료·웰니스",
+   "sub_category": "기계요법용 기기, 마사지용 기기, 심리학적 적성검사용 기기",
+   "region": "미국",
+   "country": "미국",
+   "country_code": "US",
+   "city": "Reston",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "의료·웰니스",
+    "미국",
+    "Reston"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 28351,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-10661",
+   "kind": "buyer",
+   "name": "Darlingtino Collections Global Pvt. Ltd. - Everyone's Favourite",
+   "category": "K-뷰티·화장품",
+   "sub_category": "피부세척용 유기계면활성제품과 조제품(액체나 크림 형태의 소매용으로 한정하며, 비누를",
+   "region": "인도",
+   "country": "인도",
+   "country_code": "IN",
+   "city": "Greater Noida",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "K-뷰티·화장품",
+    "인도",
+    "Greater Noida"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 10661,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-15472",
+   "kind": "buyer",
+   "name": "Turtle And snail vegan beaute.pvt.ltd.",
+   "category": "K-뷰티·화장품",
+   "sub_category": "은으로 만든 것(그 밖의 귀금속을 도금하거나 입힌 것인지에 상관없다)",
+   "region": "인도",
+   "country": "인도",
+   "country_code": "IN",
+   "city": "Goa",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "K-뷰티·화장품",
+    "인도",
+    "Goa"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 15472,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-11453",
+   "kind": "buyer",
+   "name": "Go Hawk Overseas Consultants Pvt. Ltd",
+   "category": "K-뷰티·화장품",
+   "sub_category": "피부세척용 유기계면활성제품과 조제품(액체나 크림 형태의 소매용으로 한정하며, 비누를",
+   "region": "인도",
+   "country": "인도",
+   "country_code": "IN",
+   "city": "Chennai",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "K-뷰티·화장품",
+    "인도",
+    "Chennai"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 11453,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-14854",
+   "kind": "buyer",
+   "name": "Southern Plastics Products (India) Pvt. Ltd., Chennai, India.",
+   "category": "산업재·기타",
+   "sub_category": "그 밖의 기기",
+   "region": "인도",
+   "country": "인도",
+   "country_code": "IN",
+   "city": "Bengaluru",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "산업재·기타",
+    "인도",
+    "Bengaluru"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 14854,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-10639",
+   "kind": "buyer",
+   "name": "D.C International its ladies Shoes Manufacture Company.",
+   "category": "산업재·기타",
+   "sub_category": "면으로 만든 것",
+   "region": "인도",
+   "country": "인도",
+   "country_code": "IN",
+   "city": "Ludhiana",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "산업재·기타",
+    "인도",
+    "Ludhiana"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 10639,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-8464",
+   "kind": "buyer",
+   "name": "Jinga&Benga Tasty Corp.",
+   "category": "K-뷰티·화장품",
+   "sub_category": "샴푸",
+   "region": "인도네시아",
+   "country": "인도네시아",
+   "country_code": "ID",
+   "city": "Denpasar",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "K-뷰티·화장품",
+    "인도네시아",
+    "Denpasar"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 8464,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-8886",
+   "kind": "buyer",
+   "name": "PT Nusantara Avia Indonesia (Nusaviacoco)",
+   "category": "K-뷰티·화장품",
+   "sub_category": null,
+   "region": "인도네시아",
+   "country": "인도네시아",
+   "country_code": "ID",
+   "city": "Surabaya",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "K-뷰티·화장품",
+    "인도네시아",
+    "Surabaya"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 8886,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-8421",
+   "kind": "buyer",
+   "name": "Illusions Online Arabia FZ LLC",
+   "category": "K-뷰티·화장품",
+   "sub_category": null,
+   "region": "인도네시아",
+   "country": "인도네시아",
+   "country_code": "ID",
+   "city": "Jakarta Utara",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "K-뷰티·화장품",
+    "인도네시아",
+    "Jakarta Utara"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 8421,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-23049",
+   "kind": "buyer",
+   "name": "rockstar contraction developer corp",
+   "category": "식품·농수산",
+   "sub_category": "맥주",
+   "region": "필리핀",
+   "country": "필리핀",
+   "country_code": "PH",
+   "city": "Manila",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "식품·농수산",
+    "필리핀",
+    "Manila"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 23049,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-23095",
+   "kind": "buyer",
+   "name": "Saranghaeyo Skin and Wellness Inc.",
+   "category": "식품·농수산",
+   "sub_category": "개나 고양이용 사료(소매용으로 한정한다)",
+   "region": "필리핀",
+   "country": "필리핀",
+   "country_code": "PH",
+   "city": "Pasig",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "식품·농수산",
+    "필리핀",
+    "Pasig"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 23095,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-21838",
+   "kind": "buyer",
+   "name": "Barakat Consumer Goods Trading",
+   "category": "식품·농수산",
+   "sub_category": "그 밖의 파스타",
+   "region": "필리핀",
+   "country": "필리핀",
+   "country_code": "PH",
+   "city": "Bulacan, Philippine",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "식품·농수산",
+    "필리핀",
+    "Bulacan, Philippine"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 21838,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-16833",
+   "kind": "buyer",
+   "name": "Shanghai Electric Power (Japan) Co., Ltd. (SPIC)",
+   "category": "K-뷰티·화장품",
+   "sub_category": "입술화장용 제품류",
+   "region": "일본",
+   "country": "일본",
+   "country_code": "JP",
+   "city": "Tokyo",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "K-뷰티·화장품",
+    "일본",
+    "Tokyo"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 16833,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-16881",
+   "kind": "buyer",
+   "name": "Takasago International Corporation",
+   "category": "K-뷰티·화장품",
+   "sub_category": "입술화장용 제품류",
+   "region": "일본",
+   "country": "일본",
+   "country_code": "JP",
+   "city": "Ota City",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "K-뷰티·화장품",
+    "일본",
+    "Ota City"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 16881,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-16516",
+   "kind": "buyer",
+   "name": "GEOTECH GOLF COMPONENTS CO LTD",
+   "category": "K-뷰티·화장품",
+   "sub_category": "화장용(약용을 포함한다)",
+   "region": "일본",
+   "country": "일본",
+   "country_code": "JP",
+   "city": "Tokyo",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "K-뷰티·화장품",
+    "일본",
+    "Tokyo"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 16516,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-3964",
+   "kind": "buyer",
+   "name": "Guangzhou Nanfang Science and Technology Consulting Co., Ltd.",
+   "category": "K-뷰티·화장품",
+   "sub_category": "피부세척용 유기계면활성제품과 조제품(액체나 크림 형태의 소매용으로 한정하며, 비누를",
+   "region": "중화인민공화국",
+   "country": "중화인민공화국",
+   "country_code": "CN",
+   "city": "Xiamen",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "K-뷰티·화장품",
+    "중화인민공화국",
+    "Xiamen"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 3964,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-4511",
+   "kind": "buyer",
+   "name": "Xiamen Gisto Payments Information Technology Co., Ltd.",
+   "category": "K-뷰티·화장품",
+   "sub_category": "피부세척용 유기계면활성제품과 조제품(액체나 크림 형태의 소매용으로 한정하며, 비누를",
+   "region": "중화인민공화국",
+   "country": "중화인민공화국",
+   "country_code": "CN",
+   "city": "Xiamen",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "K-뷰티·화장품",
+    "중화인민공화국",
+    "Xiamen"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 4511,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-4077",
+   "kind": "buyer",
+   "name": "JIANGSU OEYE LENSE AND COSMETIC COMMERCIAL CO LTD",
+   "category": "K-뷰티·화장품",
+   "sub_category": "콘택트렌즈",
+   "region": "중화인민공화국",
+   "country": "중화인민공화국",
+   "country_code": "CN",
+   "city": "Henan",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "K-뷰티·화장품",
+    "중화인민공화국",
+    "Henan"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 4077,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-6588",
+   "kind": "buyer",
+   "name": "Arta Capital Partners Ltd UK",
+   "category": "K-뷰티·화장품",
+   "sub_category": "피부세척용 유기계면활성제품과 조제품(액체나 크림 형태의 소매용으로 한정하며, 비누를",
+   "region": "영국",
+   "country": "영국",
+   "country_code": "GB",
+   "city": "London",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "K-뷰티·화장품",
+    "영국",
+    "London"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 6588,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-6836",
+   "kind": "buyer",
+   "name": "silk - Korean skincare ltd",
+   "category": "K-뷰티·화장품",
+   "sub_category": "틀이 붙은 것",
+   "region": "영국",
+   "country": "영국",
+   "country_code": "GB",
+   "city": "Portsmouth",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "K-뷰티·화장품",
+    "영국",
+    "Portsmouth"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 6836,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-4957",
+   "kind": "buyer",
+   "name": "K-pop Town Ug",
+   "category": "의료·웰니스",
+   "sub_category": "접착성 피복재와 접착층을 갖는 그 밖의 물품",
+   "region": "독일",
+   "country": "독일",
+   "country_code": "DE",
+   "city": "Berlin, Germany",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "의료·웰니스",
+    "독일",
+    "Berlin, Germany"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 4957,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-4854",
+   "kind": "buyer",
+   "name": "Aura Aesthetic",
+   "category": "의료·웰니스",
+   "sub_category": null,
+   "region": "독일",
+   "country": "독일",
+   "country_code": "DE",
+   "city": "Oestrich-Winkel",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "의료·웰니스",
+    "독일",
+    "Oestrich-Winkel"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 4854,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-43",
+   "kind": "buyer",
+   "name": "AlirezaOstadBagher good holserr llc",
+   "category": "식품·농수산",
+   "sub_category": "소시지나 그 밖에 이와 유사한 물품[육ㆍ설육(屑肉)ㆍ피ㆍ곤충으로 조제한 것으로 한정",
+   "region": "아랍에미리트",
+   "country": "아랍에미리트",
+   "country_code": "AE",
+   "city": "Dubai",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "식품·농수산",
+    "아랍에미리트",
+    "Dubai"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 43,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-291",
+   "kind": "buyer",
+   "name": "Noor Bussiness Group",
+   "category": "식품·농수산",
+   "sub_category": "설탕이나 그 밖의 감미료 또는 맛이나 향을 첨가한 물(광천수와 탄산수를 포함한다)",
+   "region": "아랍에미리트",
+   "country": "아랍에미리트",
+   "country_code": "AE",
+   "city": "Dubai",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "식품·농수산",
+    "아랍에미리트",
+    "Dubai"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 291,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-26872",
+   "kind": "buyer",
+   "name": "Mark import export",
+   "category": "K-뷰티·화장품",
+   "sub_category": "샴푸",
+   "region": "타이",
+   "country": "타이",
+   "country_code": "TH",
+   "city": "Bangkok",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "K-뷰티·화장품",
+    "타이",
+    "Bangkok"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 26872,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-26926",
+   "kind": "buyer",
+   "name": "Thanaboon Technology Corporation",
+   "category": "K-뷰티·화장품",
+   "sub_category": null,
+   "region": "타이",
+   "country": "타이",
+   "country_code": "TH",
+   "city": "Bangkok",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "K-뷰티·화장품",
+    "타이",
+    "Bangkok"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 26926,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-25380",
+   "kind": "buyer",
+   "name": "Symbio Media Group Sp. z o.o.",
+   "category": "산업재·기타",
+   "sub_category": "폴리에스테르의 것",
+   "region": "폴란드",
+   "country": "폴란드",
+   "country_code": "PL",
+   "city": "Poznan",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "산업재·기타",
+    "폴란드",
+    "Poznan"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 25380,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-25363",
+   "kind": "buyer",
+   "name": "MarkEating Bartosz Bodziony",
+   "category": "산업재·기타",
+   "sub_category": null,
+   "region": "폴란드",
+   "country": "폴란드",
+   "country_code": "PL",
+   "city": "Katowice",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "산업재·기타",
+    "폴란드",
+    "Katowice"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 25363,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-19562",
+   "kind": "buyer",
+   "name": "Schwarzkopf Professional México",
+   "category": "K-뷰티·화장품",
+   "sub_category": "피부세척용 유기계면활성제품과 조제품(액체나 크림 형태의 소매용으로 한정하며, 비누를",
+   "region": "멕시코",
+   "country": "멕시코",
+   "country_code": "MX",
+   "city": "Querétaro",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "K-뷰티·화장품",
+    "멕시코",
+    "Querétaro"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 19562,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-19187",
+   "kind": "buyer",
+   "name": "Beautier Mexico",
+   "category": "K-뷰티·화장품",
+   "sub_category": "피부세척용 유기계면활성제품과 조제품(액체나 크림 형태의 소매용으로 한정하며, 비누를",
+   "region": "멕시코",
+   "country": "멕시코",
+   "country_code": "MX",
+   "city": "Colima",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "K-뷰티·화장품",
+    "멕시코",
+    "Colima"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 19187,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-2824",
+   "kind": "buyer",
+   "name": "NOGUTI & AMARAL PRODUTOS ORIENTAIS LTDA",
+   "category": "식품·농수산",
+   "sub_category": null,
+   "region": "브라질",
+   "country": "브라질",
+   "country_code": "BR",
+   "city": "Sao Paulo",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "식품·농수산",
+    "브라질",
+    "Sao Paulo"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 2824,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-2798",
+   "kind": "buyer",
+   "name": "Massimex Trading (Unigrupo)",
+   "category": "식품·농수산",
+   "sub_category": null,
+   "region": "브라질",
+   "country": "브라질",
+   "country_code": "BR",
+   "city": "Sao Paulo",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "식품·농수산",
+    "브라질",
+    "Sao Paulo"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 2798,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-20597",
+   "kind": "buyer",
+   "name": "Infinity Pharmaceutical and Chemical Company Limited",
+   "category": "K-뷰티·화장품",
+   "sub_category": "화장용(약용을 포함한다)",
+   "region": "나이지리아",
+   "country": "나이지리아",
+   "country_code": "NG",
+   "city": "Lagos",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "K-뷰티·화장품",
+    "나이지리아",
+    "Lagos"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 20597,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-20296",
+   "kind": "buyer",
+   "name": "Cee Global Furniture West Africa Ltd",
+   "category": "K-뷰티·화장품",
+   "sub_category": "화장용(약용을 포함한다)",
+   "region": "나이지리아",
+   "country": "나이지리아",
+   "country_code": "NG",
+   "city": "Lagos",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "K-뷰티·화장품",
+    "나이지리아",
+    "Lagos"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 20296,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-19942",
+   "kind": "buyer",
+   "name": "Sacha Inchi Marketing sdn bhd",
+   "category": "건강기능식품",
+   "sub_category": null,
+   "region": "말레이시아",
+   "country": "말레이시아",
+   "country_code": "MY",
+   "city": "Johor Bahru",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "건강기능식품",
+    "말레이시아",
+    "Johor Bahru"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 19942,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-19875",
+   "kind": "buyer",
+   "name": "MSkills Trading Sdn Bhd",
+   "category": "건강기능식품",
+   "sub_category": null,
+   "region": "말레이시아",
+   "country": "말레이시아",
+   "country_code": "MY",
+   "city": "Kl",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "건강기능식품",
+    "말레이시아",
+    "Kl"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 19875,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-26382",
+   "kind": "buyer",
+   "name": "Creativity and Technology Trading Est",
+   "category": "의료·웰니스",
+   "sub_category": "그 밖의 호흡용 기기와 가스마스크(기계적인 부분품과 교환용 필터를 모두 갖추지 않은",
+   "region": "사우디아라비아",
+   "country": "사우디아라비아",
+   "country_code": "SA",
+   "city": "Jeddah",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "의료·웰니스",
+    "사우디아라비아",
+    "Jeddah"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 26382,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "buyer-26490",
+   "kind": "buyer",
+   "name": "Razeen Co For General Contracting",
+   "category": "의료·웰니스",
+   "sub_category": "그 밖의 호흡용 기기와 가스마스크(기계적인 부분품과 교환용 필터를 모두 갖추지 않은",
+   "region": "사우디아라비아",
+   "country": "사우디아라비아",
+   "country_code": "SA",
+   "city": "Al Khobar",
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-buyer",
+    "label": "KOTRA 바이어정보",
+    "note": "공공데이터 15155497 (기준일 2025-11-26) 자체 중복제거·업종분류"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "의료·웰니스",
+    "사우디아라비아",
+    "Al Khobar"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "provenance": {
+    "dataset": "buyers",
+    "record_id": 26490,
+    "as_of": "2025-11-26"
+   }
+  },
+  {
+   "id": "ov-4",
+   "kind": "overseas",
+   "name": "카페24",
+   "category": "서비스법인",
+   "sub_category": "정보통신업",
+   "region": "베트남",
+   "country": "베트남",
+   "country_code": "",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-overseas",
+    "label": "KOTRA 해외진출",
+    "note": "KOTRA 해외진출 한국기업 현지 법인 (공공데이터)"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "서비스법인",
+    "정보통신업",
+    "베트남"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "extra": {
+    "year": 2020
+   },
+   "provenance": {
+    "dataset": "company_overseas",
+    "record_id": 4,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "ov-15",
+   "kind": "overseas",
+   "name": "오스템임플란트",
+   "category": "판매법인",
+   "sub_category": "도매 및 소매업",
+   "region": "베트남",
+   "country": "베트남",
+   "country_code": "",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-overseas",
+    "label": "KOTRA 해외진출",
+    "note": "KOTRA 해외진출 한국기업 현지 법인 (공공데이터)"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "판매법인",
+    "도매 및 소매업",
+    "베트남"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "extra": {
+    "year": 2020
+   },
+   "provenance": {
+    "dataset": "company_overseas",
+    "record_id": 15,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "ov-86",
+   "kind": "overseas",
+   "name": "동일고무벨트",
+   "category": "생산법인",
+   "sub_category": "제조업",
+   "region": "중국",
+   "country": "중국",
+   "country_code": "",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-overseas",
+    "label": "KOTRA 해외진출",
+    "note": "KOTRA 해외진출 한국기업 현지 법인 (공공데이터)"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "생산법인",
+    "제조업",
+    "중국"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "extra": {
+    "year": 2022
+   },
+   "provenance": {
+    "dataset": "company_overseas",
+    "record_id": 86,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "ov-93",
+   "kind": "overseas",
+   "name": "아시아나항공",
+   "category": "서비스법인",
+   "sub_category": "운수 및 창고업",
+   "region": "중국",
+   "country": "중국",
+   "country_code": "",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-overseas",
+    "label": "KOTRA 해외진출",
+    "note": "KOTRA 해외진출 한국기업 현지 법인 (공공데이터)"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "서비스법인",
+    "운수 및 창고업",
+    "중국"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "extra": {
+    "year": 2020
+   },
+   "provenance": {
+    "dataset": "company_overseas",
+    "record_id": 93,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "ov-223",
+   "kind": "overseas",
+   "name": "하나은행",
+   "category": "연락사무소",
+   "sub_category": "금융 및 보험업",
+   "region": "미국",
+   "country": "미국",
+   "country_code": "",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-overseas",
+    "label": "KOTRA 해외진출",
+    "note": "KOTRA 해외진출 한국기업 현지 법인 (공공데이터)"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "연락사무소",
+    "금융 및 보험업",
+    "미국"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "extra": {
+    "year": 2022
+   },
+   "provenance": {
+    "dataset": "company_overseas",
+    "record_id": 223,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "ov-299",
+   "kind": "overseas",
+   "name": "대한항공",
+   "category": "해외지사",
+   "sub_category": "운수 및 창고업",
+   "region": "미국",
+   "country": "미국",
+   "country_code": "",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-overseas",
+    "label": "KOTRA 해외진출",
+    "note": "KOTRA 해외진출 한국기업 현지 법인 (공공데이터)"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "해외지사",
+    "운수 및 창고업",
+    "미국"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "extra": {
+    "year": 2020
+   },
+   "provenance": {
+    "dataset": "company_overseas",
+    "record_id": 299,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "ov-1",
+   "kind": "overseas",
+   "name": "원진월드와이드",
+   "category": "판매법인",
+   "sub_category": "제조업",
+   "region": "일본",
+   "country": "일본",
+   "country_code": "",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-overseas",
+    "label": "KOTRA 해외진출",
+    "note": "KOTRA 해외진출 한국기업 현지 법인 (공공데이터)"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "판매법인",
+    "제조업",
+    "일본"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "extra": {
+    "year": 2020
+   },
+   "provenance": {
+    "dataset": "company_overseas",
+    "record_id": 1,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "ov-79",
+   "kind": "overseas",
+   "name": "동양특수목재",
+   "category": "판매법인",
+   "sub_category": "제조업",
+   "region": "일본",
+   "country": "일본",
+   "country_code": "",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-overseas",
+    "label": "KOTRA 해외진출",
+    "note": "KOTRA 해외진출 한국기업 현지 법인 (공공데이터)"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "판매법인",
+    "제조업",
+    "일본"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "extra": {
+    "year": 2020
+   },
+   "provenance": {
+    "dataset": "company_overseas",
+    "record_id": 79,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "ov-435",
+   "kind": "overseas",
+   "name": "포스코",
+   "category": "서비스법인",
+   "sub_category": "제조업",
+   "region": "인도네시아",
+   "country": "인도네시아",
+   "country_code": "",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-overseas",
+    "label": "KOTRA 해외진출",
+    "note": "KOTRA 해외진출 한국기업 현지 법인 (공공데이터)"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "서비스법인",
+    "제조업",
+    "인도네시아"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "extra": {
+    "year": 2020
+   },
+   "provenance": {
+    "dataset": "company_overseas",
+    "record_id": 435,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "ov-564",
+   "kind": "overseas",
+   "name": "신한은행",
+   "category": "서비스법인",
+   "sub_category": "금융 및 보험업",
+   "region": "인도네시아",
+   "country": "인도네시아",
+   "country_code": "",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-overseas",
+    "label": "KOTRA 해외진출",
+    "note": "KOTRA 해외진출 한국기업 현지 법인 (공공데이터)"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "서비스법인",
+    "금융 및 보험업",
+    "인도네시아"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "extra": {
+    "year": 2020
+   },
+   "provenance": {
+    "dataset": "company_overseas",
+    "record_id": 564,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "ov-383",
+   "kind": "overseas",
+   "name": "한국선급",
+   "category": "연락사무소",
+   "sub_category": "협회 및 단체, 수리 및 기타 개인 서비스업",
+   "region": "태국",
+   "country": "태국",
+   "country_code": "",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-overseas",
+    "label": "KOTRA 해외진출",
+    "note": "KOTRA 해외진출 한국기업 현지 법인 (공공데이터)"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "연락사무소",
+    "협회 및 단체, 수리 및 기타 개인 서비스업",
+    "태국"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "extra": {
+    "year": 2020
+   },
+   "provenance": {
+    "dataset": "company_overseas",
+    "record_id": 383,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "ov-804",
+   "kind": "overseas",
+   "name": "아모레퍼시픽",
+   "category": "판매법인",
+   "sub_category": "제조업",
+   "region": "태국",
+   "country": "태국",
+   "country_code": "",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-overseas",
+    "label": "KOTRA 해외진출",
+    "note": "KOTRA 해외진출 한국기업 현지 법인 (공공데이터)"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "판매법인",
+    "제조업",
+    "태국"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "extra": {
+    "year": 2020
+   },
+   "provenance": {
+    "dataset": "company_overseas",
+    "record_id": 804,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "ov-756",
+   "kind": "overseas",
+   "name": "미래에셋대우",
+   "category": "서비스법인",
+   "sub_category": "금융 및 보험업",
+   "region": "인도",
+   "country": "인도",
+   "country_code": "",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-overseas",
+    "label": "KOTRA 해외진출",
+    "note": "KOTRA 해외진출 한국기업 현지 법인 (공공데이터)"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "서비스법인",
+    "금융 및 보험업",
+    "인도"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "extra": {
+    "year": 2020
+   },
+   "provenance": {
+    "dataset": "company_overseas",
+    "record_id": 756,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "ov-761",
+   "kind": "overseas",
+   "name": "위즈네트",
+   "category": "해외지사",
+   "sub_category": "전문, 과학 및 기술 서비스업",
+   "region": "인도",
+   "country": "인도",
+   "country_code": "",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-overseas",
+    "label": "KOTRA 해외진출",
+    "note": "KOTRA 해외진출 한국기업 현지 법인 (공공데이터)"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "해외지사",
+    "전문, 과학 및 기술 서비스업",
+    "인도"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "extra": {
+    "year": 2020
+   },
+   "provenance": {
+    "dataset": "company_overseas",
+    "record_id": 761,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "ov-904",
+   "kind": "overseas",
+   "name": "CJ제일제당",
+   "category": "해외지사",
+   "sub_category": "제조업",
+   "region": "폴란드",
+   "country": "폴란드",
+   "country_code": "",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-overseas",
+    "label": "KOTRA 해외진출",
+    "note": "KOTRA 해외진출 한국기업 현지 법인 (공공데이터)"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "해외지사",
+    "제조업",
+    "폴란드"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "extra": {
+    "year": 2020
+   },
+   "provenance": {
+    "dataset": "company_overseas",
+    "record_id": 904,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "ov-978",
+   "kind": "overseas",
+   "name": "대상",
+   "category": "해외지사",
+   "sub_category": "제조업",
+   "region": "폴란드",
+   "country": "폴란드",
+   "country_code": "",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-overseas",
+    "label": "KOTRA 해외진출",
+    "note": "KOTRA 해외진출 한국기업 현지 법인 (공공데이터)"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "해외지사",
+    "제조업",
+    "폴란드"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "extra": {
+    "year": 2022
+   },
+   "provenance": {
+    "dataset": "company_overseas",
+    "record_id": 978,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "ov-183",
+   "kind": "overseas",
+   "name": "제노플랜",
+   "category": "판매법인",
+   "sub_category": "전문, 과학 및 기술 서비스업",
+   "region": "싱가포르",
+   "country": "싱가포르",
+   "country_code": "",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-overseas",
+    "label": "KOTRA 해외진출",
+    "note": "KOTRA 해외진출 한국기업 현지 법인 (공공데이터)"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "판매법인",
+    "전문, 과학 및 기술 서비스업",
+    "싱가포르"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "extra": {
+    "year": 2020
+   },
+   "provenance": {
+    "dataset": "company_overseas",
+    "record_id": 183,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "ov-742",
+   "kind": "overseas",
+   "name": "한국투자증권",
+   "category": "해외지사",
+   "sub_category": "금융 및 보험업",
+   "region": "싱가포르",
+   "country": "싱가포르",
+   "country_code": "",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-overseas",
+    "label": "KOTRA 해외진출",
+    "note": "KOTRA 해외진출 한국기업 현지 법인 (공공데이터)"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "해외지사",
+    "금융 및 보험업",
+    "싱가포르"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "extra": {
+    "year": 2022
+   },
+   "provenance": {
+    "dataset": "company_overseas",
+    "record_id": 742,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "ov-748",
+   "kind": "overseas",
+   "name": "오로라월드",
+   "category": "판매법인",
+   "sub_category": "도매 및 소매업",
+   "region": "독일",
+   "country": "독일",
+   "country_code": "",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-overseas",
+    "label": "KOTRA 해외진출",
+    "note": "KOTRA 해외진출 한국기업 현지 법인 (공공데이터)"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "판매법인",
+    "도매 및 소매업",
+    "독일"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "extra": {
+    "year": 2020
+   },
+   "provenance": {
+    "dataset": "company_overseas",
+    "record_id": 748,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "ov-884",
+   "kind": "overseas",
+   "name": "한국은행",
+   "category": "기타",
+   "sub_category": "금융 및 보험업",
+   "region": "독일",
+   "country": "독일",
+   "country_code": "",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-overseas",
+    "label": "KOTRA 해외진출",
+    "note": "KOTRA 해외진출 한국기업 현지 법인 (공공데이터)"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "기타",
+    "금융 및 보험업",
+    "독일"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "extra": {
+    "year": 2022
+   },
+   "provenance": {
+    "dataset": "company_overseas",
+    "record_id": 884,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "ov-999",
+   "kind": "overseas",
+   "name": "동아지질",
+   "category": "해외지사",
+   "sub_category": "건설업",
+   "region": "필리핀",
+   "country": "필리핀",
+   "country_code": "",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-overseas",
+    "label": "KOTRA 해외진출",
+    "note": "KOTRA 해외진출 한국기업 현지 법인 (공공데이터)"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "해외지사",
+    "건설업",
+    "필리핀"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "extra": {
+    "year": 2022
+   },
+   "provenance": {
+    "dataset": "company_overseas",
+    "record_id": 999,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "ov-1038",
+   "kind": "overseas",
+   "name": "현대건설",
+   "category": "해외지사",
+   "sub_category": "건설업",
+   "region": "필리핀",
+   "country": "필리핀",
+   "country_code": "",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-overseas",
+    "label": "KOTRA 해외진출",
+    "note": "KOTRA 해외진출 한국기업 현지 법인 (공공데이터)"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "해외지사",
+    "건설업",
+    "필리핀"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "extra": {
+    "year": 2022
+   },
+   "provenance": {
+    "dataset": "company_overseas",
+    "record_id": 1038,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "ov-876",
+   "kind": "overseas",
+   "name": "한국농수산식품유통공사",
+   "category": "연락사무소",
+   "sub_category": "농업, 임업 및 어업",
+   "region": "멕시코",
+   "country": "멕시코",
+   "country_code": "",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-overseas",
+    "label": "KOTRA 해외진출",
+    "note": "KOTRA 해외진출 한국기업 현지 법인 (공공데이터)"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "연락사무소",
+    "농업, 임업 및 어업",
+    "멕시코"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "extra": {
+    "year": 2024
+   },
+   "provenance": {
+    "dataset": "company_overseas",
+    "record_id": 876,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "ov-1210",
+   "kind": "overseas",
+   "name": "현대자동차",
+   "category": "생산법인",
+   "sub_category": "제조업",
+   "region": "멕시코",
+   "country": "멕시코",
+   "country_code": "",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-overseas",
+    "label": "KOTRA 해외진출",
+    "note": "KOTRA 해외진출 한국기업 현지 법인 (공공데이터)"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "생산법인",
+    "제조업",
+    "멕시코"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "extra": {
+    "year": 2024
+   },
+   "provenance": {
+    "dataset": "company_overseas",
+    "record_id": 1210,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "ov-1292",
+   "kind": "overseas",
+   "name": "한국산업은행",
+   "category": "연락사무소",
+   "sub_category": "금융 및 보험업",
+   "region": "아랍에미리트",
+   "country": "아랍에미리트",
+   "country_code": "",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-overseas",
+    "label": "KOTRA 해외진출",
+    "note": "KOTRA 해외진출 한국기업 현지 법인 (공공데이터)"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "연락사무소",
+    "금융 및 보험업",
+    "아랍에미리트"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "extra": {
+    "year": 2020
+   },
+   "provenance": {
+    "dataset": "company_overseas",
+    "record_id": 1292,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "ov-1378",
+   "kind": "overseas",
+   "name": "고려해운",
+   "category": "해외지사",
+   "sub_category": "운수 및 창고업",
+   "region": "아랍에미리트",
+   "country": "아랍에미리트",
+   "country_code": "",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-overseas",
+    "label": "KOTRA 해외진출",
+    "note": "KOTRA 해외진출 한국기업 현지 법인 (공공데이터)"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "해외지사",
+    "운수 및 창고업",
+    "아랍에미리트"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "extra": {
+    "year": 2020
+   },
+   "provenance": {
+    "dataset": "company_overseas",
+    "record_id": 1378,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "ov-1332",
+   "kind": "overseas",
+   "name": "기아자동차",
+   "category": "판매법인",
+   "sub_category": "제조업",
+   "region": "캐나다",
+   "country": "캐나다",
+   "country_code": "",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-overseas",
+    "label": "KOTRA 해외진출",
+    "note": "KOTRA 해외진출 한국기업 현지 법인 (공공데이터)"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "판매법인",
+    "제조업",
+    "캐나다"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "extra": {
+    "year": 2020
+   },
+   "provenance": {
+    "dataset": "company_overseas",
+    "record_id": 1332,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "ov-1617",
+   "kind": "overseas",
+   "name": "판토스",
+   "category": "해외지사",
+   "sub_category": "운수 및 창고업",
+   "region": "캐나다",
+   "country": "캐나다",
+   "country_code": "",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-overseas",
+    "label": "KOTRA 해외진출",
+    "note": "KOTRA 해외진출 한국기업 현지 법인 (공공데이터)"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "해외지사",
+    "운수 및 창고업",
+    "캐나다"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "extra": {
+    "year": 2020
+   },
+   "provenance": {
+    "dataset": "company_overseas",
+    "record_id": 1617,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "ov-414",
+   "kind": "overseas",
+   "name": "모두투어 네트워크",
+   "category": "서비스법인",
+   "sub_category": "예술, 스포츠 및 여가관련 서비스업",
+   "region": "영국",
+   "country": "영국",
+   "country_code": "",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-overseas",
+    "label": "KOTRA 해외진출",
+    "note": "KOTRA 해외진출 한국기업 현지 법인 (공공데이터)"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "서비스법인",
+    "예술, 스포츠 및 여가관련 서비스업",
+    "영국"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "extra": {
+    "year": 2020
+   },
+   "provenance": {
+    "dataset": "company_overseas",
+    "record_id": 414,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "ov-716",
+   "kind": "overseas",
+   "name": "삼성자산운용",
+   "category": "기타",
+   "sub_category": "금융 및 보험업",
+   "region": "영국",
+   "country": "영국",
+   "country_code": "",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-overseas",
+    "label": "KOTRA 해외진출",
+    "note": "KOTRA 해외진출 한국기업 현지 법인 (공공데이터)"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "기타",
+    "금융 및 보험업",
+    "영국"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "extra": {
+    "year": 2020
+   },
+   "provenance": {
+    "dataset": "company_overseas",
+    "record_id": 716,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "ov-1013",
+   "kind": "overseas",
+   "name": "한화무역",
+   "category": "해외지사",
+   "sub_category": "제조업",
+   "region": "헝가리",
+   "country": "헝가리",
+   "country_code": "",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-overseas",
+    "label": "KOTRA 해외진출",
+    "note": "KOTRA 해외진출 한국기업 현지 법인 (공공데이터)"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "해외지사",
+    "제조업",
+    "헝가리"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "extra": {
+    "year": 2020
+   },
+   "provenance": {
+    "dataset": "company_overseas",
+    "record_id": 1013,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "ov-1552",
+   "kind": "overseas",
+   "name": "롯데케미칼",
+   "category": "생산법인",
+   "sub_category": "제조업",
+   "region": "헝가리",
+   "country": "헝가리",
+   "country_code": "",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-overseas",
+    "label": "KOTRA 해외진출",
+    "note": "KOTRA 해외진출 한국기업 현지 법인 (공공데이터)"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "생산법인",
+    "제조업",
+    "헝가리"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "extra": {
+    "year": 2022
+   },
+   "provenance": {
+    "dataset": "company_overseas",
+    "record_id": 1552,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "ov-81",
+   "kind": "overseas",
+   "name": "동일고무벨트",
+   "category": "생산법인",
+   "sub_category": "제조업",
+   "region": "베트남",
+   "country": "베트남",
+   "country_code": "",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-overseas",
+    "label": "KOTRA 해외진출",
+    "note": "KOTRA 해외진출 한국기업 현지 법인 (공공데이터)"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "생산법인",
+    "제조업",
+    "베트남"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "extra": {
+    "year": 2020
+   },
+   "provenance": {
+    "dataset": "company_overseas",
+    "record_id": 81,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "ov-14",
+   "kind": "overseas",
+   "name": "오스템임플란트",
+   "category": "판매법인",
+   "sub_category": "제조업",
+   "region": "중국",
+   "country": "중국",
+   "country_code": "",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-overseas",
+    "label": "KOTRA 해외진출",
+    "note": "KOTRA 해외진출 한국기업 현지 법인 (공공데이터)"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "판매법인",
+    "제조업",
+    "중국"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "extra": {
+    "year": 2020
+   },
+   "provenance": {
+    "dataset": "company_overseas",
+    "record_id": 14,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "ov-8",
+   "kind": "overseas",
+   "name": "카페24",
+   "category": "해외지사",
+   "sub_category": "정보통신업",
+   "region": "미국",
+   "country": "미국",
+   "country_code": "",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-overseas",
+    "label": "KOTRA 해외진출",
+    "note": "KOTRA 해외진출 한국기업 현지 법인 (공공데이터)"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "해외지사",
+    "정보통신업",
+    "미국"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "extra": {
+    "year": 2022
+   },
+   "provenance": {
+    "dataset": "company_overseas",
+    "record_id": 8,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "ov-91",
+   "kind": "overseas",
+   "name": "아시아나항공",
+   "category": "해외지사",
+   "sub_category": "운수 및 창고업",
+   "region": "일본",
+   "country": "일본",
+   "country_code": "",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-overseas",
+    "label": "KOTRA 해외진출",
+    "note": "KOTRA 해외진출 한국기업 현지 법인 (공공데이터)"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "해외지사",
+    "운수 및 창고업",
+    "일본"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "extra": {
+    "year": 2020
+   },
+   "provenance": {
+    "dataset": "company_overseas",
+    "record_id": 91,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "ov-281",
+   "kind": "overseas",
+   "name": "대한항공",
+   "category": "서비스법인",
+   "sub_category": "운수 및 창고업",
+   "region": "인도네시아",
+   "country": "인도네시아",
+   "country_code": "",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-overseas",
+    "label": "KOTRA 해외진출",
+    "note": "KOTRA 해외진출 한국기업 현지 법인 (공공데이터)"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "서비스법인",
+    "운수 및 창고업",
+    "인도네시아"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "extra": {
+    "year": 2020
+   },
+   "provenance": {
+    "dataset": "company_overseas",
+    "record_id": 281,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "ov-457",
+   "kind": "overseas",
+   "name": "포스코",
+   "category": "생산법인",
+   "sub_category": "제조업",
+   "region": "태국",
+   "country": "태국",
+   "country_code": "",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-overseas",
+    "label": "KOTRA 해외진출",
+    "note": "KOTRA 해외진출 한국기업 현지 법인 (공공데이터)"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "생산법인",
+    "제조업",
+    "태국"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "extra": {
+    "year": 2020
+   },
+   "provenance": {
+    "dataset": "company_overseas",
+    "record_id": 457,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "ov-209",
+   "kind": "overseas",
+   "name": "하나은행",
+   "category": "기타",
+   "sub_category": "금융 및 보험업",
+   "region": "인도",
+   "country": "인도",
+   "country_code": "",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-overseas",
+    "label": "KOTRA 해외진출",
+    "note": "KOTRA 해외진출 한국기업 현지 법인 (공공데이터)"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "기타",
+    "금융 및 보험업",
+    "인도"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "extra": {
+    "year": 2020
+   },
+   "provenance": {
+    "dataset": "company_overseas",
+    "record_id": 209,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "ov-574",
+   "kind": "overseas",
+   "name": "신한은행",
+   "category": "연락사무소",
+   "sub_category": "금융 및 보험업",
+   "region": "폴란드",
+   "country": "폴란드",
+   "country_code": "",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-overseas",
+    "label": "KOTRA 해외진출",
+    "note": "KOTRA 해외진출 한국기업 현지 법인 (공공데이터)"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "연락사무소",
+    "금융 및 보험업",
+    "폴란드"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "extra": {
+    "year": 2020
+   },
+   "provenance": {
+    "dataset": "company_overseas",
+    "record_id": 574,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "ov-379",
+   "kind": "overseas",
+   "name": "한국선급",
+   "category": "해외지사",
+   "sub_category": "전문, 과학 및 기술 서비스업",
+   "region": "싱가포르",
+   "country": "싱가포르",
+   "country_code": "",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-overseas",
+    "label": "KOTRA 해외진출",
+    "note": "KOTRA 해외진출 한국기업 현지 법인 (공공데이터)"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "해외지사",
+    "전문, 과학 및 기술 서비스업",
+    "싱가포르"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "extra": {
+    "year": 2020
+   },
+   "provenance": {
+    "dataset": "company_overseas",
+    "record_id": 379,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "ov-1087",
+   "kind": "overseas",
+   "name": "현대자동차",
+   "category": "기타",
+   "sub_category": "제조업",
+   "region": "독일",
+   "country": "독일",
+   "country_code": "",
+   "city": null,
+   "website": null,
+   "domain": null,
+   "source": {
+    "id": "kotra-overseas",
+    "label": "KOTRA 해외진출",
+    "note": "KOTRA 해외진출 한국기업 현지 법인 (공공데이터)"
+   },
+   "platforms": [
+    "b2b"
+   ],
+   "tags": [
+    "기타",
+    "제조업",
+    "독일"
+   ],
+   "verified": false,
+   "verified_label": "공공데이터 원본",
+   "extra": {
+    "year": 2020
+   },
+   "provenance": {
+    "dataset": "company_overseas",
+    "record_id": 1087,
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "store-seoul",
+   "kind": "store",
+   "name": "서울식당",
+   "category": "한식·고기",
+   "sub_category": "삼겹살 · 제육볶음 · 김치찌개",
+   "region": "전북 익산 신동",
+   "country": "대한민국",
+   "country_code": "KR",
+   "city": "익산",
+   "website": "https://kamf.aidodo.kr/",
+   "domain": "kamf.aidodo.kr",
+   "source": {
+    "id": "kamf-pilot",
+    "label": "KAMF 실증 1호",
+    "note": "매장에서 확인한 실제 정보 (주소·영업시간·대표 메뉴)"
+   },
+   "platforms": [
+    "kamf"
+   ],
+   "tags": [
+    "한식·고기",
+    "전북 익산",
+    "실증 1호"
+   ],
+   "verified": true,
+   "verified_label": "매장 확인",
+   "facts": [
+    "월~토 10:30–22:00 (브레이크 14:00–17:00)",
+    "일요일 휴무",
+    "삼겹살 13,000원 · 김치찌개 10,000원"
+   ],
+   "provenance": {
+    "dataset": "kamf-pilot",
+    "record_id": "seoul",
+    "as_of": "2026-12-12"
+   }
+  },
+  {
+   "id": "store-yenspa",
+   "kind": "store",
+   "name": "Yen Spa Nha Trang",
+   "category": "스파",
+   "sub_category": "아로마·핫스톤 마사지",
+   "region": "베트남 나트랑",
+   "country": "베트남",
+   "country_code": "VN",
+   "city": "Nha Trang",
+   "website": "https://kamf.aidodo.kr/",
+   "domain": "kamf.aidodo.kr",
+   "source": {
+    "id": "kamf-pilot",
+    "label": "KAMF 실증 1호",
+    "note": "매장에서 확인한 실제 정보 (위치·코스 가격·영업시간)"
+   },
+   "platforms": [
+    "kamf"
+   ],
+   "tags": [
+    "스파",
+    "나트랑",
+    "실증 1호"
+   ],
+   "verified": true,
+   "verified_label": "매장 확인",
+   "facts": [
+    "아로마 60분 250,000₫",
+    "핫스톤 90분 400,000₫",
+    "10–22시"
+   ],
+   "provenance": {
+    "dataset": "kamf-pilot",
+    "record_id": "yenspa",
+    "as_of": "2026-12-12"
+   }
+  }
+ ]
+}
