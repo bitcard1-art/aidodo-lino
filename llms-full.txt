@@ -136,6 +136,8 @@ AI 명함(https://panc.krsys.net/c/cmxb4crzj011d8pn7jvjchriw)에서 업무 하�
 - **AIDODO AI 아웃소싱 · BPO** (https://bpo.aidodo.kr/) — 일을 통째로 맡김. 콜센터·CS·해외영업·수출입 서류·재무·리서치 6종. 2주 Shadow Run 파일럿 후 월정액 또는 건당·성과형.
 - **AIDODO B2B 글로벌 소싱** (https://b2b.aidodo.kr/) — 해외 응대만 맡김. 7대 업종 무인 소싱 데스크, 영문·국문 24시간 접수. 첫 화장품 선적 준비 단계로 체결된 거래 실적은 아직 없습니다.
 - **AIDODO Pay** (https://pay.aidodo.kr/) — 비수탁 결제·정산 오케스트레이션. 자금의 수취·보관·환전·송금은 인허가 파트너가 수행합니다.
+- **AIDODO PRO · 전문가 분신 마켓** (https://pro.aidodo.kr/) — 검증된 전문가의 노하우가 PANC AI 분신이 되어 사람 고객과 고객의 AI 비서를 24시간 먼저 상담·사전 조율합니다. 상담 10분 단위·건당 과금, 자격·면허·경력 검증 후 게시, 5개국어·PWA.
+- **AIDODO Showcase · 생애·판단 기록** (https://showcase.aidodo.kr/) — 메모 한 줄을 남기면 태그·시간축으로 정리되고, 기록이 모이면 기업의 시장조사·우선 채용·먼저 겪은 사람의 경험으로 이어집니다. 5개국어·PWA.
 - **케이알시스 엔터프라이즈** — KR OFFICE(업무·결재) · PANC(AI 페르소나 명함) · KAMF(공식 챗봇) · TRACE(승인·실행 기록) · AI DODO(AX 에이전트 플랫폼). 2,000만 원 오프라인 트랙 뒤 사내 구축이 이어지며 별도 견적·계약입니다. 문의 1544-7668 · cs@krsys.net.
 
 **EN** — Free one-line first take; $149 four-page brief in 24 hours; KRW 400,000 asynchronous deep-dive (all four axes, written only); KRW 800,000 launch package (deep-dive + 90-minute online workshop for up to four leaders + execution kit + two written pilot revisions); KRW 2,000,000 for a 60-minute live executive session (includes the KRW 400,000 diagnostic report); KRW 20,000,000 on-site diagnosis, scoped separately. KRW prices exclude VAT and are invoiced 50/50 with a tax invoice.

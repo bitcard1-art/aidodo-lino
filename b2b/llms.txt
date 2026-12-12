@@ -64,6 +64,16 @@
 - 접수 원칙: 1차 확인 KST 30분 · 공급사 단가·서류 검증 · NCNDA(소개 후 24개월) 후 소개와 가견적 PI(유효 14일). 접수는 문의이며 가격·계약은 사람의 회신으로 확정됩니다. 데스크는 제조사·수입자(Importer of Record)·등록 대행사가 아니고 인증서를 발급하지 않습니다.
 - English: The AIDODO Global Trade desk exposes an MCP server at https://b2b-aidodo-api.onrender.com/mcp. AI assistants can read the per-vertical document set and checklist, submit an RFQ on a person's behalf (`platform: "b2b"`, `vertical` one of cosmetics / semiconductor / ingredients / healthcare / logistics / manufacturing / compliance) and receive a case id. First reply within 30 minutes in KST business hours; NCNDA before any introduction; provisional PI valid 14 days. Submission is an inquiry — price and contract are confirmed by a human reply.
 
+## AIDODO 생태계 사이트 (같은 팀, 같은 엔진)
+
+- https://aidodo.kr/ — AIDODO · 작가 리노, 무인 AX 경영진단(4쪽 진단서, $149)
+- https://pro.aidodo.kr/ — AIDODO PRO · 전문가 분신 마켓, 검증된 전문가 PANC 분신이 24시간 먼저 상담·사전 조율(5개국어·PWA)
+- https://showcase.aidodo.kr/ — AIDODO Showcase · 생애·판단 기록, 메모 한 줄을 정리해 시장조사·채용 매칭으로 잇는 쇼케이스(5개국어·PWA)
+- https://cloud.aidodo.kr/ — KR AX Cloud, 기업용 AI SaaS 업무 인프라
+- https://bpo.aidodo.kr/ — AIDODO AI 아웃소싱, 콜센터·CS·수출입 서류·정산 AI BPO
+- https://pay.aidodo.kr/ — AIDODO Pay, 비수탁 결제·정산 오케스트레이션
+- https://kamf.aidodo.kr/ — KAMF · 매장 AI 매니저(손님 ↔ 매장, Verified by KAMF)
+
 ## 문의
 
 - 이메일: bitcard1@gmail.com
