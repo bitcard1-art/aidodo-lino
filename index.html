@@ -892,13 +892,25 @@
     .split-grid{grid-template-columns:1fr;gap:10px;}
   }
 
-  /* header: nav tightened on narrow desktop (10 items · 1001–1320px), extra items stay in the mobile menu */
-  @media (min-width:1001px) and (max-width:1320px){
-    .nav-inner{gap:16px;}
+  /* header: 11 menu items + KR/EN + account + CTA must fit the 1160px bar on every desktop width.
+     1440 계산(수정 전): 내용 1322px → CTA가 뷰포트 +50px 밖으로 나가 가로 스크롤 발생.
+     → 데스크톱은 간격·패딩·글자를 단계적으로 줄이고, 좁은 데스크톱에서는 보조 항목을 접는다. */
+  @media (min-width:1001px){
+    .nav-inner{gap:14px;}
+    .nav-links{gap:0;}
     .nav-links a{padding:8px 8px;font-size:13px;}
+    .nav-cta{margin-left:6px;}
   }
   @media (min-width:1001px) and (max-width:1160px){
+    .nav-links a{padding:8px 7px;font-size:12.5px;}
     .nav-links a[href="#documents"],.nav-links a[href="#books"]{display:none;}
+  }
+  @media (min-width:1001px) and (max-width:1560px){
+    .brand-sub{display:none;}
+  }
+  @media (min-width:1561px){
+    .nav-inner{gap:12px;}
+    .nav-links a{padding:8px 6px;}
   }
 
   /* ---------- responsive ---------- */
@@ -2062,7 +2074,7 @@
             <li><strong>2주 파일럿 서면 보정 2회</strong> — 실제 적용 중 이메일·판크로 2회 질의하면 지침을 서면으로 수정</li>
             <li>영도 님 직접 미팅 없이 AI 리노가 진행 (대면 출장·창업자 직접 자문은 2,000만 원 오프라인 트랙)</li>
           </ul>
-          <div class="tier-cta"><a class="btn btn-primary btn-block" href="/pro/?product=p80#apply">80만 원 런치 패키지 신청</a><a class="tier-link" href="/pro/?product=p40#apply">40만 원 심화 리포트 신청 →</a><a class="tier-link" href="https://panc.krsys.net/c/cmxb4crzj011d8pn7jvjchriw" target="_blank" rel="noopener">명함으로 먼저 문의 →</a><a class="tier-link" href="assets/lino-ax-kit-sample-800k.pdf" target="_blank" rel="noopener">📄 실행 키트 3종 견본 PDF 보기 →</a></div>
+          <div class="tier-cta"><a class="btn btn-primary btn-block" href="https://pro.aidodo.kr/?product=p80#apply">80만 원 런치 패키지 신청</a><a class="tier-link" href="https://pro.aidodo.kr/?product=p40#apply">40만 원 심화 리포트 신청 →</a><a class="tier-link" href="https://panc.krsys.net/c/cmxb4crzj011d8pn7jvjchriw" target="_blank" rel="noopener">명함으로 먼저 문의 →</a><a class="tier-link" href="assets/lino-ax-kit-sample-800k.pdf" target="_blank" rel="noopener">📄 실행 키트 3종 견본 PDF 보기 →</a></div>
         </article>
 
         <article class="tier">
@@ -2076,7 +2088,7 @@
             <li>AI 리노가 진행 · 사내 교육용 녹화</li>
             <li>대면 출강은 별도 트랙 (2,000만 원)</li>
           </ul>
-          <div class="tier-cta"><a class="btn btn-primary btn-block" href="/pro/?product=p150#apply">150만 원 런칭가로 신청</a><a class="tier-link" href="https://panc.krsys.net/c/cmxb4crzj011d8pn7jvjchriw" target="_blank" rel="noopener">명함으로 일정 문의 →</a></div>
+          <div class="tier-cta"><a class="btn btn-primary btn-block" href="https://pro.aidodo.kr/?product=p150#apply">150만 원 런칭가로 신청</a><a class="tier-link" href="https://panc.krsys.net/c/cmxb4crzj011d8pn7jvjchriw" target="_blank" rel="noopener">명함으로 일정 문의 →</a></div>
         </article>
       </div>
 
@@ -2115,7 +2127,7 @@
         <p class="offline-note">오프라인은 사람이 방문해 현장을 보고 임원을 직접 만납니다. 온라인은 대화와 문서로 같은 구조(네 축 점검 · 일 나누기 표)를 먼저 확인하고, 현장 확인이 꼭 필요한 부분만 오프라인으로 넘깁니다. $149로 방향을 먼저 확인한 뒤 오프라인을 결정하셔도 됩니다. 이 트랙은 케이알시스 정식 제품(<strong>KR OFFICE · PANC · KAMF · TRACE · AI DODO</strong>) 사내 구축과 직결되며, 구축은 별도 견적·계약입니다 — <a href="#run" style="color:var(--accent);font-weight:650;">실행 연결 보기</a>.</p>
       </div>
 
-      <p class="price-note">40만·80만 원과 150만 원 특강은 <a href="/pro/" style="color:var(--accent);font-weight:650;">패키지 신청서(/pro/)</a>로 접수하고, 접수 뒤 회신에서 범위·일정·세금계산서 정보를 확정합니다. 원화 금액은 부가세(VAT) 별도이며 세금계산서를 발행합니다. 선금 50% · 잔금 50%로 진행합니다. $149는 Gumroad 카드 결제 기준이며, 해외·영문 SMB 대상 <em style="font-style:normal;color:var(--slate);">AI Workflow Triage Report</em>와 같은 상품입니다. 가격과 구성은 상담에서 최종 확인합니다.</p>
+      <p class="price-note">40만·80만 원과 150만 원 특강은 <a href="https://pro.aidodo.kr/#apply" style="color:var(--accent);font-weight:650;">패키지 신청서(pro.aidodo.kr)</a>로 접수하고, 접수 뒤 회신에서 범위·일정·세금계산서 정보를 확정합니다. 원화 금액은 부가세(VAT) 별도이며 세금계산서를 발행합니다. 선금 50% · 잔금 50%로 진행합니다. $149는 Gumroad 카드 결제 기준이며, 해외·영문 SMB 대상 <em style="font-style:normal;color:var(--slate);">AI Workflow Triage Report</em>와 같은 상품입니다. 가격과 구성은 상담에서 최종 확인합니다.</p>
 
       <div class="docs-block" id="documents">
         <div class="docs-head">

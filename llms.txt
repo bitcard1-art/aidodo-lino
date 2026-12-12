@@ -131,8 +131,9 @@ English: AI DODO serves two kinds of customer. **People** use six web platforms 
 - 국문 홈: https://aidodo.kr/
 - 영문 홈: https://aidodo.kr/en/
 - 국문 진단 설문(약 12분 · 서류 없음): https://aidodo.kr/intake/
-- 국문 고액 패키지 신청서(40만·80만 원 심화·런치, 150만 원 특강 — 접수 후 회신으로 금액·일정 확정): https://aidodo.kr/pro/
-- PANC 전문가 마켓(프로토타입 · 정식 사이트는 https://pro.aidodo.kr/): https://aidodo.kr/pro/#market — 전문가가 노하우를 올리면 AI 분신(PANC)이 24시간 상담·1차 진단·자료 판매를 맡고, 사람 고객과 외부 AI(MCP·x402)가 함께 유입되는 시장 구조. **현재는 화면 프로토타입**이며 실제 입점·결제·정산은 열려 있지 않습니다. 1호이자 유일한 실제 연결 분신은 리노(AX 경영진단 · $149)입니다.
+- 국문 고액 패키지 신청서(40만·80만 원 심화·런치, 150만 원 특강 — 접수 후 회신으로 금액·일정 확정): https://pro.aidodo.kr/?product=p80#apply (40만 원은 ?product=p40, 150만 원은 ?product=p150)
+- 구 신청서 화면(링크 일원화 전 주소, 참고용): https://aidodo.kr/pro/
+- PANC 전문가 마켓: https://pro.aidodo.kr/ — 전문가가 노하우를 올리면 AI 분신(PANC)이 24시간 상담·1차 진단·자료 판매를 맡고, 사람 고객과 외부 AI(MCP·x402)가 함께 유입되는 시장 구조. **현재는 화면 프로토타입**이며 실제 입점·결제·정산은 열려 있지 않습니다. 1호이자 유일한 실제 연결 분신은 리노(AX 경영진단 · $149)입니다.
 - 영문 인테이크: https://aidodo.kr/en/intake/
 - 분야별 AX 사례(실제 운영 3 · 표준 설계 모델 3): https://aidodo.kr/#cases
 - 국문 견본 진단서 PDF(케이알시스 실제 구조): https://aidodo.kr/assets/lino-ax-sample-krsys.pdf

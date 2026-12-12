@@ -888,13 +888,20 @@
     .split-grid{grid-template-columns:1fr;gap:10px;}
   }
 
-  /* header: nav tightened on narrow desktop (10 items · 1001–1320px), extra items stay in the mobile menu */
-  @media (min-width:1001px) and (max-width:1320px){
-    .nav-inner{gap:16px;}
+  /* header: the 11 English labels are wider than the Korean ones, so the bar needs more room.
+     1440 계산(수정 전): 내용 1575px → CTA가 뷰포트 밖으로 나가 가로 스크롤 302px 발생.
+     → 데스크톱은 간격·패딩·글자를 줄이고, 태그라인과 보조 항목(Scope·Author·Documents·Self-check)은 접는다. */
+  @media (min-width:1001px){
+    .nav-inner{gap:14px;}
+    .nav-links{gap:0;}
     .nav-links a{padding:8px 8px;font-size:13px;}
+    .nav-cta{margin-left:6px;}
+    .brand-sub{display:none;}
+    .nav-links a[href="#terms"],.nav-links a[href="#books"]{display:none;}
   }
   @media (min-width:1001px) and (max-width:1160px){
-    .nav-links a[href="#documents"],.nav-links a[href="#books"]{display:none;}
+    .nav-links a{padding:8px 7px;font-size:12.5px;}
+    .nav-links a[href="#documents"],.nav-links a[href="#check"]{display:none;}
   }
 
   /* ---------- responsive ---------- */

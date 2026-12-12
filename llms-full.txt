@@ -349,7 +349,7 @@ $149는 Gumroad에서 USD 카드 결제, 현지 통화 결제가 가능합니다
 - 국문 견본 PDF — https://aidodo.kr/assets/lino-ax-sample-krsys.pdf
 - 영문 견본 PDF — https://aidodo.kr/assets/lino-ax-sample-krsys-en.pdf
 - 80만 원 실행 키트 견본 — https://aidodo.kr/assets/lino-ax-kit-sample-800k.pdf
-- PANC 전문가 마켓(프로토타입 · 정식 사이트는 https://pro.aidodo.kr/) — https://aidodo.kr/pro/#market · 전문가가 노하우를 올리면 AI 분신(PANC)이 24시간 상담·1차 진단·자료 판매를 맡는 시장 구조. 화면 프로토타입이며 실제 입점·결제·정산은 아직 열려 있지 않습니다. 실제 연결된 1호 분신은 리노(AX 경영진단 · $149)입니다.
+- PANC 전문가 마켓 — https://pro.aidodo.kr/ · 전문가가 노하우를 올리면 AI 분신(PANC)이 24시간 상담·1차 진단·자료 판매를 맡는 시장 구조. 화면 프로토타입이며 실제 입점·결제·정산은 아직 열려 있지 않습니다. 실제 연결된 1호 분신은 리노(AX 경영진단 · $149)입니다.
 - $149 결제 — https://bitcard.gumroad.com/l/lino-ai-triage
 - AI 명함 — https://panc.krsys.net/c/cmxb4crzj011d8pn7jvjchriw
 - 케이알시스 — https://www.krsys.net
