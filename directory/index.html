@@ -1213,7 +1213,19 @@
         + '<p class="n-v">'+esc(d)+'</p><p class="n-s">'+esc(subs[i]||'')+'</p></div><span class="n-link" aria-hidden="true"></span></div>';
     }).join('');
     note.textContent = p ? (p.count_note || '') : '표본은 업종·지역·국가가 겹치지 않게 고른 공개 항목입니다. 집계 수치는 전체 DB 기준입니다.';
-    if (tag) tag.textContent = p ? ('filter: ' + JSON.stringify(p.filter)) : 'GET /directory/data/ai-feed.json';
+    if (tag){
+      var fl = p ? p.filter : null;
+      if (fl){
+        var parts = [];
+        if (fl.kind) parts.push(KIND[fl.kind] ? KIND[fl.kind].label : fl.kind);
+        if (fl.country) parts.push(fl.country);
+        if (fl.region) parts.push(fl.region);
+        if (fl.category) parts.push(fl.category);
+        tag.textContent = '지금 걸린 조건 — ' + parts.join(' · ');
+      } else {
+        tag.textContent = '전체 데이터 · 필터 없음';
+      }
+    }
   }
 
   /* ---------------- 툴바 / 목록 ---------------- */
@@ -1252,7 +1264,7 @@
       ? '<a class="item-web" href="'+esc(it.website)+'" target="_blank" rel="noopener">'+esc(it.domain||it.website)+'</a>'
       : (it.kind === 'domestic'
           ? '<span class="item-web none">웹사이트 미확인</span>'
-          : '<span class="item-web none">공개 웹사이트 없음 · '+esc(it.source.label)+'</span>');
+          : '<span class="item-web none">공개 웹사이트 없음</span>');
     var tagList = [];
     if (it.kind === 'domestic') tagList = [it.verified_label];
     else if (it.kind === 'store') tagList = (it.facts||[]).slice(0,2);
