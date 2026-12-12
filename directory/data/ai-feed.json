@@ -1,9 +1,23 @@
 {
  "schema": "aidodo.directory.feed/1.0",
  "name": "AIDODO Directory — 공개 데이터 인덱스",
- "description": "사람과 AI 비서가 같은 데이터를 각자의 방식으로 읽는 공용 디렉터리. 집계는 전체 DB, 카드 표본은 업종·지역·국가가 겹치지 않게 고른 공개 항목입니다. 담당자 개인 이메일·휴대폰·대표자명은 공개하지 않습니다.",
+ "description": "기업·바이어 B2B 디렉터리 — 국내 기업·해외 바이어·해외 진출 법인·수입 인콰이어리. 사람과 AI 비서가 같은 데이터를 각자의 방식으로 읽습니다. 집계는 전체 DB, 카드 표본은 업종·지역·국가가 겹치지 않게 고른 공개 항목입니다. 담당자 개인 이메일·휴대폰·대표자명은 공개하지 않습니다.",
  "url": "https://aidodo.kr/directory/",
- "generated_at": "2026-12-12T16:51:20+09:00",
+ "scope": {
+  "covers": [
+   "국내 기업",
+   "해외 바이어",
+   "해외 진출 법인",
+   "수입 인콰이어리"
+  ],
+  "excludes": [
+   "동네 매장·소상공인",
+   "매장 예약·메뉴 안내"
+  ],
+  "store_directory": "https://kamf.aidodo.kr/",
+  "note": "소상공인·매장 정보는 이 피드에 없습니다. 매장 디렉터리는 KAMF(https://kamf.aidodo.kr/)에서 봅니다."
+ },
+ "generated_at": "2026-12-12T18:29:38+09:00",
  "license": "공개 데이터 인덱스. 재판매하지 않습니다. 출처 표기: AIDODO (aidodo.kr/directory/).",
  "privacy": {
   "excluded_fields": [
@@ -38,10 +52,7 @@
   "vn_kbeauty_buyers": 630,
   "g2b_manufacturing": 765,
   "g2b_manufacturing_with_website": 215,
-  "kamf_collected": 0,
-  "kamf_pilot_stores": 2,
-  "kamf_scope": 2753776,
-  "records_total": 212662
+  "records_total": 212660
  },
  "distributions": {
   "buyer_countries": [
@@ -314,12 +325,6 @@
    "label": "KOTRA 인콰이어리",
    "portal": "공공데이터포털 15155499",
    "note": "수입 문의 40,230건, 121개국"
-  },
-  {
-   "id": "kamf-pilot",
-   "label": "KAMF 실증 1호",
-   "portal": "KAMF",
-   "note": "매장 확인 2곳. 전국 수집 DB는 아직 0건(매일 03:30 수집 예정)"
   }
  ],
  "presets": [
@@ -373,27 +378,26 @@
    ]
   },
   {
-   "id": "iksan-seoul",
-   "label": "익산 신동 서울식당",
+   "id": "verified-domestic",
+   "label": "직접 검증 국내 기업",
    "filter": {
-    "kind": "store",
-    "region": "전북 익산 신동"
+    "kind": "domestic",
+    "source": "verified"
    },
-   "count": 1,
-   "count_note": "KAMF 실증 1호 서울식당(전북 익산) · 전국 수집 0건(매일 03:30 수집 예정)",
+   "count": 103,
+   "count_note": "홈페이지·사업 내용을 직접 확인한 103곳 · 카드 표본 10곳(화장품·반도체·소재)",
    "path": [
-    "매장 확인 정보",
-    "실방문 검증",
-    "kamf.aidodo.kr 안내",
-    "예약·메뉴 응대 5개국어"
+    "직접 검증 103곳",
+    "홈페이지·사업 내용 확인",
+    "b2b.aidodo.kr 수출 상담",
+    "PANC 사전 상담"
    ]
   }
  ],
  "sample_counts": {
   "domestic": 84,
   "buyer": 62,
-  "overseas": 42,
-  "store": 2
+  "overseas": 42
  },
  "items": [
   {
@@ -6723,82 +6727,6 @@
    "provenance": {
     "dataset": "company_overseas",
     "record_id": 1087,
-    "as_of": "2026-12-12"
-   }
-  },
-  {
-   "id": "store-seoul",
-   "kind": "store",
-   "name": "서울식당",
-   "category": "한식·고기",
-   "sub_category": "삼겹살 · 제육볶음 · 김치찌개",
-   "region": "전북 익산 신동",
-   "country": "대한민국",
-   "country_code": "KR",
-   "city": "익산",
-   "website": "https://kamf.aidodo.kr/",
-   "domain": "kamf.aidodo.kr",
-   "source": {
-    "id": "kamf-pilot",
-    "label": "KAMF 실증 1호",
-    "note": "매장에서 확인한 실제 정보 (주소·영업시간·대표 메뉴)"
-   },
-   "platforms": [
-    "kamf"
-   ],
-   "tags": [
-    "한식·고기",
-    "전북 익산",
-    "실증 1호"
-   ],
-   "verified": true,
-   "verified_label": "매장 확인",
-   "facts": [
-    "월~토 10:30–22:00 (브레이크 14:00–17:00)",
-    "일요일 휴무",
-    "삼겹살 13,000원 · 김치찌개 10,000원"
-   ],
-   "provenance": {
-    "dataset": "kamf-pilot",
-    "record_id": "seoul",
-    "as_of": "2026-12-12"
-   }
-  },
-  {
-   "id": "store-yenspa",
-   "kind": "store",
-   "name": "Yen Spa Nha Trang",
-   "category": "스파",
-   "sub_category": "아로마·핫스톤 마사지",
-   "region": "베트남 나트랑",
-   "country": "베트남",
-   "country_code": "VN",
-   "city": "Nha Trang",
-   "website": "https://kamf.aidodo.kr/",
-   "domain": "kamf.aidodo.kr",
-   "source": {
-    "id": "kamf-pilot",
-    "label": "KAMF 실증 1호",
-    "note": "매장에서 확인한 실제 정보 (위치·코스 가격·영업시간)"
-   },
-   "platforms": [
-    "kamf"
-   ],
-   "tags": [
-    "스파",
-    "나트랑",
-    "실증 1호"
-   ],
-   "verified": true,
-   "verified_label": "매장 확인",
-   "facts": [
-    "아로마 60분 250,000₫",
-    "핫스톤 90분 400,000₫",
-    "10–22시"
-   ],
-   "provenance": {
-    "dataset": "kamf-pilot",
-    "record_id": "yenspa",
     "as_of": "2026-12-12"
    }
   }

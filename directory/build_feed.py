@@ -9,7 +9,11 @@ aidodo.kr/directory/ 공개 데이터 피드 생성기
     work/kr-company-db/kr_companies.db   company_pool(108,255) · companies(검증 103)
                                           · company_overseas(31,693) · gobiz_exporters
     work/b2b-buyer-db/buyers.db          buyers(32,379) · inquiries(40,230)
-    work/kamf-aidodo/README.md           KAMF 실증 1호 매장 2곳 (수집 DB는 아직 0건)
+
+  범위
+    B2B 전용 — 국내 기업 · 해외 바이어 · 해외 진출 법인 · 수입 인콰이어리 네 가지.
+    동네 매장·소상공인(매장 카드·매장 탭·상가 집계)은 이 디렉터리에서 다루지 않고
+    kamf.aidodo.kr로 보낸다(사용자 결정 2026-12-12: "캄프에서 보는거아냐?" → "응").
 
   원칙
     - 공개 필드만: 기업명/바이어명 · 업종 · 지역·국가 · 공식 웹사이트 · 데이터 출처 · 연결 플랫폼
@@ -55,9 +59,11 @@ PLATFORM_LABELS = {
     "cloud": ("KR AX Cloud", "https://cloud.aidodo.kr/"),
     "bpo": ("AI 아웃소싱", "https://bpo.aidodo.kr/"),
     "pay": ("AIDODO Pay", "https://pay.aidodo.kr/"),
-    "kamf": ("KAMF 매장 AI", "https://kamf.aidodo.kr/"),
     "aidodo": ("AX 컨설팅", "https://aidodo.kr/"),
 }
+
+# 소상공인·매장은 이 피드에서 다루지 않는다. 안내만 남긴다.
+KAMF_DIRECTORY = "https://kamf.aidodo.kr/"
 
 SECTOR_LABELS = {
     "cosmetics": ("K-뷰티·화장품", "cosmetics"),
@@ -551,62 +557,6 @@ def make_overseas_item(r, country: str) -> dict:
     }
 
 
-# ---------------------------------------------------------------- stores
-def build_stores() -> list[dict]:
-    """KAMF 실증 1호 2곳 — kamf.aidodo.kr README의 매장 확인 정보. 연락처는 넣지 않는다."""
-    return [
-        {
-            "id": "store-seoul",
-            "kind": "store",
-            "name": "서울식당",
-            "category": "한식·고기",
-            "sub_category": "삼겹살 · 제육볶음 · 김치찌개",
-            "region": "전북 익산 신동",
-            "country": "대한민국",
-            "country_code": "KR",
-            "city": "익산",
-            "website": "https://kamf.aidodo.kr/",
-            "domain": "kamf.aidodo.kr",
-            "source": {
-                "id": "kamf-pilot",
-                "label": "KAMF 실증 1호",
-                "note": "매장에서 확인한 실제 정보 (주소·영업시간·대표 메뉴)",
-            },
-            "platforms": ["kamf"],
-            "tags": ["한식·고기", "전북 익산", "실증 1호"],
-            "verified": True,
-            "verified_label": "매장 확인",
-            "facts": ["월~토 10:30–22:00 (브레이크 14:00–17:00)", "일요일 휴무",
-                      "삼겹살 13,000원 · 김치찌개 10,000원"],
-            "provenance": {"dataset": "kamf-pilot", "record_id": "seoul", "as_of": "2026-12-12"},
-        },
-        {
-            "id": "store-yenspa",
-            "kind": "store",
-            "name": "Yen Spa Nha Trang",
-            "category": "스파",
-            "sub_category": "아로마·핫스톤 마사지",
-            "region": "베트남 나트랑",
-            "country": "베트남",
-            "country_code": "VN",
-            "city": "Nha Trang",
-            "website": "https://kamf.aidodo.kr/",
-            "domain": "kamf.aidodo.kr",
-            "source": {
-                "id": "kamf-pilot",
-                "label": "KAMF 실증 1호",
-                "note": "매장에서 확인한 실제 정보 (위치·코스 가격·영업시간)",
-            },
-            "platforms": ["kamf"],
-            "tags": ["스파", "나트랑", "실증 1호"],
-            "verified": True,
-            "verified_label": "매장 확인",
-            "facts": ["아로마 60분 250,000₫", "핫스톤 90분 400,000₫", "10–22시"],
-            "provenance": {"dataset": "kamf-pilot", "record_id": "yenspa", "as_of": "2026-12-12"},
-        },
-    ]
-
-
 # ---------------------------------------------------------------- aggregate
 def top(cur, sql, limit=8):
     return [{"label": r[0], "value": r[1]} for r in cur.execute(sql).fetchall()[:limit]]
@@ -645,8 +595,7 @@ def main() -> int:
     domestic = build_domestic(kc)
     buyers = build_buyers(bc)
     overseas = build_overseas(kc)
-    stores = build_stores()
-    items = domestic + buyers + overseas + stores
+    items = domestic + buyers + overseas
 
     # ---- 자체 검사: 개인정보 0건 ----
     public_text = []
@@ -656,7 +605,6 @@ def main() -> int:
             if it.get(k):
                 public_text.append(str(it[k]))
         public_text.extend(it.get("tags") or [])
-        public_text.extend(it.get("facts") or [])
     blob = "\n".join(public_text)
     leaks = []
     for m in EMAIL_RE.finditer(blob):
@@ -667,15 +615,23 @@ def main() -> int:
         print("PRIVACY LEAK:", leaks[:5], file=sys.stderr)
         return 3
 
-    by_kind = {k: sum(1 for i in items if i["kind"] == k) for k in ("domestic", "buyer", "overseas", "store")}
+    by_kind = {k: sum(1 for i in items if i["kind"] == k) for k in ("domestic", "buyer", "overseas")}
+    verified_sample = sum(1 for i in domestic if i["source"]["id"] == "verified")
 
     feed = {
         "schema": "aidodo.directory.feed/1.0",
         "name": "AIDODO Directory — 공개 데이터 인덱스",
-        "description": "사람과 AI 비서가 같은 데이터를 각자의 방식으로 읽는 공용 디렉터리. "
+        "description": "기업·바이어 B2B 디렉터리 — 국내 기업·해외 바이어·해외 진출 법인·수입 인콰이어리. "
+                       "사람과 AI 비서가 같은 데이터를 각자의 방식으로 읽습니다. "
                        "집계는 전체 DB, 카드 표본은 업종·지역·국가가 겹치지 않게 고른 공개 항목입니다. "
                        "담당자 개인 이메일·휴대폰·대표자명은 공개하지 않습니다.",
         "url": "https://aidodo.kr/directory/",
+        "scope": {
+            "covers": ["국내 기업", "해외 바이어", "해외 진출 법인", "수입 인콰이어리"],
+            "excludes": ["동네 매장·소상공인", "매장 예약·메뉴 안내"],
+            "store_directory": KAMF_DIRECTORY,
+            "note": "소상공인·매장 정보는 이 피드에 없습니다. 매장 디렉터리는 KAMF(https://kamf.aidodo.kr/)에서 봅니다.",
+        },
         "generated_at": NOW.isoformat(timespec="seconds"),
         "license": "공개 데이터 인덱스. 재판매하지 않습니다. 출처 표기: AIDODO (aidodo.kr/directory/).",
         "privacy": {
@@ -698,10 +654,7 @@ def main() -> int:
             "vn_kbeauty_buyers": vn_kbeauty,
             "g2b_manufacturing": g2b_manufacturing,
             "g2b_manufacturing_with_website": g2b_manufacturing_web,
-            "kamf_collected": 0,
-            "kamf_pilot_stores": len(stores),
-            "kamf_scope": 2753776,
-            "records_total": domestic_total + overseas_total + buyer_total + inquiry_total + len(stores),
+            "records_total": domestic_total + overseas_total + buyer_total + inquiry_total,
         },
         "distributions": {
             "buyer_countries": top(bc, "SELECT country_name_ko, COUNT(*) c FROM buyers WHERE country_name_ko IS NOT NULL GROUP BY 1 ORDER BY c DESC", 10),
@@ -731,7 +684,6 @@ def main() -> int:
             {"id": "verified", "label": "직접 검증", "portal": "AIDODO", "note": "홈페이지·사업 내용 확인 103곳"},
             {"id": "kotra-buyer", "label": "KOTRA 바이어정보", "portal": "공공데이터포털 15155497", "note": "원본 47,073행 → 중복 제거 32,379곳, 190개국(국가 미상 23곳 별도)"},
             {"id": "kotra-inquiry", "label": "KOTRA 인콰이어리", "portal": "공공데이터포털 15155499", "note": "수입 문의 40,230건, 121개국"},
-            {"id": "kamf-pilot", "label": "KAMF 실증 1호", "portal": "KAMF", "note": "매장 확인 2곳. 전국 수집 DB는 아직 0건(매일 03:30 수집 예정)"},
         ],
         "presets": [
             {
@@ -759,12 +711,12 @@ def main() -> int:
                 "path": ["KOTRA 해외진출 법인", "국가·진출형태 분류", "b2b.aidodo.kr 현지 연결", "현지 바이어 교차 매칭"],
             },
             {
-                "id": "iksan-seoul",
-                "label": "익산 신동 서울식당",
-                "filter": {"kind": "store", "region": "전북 익산 신동"},
-                "count": 1,
-                "count_note": "KAMF 실증 1호 서울식당(전북 익산) · 전국 수집 0건(매일 03:30 수집 예정)",
-                "path": ["매장 확인 정보", "실방문 검증", "kamf.aidodo.kr 안내", "예약·메뉴 응대 5개국어"],
+                "id": "verified-domestic",
+                "label": "직접 검증 국내 기업",
+                "filter": {"kind": "domestic", "source": "verified"},
+                "count": verified_total,
+                "count_note": f"홈페이지·사업 내용을 직접 확인한 {verified_total:,}곳 · 카드 표본 {verified_sample:,}곳(화장품·반도체·소재)",
+                "path": [f"직접 검증 {verified_total:,}곳", "홈페이지·사업 내용 확인", "b2b.aidodo.kr 수출 상담", "PANC 사전 상담"],
             },
         ],
         "sample_counts": by_kind,
