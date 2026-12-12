@@ -224,6 +224,10 @@
   .knob svg{width:22px;height:22px;}
   .knob:focus-visible{outline:3px solid #8FF0C9;outline-offset:4px;}
   .xray.drag .ai, .xray.drag .cut, .xray.drag .knob{transition:none;}
+  .xray.peeking .ai > *{opacity:0;}
+  .xray.peeking .ai::after{content:"AI가 정리해 둔 면";position:absolute;right:16px;bottom:14px;font-family:var(--mono);font-size:10px;
+    letter-spacing:.08em;color:#5FD3A6;border:1px solid rgba(47,214,155,.3);background:rgba(47,214,155,.08);border-radius:6px;padding:4px 8px;}
+  .xray.peeking .human{opacity:.92;}
   .xray-ctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;}
   .xray-ctl .hint{font-size:12px;color:#6E7C8C;}
   .xray-ctl .hint b{color:var(--navy);}
@@ -478,8 +482,12 @@
   @media (max-width:900px){
     .sec{padding:58px 0;}
     .hero{padding:80px 0 0;}
-    .xray .human,.xray .ai{padding:24px 22px;}
+    .xray .human{padding:24px 22px;}
+    .xray .ai{padding:24px 20px 24px calc(var(--cut) + 24px);}
     .xray .layer{min-height:auto;}
+    .xray.ai-full .layer.human{display:none;}
+    .xray.ai-full .ai{position:relative;inset:auto;clip-path:none;padding:24px 20px 26px;transition:none;}
+    .xray.ai-full .cut,.xray.ai-full .knob{display:none;}
     .ai-row{grid-template-columns:104px minmax(0,1fr);}
     .ai-flow{grid-template-columns:1fr 1fr;}
     .ai-flow .node:nth-child(2)::after{display:none;}
@@ -1065,22 +1073,47 @@
     var knob = $('#xrKnob');
     if (knob) knob.setAttribute('aria-valuenow', String(Math.round(XR.cut)));
     var tg = $('#xrToggle');
-    if (tg) tg.setAttribute('aria-pressed', XR.cut <= 10 ? 'true' : 'false');
+    var aiFull = XR.cut <= 10;
+    if (tg){
+      tg.setAttribute('aria-pressed', aiFull ? 'true' : 'false');
+      if (tg.getAttribute('data-state') !== (aiFull ? 'ai' : 'human')){
+        tg.setAttribute('data-state', aiFull ? 'ai' : 'human');
+        tg.innerHTML = aiFull ? '<span aria-hidden="true">👤</span> 사람이 보는 면으로 돌아가기'
+                              : '<span aria-hidden="true">🤖</span> AI가 정리한 면 한 번에 보기';
+      }
+    }
+    if (box){
+      box.classList.toggle('ai-full', aiFull);
+      if (!window.matchMedia('(max-width:700px)').matches) box.classList.toggle('peeking', XR.cut > 78);
+    }
   }
 
   function initXray(){
     var box = $('#xrayBox'), knob = $('#xrKnob');
     if (!box || !knob) return;
     var dragging = false;
+    var narrow = function(){ return window.matchMedia('(max-width:700px)').matches; };
     function pos(e){
       var rect = box.getBoundingClientRect();
       var x = (e.touches ? e.touches[0].clientX : e.clientX);
-      setCut(((x - rect.left) / rect.width) * 100, false);
+      var pct = ((x - rect.left) / rect.width) * 100;
+      if (narrow()){
+        box.classList.add('peeking');
+        setCut(Math.max(2, Math.min(96, pct)), false);
+      } else {
+        setCut(pct, false);
+      }
     }
     function down(e){ dragging = true; box.classList.add('drag'); pos(e); if (e.cancelable) e.preventDefault(); }
     knob.addEventListener('touchstart', function(e){ if (e.cancelable) e.preventDefault(); }, { passive:false });
     function move(e){ if (dragging) pos(e); }
-    function up(){ dragging = false; box.classList.remove('drag'); }
+    function up(){
+      dragging = false; box.classList.remove('drag');
+      if (box.classList.contains('peeking')){
+        box.classList.remove('peeking');
+        setCut(XR.cut < 50 ? 2 : 96, true);
+      }
+    }
 
     knob.addEventListener('pointerdown', down);
     var cutEl = $('#xrCut');
