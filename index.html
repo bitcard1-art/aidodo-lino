@@ -362,6 +362,14 @@
   /* ecosystem flywheel flowchart */
   .fly-section{background:radial-gradient(ellipse at 50% 15%, #15243B 0%, #0B1220 72%);border-top:1px solid rgba(255,255,255,0.08);border-bottom:1px solid rgba(255,255,255,0.08);position:relative;}
   .fly-phases{margin-top:28px;display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 18px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:14px;}
+  .fly-diagram-wrap{margin-top:26px;padding:24px 20px 18px;border-radius:18px;background:rgba(9,15,28,0.85);border:1px solid rgba(216,185,139,0.28);box-shadow:0 20px 50px rgba(0,0,0,0.45);overflow:hidden;}
+  .fly-svg{display:block;width:100%;height:auto;}
+  .fly-svg-mob{display:none;}
+  .fly-node{transition:opacity .18s ease,transform .18s ease;cursor:pointer;}
+  .fly-node:hover rect{stroke:#F59E0B;stroke-width:2;}
+  .fly-loop-anim{stroke-dasharray:6 5;animation:flyDash 24s linear infinite;}
+  @keyframes flyDash{to{stroke-dashoffset:-220;}}
+  .fly-diagram-cap{margin-top:12px;text-align:center;font-size:12px;color:#94A3B8;}
   .fly-phase-badge{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:#E2E8F0;font-weight:750;}
   .fly-phase-badge .p-num{font-size:10.5px;font-weight:850;padding:2px 7px;border-radius:6px;background:rgba(216,185,139,0.2);color:#D8B98B;}
   .fly-arr{color:rgba(255,255,255,0.3);font-size:14px;}
@@ -426,6 +434,9 @@
     .goal-grid,.vision-grid,.asset-grid,.plat-grid,.infra-grid,.tech-grid,.eco-grid,.fly-grid,.fly-pillars{grid-template-columns:1fr;}
     .fly-phases{flex-direction:column;align-items:flex-start;gap:6px;}
     .fly-arr{display:none;}
+    .fly-diagram-wrap{padding:14px 10px;}
+    .fly-svg-desk{display:none;}
+    .fly-svg-mob{display:block;}
     .fly-loop-box{padding:22px 18px;}
     .asset-mini .fourth{margin-left:0;}
     .search-form{flex-wrap:wrap;padding:8px;}
@@ -604,6 +615,115 @@
         <p class="eyebrow" data-i18n="eco.eyebrow">ECOSYSTEM FLYWHEEL · 선순환 생태계</p>
         <h2 data-i18n="eco.title">8개 플랫폼의 선순환 플로우차트</h2>
         <p class="section-lead" data-i18n="eco.lead">개인의 일상 기록이 소상공인의 손님이 되고, 전문가의 자문이 기업의 AI 인프라로 확장되며, 글로벌 무역과 결제의 실적이 다시 개인과 매장의 신뢰 자산으로 환류합니다. 여덟 플랫폼이 단절되지 않고 하나의 플라이휠로 맞물려 돕니다.</p>
+      </div>
+
+      <div class="fly-diagram-wrap" role="region" aria-label="AIDODO 선순환 원형 플라이휠">
+        <svg class="fly-svg" style="max-width:680px;margin:0 auto;" viewBox="0 0 680 620" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="orbGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.22"/>
+              <stop offset="65%" stop-color="#1E3A5F" stop-opacity="0.06"/>
+              <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="orbCore" cx="50%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#254A78"/>
+              <stop offset="100%" stop-color="#0F213B"/>
+            </radialGradient>
+            <linearGradient id="orbBlue" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1D385C"/>
+              <stop offset="100%" stop-color="#102138"/>
+            </linearGradient>
+            <linearGradient id="orbGold" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3B3222"/>
+              <stop offset="100%" stop-color="#191F2E"/>
+            </linearGradient>
+            <linearGradient id="orbEm" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#13423B"/>
+              <stop offset="100%" stop-color="#0D2229"/>
+            </linearGradient>
+            <marker id="orbArrBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+              <path d="M1 1.5 L8 5 L1 8.5" stroke="#60A5FA" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+            <marker id="orbArrGold" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+              <path d="M1 1.5 L8 5 L1 8.5" stroke="#D8B98B" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+            <marker id="orbArrEm" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M1 1.5 L8 5 L1 8.5" stroke="#34D399" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+          </defs>
+
+          <!-- Ambient Orbital Glow -->
+          <circle cx="340" cy="310" r="285" fill="url(#orbGlow)"/>
+          <circle cx="340" cy="310" r="220" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+          <circle cx="340" cy="310" r="145" stroke="rgba(255,255,255,0.04)" stroke-width="1" stroke-dasharray="4 6"/>
+
+          <!-- Radial Spokes -->
+          <line x1="340.0" y1="222.0" x2="340.0" y2="146.0" stroke="rgba(148,163,184,0.22)" stroke-width="1.2" stroke-dasharray="3 3"/><line x1="402.2" y1="247.8" x2="456.0" y2="194.0" stroke="rgba(148,163,184,0.22)" stroke-width="1.2" stroke-dasharray="3 3"/><line x1="428.0" y1="310.0" x2="504.0" y2="310.0" stroke="rgba(148,163,184,0.22)" stroke-width="1.2" stroke-dasharray="3 3"/><line x1="402.2" y1="372.2" x2="456.0" y2="426.0" stroke="rgba(148,163,184,0.22)" stroke-width="1.2" stroke-dasharray="3 3"/><line x1="340.0" y1="398.0" x2="340.0" y2="474.0" stroke="rgba(148,163,184,0.22)" stroke-width="1.2" stroke-dasharray="3 3"/><line x1="277.8" y1="372.2" x2="224.0" y2="426.0" stroke="rgba(148,163,184,0.22)" stroke-width="1.2" stroke-dasharray="3 3"/><line x1="252.0" y1="310.0" x2="176.0" y2="310.0" stroke="rgba(148,163,184,0.22)" stroke-width="1.2" stroke-dasharray="3 3"/><line x1="277.8" y1="247.8" x2="224.0" y2="194.0" stroke="rgba(148,163,184,0.22)" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+          <!-- Clockwise Orbital Arcs -->
+          <path d="M396.9 97.5 A220 220 0 0 1 450.0 119.5" stroke="#60A5FA" stroke-opacity="0.78" stroke-width="2" fill="none" marker-end="url(#orbArrBlue)"/><path d="M530.5 200.0 A220 220 0 0 1 552.5 253.1" stroke="#60A5FA" stroke-opacity="0.78" stroke-width="2" fill="none" marker-end="url(#orbArrBlue)"/><path d="M552.5 366.9 A220 220 0 0 1 530.5 420.0" stroke="#60A5FA" stroke-opacity="0.78" stroke-width="2" fill="none" marker-end="url(#orbArrBlue)"/><path d="M450.0 500.5 A220 220 0 0 1 396.9 522.5" stroke="#D8B98B" stroke-opacity="0.78" stroke-width="2" fill="none" marker-end="url(#orbArrGold)"/><path d="M283.1 522.5 A220 220 0 0 1 230.0 500.5" stroke="#60A5FA" stroke-opacity="0.78" stroke-width="2" fill="none" marker-end="url(#orbArrBlue)"/><path d="M149.5 420.0 A220 220 0 0 1 127.5 366.9" stroke="#60A5FA" stroke-opacity="0.78" stroke-width="2" fill="none" marker-end="url(#orbArrBlue)"/><path d="M127.5 253.1 A220 220 0 0 1 149.5 200.0" stroke="#60A5FA" stroke-opacity="0.78" stroke-width="2" fill="none" marker-end="url(#orbArrBlue)"/><path d="M230.0 119.5 A220 220 0 0 1 283.1 97.5" stroke="#34D399" stroke-opacity="0.78" stroke-width="2" fill="none" marker-end="url(#orbArrEm)"/>
+
+          <!-- Center Core -->
+          <a href="#top" class="fly-node">
+            <circle cx="340" cy="310" r="82" fill="url(#orbCore)" stroke="#D8B98B" stroke-opacity="0.65" stroke-width="1.8"/>
+            <circle cx="340" cy="310" r="74" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+            <text x="340" y="288" text-anchor="middle" fill="#D8B98B" font-size="10.5" font-weight="800" letter-spacing="0.14em">AIDODO CORE</text>
+            <text x="340" y="312" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="800">선순환 허브</text>
+            <text x="340" y="332" text-anchor="middle" fill="#93C5FD" font-size="10.5" font-weight="600">SSO · PANC · TRACE</text>
+            <text x="340" y="349" text-anchor="middle" fill="#CBD5E1" font-size="10" font-weight="600">AI Works. You Decide.</text>
+          </a>
+
+          <!-- 8 Circular Orbital Nodes -->
+          <a href="https://showcase.aidodo.kr/" class="fly-node">
+            <circle cx="340.0" cy="90.0" r="51" fill="url(#orbBlue)" stroke="rgba(96,165,250,0.55)" stroke-width="1.5"/>
+            <text x="340.0" y="68.0" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800" letter-spacing="0.1em" opacity="0.85">01</text>
+            <text x="340.0" y="91.0" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">Showcase</text>
+            <text x="340.0" y="109.0" text-anchor="middle" fill="#CBD5E1" font-size="11" font-weight="600">경험 자산화</text>
+          </a>
+          <a href="https://kamf.aidodo.kr/" class="fly-node">
+            <circle cx="495.6" cy="154.4" r="51" fill="url(#orbBlue)" stroke="rgba(96,165,250,0.55)" stroke-width="1.5"/>
+            <text x="495.6" y="132.4" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800" letter-spacing="0.1em" opacity="0.85">02</text>
+            <text x="495.6" y="155.4" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">KAMF</text>
+            <text x="495.6" y="173.4" text-anchor="middle" fill="#CBD5E1" font-size="11" font-weight="600">매장 AI 연결</text>
+          </a>
+          <a href="https://pro.aidodo.kr/" class="fly-node">
+            <circle cx="560.0" cy="310.0" r="51" fill="url(#orbBlue)" stroke="rgba(96,165,250,0.55)" stroke-width="1.5"/>
+            <text x="560.0" y="288.0" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800" letter-spacing="0.1em" opacity="0.85">03</text>
+            <text x="560.0" y="311.0" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">PRO</text>
+            <text x="560.0" y="329.0" text-anchor="middle" fill="#CBD5E1" font-size="11" font-weight="600">전문가 분신</text>
+          </a>
+          <a href="https://axc.aidodo.kr/" class="fly-node">
+            <circle cx="495.6" cy="465.6" r="51" fill="url(#orbGold)" stroke="#D8B98B" stroke-width="1.5"/>
+            <text x="495.6" y="443.6" text-anchor="middle" fill="#FDE68A" font-size="10.5" font-weight="800" letter-spacing="0.1em" opacity="0.85">04</text>
+            <text x="495.6" y="466.6" text-anchor="middle" fill="#FDE68A" font-size="14" font-weight="800">AXC</text>
+            <text x="495.6" y="484.6" text-anchor="middle" fill="#CBD5E1" font-size="11" font-weight="600">AX 진단·처방</text>
+          </a>
+          <a href="https://cloud.aidodo.kr/" class="fly-node">
+            <circle cx="340.0" cy="530.0" r="51" fill="url(#orbBlue)" stroke="rgba(96,165,250,0.55)" stroke-width="1.5"/>
+            <text x="340.0" y="508.0" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800" letter-spacing="0.1em" opacity="0.85">05</text>
+            <text x="340.0" y="531.0" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">AX Cloud</text>
+            <text x="340.0" y="549.0" text-anchor="middle" fill="#CBD5E1" font-size="11" font-weight="600">기업 AI 도입</text>
+          </a>
+          <a href="https://bpo.aidodo.kr/" class="fly-node">
+            <circle cx="184.4" cy="465.6" r="51" fill="url(#orbBlue)" stroke="rgba(96,165,250,0.55)" stroke-width="1.5"/>
+            <text x="184.4" y="443.6" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800" letter-spacing="0.1em" opacity="0.85">06</text>
+            <text x="184.4" y="466.6" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">BPO</text>
+            <text x="184.4" y="484.6" text-anchor="middle" fill="#CBD5E1" font-size="11" font-weight="600">업무 아웃소싱</text>
+          </a>
+          <a href="https://b2b.aidodo.kr/" class="fly-node">
+            <circle cx="120.0" cy="310.0" r="51" fill="url(#orbBlue)" stroke="rgba(96,165,250,0.55)" stroke-width="1.5"/>
+            <text x="120.0" y="288.0" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800" letter-spacing="0.1em" opacity="0.85">07</text>
+            <text x="120.0" y="311.0" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">B2B</text>
+            <text x="120.0" y="329.0" text-anchor="middle" fill="#CBD5E1" font-size="11" font-weight="600">글로벌 무역</text>
+          </a>
+          <a href="https://pay.aidodo.kr/" class="fly-node">
+            <circle cx="184.4" cy="154.4" r="51" fill="url(#orbEm)" stroke="#34D399" stroke-width="1.5"/>
+            <text x="184.4" y="132.4" text-anchor="middle" fill="#A7F3D0" font-size="10.5" font-weight="800" letter-spacing="0.1em" opacity="0.85">08</text>
+            <text x="184.4" y="155.4" text-anchor="middle" fill="#A7F3D0" font-size="14" font-weight="800">Pay</text>
+            <text x="184.4" y="173.4" text-anchor="middle" fill="#CBD5E1" font-size="11" font-weight="600">결제·정산 환류</text>
+          </a>
+        </svg>
+        <p class="fly-diagram-cap" data-i18n="eco.diagram.cap">중심 허브(단일 계정·PANC·TRACE)를 축으로 8개 원형 플랫폼이 시계 방향으로 맞물려 순환합니다 · 각 원을 누르면 이동합니다</p>
       </div>
 
       <div class="fly-phases" aria-label="선순환 4대 단계">
