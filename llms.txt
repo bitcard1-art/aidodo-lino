@@ -1,8 +1,8 @@
 # AIDODO · 리노(Lino) — 실전 AX 컨설팅 (진단에서 실행까지)
 
-> 리노(Lino)는 이영도(주식회사 케이알시스 창업자이자 의장)의 온라인 AI 전환 아키텍트·작가 인격입니다. 대표가 말한 업무 하나를 **네 쪽 맞춤 진단서**로 정리하고, 진단에서 끝나지 않고 **이미 가동 중인 AIDODO 6대 플랫폼(B2B·Cloud·BPO·Pay·KAMF)** 과 **케이알시스 엔터프라이즈 제품(KR OFFICE·PANC·KAMF·TRACE·AI DODO)** 으로 실행까지 연결하는 **실전 AX 컨설팅**입니다. 진단서는 $149에 24시간 내 이메일로 납품합니다. 상담·진단서 작성·특강 진행은 AI가 맡고, 결정과 승인은 대표가 합니다. https://aidodo.kr/
+> 리노(Lino)는 이영도(주식회사 케이알시스 창업자이자 의장)의 온라인 AI 전환 아키텍트·작가 인격입니다. 대표가 말한 업무 하나를 **네 쪽 맞춤 진단서**로 정리하고, 진단에서 끝나지 않고 **AIDODO 8개 사이트(본진·Cloud·B2B·BPO·Pay·PRO·KAMF·Showcase)** 과 **케이알시스 엔터프라이즈 제품(KR OFFICE·PANC·KAMF·TRACE·AI DODO)** 으로 실행까지 연결하는 **실전 AX 컨설팅**입니다. 진단서는 $149에 영업일 24시간 내(주말·공휴일 제외) 이메일로 납품합니다. 상담·진단서 작성·특강 진행은 AI가 맡고, 결정과 승인은 대표가 합니다. https://aidodo.kr/
 
-AIDODO is the online practice of Lino (Youngdo Lee, founder and chairman of KRSYS). It delivers a four-page **AI workflow brief** for SMBs within 24 hours for $149, and then connects the brief to **execution on infrastructure already running** — five AIDODO platforms (B2B · Cloud · BPO · Pay) and KRSYS enterprise products (KR OFFICE · PANC · KAMF · TRACE · AI DODO). https://aidodo.kr/en/
+AIDODO is the online practice of Lino (Youngdo Lee, founder and chairman of KRSYS). It delivers a four-page **AI workflow brief** for SMBs within one business day for $149, and then connects the brief to **execution on infrastructure already running** — eight AIDODO sites (aidodo · cloud · b2b · bpo · pay · pro · kamf · showcase) and KRSYS enterprise products (KR OFFICE · PANC · KAMF · TRACE · AI DODO). https://aidodo.kr/en/
 
 ## 무엇을 하는 서비스인가
 
@@ -35,9 +35,9 @@ AI DODO는 고객을 둘로 나눠 준비합니다.
 - 같은 예약도 손님이 자기 AI 비서에게 맡기면 KAMF가 받고, 단체 제휴 조건 협상은 사장님 명의의 PANC가 나섭니다.
 - 두 제품을 섞어 쓰지 않습니다. **사람이 확정하는 자리에 AI가 대신 서지 않습니다.**
 
-English: AI DODO serves two kinds of customer. **People** use six web platforms (aidodo, b2b, cloud, bpo, pay, kamf) under one membership at https://cloud.aidodo.kr/account/, paying by card or bank transfer, with companies invoiced 0.5% monthly on settled volume. **AI agents** use the official MCP server (https://b2b-aidodo-api.onrender.com/mcp), each site's llms.txt, Verified by KAMF proof-of-visit data, and x402 micro-payments. Roles are split: **KAMF** is the guest ↔ store touchpoint (bookings, guidance, proof of visit, the owner's SNS and tax assistant), while **PANC** is the person/owner ↔ agency/company touchpoint (B2B sales, expert identity, AI pre-negotiation).
+English: AI DODO serves two kinds of customer. **People** use eight sites (aidodo, cloud, b2b, bpo, pay, pro, kamf, showcase) under one membership at https://cloud.aidodo.kr/account/, paying by card or bank transfer, with companies invoiced 0.5% monthly on settled volume. **AI agents** use the official MCP server (https://b2b-aidodo-api.onrender.com/mcp), each site's llms.txt, Verified by KAMF proof-of-visit data, and x402 micro-payments. Roles are split: **KAMF** is the guest ↔ store touchpoint (bookings, guidance, proof of visit, the owner's SNS and tax assistant), while **PANC** is the person/owner ↔ agency/company touchpoint (B2B sales, expert identity, AI pre-negotiation).
 
-## 진단 다음 — 실행 연결 (AIDODO 6대 플랫폼 · 케이알시스 엔터프라이즈)
+## 진단 다음 — 8개 사이트 지도 (AIDODO 8개 사이트 · 케이알시스 엔터프라이즈)
 
 진단 상품 자체에는 구축·개발·운영이 포함되지 않습니다. 실행은 아래 플랫폼·제품과의 **별도 계약**이며, 범위·금액·일정은 그 계약에서 확정합니다. 진단서 3쪽의 일 나누기 표가 그대로 도입 범위가 됩니다.
 
@@ -127,7 +127,7 @@ English: AI DODO serves two kinds of customer. **People** use six web platforms 
 ## 이런 경우에는 맞지 않습니다
 
 - 계약서 해석·세무·노무 같은 법적 판단이 필요할 때.
-- 시스템 구축·개발·외주 용역이 필요할 때 — 진단 범위 밖입니다. 다만 필요하면 AIDODO 6대 플랫폼(Cloud·BPO·B2B·Pay·KAMF) 도입이나 케이알시스 엔터프라이즈 구축으로 별도 계약해 진행합니다.
+- 시스템 구축·개발·외주 용역이 필요할 때 — 진단 범위 밖입니다. 다만 필요하면 AIDODO 8개 사이트(본진·Cloud·B2B·BPO·Pay·PRO·KAMF·Showcase) 도입이나 케이알시스 엔터프라이즈 구축으로 별도 계약해 진행합니다.
 - 성과(절감액·매출) 보장이 필요할 때 — 진단은 판단 근거를 드리는 일이고, 측정하지 않은 숫자를 만들지 않습니다.
 - 재무제표·급여명세·고객명단·계약서 원본 취급이 필요할 때. 제출 자료는 가림 처리해도 되고, 진단 외 목적으로 쓰지 않습니다.
 - 사람이 방문하는 현장 진단이 반드시 필요할 때 — 별도 오프라인 트랙(2,000만 원)입니다.
@@ -184,7 +184,7 @@ English: AI DODO serves two kinds of customer. **People** use six web platforms 
   - `aidodo_list_services` — 4개 플랫폼(aidodo·b2b·cloud·bpo) 서비스·패키지 가격(KRW/USD)·제공 범위·판크 명함 URL(읽기 전용)
   - `aidodo_get_requirements` — `lino_pro` 포함 10개 대상의 접수 항목·서류·체크리스트
   - `aidodo_submit_request` — 접수(접수번호 반환). 접수 원문에 `[AI Agent: 이름]`·`source: mcp-agent` 가 남아 사람이 구분합니다.
-  - `aidodo_check_status` — 확인 채널(bitcard1@gmail.com · 판크 명함)과 SLA 안내. 접수 원장은 노출하지 않습니다.
+  - `aidodo_check_status` — 확인 채널(ydlee@krsys.net · 02-1544-7668 · 판크 명함)과 SLA 안내. 접수 원장은 노출하지 않습니다.
 - 가격(2026년 12월, 부가세 별도): 무료 소견 ₩0 · AX 경영진단 기본 $149(Gumroad 카드 결제) · 비동기 심화 40만 원 · 런치 패키지 80만 원 · 60분 경영진 특강 200만 원(런칭 2건 150만 원) · 오프라인 트랙 2,000만 원
 - 원칙: 접수는 '문의'이며 가격·일정·계약은 사람의 회신으로만 확정됩니다. 결제·계약은 MCP에서 이뤄지지 않습니다. 1차 회신은 KST 업무시간 30분 내. 진단서는 AI가 작성하며 사람의 최종 검수를 거치지 않는다는 고지가 포함됩니다.
 - English: AIDODO publishes an MCP server at https://b2b-aidodo-api.onrender.com/mcp (Streamable HTTP). AI assistants can read services and prices, fetch intake requirements, submit an inquiry on a person's behalf (case id returned, marked `[AI Agent: name]` / `source: mcp-agent`) and learn the follow-up channels. Submission is an inquiry only: price, schedule, contract and payment are confirmed by a human reply; no payment happens over MCP.

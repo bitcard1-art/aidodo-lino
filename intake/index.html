@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AX 진단 의뢰서 작성 · 4쪽 진단서 설문 | aidodo.kr</title>
-<meta name="description" content="회사 기본정보 · 멈추는 업무 1건 · 네 축 점검 · 희망 상품, 네 단계 12분. $149 기본형은 서류 첨부 없이 이 설문만으로 24시간 내 네 쪽 진단서를 받습니다. 케이알시스 창업자이자 의장 이영도(작가 리노)의 무인 AX 경영진단.">
+<meta name="description" content="회사 기본정보 · 멈추는 업무 1건 · 네 축 점검 · 희망 상품, 네 단계 12분. $149 기본형은 서류 첨부 없이 이 설문만으로 영업일 24시간 내 네 쪽 진단서를 받습니다. 케이알시스 창업자이자 의장 이영도(작가 리노)의 무인 AX 경영진단.">
 <meta name="author" content="이영도(Lino)">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://aidodo.kr/intake/">
@@ -90,6 +90,13 @@
   }
   .nav-links a:hover{background:var(--soft-2);color:var(--navy);}
   .nav-cta{margin-left:8px;}
+  /* 계정 진입 — 공통 위젯이 뜨기 전 첫 화면·스크립트 차단 시에도 '로그인' 글자가 보이게 */
+  .acct-fallback{
+    display:inline-flex;align-items:center;height:34px;padding:0 12px;white-space:nowrap;
+    border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--slate);
+    font-size:12.5px;font-weight:700;letter-spacing:-.01em;text-decoration:none;box-shadow:var(--shadow-sm);
+  }
+  .acct-fallback:hover{color:var(--navy);border-color:#CBD5E1;}
   .menu-btn{
     display:none;margin-left:auto;appearance:none;border:1px solid var(--line);
     background:#fff;color:var(--navy);font:inherit;font-size:13.5px;font-weight:600;
@@ -1100,6 +1107,7 @@
       <a href="/en/intake/" hreflang="en" lang="en">EN</a>
     </div>
     <div id="aidodoAccount" data-aidodo-account data-site="aidodo" data-theme="light"></div>
+    <a class="acct-fallback" href="https://cloud.aidodo.kr/account/?next=https%3A%2F%2Faidodo.kr%2F" data-aidodo-fallback aria-label="로그인 · AIDODO 통합 회원">로그인</a>
     <a class="btn btn-primary btn-sm nav-cta" href="https://panc.krsys.net/c/cmxb4crzj011d8pn7jvjchriw" target="_blank" rel="noopener">24시간 AI 명함</a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">메뉴</button>
   </div>
@@ -1113,7 +1121,7 @@
       <div>
         <p class="eyebrow">AX 경영진단 · 의뢰서 작성</p>
         <h1>설문 하나로,<br><span class="hl">네 쪽 진단서</span>가 시작됩니다</h1>
-        <p class="hero-lead">회사 기본정보 · 멈추는 업무 1건 · 네 축 점검 · 희망 상품. <strong>네 단계, 약 12분</strong>이면 끝납니다. $149 기본형은 <strong>서류 첨부가 필요 없습니다</strong> — 이 설문만으로 24시간 안에 맞춤 진단서를 받습니다.</p>
+        <p class="hero-lead">회사 기본정보 · 멈추는 업무 1건 · 네 축 점검 · 희망 상품. <strong>네 단계, 약 12분</strong>이면 끝납니다. $149 기본형은 <strong>서류 첨부가 필요 없습니다</strong> — 이 설문만으로 영업일 24시간 안에 맞춤 진단서를 받습니다.</p>
         <p class="hero-cred">IT 솔루션 기업 <a href="https://www.krsys.net" target="_blank" rel="noopener">케이알시스(www.krsys.net)</a> <strong>창업자이자 의장 이영도</strong> · 작가 리노(Lino)</p>
         <div class="cta-row">
           <a class="btn btn-light" href="#intake">설문 시작하기</a>
@@ -1123,7 +1131,7 @@
           <li><b>4단계</b><span>설문 구성</span></li>
           <li><b>12분</b><span>예상 소요</span></li>
           <li><b>0~3종</b><span>첨부 서류</span></li>
-          <li><b>24시간</b><span>이메일 납품</span></li>
+          <li><b>영업일 24시간</b><span>이메일 납품</span></li>
         </ul>
       </div>
       <aside class="in-hero-side">
@@ -1564,12 +1572,13 @@
             <p class="fld-label">희망 상품 <span class="req">필수</span></p>
             <p class="fld-hint">하나를 고르세요. 상담에서 범위를 먼저 확인하고, 필요하면 낮은 단계로 내려도 됩니다.</p>
             <div class="plan-grid" role="radiogroup" aria-label="희망 상품">
-              <label class="plan"><input type="radio" name="plan" value="1단계 · $149 4쪽 기본 진단"><span class="plan-i"><b>1단계 · $149</b><em>4쪽 맞춤 진단서</em><i>병목 1건 · 24시간 내 이메일 · Gumroad 카드 결제</i></span></label>
+              <label class="plan"><input type="radio" name="plan" value="1단계 · $149 4쪽 기본 진단"><span class="plan-i"><b>1단계 · $149</b><em>4쪽 맞춤 진단서</em><i>병목 1건 · 영업일 24시간 내 이메일 · Gumroad 카드 결제</i></span></label>
               <label class="plan"><input type="radio" name="plan" value="2단계 · 40만 원 비동기 심화 리포트"><span class="plan-i"><b>2단계 · 40만 원</b><em>비동기 심화 리포트</em><i>네 축 전체 진단 · 도입 순서 · 서류 1~3종 검토</i></span></label>
               <label class="plan"><input type="radio" name="plan" value="2단계 · 80만 원 AI 리노 런치 패키지 (워크숍 90분)"><span class="plan-i"><b>2단계 · 80만 원</b><em>AI 리노 런치 패키지 — 워크숍 90분</em><i>40만 원 심화 리포트 전량 + AI 리노 온라인 워크숍 90분(최대 4인) + 실행 키트 3종 + 2주 서면 보정 2회 · 대면 자문 없음</i></span></label>
               <label class="plan"><input type="radio" name="plan" value="3단계 · 150만 원 라이브 특강 60분(런칭가)"><span class="plan-i"><b>3단계 · 150만 원</b><em>라이브 특강 60분 (정가 200만 원)</em><i>런칭 2건 한정 · 경영진 대상 · 사내 교육용 녹화 · AX 심화 진단보고서(40만 원 상당) 포함</i></span></label>
               <label class="plan"><input type="radio" name="plan" value="아직 모름 — 무료 소견 먼저"><span class="plan-i"><b>아직 모름</b><em>무료 소견 먼저</em><i>한 줄 진단으로 방향만 확인 · 결제 없음</i></span></label>
             </div>
+            <p class="fld-hint" style="margin-top:10px;">2단계(40만·80만 원)와 3단계(150만 원 특강)를 고르셔도 <b>이 설문은 접수용</b>입니다. 접수 뒤 <a href="/pro/">2단계 상품 신청서(/pro/)</a>에서 범위·일정·세금계산서 정보를 확정하고, 선금 50%는 그 회신 뒤에 진행합니다. 이 화면에서는 결제하지 않습니다.</p>
           </div>
 
           <div class="row2">
@@ -1617,7 +1626,7 @@
             <label class="agree">
               <input type="checkbox" id="consent" name="consent" value="동의함">
               <span><b>개인정보 수집·이용 및 비밀유지 안내에 동의합니다 <span class="req">필수</span></b>
-              수집 항목: 회사명·이메일·연락처·업무 내용. 목적: 진단서 작성과 회신. 보유: 진단 완료 후 6개월, 요청 시 즉시 파기. 제3자 제공 없음. 동의를 거부하실 수 있으나, 그 경우 진단 의뢰를 받을 수 없습니다. 보내 주신 자료는 진단 목적으로만 쓰고, 가림 처리해도 품질에 지장이 없습니다.</span>
+              수집 항목: 회사명·이메일·연락처·업무 내용. 목적: 진단서 작성과 회신. 보유: 접수 후 1년(요청 시 즉시 파기). 제3자 제공 없음. 동의를 거부하실 수 있으나, 그 경우 진단 의뢰를 받을 수 없습니다. 보내 주신 자료는 진단 목적으로만 쓰고, 가림 처리해도 품질에 지장이 없습니다. <b>접수하면 접수 번호가 나오고, 확인 메일은 적어 주신 주소로, 회신은 영업일 24시간 내에 ydlee@krsys.net에서 보내 드립니다.</b></span>
             </label>
           </div>
 
@@ -1629,7 +1638,7 @@
         <!-- ACTIONS -->
         <div class="in-actions" id="actions">
           <p class="act-k">제출 준비</p>
-          <p class="act-lead">요약을 만들면 <b>복사 · 메일 보내기 · AI 명함에 붙여넣기 · 인쇄(PDF)</b> 네 가지로 보낼 수 있습니다. 서버로 자동 전송되는 것은 없습니다.</p>
+          <p class="act-lead">요약을 만든 뒤 <b>「진단 의뢰 접수하기」</b>를 누르면 서버로 접수되고 <b>접수 번호</b>가 나옵니다. 확인 메일은 적어 주신 주소로 가고, <b>영업일 24시간 내</b>에 리노가 <a href="mailto:ydlee@krsys.net" style="color:inherit;font-weight:700;">ydlee@krsys.net</a>에서 회신합니다. 복사 · 메일 · AI 명함 · 인쇄(PDF)는 접수 전에 내용을 확인하거나 자동 접수가 안 될 때 쓰는 대안입니다.</p>
           <div class="btn-row">
             <button class="btn btn-primary" type="button" id="buildBtn">진단 의뢰서 요약 만들기</button>
             <button class="btn btn-outline" type="button" id="resetBtn2">작성 내용 지우기</button>
@@ -1639,7 +1648,7 @@
         </div>
 
         <noscript>
-          <div class="err-box show">이 설문은 브라우저에서 요약을 만듭니다. JavaScript가 꺼져 있으면 요약이 만들어지지 않습니다. 같은 항목을 적어 <a href="mailto:bitcard1@gmail.com">bitcard1@gmail.com</a>으로 보내 주세요.</div>
+          <div class="err-box show">이 설문은 브라우저에서 요약을 만듭니다. JavaScript가 꺼져 있으면 요약이 만들어지지 않습니다. 같은 항목을 적어 <a href="mailto:ydlee@krsys.net">ydlee@krsys.net</a>으로 보내 주세요.</div>
         </noscript>
       </form>
 
@@ -1663,9 +1672,9 @@
         <div class="aside-card">
           <p class="aside-k">보내는 방법</p>
           <ol class="how">
-            <li><b>복사</b> 요약을 복사해 판크 AI 명함 대화에 붙여넣기 — 1차 소견을 바로 받습니다.</li>
-            <li><b>메일</b> <span class="mono">bitcard1@gmail.com</span> 으로 본문이 채워집니다.</li>
-            <li><b>인쇄</b> PDF로 저장해 첨부해도 됩니다.</li>
+            <li><b>접수</b> 「진단 의뢰 접수하기」를 누르면 서버에 저장되고 <b>접수 번호</b>가 나옵니다. 확인 메일이 바로 갑니다.</li>
+            <li><b>회신</b> <b>영업일 24시간 내</b>에 <span class="mono">ydlee@krsys.net</span>으로 회신합니다. 급하면 리노 AI 명함에서 바로 대화하셔도 됩니다.</li>
+            <li><b>메일 · 복사</b> 자동 접수가 안 될 때만 요약을 복사해 메일로 보내셔도 같은 순서로 처리합니다.</li>
           </ol>
         </div>
 
@@ -1684,14 +1693,14 @@
     <div class="container">
       <div class="section-head" style="max-width:760px;margin:0 auto;text-align:center;">
         <p class="eyebrow" style="justify-content:center;">제출용 요약</p>
-        <h2 style="margin-top:14px;">이 내용으로 보내시면 됩니다</h2>
-        <p class="section-lead" style="margin-left:auto;margin-right:auto;">아래 네 방법 중 편한 것을 고르세요. 보내기 전에 내용을 한 번만 훑어 주세요 — 빈칸은 “—(확인 필요)”로 남습니다.</p>
+        <h2 style="margin-top:14px;">이 내용으로 접수하시면 됩니다</h2>
+        <p class="section-lead" style="margin-left:auto;margin-right:auto;">먼저 <b>「진단 의뢰 접수하기」</b>를 눌러 주세요 — 서버로 접수되고 접수 번호가 나옵니다. 복사·메일·AI 명함·인쇄는 같은 내용을 다른 방법으로 보내야 할 때 쓰시면 됩니다. 빈칸은 “—(확인 필요)”로 남습니다.</p>
       </div>
 
       <div class="sum-actions no-print">
         <button class="btn btn-primary" type="button" id="submitDeskBtn">진단 의뢰 접수하기</button>
         <button class="btn btn-outline" type="button" id="copyBtn" data-ok="요약을 복사했습니다. 판크 AI 명함 대화에 붙여넣으세요.">요약 복사</button>
-        <a class="btn btn-outline" id="mailBtn" href="mailto:bitcard1@gmail.com">메일로 보내기</a>
+        <a class="btn btn-outline" id="mailBtn" href="mailto:ydlee@krsys.net">메일로 보내기</a>
         <button class="btn btn-outline" type="button" id="pancBtn">AI 명함에 붙여넣기</button>
         <button class="btn btn-outline" type="button" id="printBtn">인쇄 · PDF 저장</button>
         <button class="btn btn-outline" type="button" id="jsonBtn">JSON 저장</button>
@@ -1710,11 +1719,11 @@
           <h3 class="sum-title" id="sumTitle">—</h3>
           <p class="sum-sub" id="sumSub">—</p>
           <div id="sumSections"></div>
-          <p class="sum-foot">리노(Lino) AX 경영진단 · aidodo.kr · bitcard1@gmail.com · 이 문서는 의뢰 내용 정리이며, 진단 결과가 아닙니다.</p>
+          <p class="sum-foot">리노(Lino) AX 경영진단 · aidodo.kr · ydlee@krsys.net · 이 문서는 의뢰 내용 정리이며, 진단 결과가 아닙니다.</p>
         </div>
       </article>
 
-      <p class="sum-note no-print">메일 앱에 따라 본문이 잘릴 수 있습니다. 그때는 <b>요약 복사</b> 후 메일에 붙여넣어 주세요. 요약은 이 페이지에서만 만들어지고 어디에도 저장되지 않습니다.</p>
+      <p class="sum-note no-print">메일 앱에 따라 본문이 잘릴 수 있습니다. 그때는 <b>요약 복사</b> 후 메일에 붙여넣어 주세요. 요약은 이 페이지에서 만들어지고, 「진단 의뢰 접수하기」를 누른 경우에만 서버에 저장됩니다.</p>
     </div>
   </section>
 
@@ -2040,7 +2049,7 @@
     if (d.extra) L.push('추가 전달: ' + d.extra);
     L.push('동의: 개인정보 수집·이용 및 비밀유지 안내 확인함');
     L.push('');
-    L.push('— 리노(Lino) AX 경영진단 · https://aidodo.kr · bitcard1@gmail.com');
+    L.push('— 리노(Lino) AX 경영진단 · https://aidodo.kr · ydlee@krsys.net');
     L.push('(이 문서는 의뢰 내용 정리이며 진단 결과가 아닙니다.)');
     return L.join('\n');
   }
@@ -2105,7 +2114,7 @@
     document.getElementById('sumSub').textContent = d.task ? ('멈추는 업무 · ' + d.task) : '멈추는 업무 미입력';
     document.getElementById('sumMeta').textContent = d.date + ' · ' + (d.plan || '희망 상품 미선택');
     document.getElementById('sumSections').innerHTML = summaryHTML();
-    var mail = 'mailto:bitcard1@gmail.com'
+    var mail = 'mailto:ydlee@krsys.net'
       + '?subject=' + encodeURIComponent('[AX 진단 의뢰] ' + (d.company || '회사명') + ' · ' + (d.task || '업무') + ' · ' + (d.plan || '상품 미선택'))
       + '&body=' + encodeURIComponent(summaryText().slice(0, 7000));
     document.getElementById('mailBtn').setAttribute('href', mail);
@@ -2181,9 +2190,12 @@
             : '접수하지 못했습니다' + (f ? ' (' + f + ')' : '') + '. 잠시 후 다시 시도하거나 메일로 보내 주세요.', true);
           return;
         }
-        submitNote('접수되었습니다. 같은 이메일로 로그인하면 cloud.aidodo.kr/account/?tab=inquiries 의 「내 접수 내역」에서 진행 상태를 볼 수 있습니다.', false);
+        var rid = (res.j && res.j.id) ? String(res.j.id) : '';
+        var base = '접수되었습니다' + (rid ? ' · 접수 번호 ' + rid : '') + '. 영업일 24시간 내에 ydlee@krsys.net에서 회신합니다.';
+        var tail = ' 같은 이메일로 로그인하면 cloud.aidodo.kr/account/?tab=inquiries 의 「내 접수 내역」에서 진행 상태를 볼 수 있습니다.';
+        submitNote(base + tail, false);
         if (res.j && res.j.mail && res.j.mail.confirmation === true) {
-          submitNote('접수되었습니다. 확인 메일도 보내 드렸습니다. 같은 이메일로 로그인하면 cloud.aidodo.kr/account/?tab=inquiries 의 「내 접수 내역」에서 진행 상태를 볼 수 있습니다.', false);
+          submitNote(base + ' 확인 메일도 적어 주신 주소로 보내 드렸습니다.' + tail, false);
         }
         btn.textContent = '접수 완료';
       })
@@ -2321,5 +2333,27 @@
 })();
 </script>
 <script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261212bw2" defer></script>
+<script>
+/* 상단 계정 위젯 — 430px 이하에서도 '로그인' 글자 라벨을 함께 보여 준다.
+   공통 위젯은 430px 이하에서 아이콘만 남기고(다른 사이트 가로 넘침 방지), 위젯은 open shadow root라
+   페이지 CSS가 닿지 않는다. 그래서 위젯이 만든 shadow root 안에 같은 규칙 하나만 덧붙인다. */
+(function () {
+  var css = "@media (max-width:430px){.aw-btn{padding:0 9px;gap:0}.aw-lbl{display:inline;font-size:12px;letter-spacing:0}.aw-ico{display:none}}";
+  function fix() {
+    var host = document.querySelector("[data-aidodo-account]");
+    if (!host || !host.shadowRoot) return false;
+    if (!host.shadowRoot.querySelector("style[data-aw-label-fix]")) {
+      var st = document.createElement("style");
+      st.setAttribute("data-aw-label-fix", "");
+      st.textContent = css;
+      host.shadowRoot.appendChild(st);
+    }
+    return true;
+  }
+  if (!fix()) {
+    var n = 0, t = setInterval(function () { n++; if (fix() || n > 60) clearInterval(t); }, 100);
+  }
+})();
+</script>
 </body>
 </html>

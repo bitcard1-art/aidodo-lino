@@ -1638,7 +1638,7 @@
         </div>
 
         <noscript>
-          <div class="err-box show">This form builds its summary in your browser. With JavaScript off, it cannot. Please send the same answers to <a href="mailto:bitcard1@gmail.com">bitcard1@gmail.com</a>.</div>
+          <div class="err-box show">This form builds its summary in your browser. With JavaScript off, it cannot. Please send the same answers to <a href="mailto:ydlee@krsys.net">ydlee@krsys.net</a>.</div>
         </noscript>
       </form>
 
@@ -1663,7 +1663,7 @@
           <p class="aside-k">How to send it</p>
           <ol class="how">
             <li><b>Copy</b> paste into the Panc AI card chat — the first opinion comes back immediately.</li>
-            <li><b>Email</b> the body is pre-filled for <span class="mono">bitcard1@gmail.com</span>.</li>
+            <li><b>Email</b> the body is pre-filled for <span class="mono">ydlee@krsys.net</span>.</li>
             <li><b>Print</b> save as PDF and attach it.</li>
           </ol>
         </div>
@@ -1689,7 +1689,7 @@
 
       <div class="sum-actions no-print">
         <button class="btn btn-primary" type="button" id="copyBtn">Copy summary</button>
-        <a class="btn btn-outline" id="mailBtn" href="mailto:bitcard1@gmail.com">Send by email</a>
+        <a class="btn btn-outline" id="mailBtn" href="mailto:ydlee@krsys.net">Send by email</a>
         <button class="btn btn-outline" type="button" id="pancBtn">Paste into the AI card</button>
         <button class="btn btn-outline" type="button" id="printBtn">Print · save PDF</button>
         <button class="btn btn-outline" type="button" id="jsonBtn">Download JSON</button>
@@ -1707,7 +1707,7 @@
           <h3 class="sum-title" id="sumTitle">—</h3>
           <p class="sum-sub" id="sumSub">—</p>
           <div id="sumSections"></div>
-          <p class="sum-foot">Lino AX Diagnostic · aidodo.kr · bitcard1@gmail.com · This document is an intake record, not a diagnosis.</p>
+          <p class="sum-foot">Lino AX Diagnostic · aidodo.kr · ydlee@krsys.net · This document is an intake record, not a diagnosis.</p>
         </div>
       </article>
 
@@ -1994,7 +1994,7 @@
     if (d.extra) L.push('Notes: ' + d.extra);
     L.push('Consent: privacy and confidentiality terms accepted');
     L.push('');
-    L.push('— Lino AX Diagnostic · https://aidodo.kr · bitcard1@gmail.com');
+    L.push('— Lino AX Diagnostic · https://aidodo.kr · ydlee@krsys.net');
     L.push('(This document is an intake record, not a diagnosis.)');
     return L.join('\n');
   }
@@ -2058,7 +2058,7 @@
     document.getElementById('sumSub').textContent = d.task ? ('Stalling workflow · ' + d.task) : 'Workflow not entered';
     document.getElementById('sumMeta').textContent = d.date + ' · ' + (d.plan || 'No report selected');
     document.getElementById('sumSections').innerHTML = summaryHTML();
-    var mail = 'mailto:bitcard1@gmail.com'
+    var mail = 'mailto:ydlee@krsys.net'
       + '?subject=' + encodeURIComponent('[AX Diagnostic Intake] ' + (d.company || 'Company') + ' · ' + (d.task || 'Workflow') + ' · ' + (d.plan || 'No report selected'))
       + '&body=' + encodeURIComponent(summaryText().slice(0, 7000));
     document.getElementById('mailBtn').setAttribute('href', mail);
