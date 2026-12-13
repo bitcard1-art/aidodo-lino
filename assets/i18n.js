@@ -179,6 +179,7 @@ window.AIDODO_I18N = {
 
     "foot.title": "AIDODO 생태계",
     "foot.lead": "같은 사람과 같은 엔진이 운영하는 열 개의 사이트입니다.",
+    "eco.diagram.cap": "중심 허브(단일 계정·PANC·TRACE)를 축으로 9개 플랫폼이 시계 방향으로 맞물려 순환합니다 — 허브까지 열 개 사이트 · 각 원을 누르면 이동합니다",
     "foot.hub": "AIDODO 대표 허브",
     "foot.cur": "현재 사이트",
     "foot.col.contact": "상담·문의",
@@ -306,7 +307,7 @@ window.AIDODO_I18N = {
     "assets.s3l": "patent filings",
     "assets.note": "As of 2026-12-13. Store, buyer and company counts are collected public records, not closed deals. Patent application nos. 10-2026-0142305 · 10-2026-0142332.",
 
-    "plat.eyebrow": "PLATFORMS · EIGHT DOORS",
+    "plat.eyebrow": "PLATFORMS · TEN DOORS",
     "plat.title": "The AIDODO platform map",
     "plat.lead": "Each has a distinct role. Status is stated as it is.",
     "plat.status.live": "Live",
@@ -380,6 +381,7 @@ window.AIDODO_I18N = {
 
     "foot.title": "The AIDODO ecosystem",
     "foot.lead": "Ten sites run by the same people on the same engine.",
+    "eco.diagram.cap": "Nine platforms orbit the hub (one account · PANC · TRACE) clockwise — ten sites including the hub · tap any circle to move",
     "foot.hub": "AIDODO main hub",
     "foot.cur": "current site",
     "foot.col.contact": "Contact",
@@ -507,7 +509,7 @@ window.AIDODO_I18N = {
     "assets.s3l": "đơn đăng ký sáng chế",
     "assets.note": "Tính đến 2026-12-13. Số cửa hàng, nhà mua, doanh nghiệp là dữ liệu công khai đã thu thập, không phải giao dịch đã chốt. Số đơn sáng chế 10-2026-0142305 · 10-2026-0142332.",
 
-    "plat.eyebrow": "PLATFORMS · TÁM CÁNH CỬA",
+    "plat.eyebrow": "PLATFORMS · MƯỜI CÁNH CỬA",
     "plat.title": "Bản đồ nền tảng AIDODO",
     "plat.lead": "Mỗi nền tảng một vai trò riêng. Trạng thái ghi đúng như hiện tại.",
     "plat.status.live": "Đang chạy",
@@ -581,6 +583,7 @@ window.AIDODO_I18N = {
 
     "foot.title": "Hệ sinh thái AIDODO",
     "foot.lead": "Mười trang web do cùng một nhóm vận hành trên cùng một động cơ.",
+    "eco.diagram.cap": "Chín nền tảng quay quanh cổng chính (một tài khoản · PANC · TRACE) theo chiều kim đồng hồ — mười trang web gồm cả cổng chính · chạm vào vòng để mở",
     "foot.hub": "Cổng chính AIDODO",
     "foot.cur": "trang hiện tại",
     "foot.col.contact": "Liên hệ",
@@ -782,6 +785,7 @@ window.AIDODO_I18N = {
 
     "foot.title": "AIDODOエコシステム",
     "foot.lead": "同じ人と同じエンジンが運営する十のサイトです。",
+    "eco.diagram.cap": "中央ハブ（単一アカウント·PANC·TRACE）を軸に9つのプラットフォームが時計回りにつながって循環します — ハブを含め十のサイト · 円を押すと移動します",
     "foot.hub": "AIDODO代表ハブ",
     "foot.cur": "現在のサイト",
     "foot.col.contact": "相談・問い合わせ",
@@ -983,6 +987,7 @@ window.AIDODO_I18N = {
 
     "foot.title": "AIDODO 生态",
     "foot.lead": "同一些人和同一个引擎运营的十个网站。",
+    "eco.diagram.cap": "以中央门户（单一账号·PANC·TRACE）为轴，九个平台顺时针衔接循环 — 含门户共十个网站 · 点击圆圈即可前往",
     "foot.hub": "AIDODO 主站",
     "foot.cur": "当前网站",
     "foot.col.contact": "咨询与联系",
@@ -1191,7 +1196,7 @@ window.AIDODO_I18N = {
       "purpose.c9.t": "I want my shop or company to show up in AI search",
       "purpose.c9.d": "A free measured audit of whether ChatGPT knows you, with llms.txt, JSON-LD and an AI FAQ generated for you.",
       "purpose.c9.m": "AIDODO GEO",
-      "plat.eyebrow": "PLATFORMS · NINE DOORS",
+      "plat.eyebrow": "PLATFORMS · TEN DOORS",
       "plat.n9": "AIDODO GEO — AI search audit",
       "plat.p9.role": "A GEO hub that measures how AI search reads your shop or company and drafts llms.txt, JSON-LD and an AI FAQ.",
       "plat.p9.for": "Shops, experts and companies that want to appear in AI search",
@@ -1203,7 +1208,7 @@ window.AIDODO_I18N = {
       "purpose.c9.t": "Tôi muốn cửa hàng·công ty xuất hiện trên tìm kiếm AI",
       "purpose.c9.d": "Chẩn đoán miễn phí xem ChatGPT có biết bạn không, kèm tạo llms.txt·JSON-LD·AI FAQ tự động.",
       "purpose.c9.m": "AIDODO GEO",
-      "plat.eyebrow": "PLATFORMS · CHÍN CÁNH CỬA",
+      "plat.eyebrow": "PLATFORMS · MƯỜI CÁNH CỬA",
       "plat.n9": "AIDODO GEO — chẩn đoán tìm kiếm AI",
       "plat.p9.role": "Hub GEO đo thực tế cách AI đọc cửa hàng·công ty và tự soạn llms.txt, JSON-LD, AI FAQ.",
       "plat.p9.for": "Cửa hàng, chuyên gia, doanh nghiệp muốn xuất hiện trên AI",
