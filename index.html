@@ -359,6 +359,39 @@
   .biz .sep{margin:0 6px;color:var(--line);}
   .biz-inquiry{max-width:88em;}
 
+  /* ecosystem flywheel flowchart */
+  .fly-section{background:radial-gradient(ellipse at 50% 15%, #15243B 0%, #0B1220 72%);border-top:1px solid rgba(255,255,255,0.08);border-bottom:1px solid rgba(255,255,255,0.08);position:relative;}
+  .fly-phases{margin-top:28px;display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 18px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:14px;}
+  .fly-phase-badge{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:#E2E8F0;font-weight:750;}
+  .fly-phase-badge .p-num{font-size:10.5px;font-weight:850;padding:2px 7px;border-radius:6px;background:rgba(216,185,139,0.2);color:#D8B98B;}
+  .fly-arr{color:rgba(255,255,255,0.3);font-size:14px;}
+  .fly-grid{margin-top:24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}
+  .fly-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:22px 18px;display:flex;flex-direction:column;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;text-decoration:none;color:inherit;min-width:0;}
+  .fly-card:hover{transform:translateY(-3px);border-color:rgba(216,185,139,0.45);box-shadow:0 10px 28px rgba(0,0,0,0.35);}
+  .fly-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .fly-step-num{font-size:11px;font-weight:850;letter-spacing:.12em;color:#D8B98B;}
+  .fly-card-ico{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;color:#E2E8F0;}
+  .fly-tag{display:inline-block;margin-top:12px;font-size:11px;font-weight:750;letter-spacing:.04em;color:#94A3B8;text-transform:uppercase;}
+  .fly-card h3{margin-top:6px;font-size:16.5px;font-weight:800;letter-spacing:-0.025em;color:#fff;line-height:1.4;word-break:keep-all;}
+  .fly-card p{margin-top:8px;font-size:12.5px;color:#CBD5E1;line-height:1.68;word-break:keep-all;flex:1;}
+  .fly-card-foot{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px;flex-wrap:wrap;}
+  .fly-dom{color:#94A3B8;font-weight:650;}
+  .fly-next-hint{color:#38BDF8;font-weight:750;}
+  .fly-card.is-gold{background:linear-gradient(180deg,rgba(216,185,139,0.09),rgba(255,255,255,0.02));border-color:rgba(216,185,139,0.32);}
+  .fly-card.is-gold .fly-card-ico{background:rgba(216,185,139,0.18);color:#D8B98B;}
+  .fly-card.is-accent{background:linear-gradient(180deg,rgba(56,189,248,0.09),rgba(255,255,255,0.02));border-color:rgba(56,189,248,0.32);}
+  .fly-card.is-accent .fly-card-ico{background:rgba(56,189,248,0.18);color:#38BDF8;}
+  .fly-card.is-accent .fly-next-hint{color:#F59E0B;font-weight:800;}
+  .fly-loop-box{margin-top:34px;padding:30px 28px;border-radius:18px;background:linear-gradient(135deg,rgba(27,41,65,0.6) 0%,rgba(11,18,32,0.85) 100%);border:1px solid rgba(216,185,139,0.3);position:relative;}
+  .fly-loop-badge{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.12em;color:#D8B98B;font-weight:800;background:rgba(216,185,139,0.1);padding:4px 10px;border-radius:20px;border:1px solid rgba(216,185,139,0.25);}
+  .fly-loop-dot{width:7px;height:7px;border-radius:50%;background:#10B981;box-shadow:0 0 8px #10B981;flex:0 0 7px;}
+  .fly-loop-box h3{margin-top:12px;font-size:clamp(19px,2.4vw,26px);color:#fff;font-weight:800;letter-spacing:-0.03em;}
+  .fly-loop-box p{margin-top:10px;font-size:14px;color:#CBD5E1;line-height:1.78;max-width:52em;word-break:keep-all;}
+  .fly-pillars{margin-top:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
+  .fly-pillar{background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:14px 14px;}
+  .fly-pillar b{display:block;font-size:12.5px;color:#F1F5F9;font-weight:800;}
+  .fly-pillar span{display:block;font-size:11px;color:#94A3B8;margin-top:5px;line-height:1.55;}
+
   @media (max-width:1220px){
     .nav-links a{padding:8px 7px;font-size:12.5px;}
     .brand-sub{display:none;}
@@ -371,7 +404,7 @@
     .menu-btn{display:block;}
     .lang-switch{margin-left:auto;}
     .nav-cta{display:none;}
-    .vision-grid,.tech-grid,.assets-band .asset-grid,.plat-grid,.infra-grid,.eco-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .vision-grid,.tech-grid,.assets-band .asset-grid,.plat-grid,.infra-grid,.eco-grid,.fly-grid,.fly-pillars{grid-template-columns:repeat(2,minmax(0,1fr));}
     .axc-wrap{grid-template-columns:1fr;gap:24px;}
     .foot-grid{grid-template-columns:1fr;gap:22px;}
   }
@@ -390,7 +423,10 @@
     .hero-facts{grid-template-columns:1fr;border-top:0;}
     .hero-facts li{border-right:0;border-top:1px solid rgba(255,255,255,.12);padding:13px 0;}
     .section{padding:60px 0;}
-    .goal-grid,.vision-grid,.asset-grid,.plat-grid,.infra-grid,.tech-grid,.eco-grid{grid-template-columns:1fr;}
+    .goal-grid,.vision-grid,.asset-grid,.plat-grid,.infra-grid,.tech-grid,.eco-grid,.fly-grid,.fly-pillars{grid-template-columns:1fr;}
+    .fly-phases{flex-direction:column;align-items:flex-start;gap:6px;}
+    .fly-arr{display:none;}
+    .fly-loop-box{padding:22px 18px;}
     .asset-mini .fourth{margin-left:0;}
     .search-form{flex-wrap:wrap;padding:8px;}
     .search-form input{width:100%;flex:1 1 100%;padding:9px 8px;}
@@ -434,6 +470,7 @@
       <span class="brand-sub" data-i18n="brand.sub">글로벌 AI 플랫폼</span>
     </a>
     <nav class="nav-links" id="navLinks" aria-label="주요 메뉴">
+      <a href="#ecosystem" data-i18n="nav.ecosystem">생태계 플로우</a>
       <a href="#platforms" data-i18n="nav.platforms">플랫폼 8</a>
       <a href="#purpose" data-i18n="nav.purpose">목적별 바로가기</a>
       <a href="#vision" data-i18n="nav.vision">철학</a>
@@ -557,6 +594,180 @@
         </a>
       </div>
       <p class="purpose-note" data-i18n="purpose.note">①번 AXC는 기존 aidodo.kr/pro/ · aidodo.kr/intake/ 링크도 axc.aidodo.kr로 이어받습니다.</p>
+    </div>
+  </section>
+
+  <!-- ECOSYSTEM FLYWHEEL -->
+  <section class="section section--dark fly-section" id="ecosystem">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="eco.eyebrow">ECOSYSTEM FLYWHEEL · 선순환 생태계</p>
+        <h2 data-i18n="eco.title">8개 플랫폼의 선순환 플로우차트</h2>
+        <p class="section-lead" data-i18n="eco.lead">개인의 일상 기록이 소상공인의 손님이 되고, 전문가의 자문이 기업의 AI 인프라로 확장되며, 글로벌 무역과 결제의 실적이 다시 개인과 매장의 신뢰 자산으로 환류합니다. 여덟 플랫폼이 단절되지 않고 하나의 플라이휠로 맞물려 돕니다.</p>
+      </div>
+
+      <div class="fly-phases" aria-label="선순환 4대 단계">
+        <div class="fly-phase-badge">
+          <span class="p-num">01</span>
+          <span class="p-txt" data-i18n="eco.p1">개인 · 매장 접점</span>
+        </div>
+        <span class="fly-arr" aria-hidden="true">→</span>
+        <div class="fly-phase-badge">
+          <span class="p-num">02</span>
+          <span class="p-txt" data-i18n="eco.p2">전문 자문 · 경영 진단</span>
+        </div>
+        <span class="fly-arr" aria-hidden="true">→</span>
+        <div class="fly-phase-badge">
+          <span class="p-num">03</span>
+          <span class="p-txt" data-i18n="eco.p3">사내 구축 · 업무 위탁</span>
+        </div>
+        <span class="fly-arr" aria-hidden="true">→</span>
+        <div class="fly-phase-badge">
+          <span class="p-num">04</span>
+          <span class="p-txt" data-i18n="eco.p4">글로벌 무역 · 정산 환류</span>
+        </div>
+      </div>
+
+      <div class="fly-grid">
+        <a class="fly-card" href="https://showcase.aidodo.kr/">
+          <div class="fly-card-top">
+            <span class="fly-step-num">STEP 01</span>
+            <span class="fly-card-ico" aria-hidden="true"><svg class="ic"><use href="#i-showcase"/></svg></span>
+          </div>
+          <span class="fly-tag" data-i18n="eco.s1.tag">개인 · 생애 판단 기록</span>
+          <h3 data-i18n="eco.s1.title">비정형 판단의 자산화</h3>
+          <p data-i18n="eco.s1.desc">알바·업무·소비 등 일상의 고민과 선택을 기록해 데이터 자산으로 축적하고 실제 시장 수요로 연결합니다.</p>
+          <div class="fly-card-foot">
+            <span class="fly-dom">showcase.aidodo.kr</span>
+            <span class="fly-next-hint" data-i18n="eco.s1.next">↓ 로컬 탐색 &amp; 매장 연결</span>
+          </div>
+        </a>
+
+        <a class="fly-card" href="https://kamf.aidodo.kr/">
+          <div class="fly-card-top">
+            <span class="fly-step-num">STEP 02</span>
+            <span class="fly-card-ico" aria-hidden="true"><svg class="ic"><use href="#i-kamf"/></svg></span>
+          </div>
+          <span class="fly-tag" data-i18n="eco.s2.tag">소상공인 · 매장 AI 매니저</span>
+          <h3 data-i18n="eco.s2.title">손님 ↔ 매장 실시간 조율</h3>
+          <p data-i18n="eco.s2.desc">국내 275만 및 해외 36개 도시 매장에서 손님 AI와 가게 AI가 예약·안내·동의를 자동 조율합니다.</p>
+          <div class="fly-card-foot">
+            <span class="fly-dom">kamf.aidodo.kr</span>
+            <span class="fly-next-hint" data-i18n="eco.s2.next">↓ 전문 자문 &amp; 1차 소견</span>
+          </div>
+        </a>
+
+        <a class="fly-card" href="https://pro.aidodo.kr/">
+          <div class="fly-card-top">
+            <span class="fly-step-num">STEP 03</span>
+            <span class="fly-card-ico" aria-hidden="true"><svg class="ic"><use href="#i-pro"/></svg></span>
+          </div>
+          <span class="fly-tag" data-i18n="eco.s3.tag">전문가 분신 마켓</span>
+          <h3 data-i18n="eco.s3.title">24시간 AI 분신 사전 상담</h3>
+          <p data-i18n="eco.s3.desc">검증된 전문가의 PANC 분신이 24시간 1차 소견을 무료 제공하고 복잡한 의뢰 범위를 사전 조율합니다.</p>
+          <div class="fly-card-foot">
+            <span class="fly-dom">pro.aidodo.kr</span>
+            <span class="fly-next-hint" data-i18n="eco.s3.next">↓ 기업 병목 &amp; 업무 분해</span>
+          </div>
+        </a>
+
+        <a class="fly-card is-gold" href="https://axc.aidodo.kr/">
+          <div class="fly-card-top">
+            <span class="fly-step-num">STEP 04</span>
+            <span class="fly-card-ico" aria-hidden="true"><svg class="ic"><use href="#i-axc"/></svg></span>
+          </div>
+          <span class="fly-tag" data-i18n="eco.s4.tag">AX 경영진단 · 작가 리노</span>
+          <h3 data-i18n="eco.s4.title">업무 분해 &amp; 4쪽 맞춤 처방</h3>
+          <p data-i18n="eco.s4.desc">복잡한 업무 흐름을 쪼개고 비용·효과를 산출해 $149 진단서와 맞춤 로드맵으로 AX를 처방합니다.</p>
+          <div class="fly-card-foot">
+            <span class="fly-dom">axc.aidodo.kr</span>
+            <span class="fly-next-hint" data-i18n="eco.s4.next">↓ 사내 전용 인프라 구축</span>
+          </div>
+        </a>
+
+        <a class="fly-card" href="https://cloud.aidodo.kr/">
+          <div class="fly-card-top">
+            <span class="fly-step-num">STEP 05</span>
+            <span class="fly-card-ico" aria-hidden="true"><svg class="ic"><use href="#i-cloud"/></svg></span>
+          </div>
+          <span class="fly-tag" data-i18n="eco.s5.tag">기업용 AI 인프라</span>
+          <h3 data-i18n="eco.s5.title">자사 테넌트 AI 직원 운영</h3>
+          <p data-i18n="eco.s5.desc">진단된 핵심 업무를 자사 전용 클라우드에 설치해 PANC 맥락과 PPR 승인선 아래 AI 직원을 직접 둡니다.</p>
+          <div class="fly-card-foot">
+            <span class="fly-dom">cloud.aidodo.kr</span>
+            <span class="fly-next-hint" data-i18n="eco.s5.next">↓ 반복·외주 업무 분리</span>
+          </div>
+        </a>
+
+        <a class="fly-card" href="https://bpo.aidodo.kr/">
+          <div class="fly-card-top">
+            <span class="fly-step-num">STEP 06</span>
+            <span class="fly-card-ico" aria-hidden="true"><svg class="ic"><use href="#i-bpo"/></svg></span>
+          </div>
+          <span class="fly-tag" data-i18n="eco.s6.tag">업무 위탁 · AI 아웃소싱</span>
+          <h3 data-i18n="eco.s6.title">콜센터·CS·정산 외주 위탁</h3>
+          <p data-i18n="eco.s6.desc">자체 인력으로 감당하기 힘든 24시간 CS, 수출입 서류, 경리 정산을 전문 AI BPO 데스크에 위탁합니다.</p>
+          <div class="fly-card-foot">
+            <span class="fly-dom">bpo.aidodo.kr</span>
+            <span class="fly-next-hint" data-i18n="eco.s6.next">↓ 글로벌 수출 &amp; 무역 진출</span>
+          </div>
+        </a>
+
+        <a class="fly-card" href="https://b2b.aidodo.kr/">
+          <div class="fly-card-top">
+            <span class="fly-step-num">STEP 07</span>
+            <span class="fly-card-ico" aria-hidden="true"><svg class="ic"><use href="#i-b2b"/></svg></span>
+          </div>
+          <span class="fly-tag" data-i18n="eco.s7.tag">크로스보더 글로벌 무역</span>
+          <h3 data-i18n="eco.s7.title">7대 업종 190개국 바이어 매칭</h3>
+          <p data-i18n="eco.s7.desc">검증된 국내 제조·공급사를 190개국 3.2만 해외 바이어와 24시간 국·영문 무역 데스크로 연결합니다.</p>
+          <div class="fly-card-foot">
+            <span class="fly-dom">b2b.aidodo.kr</span>
+            <span class="fly-next-hint" data-i18n="eco.s7.next">↓ 글로벌 대금 정산</span>
+          </div>
+        </a>
+
+        <a class="fly-card is-accent" href="https://pay.aidodo.kr/">
+          <div class="fly-card-top">
+            <span class="fly-step-num">STEP 08</span>
+            <span class="fly-card-ico" aria-hidden="true"><svg class="ic"><use href="#i-pay"/></svg></span>
+          </div>
+          <span class="fly-tag" data-i18n="eco.s8.tag">해외 결제 · 정산 라우팅</span>
+          <h3 data-i18n="eco.s8.title">국경 없는 안전 결제 &amp; 정산</h3>
+          <p data-i18n="eco.s8.desc">비수탁 오케스트레이션과 x402·원화/외화 정산으로 비용을 0.5%로 낮추고 수익을 안전하게 정산합니다.</p>
+          <div class="fly-card-foot">
+            <span class="fly-dom">pay.aidodo.kr</span>
+            <span class="fly-next-hint" data-i18n="eco.s8.loop">🔄 STEP 01로 자산 환류</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="fly-loop-box">
+        <div class="fly-loop-badge">
+          <span class="fly-loop-dot" aria-hidden="true"></span>
+          <b data-i18n="eco.loop.badge">THE VIRTUOUS FLYWHEEL · 무한 선순환 환류 구조</b>
+        </div>
+        <h3 data-i18n="eco.loop.title">거래와 결제의 결과가 다시 신뢰 자산으로 돌아옵니다</h3>
+        <p data-i18n="eco.loop.desc">Pay에서 정산된 실거래 내역과 Cloud·BPO의 업무 완료 기록은 단일 계정(Single SSO)과 TRACE 감사 로그에 투명하게 남아, 개인과 기업의 검증된 신용 자산(Showcase)으로 축적됩니다. 이 신뢰가 다시 다음 글로벌 바이어 거래(B2B), 전문가 매칭(PRO), 새로운 AI 혁신(AXC)을 이끄는 닫히지 않는 선순환 플라이휠입니다.</p>
+        <div class="fly-pillars">
+          <div class="fly-pillar">
+            <b data-i18n="eco.core.t1">SSO 한 계정</b>
+            <span data-i18n="eco.core.p1">8개 플랫폼 어디서나 동일한 세션과 지갑 공유</span>
+          </div>
+          <div class="fly-pillar">
+            <b data-i18n="eco.core.t2">PANC 맥락 엔진</b>
+            <span data-i18n="eco.core.p2">앞 단계의 상담·기록이 다음 단계 실행의 맥락으로 전달</span>
+          </div>
+          <div class="fly-pillar">
+            <b data-i18n="eco.core.t3">TRACE 감사 로그</b>
+            <span data-i18n="eco.core.p3">모든 AI 실행과 정산 내역이 사람의 승인 아래 투명하게 기록</span>
+          </div>
+          <div class="fly-pillar">
+            <b data-i18n="eco.core.t4">사람 중심 결정</b>
+            <span data-i18n="eco.core.p4">AI가 일하고, 최종 결정과 책임은 언제나 사람이 통제</span>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -881,6 +1092,7 @@
         </div>
         <div class="foot-col">
           <b data-i18n="foot.col.go">바로가기</b>
+          <a href="#ecosystem" data-i18n="nav.ecosystem">생태계 플로우</a>
           <a href="#purpose" data-i18n="nav.purpose">목적별 바로가기</a>
           <a href="#platforms" data-i18n="nav.platforms">플랫폼 8</a>
           <a href="#assets" data-i18n="nav.assets">자산</a>
@@ -901,7 +1113,7 @@
   </div>
 </footer>
 
-<script src="/assets/i18n.js?v=20261213b"></script>
+<script src="/assets/i18n.js?v=20261213c"></script>
 <script>
 (function(){
   /* ---------- legacy anchors → AXC (기존 책·QR 링크의 #해시 보존) ---------- */
