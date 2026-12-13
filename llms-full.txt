@@ -48,6 +48,25 @@ English: Six promises — individuals turn experience into an asset; experts let
 
 English: The hub maps eight goal sentences to eight platforms in five languages. If no platform matches, it points to Lino's 24-hour AI card.
 
+## 2b. 중앙 지식센터 / Knowledge center (2026-12-13)
+
+- 허브: https://aidodo.kr/insights/ (인사이트 10편) · https://aidodo.kr/cases/ (자체 실증 6건) · https://aidodo.kr/glossary/ (용어 15개) · https://aidodo.kr/faq/ (24문항) · https://aidodo.kr/compare/ (서비스 비교) · https://aidodo.kr/calculators/ (계산기 4개)
+- 원칙: 결론 우선(두괄식) · 확인한 것과 확인되지 않은 것 구분 · 절감액·투자수익률·노출 순위 보장 없음 · 데이터(수집)와 실적(계약) 분리.
+- 케이알시스 자체 기록 예: 법인카드 23건 정산이 도입 전 하루~하루 반나절에서 도입 후 특이사항 확인 1~2시간으로 감소. AI 명함 대화 57건 중 45건 스팸·데모, 실제 문의 6건(2026-12-06 단일 시점 표본).
+
+- **직원 30명인 중소기업은 AI를 어디부터 도입해야 할까?** — 전사 도입이 아니라 세 조건(반복·한 사람·되돌릴 수 있음)을 만족하는 한 업무부터. 4주 파일럿 뒤 세 숫자로 판정합니다. · https://aidodo.kr/insights/sme-30-ai-first-step/
+- **중소기업 AX 전환에는 얼마의 비용이 필요한가?** — 비용은 진단·파일럿·월 구독·사람의 시간 네 층. 첫해 예산을 구독료로만 잡으면 3개월 뒤 멈춥니다. · https://aidodo.kr/insights/ax-cost/
+- **신입 직원 연간 3,500만 원과 AI 에이전트의 비용 차이는?** — AI는 '같은 반복 업무'에서 더 쌉니다. 다만 책임·관계·판단은 남으므로, 신입을 없애는 결정이 아니라 업무를 나누는 결정입니다. · https://aidodo.kr/insights/hire-vs-ai-agent-cost/
+- **중소기업은 3~6개월 안에 AX 전환이 가능한가?** — 전사가 아니라 업무 1개면 3~4개월에 판정이 납니다. 4주 파일럿 + 8~12주 확장, 전제는 대표의 지목과 담당자 1명입니다. · https://aidodo.kr/insights/ax-3-to-6-months/
+- **AI 도입에 직원들이 반대하는 이유는 무엇인가?** — 반대는 네 가지 공포(일자리·업무량·평가·책임)입니다. 교육보다 관찰·병행·지표·승인선 순서가 효과적입니다. · https://aidodo.kr/insights/employee-resistance/
+- **AI 도입 후 직원의 업무시간은 얼마나 줄어드는가?** — 평균 % 대신 건당 처리시간·대기시간·재작업률을 재세요. 실증에서는 정산 23건이 하루~반나절에서 1~2시간으로 줄었습니다. · https://aidodo.kr/insights/time-saved/
+- **특정 직원이 퇴사하면 업무가 멈추는 문제를 어떻게 해결할까?** — 판단 규칙(PPR)·기록(TRACE)·연락 순서를 남기면 인수인계가 2주에서 1일이 됩니다. AI는 질문 로그를 규칙으로 바꿉니다. · https://aidodo.kr/insights/key-person-risk/
+- **AI 에이전트와 일반 챗봇의 차이는 무엇인가?** — 챗봇은 답을, 에이전트는 완료를 다룹니다. 목표·도구·권한·기록 네 기준으로 구분하고, 실행 권한은 사람이 쥡니다. · https://aidodo.kr/insights/agent-vs-chatbot/
+- **대표이사는 AI로 회사의 자원 흐름을 어떻게 파악할 수 있을까?** — 매출이 아니라 대기·병목·예외율·재작업 네 숫자를 주 1장으로. 이 숫자들이 매출보다 먼저 움직입니다. · https://aidodo.kr/insights/ceo-resource-flow/
+- **직원 30명의 기업이 300명 규모의 경쟁력을 갖추려면 무엇이 필요한가?** — 300명의 사람·시간·데이터를 24시간 접점·데이터 자산·승인 기록으로 메웁니다. 단 데이터는 실적이 아닙니다. · https://aidodo.kr/insights/scale-30-vs-300/
+
+English: Six knowledge-center hubs — insights (10 SMB AX questions), cases (six KRSYS-internal records labelled applied/pilot/proposal), glossary (15 terms), FAQ (24 Q&A), service comparison, calculators. Conclusion-first, evidence after; measured facts only.
+
 ## 3. 플랫폼 상세 / Platform details
 
 ### 3.1 AXC — AX 경영진단·컨설팅 (axc.aidodo.kr)

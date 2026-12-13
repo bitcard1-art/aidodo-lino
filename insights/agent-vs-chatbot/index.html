@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 에이전트와 챗봇의 차이 — 대화와 완료, 네 가지 기준</title>
+<meta name="description" content="챗봇은 대화를, AI 에이전트는 업무 완료를 다룹니다. 목표·도구·권한·기록 네 가지 차이와 MCP, 자동화하면 안 되는 선을 정리했습니다.">
+<meta name="author" content="이영도(Lino)">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://aidodo.kr/insights/agent-vs-chatbot/">
+<link rel="alternate" hreflang="ko" href="https://aidodo.kr/insights/agent-vs-chatbot/">
+<link rel="alternate" hreflang="x-default" href="https://aidodo.kr/insights/agent-vs-chatbot/">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt (AI용 사이트 안내)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIDODO · 글로벌 AI 플랫폼">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="AI 에이전트와 챗봇의 차이 — 대화와 완료, 네 가지 기준">
+<meta property="og:description" content="챗봇은 대화를, AI 에이전트는 업무 완료를 다룹니다. 목표·도구·권한·기록 네 가지 차이와 MCP, 자동화하면 안 되는 선을 정리했습니다.">
+<meta property="og:url" content="https://aidodo.kr/insights/agent-vs-chatbot/">
+<meta property="og:image" content="https://aidodo.kr/assets/og-aidodo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI 에이전트와 챗봇의 차이 — 대화와 완료, 네 가지 기준">
+<meta name="twitter:description" content="챗봇은 대화를, AI 에이전트는 업무 완료를 다룹니다. 목표·도구·권한·기록 네 가지 차이와 MCP, 자동화하면 안 되는 선을 정리했습니다.">
+<meta name="twitter:image" content="https://aidodo.kr/assets/og-aidodo.jpg">
+<meta name="theme-color" content="#0F172A">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/site.css?v=20261213kc1">
+<link rel="stylesheet" href="/assets/kc.css?v=20261213kc1">
+<link rel="stylesheet" href="/assets/legal.css?v=20261212a">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://aidodo.kr/insights/agent-vs-chatbot/#article",
+      "headline": "AI 에이전트와 일반 챗봇의 차이는 무엇인가?",
+      "description": "챗봇은 대화를, AI 에이전트는 업무 완료를 다룹니다. 목표·도구·권한·기록 네 가지 차이와 MCP, 자동화하면 안 되는 선을 정리했습니다.",
+      "inLanguage": "ko",
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "author": {
+        "@type": "Person",
+        "name": "이영도",
+        "alternateName": "Lino"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "AIDODO",
+        "url": "https://aidodo.kr/"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://aidodo.kr/insights/agent-vs-chatbot/"
+      },
+      "isPartOf": {
+        "@id": "https://aidodo.kr/insights/#collection"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "중소기업 AX 전환"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "AIDODO",
+          "item": "https://aidodo.kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "지식센터 인사이트",
+          "item": "https://aidodo.kr/insights/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI 에이전트와 일반 챗봇의 차이는 무엇인가?",
+          "item": "https://aidodo.kr/insights/agent-vs-chatbot/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="AIDODO 홈으로">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-name">AIDODO</span>
+      <span class="brand-sub">지식센터</span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="주요 메뉴">
+      <a href="/">메인</a>
+      <a href="/insights/" aria-current="page">인사이트</a>
+      <a href="/cases/">실증 사례</a>
+      <a href="/glossary/">용어사전</a>
+      <a href="/compare/">서비스 비교</a>
+      <a href="/calculators/">계산기</a>
+      <a href="/faq/">FAQ</a>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="https://axc.aidodo.kr/">무료 AX 진단</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">메뉴</button>
+  </div>
+</header>
+<nav class="crumb" aria-label="현재 위치"><ol><li><a href="/">AIDODO</a></li><li><a href="/insights/">지식센터 인사이트</a></li><li aria-current="page">AI 에이전트와 일반 챗봇의 차이는 무엇인가?</li></ol></nav>
+<section class="kc-hero">
+  <div class="container">
+    <p class="eyebrow">AX INSIGHT 08 · 중소기업 AX 전환</p>
+    <h1>AI 에이전트와 일반 챗봇의 차이는 무엇인가?</h1>
+    <p class="lead">챗봇과 에이전트는 성능 차이가 아니라 일의 단위가 다릅니다. 네 가지 기준으로 구분하면 도입 판단이 쉬워집니다.</p>
+    <p class="hero-meta"><span>2026-12-13</span><span>읽는 시간 약 5분</span><span>작가 리노(Lino) · 케이알시스 의장 이영도</span></p>
+  </div>
+</section>
+
+<div class="container">
+  <div class="kc-layout has-toc">
+    <article class="kc-prose">
+<div class="answer"><p class="k">핵심 답변</p><p><strong>결론부터: 챗봇은 '대화'를, AI 에이전트는 '완료'를 다룹니다.</strong> 네 가지 기준으로 나뉩니다.</p>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th>기준</th><th>일반 챗봇</th><th>AI 에이전트</th></tr></thead>
+<tbody>
+<tr><th>목표</th><td>질문에 답한다</td><td>업무를 끝낸다</td></tr>
+<tr><th>도구</th><td>대화창 안에서만</td><td>조회·검색·작성·발송·기록을 호출</td></tr>
+<tr><th>권한</th><td>없음(또는 읽기)</td><td>정해진 범위 안에서 실행 — <b>승인선이 필수</b></td></tr>
+<tr><th>기록</th><td>대화 로그</td><td>무엇을 어떤 근거로 했는지 업무 기록</td></tr>
+</tbody></table></div>
+<p>그래서 챗봇은 <strong>"답이 맞았는지"</strong>로 평가하고, 에이전트는 <strong>"일이 끝났는지"</strong>로 평가합니다. 이 차이를 놓치면, 답변은 훌륭한데 업무는 그대로인 도구를 사게 됩니다.</p></div>
+<h2 id="s1">한 문장으로 나누기</h2>
+
+<p><strong>챗봇:</strong> "배송이 언제 오나요?" → "보통 2~3일 걸립니다." (대화 종료)<br>
+<strong>에이전트:</strong> "이 주문 언제 오나요?" → 주문 시스템 조회 → 운송장 확인 → 예상일 계산 → 고객에게 회신 초안 작성 → 상담 기록에 남김 → 담당자 승인 후 발송.</p>
+<p>두 번째는 <strong>도구를 호출</strong>하고, <strong>여러 단계를 거치고</strong>, <strong>결과를 남깁니다</strong>. 이 세 가지가 '에이전트'의 실체입니다. 말이 좋아서 에이전트인 것이 아니라, <strong>하는 일이 다르기 때문</strong>에 에이전트입니다.</p>
+<h2 id="s2">네 가지 차이를 실제로 확인하는 법</h2>
+
+<div class="tbl-wrap"><table class="tbl">
+<caption>표 1. 도입 검토 시 물어볼 질문</caption>
+<thead><tr><th>기준</th><th>물어볼 것</th><th>챗봇이면 나오는 답</th></tr></thead>
+<tbody>
+<tr><th>목표</th><td>"이 업무가 끝났다는 걸 어떻게 아나요?"</td><td>"답변이 나오면 끝"</td></tr>
+<tr><th>도구</th><td>"우리 시스템에서 무엇을 조회하나요?"</td><td>"붙어 있지 않습니다"</td></tr>
+<tr><th>권한</th><td>"무엇을 직접 실행하나요?"</td><td>"아무것도 실행하지 않습니다"</td></tr>
+<tr><th>기록</th><td>"누가 승인했는지 어디에 남나요?"</td><td>"대화 로그만 남습니다"</td></tr>
+</tbody></table></div>
+<p>네 답이 모두 챗봇 쪽이면, 그 도구는 <strong>문의 응대 보조</strong>로는 쓸모가 있지만 <strong>업무 위탁</strong>은 아닙니다. 반대로 네 번째 답이 "없다"면 <strong>도입하지 않는 것</strong>이 맞습니다. 승인 기록 없는 실행은 사고가 났을 때 원인을 찾을 수 없습니다.</p>
+<h2 id="s3">AI 직원(AX Cloud)과의 차이</h2>
+
+<p>에이전트가 '<strong>한 업무</strong>'를 끝내는 단위라면, AI 직원은 '<strong>회사 안에서</strong>' 일합니다. 차이는 세 가지입니다.</p>
+<ul>
+<li><strong>테넌트</strong> — 회사 전용 공간에 설치되어 다른 회사 데이터와 섞이지 않습니다.</li>
+<li><strong>맥락(PANC)</strong> — 우리 회사의 거래처·조건·이력을 알고 시작합니다.</li>
+<li><strong>승인선(PPR)</strong> — "이 금액 이상은 사람이 승인" 같은 회사 고유 규칙을 넘지 않습니다.</li>
+</ul>
+<p>그래서 AI 직원은 <strong>도구를 사는 것</strong>이 아니라 <strong>일하는 방식을 설치하는 것</strong>에 가깝습니다. 설치 뒤에 남는 것은 라이선스가 아니라 <strong>규칙과 기록</strong>입니다.</p>
+<h2 id="s4">MCP — 에이전트가 도구를 쓰는 표준</h2>
+
+<p>에이전트가 회사 시스템을 조회·실행하려면 연결 규격이 필요합니다. 그 표준 중 하나가 <strong>MCP(Model Context Protocol)</strong>입니다. Claude·Cursor·ChatGPT 같은 AI 비서가 <strong>정해진 도구 목록</strong>을 보고 호출합니다.</p>
+<p>AIDODO도 MCP 서버를 운영합니다. 주소는 <code>https://b2b-aidodo-api.onrender.com/mcp</code>이고, 제공하는 도구는 네 개입니다 — 서비스·가격 조회, 서류 요건 확인, <strong>문의 접수</strong>, 확인 채널 안내. 접수는 <strong>'문의'</strong>이며 가격·계약·결제를 확정하지 않습니다. AI가 계약을 대신 맺지 않는다는 선을 <strong>도구 설계</strong>에서 지킨 것입니다. 자세한 내용은 <a href="/mcp/">MCP 서버 안내</a>에 있습니다.</p>
+<h2 id="s5">어디까지 자동화하면 안 되는가</h2>
+
+<div class="tbl-wrap"><table class="tbl">
+<caption>표 2. 실행 권한의 세 층</caption>
+<thead><tr><th>층</th><th>예</th><th>승인</th></tr></thead>
+<tbody>
+<tr><th>읽기</th><td>조회, 검색, 요약</td><td>불필요</td></tr>
+<tr><th>초안</th><td>견적 초안, 답변 초안, 보고서 초안</td><td>발송 전 사람 1회</td></tr>
+<tr><th>실행</th><td>결제, 환불, 계약, 개인정보 변경</td><td><b>사람이 직접</b></td></tr>
+</tbody></table></div>
+<p>AIDODO의 위탁 서비스도 같은 선을 둡니다. <strong>결제·환불 단독 확정 금지, 2주 Shadow Run(나란히 돌려 비교), TRACE 전수 기록, 테넌트 격리</strong>가 그것입니다. 이 네 가지는 기능이 아니라 <strong>사고를 막는 장치</strong>입니다.</p>
+<div class="note warn"><p class="k">흔한 실패</p><p>자동 발송을 먼저 켜고 나중에 승인선을 붙이려 하면, 이미 나간 메일을 되돌릴 수 없습니다. 순서는 항상 <strong>초안 → 승인 → 자동</strong>입니다.</p></div>
+<h2 id="s6">도입 판단 다섯 문항</h2>
+
+<ol>
+<li>이 업무가 <strong>끝났다는 정의</strong>가 한 문장으로 있는가?</li>
+<li>AI가 <strong>조회해야 할 시스템</strong>과 권한이 정해져 있는가?</li>
+<li>AI가 <strong>하면 안 되는 일</strong> 목록이 있는가?</li>
+<li><strong>누가 승인</strong>하는지 이름이 있는가?</li>
+<li>승인·실행이 <strong>어디에 기록</strong>되는가?</li>
+</ol>
+<p>다섯 개 중 세 개도 답하지 못하면, 아직 에이전트를 붙일 단계가 아닙니다. 그때 필요한 것은 도구가 아니라 <strong>업무 정의</strong>입니다. <a href="https://axc.aidodo.kr/">AXC 진단</a>이 이 다섯 문항을 업무 하나에 대해 정리해 줍니다.</p>
+<div class="note"><p class="k">이 글의 숫자</p><p>가격·기능·MCP 도구 목록은 2026-12-13 각 사이트 공개 내용 기준입니다. 자동화로 인한 절감·효율 수치는 제시하지 않습니다.</p></div>
+
+<div class="cta-band">
+  <h2>다음 단계</h2>
+  <p>우리 회사 업무 하나를 4쪽 진단서로 쪼개 보려면 무료 자가진단(1분)부터. 우리 사이트가 AI에 어떻게 읽히는지는 주소만 넣으면 무료로 실측합니다.</p>
+  <div class="cta-row">
+    <a class="primary" href="https://axc.aidodo.kr/">무료 AX 자가진단 (1분)</a>
+    <a class="ghost" href="https://axc.aidodo.kr/">$149 맞춤 진단서 보기</a>
+    <a class="ghost" href="https://geo.aidodo.kr/">GEO 무료 AI 검색 진단</a>
+  </div>
+</div>
+
+<div class="rel"><h2>이어서 읽기</h2><ul><li><a href="/insights/sme-30-ai-first-step/"><span>01</span>직원 30명인 중소기업은 AI를 어디부터 도입해야 할까?</a></li><li><a href="/insights/key-person-risk/"><span>07</span>특정 직원이 퇴사하면 업무가 멈추는 문제를 어떻게 해결할까?</a></li><li><a href="/insights/ceo-resource-flow/"><span>09</span>대표이사는 AI로 회사의 자원 흐름을 어떻게 파악할 수 있을까?</a></li><li><a href="/insights/"><span>전체</span>인사이트 10편 전체 목록</a></li></ul></div>
+    </article>
+    <aside class="kc-toc" aria-label="목차">
+      <p>목차</p>
+      <ol>
+        <li><a href="#s1">한 문장으로 나누기</a></li>
+<li><a href="#s2">네 가지 차이를 실제로 확인하는 법</a></li>
+<li><a href="#s3">AI 직원(AX Cloud)과의 차이</a></li>
+<li><a href="#s4">MCP — 에이전트가 도구를 쓰는 표준</a></li>
+<li><a href="#s5">어디까지 자동화하면 안 되는가</a></li>
+<li><a href="#s6">도입 판단 다섯 문항</a></li>
+      </ol>
+    </aside>
+  </div>
+</div>
+
+<footer class="site">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-brand">AIDODO</p>
+        <p style="margin-top:10px;max-width:26em;">중앙 지식센터 · AI가 일하고, 사람이 결정합니다<br>주식회사 케이알시스 · 창업자이자 의장 이영도(작가 리노)</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <b>지식센터</b>
+          <a href="/insights/">인사이트 10편</a>
+          <a href="/cases/">실증 사례</a>
+          <a href="/glossary/">용어사전</a>
+          <a href="/faq/">자주 묻는 질문</a>
+          <a href="/compare/">서비스 비교</a>
+          <a href="/calculators/">계산기</a>
+        </div>
+        <div class="foot-col">
+          <b>플랫폼</b>
+          <a href="https://axc.aidodo.kr/">AXC · AX 진단</a>
+          <a href="https://cloud.aidodo.kr/">AX Cloud</a>
+          <a href="https://bpo.aidodo.kr/">AI 아웃소싱 (BPO)</a>
+          <a href="https://geo.aidodo.kr/">GEO · AI 검색 진단</a>
+          <a href="https://kamf.aidodo.kr/">KAMF · 매장 AI</a>
+        </div>
+        <div class="foot-col">
+          <b>상담</b>
+          <a href="https://panc.krsys.net/c/cmxb4crzj011d8pn7jvjchriw" target="_blank" rel="noopener">리노 AI 명함 (24시간)</a>
+          <a href="https://cloud.aidodo.kr/account/">통합 계정</a>
+          <a href="/mcp/">MCP 서버</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="/">메인 허브</a>
+        </div>
+      </div>
+    </div>
+    <p class="foot-legal">
+      이 사이트의 안내·진단·상담은 AI(리노)가 진행하며, 결정과 승인은 사람이 합니다. 진단은 경영과 업무 방식만 다루고 법률·세무·노무 판단은 포함하지 않습니다. 원화 금액은 부가세 별도입니다. 각 플랫폼의 서비스·요금·계약 조건은 해당 사이트의 안내를 따릅니다.<br>
+      © 2026 AIDODO · 이영도(작가 리노). All rights reserved.
+    </p>
+    <div class="biz" id="biz-info" aria-label="사업자 정보">
+      <p class="biz-name">주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도</p>
+      <p class="biz-line">사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호</p>
+      <p class="biz-line">경기도 광명시 하안로 60, B동 1008호 (소하동, 광명테크노파크)</p>
+      <p class="biz-line"><span>대표전화 02-1544-7668 · 이메일 ydlee@krsys.net</span> · <a href="https://www.krsys.net" target="_blank" rel="noopener">www.krsys.net</a></p>
+      <p class="biz-links"><a href="/terms.html">이용약관</a><span class="sep" aria-hidden="true">·</span><a href="/privacy.html">개인정보처리방침</a><span class="sep" aria-hidden="true">·</span><a href="#biz-info">사업자 정보</a></p>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var menu=document.getElementById('menuBtn'), nav=document.getElementById('navLinks');
+  if(!menu||!nav) return;
+  menu.addEventListener('click', function(){
+    var open=nav.classList.toggle('open');
+    menu.setAttribute('aria-expanded', open?'true':'false');
+    menu.textContent = open ? '닫기' : '메뉴';
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ nav.classList.remove('open'); menu.setAttribute('aria-expanded','false'); menu.textContent='메뉴'; });
+  });
+})();
+</script>
+</body>
+</html>

@@ -42,6 +42,27 @@ English: Nine intents map one-to-one to the nine platforms (AXC, Cloud, BPO, B2B
 
 English: AXC is the consulting front; Cloud is the installable AI workforce; BPO outsources six work streams; B2B is a sourcing desk across seven verticals; PRO is an expert marketplace where a PANC AI twin answers first; Showcase turns notes into a life record; KAMF is the store-side AI directory; Pay is non-custodial payment orchestration; GEO is the measured AI-search audit. Statuses above are as of 2026-12-13 and are deliberately conservative.
 
+## 2b. 중앙 지식센터 — 인사이트·사례·용어·FAQ·비교·계산기
+
+aidodo.kr의 지식센터는 AI 전환의 질문에 **결론을 먼저** 쓰고 근거를 뒤에 두는 정적 HTML 문서입니다. JavaScript 없이 초기 HTML만으로 읽힙니다. 모든 글은 미확인 수치를 쓰지 않고, 확인한 것과 확인되지 않은 것을 나눠 적습니다.
+
+- 허브: https://aidodo.kr/insights/ · 사례: https://aidodo.kr/cases/ · 용어사전: https://aidodo.kr/glossary/ · FAQ: https://aidodo.kr/faq/ · 비교: https://aidodo.kr/compare/ · 계산기: https://aidodo.kr/calculators/
+
+| 인사이트 10편 | 한 줄 답 |
+|---|---|
+| [직원 30명인 중소기업은 AI를 어디부터 도입해야 할까?](https://aidodo.kr/insights/sme-30-ai-first-step/) | 전사 도입이 아니라 세 조건(반복·한 사람·되돌릴 수 있음)을 만족하는 한 업무부터. 4주 파일럿 뒤 세 숫자로 판정합니다. |
+| [중소기업 AX 전환에는 얼마의 비용이 필요한가?](https://aidodo.kr/insights/ax-cost/) | 비용은 진단·파일럿·월 구독·사람의 시간 네 층. 첫해 예산을 구독료로만 잡으면 3개월 뒤 멈춥니다. |
+| [신입 직원 연간 3,500만 원과 AI 에이전트의 비용 차이는?](https://aidodo.kr/insights/hire-vs-ai-agent-cost/) | AI는 '같은 반복 업무'에서 더 쌉니다. 다만 책임·관계·판단은 남으므로, 신입을 없애는 결정이 아니라 업무를 나누는 결정입니다. |
+| [중소기업은 3~6개월 안에 AX 전환이 가능한가?](https://aidodo.kr/insights/ax-3-to-6-months/) | 전사가 아니라 업무 1개면 3~4개월에 판정이 납니다. 4주 파일럿 + 8~12주 확장, 전제는 대표의 지목과 담당자 1명입니다. |
+| [AI 도입에 직원들이 반대하는 이유는 무엇인가?](https://aidodo.kr/insights/employee-resistance/) | 반대는 네 가지 공포(일자리·업무량·평가·책임)입니다. 교육보다 관찰·병행·지표·승인선 순서가 효과적입니다. |
+| [AI 도입 후 직원의 업무시간은 얼마나 줄어드는가?](https://aidodo.kr/insights/time-saved/) | 평균 % 대신 건당 처리시간·대기시간·재작업률을 재세요. 실증에서는 정산 23건이 하루~반나절에서 1~2시간으로 줄었습니다. |
+| [특정 직원이 퇴사하면 업무가 멈추는 문제를 어떻게 해결할까?](https://aidodo.kr/insights/key-person-risk/) | 판단 규칙(PPR)·기록(TRACE)·연락 순서를 남기면 인수인계가 2주에서 1일이 됩니다. AI는 질문 로그를 규칙으로 바꿉니다. |
+| [AI 에이전트와 일반 챗봇의 차이는 무엇인가?](https://aidodo.kr/insights/agent-vs-chatbot/) | 챗봇은 답을, 에이전트는 완료를 다룹니다. 목표·도구·권한·기록 네 기준으로 구분하고, 실행 권한은 사람이 쥡니다. |
+| [대표이사는 AI로 회사의 자원 흐름을 어떻게 파악할 수 있을까?](https://aidodo.kr/insights/ceo-resource-flow/) | 매출이 아니라 대기·병목·예외율·재작업 네 숫자를 주 1장으로. 이 숫자들이 매출보다 먼저 움직입니다. |
+| [직원 30명의 기업이 300명 규모의 경쟁력을 갖추려면 무엇이 필요한가?](https://aidodo.kr/insights/scale-30-vs-300/) | 300명의 사람·시간·데이터를 24시간 접점·데이터 자산·승인 기록으로 메웁니다. 단 데이터는 실적이 아닙니다. |
+
+English: The knowledge center answers the ten most common SMB AX questions with the conclusion first, then evidence. Static HTML, no JS required. Cases are KRSYS's own operations, labelled applied / pilot / proposal. Prices are published prices (VAT excluded); no savings or ROI claims are made.
+
 ## 3. 실측 자산 데이터 (기준일 2026-12-13)
 
 | 항목 | 수치 | 정의 |

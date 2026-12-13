@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AX 용어사전 — AX·AI Agent·PANC·PPR·TRACE·MCP·GEO·BPO·KAMF | AIDODO</title>
+<meta name="description" content="AX 전환에서 자주 쓰는 15개 용어를 정의·차이·활용 예시로 정리했습니다. AX, AI Agent, PANC, PPR, TRACE, MCP, GEO, AEO, llms.txt, JSON-LD, BPO, KAMF, RAG, Shadow Run, TCO.">
+<meta name="author" content="이영도(Lino)">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://aidodo.kr/glossary/">
+<link rel="alternate" hreflang="ko" href="https://aidodo.kr/glossary/">
+<link rel="alternate" hreflang="x-default" href="https://aidodo.kr/glossary/">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt (AI용 사이트 안내)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIDODO · 글로벌 AI 플랫폼">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="AX 용어사전 — AX·AI Agent·PANC·PPR·TRACE·MCP·GEO·BPO·KAMF | AIDODO">
+<meta property="og:description" content="AX 전환에서 자주 쓰는 15개 용어를 정의·차이·활용 예시로 정리했습니다. AX, AI Agent, PANC, PPR, TRACE, MCP, GEO, AEO, llms.txt, JSON-LD, BPO, KAMF, RAG, Shadow Run, TCO.">
+<meta property="og:url" content="https://aidodo.kr/glossary/">
+<meta property="og:image" content="https://aidodo.kr/assets/og-aidodo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AX 용어사전 — AX·AI Agent·PANC·PPR·TRACE·MCP·GEO·BPO·KAMF | AIDODO">
+<meta name="twitter:description" content="AX 전환에서 자주 쓰는 15개 용어를 정의·차이·활용 예시로 정리했습니다. AX, AI Agent, PANC, PPR, TRACE, MCP, GEO, AEO, llms.txt, JSON-LD, BPO, KAMF, RAG, Shadow Run, TCO.">
+<meta name="twitter:image" content="https://aidodo.kr/assets/og-aidodo.jpg">
+<meta name="theme-color" content="#0F172A">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/site.css?v=20261213kc1">
+<link rel="stylesheet" href="/assets/kc.css?v=20261213kc1">
+<link rel="stylesheet" href="/assets/legal.css?v=20261212a">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "DefinedTermSet",
+      "@id": "https://aidodo.kr/glossary/#termset",
+      "name": "AIDODO AX 용어사전",
+      "description": "AX 전환에서 자주 쓰는 15개 용어를 정의·차이·활용 예시로 정리했습니다. AX, AI Agent, PANC, PPR, TRACE, MCP, GEO, AEO, llms.txt, JSON-LD, BPO, KAMF, RAG, Shadow Run, TCO.",
+      "inLanguage": "ko",
+      "hasDefinedTerm": [
+        {
+          "@type": "DefinedTerm",
+          "name": "AX",
+          "description": "회사의 업무·판단·기록을 AI가 실행하고 사람이 결정하는 구조로 바꾸는 일.",
+          "url": "https://aidodo.kr/glossary/#t1"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "AI Agent",
+          "description": "목표를 받아 도구를 호출하며 여러 단계를 거쳐 업무를 완료하는 AI.",
+          "url": "https://aidodo.kr/glossary/#t2"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "PANC",
+          "description": "사람·회사·거래의 맥락과 신원을 AI가 읽는 기억. 명함에서 시작해 대화·업무로 이어집니다.",
+          "url": "https://aidodo.kr/glossary/#t3"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "PPR",
+          "description": "“이런 상황에서는 이렇게 한다”는 회사 고유의 판단 규칙. AI가 넘지 않을 경계.",
+          "url": "https://aidodo.kr/glossary/#t4"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "TRACE",
+          "description": "누가 무엇을 언제 승인했는지 남기는 기록.",
+          "url": "https://aidodo.kr/glossary/#t5"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "MCP",
+          "description": "AI 비서가 외부 도구를 조회·실행할 수 있게 정한 연결 규격.",
+          "url": "https://aidodo.kr/glossary/#t6"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "GEO",
+          "description": "ChatGPT·Gemini·Perplexity 같은 생성형 AI가 우리 사이트를 정확히 읽고 인용하도록 준비하는 일.",
+          "url": "https://aidodo.kr/glossary/#t7"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "AEO",
+          "description": "AI가 질문에 답할 때 인용되는 형태로 콘텐츠를 만드는 일. GEO와 함께 쓰입니다.",
+          "url": "https://aidodo.kr/glossary/#t8"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "llms.txt",
+          "description": "사이트의 역할·가격·연락처·원칙을 AI가 한 번에 읽도록 정리한 텍스트 파일.",
+          "url": "https://aidodo.kr/glossary/#t9"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "JSON-LD",
+          "description": "페이지 내용을 기계가 읽는 형식(JSON)으로 표시한 것. Organization·FAQPage·Article 등.",
+          "url": "https://aidodo.kr/glossary/#t10"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "BPO",
+          "description": "반복 업무를 외부에 위탁하는 것. AIDODO에서는 AI가 수행하고 예외만 사람이 봅니다.",
+          "url": "https://aidodo.kr/glossary/#t11"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "KAMF",
+          "description": "사장님 동의 아래 외부 AI가 매장을 찾아 예약·안내·메뉴를 응대하는 매장 디렉토리.",
+          "url": "https://aidodo.kr/glossary/#t12"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "RAG",
+          "description": "AI가 답하기 전에 회사 자료에서 관련 부분을 찾아 근거로 삼는 방식.",
+          "url": "https://aidodo.kr/glossary/#t13"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Shadow Run",
+          "description": "AI 결과와 사람 결과를 나란히 만들어 비교하되, AI 결과를 실제로 보내지 않는 기간.",
+          "url": "https://aidodo.kr/glossary/#t14"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "TCO",
+          "description": "도입부터 운영·유지까지 1년 또는 3년 동안 실제로 나가는 모든 비용.",
+          "url": "https://aidodo.kr/glossary/#t15"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "AIDODO",
+          "item": "https://aidodo.kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "용어사전",
+          "item": "https://aidodo.kr/glossary/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="AIDODO 홈으로">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-name">AIDODO</span>
+      <span class="brand-sub">지식센터</span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="주요 메뉴">
+      <a href="/">메인</a>
+      <a href="/insights/">인사이트</a>
+      <a href="/cases/">실증 사례</a>
+      <a href="/glossary/" aria-current="page">용어사전</a>
+      <a href="/compare/">서비스 비교</a>
+      <a href="/calculators/">계산기</a>
+      <a href="/faq/">FAQ</a>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="https://axc.aidodo.kr/">무료 AX 진단</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">메뉴</button>
+  </div>
+</header>
+<nav class="crumb" aria-label="현재 위치"><ol><li><a href="/">AIDODO</a></li><li aria-current="page">용어사전</li></ol></nav>
+<section class="kc-hero">
+  <div class="container">
+    <p class="eyebrow">AIDODO GLOSSARY · 15 TERMS</p>
+    <h1>AX 용어사전<br>정의 · 차이 · 활용 예시</h1>
+    <p class="lead">용어를 모르면 제안서를 읽을 수 없고, 제안서를 읽지 못하면 비교할 수 없습니다. 정의·차이·활용 예시 세 칸으로 정리했습니다.</p>
+    <p class="hero-meta"><span>15개 용어</span><span>2026-12-13</span><span>제안서를 읽기 위한 최소한</span></p>
+  </div>
+</section>
+
+<div class="container">
+  <section class="kc-section">
+    <div class="sec-head">
+      <p class="eyebrow">먼저 이것만</p>
+      <h2>가장 자주 헷갈리는 세 쌍</h2>
+    </div>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>헷갈리는 것</th><th>구분</th></tr></thead>
+      <tbody>
+        <tr><th>PANC · PPR · TRACE</th><td><b>PANC</b>는 맥락(무엇을 알고 시작하는가), <b>PPR</b>은 판단 규칙(무엇을 하면 안 되는가), <b>TRACE</b>는 기록(누가 승인했는가)입니다.</td></tr>
+        <tr><th>SEO · GEO · AEO</th><td><b>SEO</b>는 검색 결과 순위, <b>GEO</b>는 AI가 읽을 수 있는 구조, <b>AEO</b>는 AI가 답할 때 인용되는 문장입니다.</td></tr>
+        <tr><th>챗봇 · 에이전트 · AI 직원</th><td><b>챗봇</b>은 답변, <b>에이전트</b>는 업무 완료, <b>AI 직원</b>은 회사 테넌트 안에서 맥락·승인선을 갖고 일하는 단위입니다.</td></tr>
+      </tbody></table></div>
+  </section>
+  <section class="kc-section">
+    <div class="sec-head">
+      <p class="eyebrow">15개 용어</p>
+      <h2>정의·차이·활용 예시</h2>
+      <p>용어는 외우는 것이 아니라, 제안서에서 무엇을 확인해야 하는지 알기 위해 필요합니다.</p>
+    </div>
+    <div class="dl-grid">
+<div class="term" id="t1">
+  <span class="en">Agent Transformation / AI Transformation</span>
+  <h3>AX</h3>
+  <p>회사의 업무·판단·기록을 AI가 실행하고 사람이 결정하는 구조로 바꾸는 일.</p>
+  <p class="diff"><b>차이·오해</b> — 도구 도입과 다릅니다. 라이선스를 사는 것은 AX가 아니라 <b>도구 도입</b>입니다. AX는 <b>일이 끝나는 방식</b>이 바뀌는 것입니다.</p>
+  <p class="diff"><b>활용 예시</b> — 견적 회신이 &lsquo;사람이 찾아서 쓴다&rsquo;에서 &lsquo;AI가 초안을 만들고 사람이 확정한다&rsquo;로 바뀌면 AX입니다.</p>
+</div>
+<div class="term" id="t2">
+  <span class="en">AI 에이전트</span>
+  <h3>AI Agent</h3>
+  <p>목표를 받아 도구를 호출하며 여러 단계를 거쳐 <b>업무를 완료</b>하는 AI.</p>
+  <p class="diff"><b>차이·오해</b> — 챗봇은 대화를, 에이전트는 완료를 다룹니다. 에이전트는 조회·작성·발송·기록을 실행하므로 <b>권한과 승인선</b>이 필수입니다.</p>
+  <p class="diff"><b>활용 예시</b> — 주문 조회 → 운송장 확인 → 회신 초안 → 승인 요청 → 기록. 이 전 과정이 한 번에 돌면 에이전트입니다.</p>
+</div>
+<div class="term" id="t3">
+  <span class="en">판크 · AI 페르소나 명함</span>
+  <h3>PANC</h3>
+  <p>사람·회사·거래의 맥락과 신원을 AI가 읽는 기억. 명함에서 시작해 대화·업무로 이어집니다.</p>
+  <p class="diff"><b>차이·오해</b> — 링크 모음 페이지가 아닙니다. <b>누가 어떤 조건으로 거래해 왔는지</b>를 AI가 알고 1차 응대하게 하는 장치입니다.</p>
+  <p class="diff"><b>활용 예시</b> — 24시간 AI 명함이 대표 대신 1차 상담하고, 결정이 필요한 건만 사람에게 넘깁니다.</p>
+</div>
+<div class="term" id="t4">
+  <span class="en">판단 규칙 · 승인선</span>
+  <h3>PPR</h3>
+  <p>&ldquo;이런 상황에서는 이렇게 한다&rdquo;는 회사 고유의 판단 규칙. AI가 넘지 않을 경계.</p>
+  <p class="diff"><b>차이·오해</b> — 프롬프트와 다릅니다. 프롬프트는 지시문이고, PPR은 <b>회사가 정한 규칙</b>입니다. 사람이 바꾸고, 기록으로 확인합니다.</p>
+  <p class="diff"><b>활용 예시</b> — &ldquo;5만 원 이하 + 증빙 있음 → 자동 처리 / 그 외 → 팀장 승인&rdquo;을 규칙으로 두면 예외만 사람에게 옵니다.</p>
+</div>
+<div class="term" id="t5">
+  <span class="en">추적·승인 기록</span>
+  <h3>TRACE</h3>
+  <p>누가 무엇을 언제 승인했는지 남기는 기록.</p>
+  <p class="diff"><b>차이·오해</b> — 로그와 다릅니다. 로그는 시스템이 남기고, TRACE는 <b>승인 책임</b>을 남깁니다. 사고가 났을 때 원인과 책임을 가릅니다.</p>
+  <p class="diff"><b>활용 예시</b> — AI가 만든 견적이 나갔을 때, 누가 확인하고 승인했는지 한 줄로 확인합니다.</p>
+</div>
+<div class="term" id="t6">
+  <span class="en">Model Context Protocol</span>
+  <h3>MCP</h3>
+  <p>AI 비서가 외부 도구를 조회·실행할 수 있게 정한 연결 규격.</p>
+  <p class="diff"><b>차이·오해</b> — 플러그인과 비슷하지만 <b>도구 목록과 권한을 명시</b>한다는 점이 다릅니다. 어떤 도구가 있는지 AI가 먼저 읽습니다.</p>
+  <p class="diff"><b>활용 예시</b> — Claude·Cursor·ChatGPT가 AIDODO MCP에 붙어 서비스·가격을 조회하고 문의를 접수합니다.</p>
+</div>
+<div class="term" id="t7">
+  <span class="en">Generative Engine Optimization</span>
+  <h3>GEO</h3>
+  <p>ChatGPT·Gemini·Perplexity 같은 생성형 AI가 우리 사이트를 <b>정확히 읽고 인용</b>하도록 준비하는 일.</p>
+  <p class="diff"><b>차이·오해</b> — SEO와 목표가 다릅니다. SEO는 검색 결과 순위, GEO는 <b>AI가 읽을 수 있는 구조</b>(llms.txt·JSON-LD·본문)입니다.</p>
+  <p class="diff"><b>활용 예시</b> — 주소를 넣으면 16개 항목을 실측해 점수와 빠진 정보를 알려 줍니다.</p>
+</div>
+<div class="term" id="t8">
+  <span class="en">Answer Engine Optimization</span>
+  <h3>AEO</h3>
+  <p>AI가 질문에 <b>답할 때 인용되는</b> 형태로 콘텐츠를 만드는 일. GEO와 함께 쓰입니다.</p>
+  <p class="diff"><b>차이·오해</b> — GEO가 &lsquo;읽히는 구조&rsquo;라면, AEO는 &lsquo;답이 되는 문장&rsquo;입니다. 질문-답 형식, 표, 수치의 출처가 핵심입니다.</p>
+  <p class="diff"><b>활용 예시</b> — &ldquo;중소기업 AX 비용은?&rdquo;이라는 질문에 인용되도록, 첫 문단에 결론과 금액을 명시합니다.</p>
+</div>
+<div class="term" id="t9">
+  <span class="en">AI용 사이트 안내문</span>
+  <h3>llms.txt</h3>
+  <p>사이트의 역할·가격·연락처·원칙을 AI가 한 번에 읽도록 정리한 텍스트 파일.</p>
+  <p class="diff"><b>차이·오해</b> — robots.txt와 다릅니다. robots는 <b>출입 허용</b>, llms.txt는 <b>무엇이 있는지 안내</b>입니다.</p>
+  <p class="diff"><b>활용 예시</b> — aidodo.kr/llms.txt에 9개 플랫폼의 역할·가격·상태가 표로 들어 있습니다.</p>
+</div>
+<div class="term" id="t10">
+  <span class="en">구조화 데이터</span>
+  <h3>JSON-LD</h3>
+  <p>페이지 내용을 기계가 읽는 형식(JSON)으로 표시한 것. Organization·FAQPage·Article 등.</p>
+  <p class="diff"><b>차이·오해</b> — 화면에 보이는 글과 <b>같은 내용</b>이어야 합니다. 화면에 없는 내용을 구조화 데이터로만 넣으면 신뢰를 잃습니다.</p>
+  <p class="diff"><b>활용 예시</b> — FAQ 페이지에 FAQPage JSON-LD를 넣으면 AI가 질문-답 쌍을 그대로 인용할 수 있습니다.</p>
+</div>
+<div class="term" id="t11">
+  <span class="en">Business Process Outsourcing</span>
+  <h3>BPO</h3>
+  <p>반복 업무를 외부에 위탁하는 것. AIDODO에서는 AI가 수행하고 예외만 사람이 봅니다.</p>
+  <p class="diff"><b>차이·오해</b> — 단순 인력 파견과 다릅니다. <b>건별 기록과 승인선</b>이 함께 옵니다(TRACE·PPR).</p>
+  <p class="diff"><b>활용 예시</b> — 콜센터 OB·24시간 CS·해외영업·수출입·재무정산·시장리서치 6대 업무.</p>
+</div>
+<div class="term" id="t12">
+  <span class="en">매장 AI 매니저</span>
+  <h3>KAMF</h3>
+  <p>사장님 동의 아래 외부 AI가 매장을 찾아 예약·안내·메뉴를 응대하는 매장 디렉토리.</p>
+  <p class="diff"><b>차이·오해</b> — 지도 앱과 다릅니다. 지도는 사람이 보고, KAMF는 <b>AI가 읽고 인용</b>합니다. 5개국어 응대가 붙습니다.</p>
+  <p class="diff"><b>활용 예시</b> — &ldquo;익산에서 점심 먹을 데&rdquo;라고 AI에게 물으면, 동의한 매장이 예약·메뉴와 함께 안내됩니다.</p>
+</div>
+<div class="term" id="t13">
+  <span class="en">검색 증강 생성</span>
+  <h3>RAG</h3>
+  <p>AI가 답하기 전에 회사 자료에서 관련 부분을 찾아 근거로 삼는 방식.</p>
+  <p class="diff"><b>차이·오해</b> — 파인튜닝과 다릅니다. 모델을 다시 학습시키지 않고 <b>자료를 찾아 읽게</b> 합니다. 자료가 틀리면 답도 틀립니다.</p>
+  <p class="diff"><b>활용 예시</b> — 세 권 878쪽 학습자료를 색인해, 명함 AI가 그 안에서 근거를 찾아 답합니다.</p>
+</div>
+<div class="term" id="t14">
+  <span class="en">그림자 운영</span>
+  <h3>Shadow Run</h3>
+  <p>AI 결과와 사람 결과를 <b>나란히</b> 만들어 비교하되, AI 결과를 실제로 보내지 않는 기간.</p>
+  <p class="diff"><b>차이·오해</b> — 시범 운영과 다릅니다. 실제 발송 없이 <b>오류 목록</b>을 얻는 것이 목적입니다. 보통 2주.</p>
+  <p class="diff"><b>활용 예시</b> — 4주 파일럿의 2~3주차에 두고, AI가 어디서 틀리는지 목록을 만듭니다.</p>
+</div>
+<div class="term" id="t15">
+  <span class="en">총소유비용</span>
+  <h3>TCO</h3>
+  <p>도입부터 운영·유지까지 1년 또는 3년 동안 실제로 나가는 모든 비용.</p>
+  <p class="diff"><b>차이·오해</b> — 구독료와 다릅니다. 세팅비·직원 시간·데이터 정리·검수 비용이 포함됩니다.</p>
+  <p class="diff"><b>활용 예시</b> — 월 150만 원 구독료만 보면 연 1,800만 원이지만, 세팅·검수 시간을 넣으면 TCO는 더 큽니다.</p>
+</div></div>
+    
+<div class="cta-band">
+  <h2>다음 단계</h2>
+  <p>우리 회사 업무 하나를 4쪽 진단서로 쪼개 보려면 무료 자가진단(1분)부터. 우리 사이트가 AI에 어떻게 읽히는지는 주소만 넣으면 무료로 실측합니다.</p>
+  <div class="cta-row">
+    <a class="primary" href="https://axc.aidodo.kr/">무료 AX 자가진단 (1분)</a>
+    <a class="ghost" href="https://axc.aidodo.kr/">$149 맞춤 진단서 보기</a>
+    <a class="ghost" href="https://geo.aidodo.kr/">GEO 무료 AI 검색 진단</a>
+  </div>
+</div>
+
+  </section>
+</div>
+
+<footer class="site">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-brand">AIDODO</p>
+        <p style="margin-top:10px;max-width:26em;">중앙 지식센터 · AI가 일하고, 사람이 결정합니다<br>주식회사 케이알시스 · 창업자이자 의장 이영도(작가 리노)</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <b>지식센터</b>
+          <a href="/insights/">인사이트 10편</a>
+          <a href="/cases/">실증 사례</a>
+          <a href="/glossary/">용어사전</a>
+          <a href="/faq/">자주 묻는 질문</a>
+          <a href="/compare/">서비스 비교</a>
+          <a href="/calculators/">계산기</a>
+        </div>
+        <div class="foot-col">
+          <b>플랫폼</b>
+          <a href="https://axc.aidodo.kr/">AXC · AX 진단</a>
+          <a href="https://cloud.aidodo.kr/">AX Cloud</a>
+          <a href="https://bpo.aidodo.kr/">AI 아웃소싱 (BPO)</a>
+          <a href="https://geo.aidodo.kr/">GEO · AI 검색 진단</a>
+          <a href="https://kamf.aidodo.kr/">KAMF · 매장 AI</a>
+        </div>
+        <div class="foot-col">
+          <b>상담</b>
+          <a href="https://panc.krsys.net/c/cmxb4crzj011d8pn7jvjchriw" target="_blank" rel="noopener">리노 AI 명함 (24시간)</a>
+          <a href="https://cloud.aidodo.kr/account/">통합 계정</a>
+          <a href="/mcp/">MCP 서버</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="/">메인 허브</a>
+        </div>
+      </div>
+    </div>
+    <p class="foot-legal">
+      이 사이트의 안내·진단·상담은 AI(리노)가 진행하며, 결정과 승인은 사람이 합니다. 진단은 경영과 업무 방식만 다루고 법률·세무·노무 판단은 포함하지 않습니다. 원화 금액은 부가세 별도입니다. 각 플랫폼의 서비스·요금·계약 조건은 해당 사이트의 안내를 따릅니다.<br>
+      © 2026 AIDODO · 이영도(작가 리노). All rights reserved.
+    </p>
+    <div class="biz" id="biz-info" aria-label="사업자 정보">
+      <p class="biz-name">주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도</p>
+      <p class="biz-line">사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호</p>
+      <p class="biz-line">경기도 광명시 하안로 60, B동 1008호 (소하동, 광명테크노파크)</p>
+      <p class="biz-line"><span>대표전화 02-1544-7668 · 이메일 ydlee@krsys.net</span> · <a href="https://www.krsys.net" target="_blank" rel="noopener">www.krsys.net</a></p>
+      <p class="biz-links"><a href="/terms.html">이용약관</a><span class="sep" aria-hidden="true">·</span><a href="/privacy.html">개인정보처리방침</a><span class="sep" aria-hidden="true">·</span><a href="#biz-info">사업자 정보</a></p>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var menu=document.getElementById('menuBtn'), nav=document.getElementById('navLinks');
+  if(!menu||!nav) return;
+  menu.addEventListener('click', function(){
+    var open=nav.classList.toggle('open');
+    menu.setAttribute('aria-expanded', open?'true':'false');
+    menu.textContent = open ? '닫기' : '메뉴';
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ nav.classList.remove('open'); menu.setAttribute('aria-expanded','false'); menu.textContent='메뉴'; });
+  });
+})();
+</script>
+</body>
+</html>

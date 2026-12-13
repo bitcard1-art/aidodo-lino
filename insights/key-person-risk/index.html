@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>특정 직원 퇴사로 업무가 멈추는 문제 — 맥락을 남기는 세 단계</title>
+<meta name="description" content="퇴사로 업무가 멈추는 원인은 사람이 아니라 맥락이 머릿속에만 있기 때문입니다. 판단 규칙(PPR)·기록(TRACE)·1일 인수인계로 바꾸는 방법과 케이알시스 사례를 정리했습니다.">
+<meta name="author" content="이영도(Lino)">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://aidodo.kr/insights/key-person-risk/">
+<link rel="alternate" hreflang="ko" href="https://aidodo.kr/insights/key-person-risk/">
+<link rel="alternate" hreflang="x-default" href="https://aidodo.kr/insights/key-person-risk/">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt (AI용 사이트 안내)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIDODO · 글로벌 AI 플랫폼">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="특정 직원 퇴사로 업무가 멈추는 문제 — 맥락을 남기는 세 단계">
+<meta property="og:description" content="퇴사로 업무가 멈추는 원인은 사람이 아니라 맥락이 머릿속에만 있기 때문입니다. 판단 규칙(PPR)·기록(TRACE)·1일 인수인계로 바꾸는 방법과 케이알시스 사례를 정리했습니다.">
+<meta property="og:url" content="https://aidodo.kr/insights/key-person-risk/">
+<meta property="og:image" content="https://aidodo.kr/assets/og-aidodo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="특정 직원 퇴사로 업무가 멈추는 문제 — 맥락을 남기는 세 단계">
+<meta name="twitter:description" content="퇴사로 업무가 멈추는 원인은 사람이 아니라 맥락이 머릿속에만 있기 때문입니다. 판단 규칙(PPR)·기록(TRACE)·1일 인수인계로 바꾸는 방법과 케이알시스 사례를 정리했습니다.">
+<meta name="twitter:image" content="https://aidodo.kr/assets/og-aidodo.jpg">
+<meta name="theme-color" content="#0F172A">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/site.css?v=20261213kc1">
+<link rel="stylesheet" href="/assets/kc.css?v=20261213kc1">
+<link rel="stylesheet" href="/assets/legal.css?v=20261212a">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://aidodo.kr/insights/key-person-risk/#article",
+      "headline": "특정 직원이 퇴사하면 업무가 멈추는 문제를 어떻게 해결할까?",
+      "description": "퇴사로 업무가 멈추는 원인은 사람이 아니라 맥락이 머릿속에만 있기 때문입니다. 판단 규칙(PPR)·기록(TRACE)·1일 인수인계로 바꾸는 방법과 케이알시스 사례를 정리했습니다.",
+      "inLanguage": "ko",
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "author": {
+        "@type": "Person",
+        "name": "이영도",
+        "alternateName": "Lino"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "AIDODO",
+        "url": "https://aidodo.kr/"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://aidodo.kr/insights/key-person-risk/"
+      },
+      "isPartOf": {
+        "@id": "https://aidodo.kr/insights/#collection"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "중소기업 AX 전환"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "AIDODO",
+          "item": "https://aidodo.kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "지식센터 인사이트",
+          "item": "https://aidodo.kr/insights/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "특정 직원이 퇴사하면 업무가 멈추는 문제를 어떻게 해결할까?",
+          "item": "https://aidodo.kr/insights/key-person-risk/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="AIDODO 홈으로">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-name">AIDODO</span>
+      <span class="brand-sub">지식센터</span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="주요 메뉴">
+      <a href="/">메인</a>
+      <a href="/insights/" aria-current="page">인사이트</a>
+      <a href="/cases/">실증 사례</a>
+      <a href="/glossary/">용어사전</a>
+      <a href="/compare/">서비스 비교</a>
+      <a href="/calculators/">계산기</a>
+      <a href="/faq/">FAQ</a>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="https://axc.aidodo.kr/">무료 AX 진단</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">메뉴</button>
+  </div>
+</header>
+<nav class="crumb" aria-label="현재 위치"><ol><li><a href="/">AIDODO</a></li><li><a href="/insights/">지식센터 인사이트</a></li><li aria-current="page">특정 직원이 퇴사하면 업무가 멈추는 문제를 어떻게 해결할까?</li></ol></nav>
+<section class="kc-hero">
+  <div class="container">
+    <p class="eyebrow">AX INSIGHT 07 · 중소기업 AX 전환</p>
+    <h1>특정 직원이 퇴사하면 업무가 멈추는 문제를 어떻게 해결할까?</h1>
+    <p class="lead">한 사람이 없어지면 업무가 멈추는 회사는 사람이 부족한 것이 아니라, 판단 기준이 머릿속에만 있습니다.</p>
+    <p class="hero-meta"><span>2026-12-13</span><span>읽는 시간 약 5분</span><span>작가 리노(Lino) · 케이알시스 의장 이영도</span></p>
+  </div>
+</section>
+
+<div class="container">
+  <div class="kc-layout has-toc">
+    <article class="kc-prose">
+<div class="answer"><p class="k">핵심 답변</p><p><strong>결론부터: 원인은 사람이 아니라 '맥락이 머릿속에만 있는 것'입니다.</strong> 해결은 세 단계입니다.</p>
+<ol>
+<li><strong>판단 규칙을 남긴다(PPR)</strong> — "이 금액은 팀장 승인", "이 거래처는 선입금"처럼 <strong>상황 → 판단</strong>을 문서로 적습니다. 업무 매뉴얼(순서)이 아니라 <strong>판단 기준</strong>입니다.</li>
+<li><strong>기록이 남는다(TRACE)</strong> — 누가 무엇을 언제 승인했는지. 이 기록이 있으면 다음 사람은 <strong>최근 3개월의 실제 판단</strong>을 읽고 이어받습니다.</li>
+<li><strong>인수인계를 '2주'에서 '1일'로</strong> — 위 두 가지가 있으면 인수인계는 설명이 아니라 <strong>읽기</strong>가 됩니다.</li>
+</ol>
+<p>여기서 AI의 역할은 대체가 아니라 <strong>질문 로그를 매뉴얼로 바꾸는 것</strong>입니다. 직원이 AI에게 "이건 어떻게 처리해?"라고 물은 기록이 쌓이면, 그것이 곧 그 회사의 판단 규칙 목록이 됩니다.</p></div>
+<h2 id="s1">퇴사로 멈추는 업무의 공통점 세 가지</h2>
+
+<ul>
+<li><strong>판단이 사람 안에 있다.</strong> "이건 원래 김 대리가 알아서 했어요." 규칙이 아니라 감각으로 처리해 왔습니다.</li>
+<li><strong>예외 목록이 없다.</strong> 정상 흐름은 매뉴얼에 있어도, 실제로 시간을 잡아먹는 <strong>예외</strong>는 아무 데도 없습니다.</li>
+<li><strong>연락 순서가 없다.</strong> 거래처 담당자, 협력사, 내부 승인자. 이 순서를 모르면 업무가 <strong>첫 단계에서</strong> 멈춥니다.</li>
+</ul>
+<p>세 가지 모두 <strong>문서 한 장</strong>으로 바뀝니다. 문제는 문서를 쓰는 일이 '바쁜 사람'에게 맡겨진다는 것입니다. 그래서 <strong>평소에 조금씩</strong> 쌓는 방식이 필요합니다.</p>
+<h2 id="s2">남기는 순서 — 매뉴얼이 아니라 판단</h2>
+
+<div class="tbl-wrap"><table class="tbl">
+<caption>표 1. 업무 카드에 들어갈 다섯 칸</caption>
+<thead><tr><th>칸</th><th>적는 내용</th><th>예시</th></tr></thead>
+<tbody>
+<tr><th>① 업무</th><td>무엇을, 언제까지</td><td>월말 카드 정산, 익월 3영업일</td></tr>
+<tr><th>② 판단 규칙</th><td>상황 → 판단</td><td>5만 원 이하 &amp; 증빙 있음 → 자동 처리</td></tr>
+<tr><th>③ 예외</th><td>사람이 봐야 하는 것</td><td>증빙 없음, 예산 초과, 해외 결제</td></tr>
+<tr><th>④ 연락 순서</th><td>막혔을 때 누구에게</td><td>팀장 → 경영지원 → 대표</td></tr>
+<tr><th>⑤ 최근 기록</th><td>최근 3개월 실제 처리</td><td>TRACE 기록 링크</td></tr>
+</tbody></table></div>
+<p>②와 ③이 핵심입니다. ①만 있으면 매뉴얼이고, ②·③이 있어야 <strong>다른 사람이 같은 판단</strong>을 할 수 있습니다. ⑤가 있으면 "왜 이렇게 처리했는지"를 물어볼 필요가 없습니다.</p>
+<h2 id="s3">AI가 이 일을 어떻게 돕나</h2>
+
+<p>AI는 세 가지 방식으로 인수인계 비용을 낮춥니다.</p>
+<ul>
+<li><strong>질문 로그 → 규칙 후보</strong> — 직원이 반복해서 묻는 것이 규칙으로 빠져 있던 부분입니다. "이건 어떻게 해?"가 세 번 나오면 그건 규칙이 아니라 <strong>구멍</strong>입니다.</li>
+<li><strong>초안 생성</strong> — 업무 카드의 빈 칸을 AI가 채우고, 사람이 고칩니다. 백지에서 쓰는 것보다 10분이면 됩니다.</li>
+<li><strong>기록 검색</strong> — "작년에 비슷한 건 어떻게 처리했지"를 기록에서 찾아 줍니다.</li>
+</ul>
+<div class="note"><p class="k">한계</p><p>AI는 <strong>관계</strong>를 이전하지 못합니다. 거래처가 그 사람을 신뢰해서 거래해 온 부분은, 새 담당자가 시간을 들여 쌓아야 합니다. 그래서 인수인계에는 <strong>소개와 인사</strong>가 반드시 들어가야 합니다. 문서만 넘기면 업무는 돌아가지만 <strong>거래는 끊깁니다</strong>.</p></div>
+<h2 id="s4">1일 인수인계가 되게 하는 준비</h2>
+
+<ol class="steps">
+<li><b>업무 카드 5칸을 만든다</b><p>모든 업무가 아니라 <strong>멈추면 곤란한 업무</strong>부터. 보통 5~10개면 충분합니다.</p></li>
+<li><b>예외 목록을 매달 갱신한다</b><p>이번 달에 사람이 개입한 건을 모아 ③에 추가합니다. 15분이면 됩니다.</p></li>
+<li><b>승인 기록을 남긴다</b><p>누가 최종 확인했는지. 이 기록이 없으면 다음 사람은 <strong>처음부터 다시</strong> 판단합니다.</p></li>
+<li><b>연락 순서를 명함과 함께 둔다</b><p>④를 업무 카드에 넣고, 거래처 담당자 연락처를 한 곳에 모읍니다.</p></li>
+<li><b>6개월마다 '내가 내일 없으면' 점검</b><p>실제로 하루 비워 보고, 어디서 막히는지 확인합니다. 이 점검이 가장 정확합니다.</p></li>
+</ol>
+<h2 id="s5">케이알시스 사례 — 문서가 남아 있으면 고칠 수 있다</h2>
+
+<p>케이알시스는 다섯 개 AI 명함을 전수 테스트하고, 학습자료를 보강하고, 잘못된 답변을 정정하는 작업을 했습니다. 이때 확인된 것은 <strong>지식이 문서로 남아 있으면 고칠 수 있고, 사람 머릿속에 있으면 고칠 수 없다</strong>는 점입니다.</p>
+<p>예를 들어 작가 리노 명함이 상품 조건을 <strong>구버전(낮은 가격·2쪽)</strong>으로 답하던 문제를, 학습자료를 <strong>현재 조건(4쪽 기준)</strong>으로 고쳐 반영했습니다. 사람이 기억으로 답하던 회사라면 이런 오류는 <strong>아무도 모르게</strong> 계속 나갔을 것입니다.</p>
+<p>반대로 한계도 확인했습니다. 명함 AI가 자료에 없는 제품(전자부품)을 물었을 때 <strong>"자료가 없어 확인되지 않는다"</strong>고 답한 뒤, 그 내용을 학습자료에 추가했습니다. AI가 모르는 것을 모른다고 말하는 구조가 있어야 <strong>기록을 고칠 지점</strong>이 보입니다.</p>
+<h2 id="s6">정리 — 퇴사는 막을 수 없고, 정지는 막을 수 있다</h2>
+
+<p>퇴사는 막을 수 없습니다. 막을 수 있는 것은 <strong>업무가 멈추는 것</strong>입니다. 그리고 그 방법은 거창하지 않습니다. 업무 카드 5칸, 예외 목록, 승인 기록, 연락 순서. 이 네 가지를 <strong>평소에 15분씩</strong> 갱신하는 것입니다.</p>
+<p>우리 회사에서 <strong>멈추면 곤란한 업무</strong>가 어디인지부터 정리하려면 <a href="https://axc.aidodo.kr/">AXC 진단</a>을 활용하시면 됩니다. 진단서의 '일 나누기 표'가 그대로 업무 카드가 됩니다.</p>
+<div class="note"><p class="k">이 글의 숫자</p><p>AI 명함 학습자료 정정 사례는 2026-12-11~12 케이알시스 자체 운영 기록입니다. 구체 상품 조건은 axc.aidodo.kr의 현재 공개 가격을 따릅니다. 인수인계 기간·비용 절감 수치는 제시하지 않습니다.</p></div>
+
+<div class="cta-band">
+  <h2>다음 단계</h2>
+  <p>우리 회사 업무 하나를 4쪽 진단서로 쪼개 보려면 무료 자가진단(1분)부터. 우리 사이트가 AI에 어떻게 읽히는지는 주소만 넣으면 무료로 실측합니다.</p>
+  <div class="cta-row">
+    <a class="primary" href="https://axc.aidodo.kr/">무료 AX 자가진단 (1분)</a>
+    <a class="ghost" href="https://axc.aidodo.kr/">$149 맞춤 진단서 보기</a>
+    <a class="ghost" href="https://geo.aidodo.kr/">GEO 무료 AI 검색 진단</a>
+  </div>
+</div>
+
+<div class="rel"><h2>이어서 읽기</h2><ul><li><a href="/insights/employee-resistance/"><span>05</span>AI 도입에 직원들이 반대하는 이유는 무엇인가?</a></li><li><a href="/insights/agent-vs-chatbot/"><span>08</span>AI 에이전트와 일반 챗봇의 차이는 무엇인가?</a></li><li><a href="/insights/ceo-resource-flow/"><span>09</span>대표이사는 AI로 회사의 자원 흐름을 어떻게 파악할 수 있을까?</a></li><li><a href="/insights/"><span>전체</span>인사이트 10편 전체 목록</a></li></ul></div>
+    </article>
+    <aside class="kc-toc" aria-label="목차">
+      <p>목차</p>
+      <ol>
+        <li><a href="#s1">퇴사로 멈추는 업무의 공통점 세 가지</a></li>
+<li><a href="#s2">남기는 순서 — 매뉴얼이 아니라 판단</a></li>
+<li><a href="#s3">AI가 이 일을 어떻게 돕나</a></li>
+<li><a href="#s4">1일 인수인계가 되게 하는 준비</a></li>
+<li><a href="#s5">케이알시스 사례 — 문서가 남아 있으면 고칠 수 있다</a></li>
+<li><a href="#s6">정리 — 퇴사는 막을 수 없고, 정지는 막을 수 있다</a></li>
+      </ol>
+    </aside>
+  </div>
+</div>
+
+<footer class="site">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-brand">AIDODO</p>
+        <p style="margin-top:10px;max-width:26em;">중앙 지식센터 · AI가 일하고, 사람이 결정합니다<br>주식회사 케이알시스 · 창업자이자 의장 이영도(작가 리노)</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <b>지식센터</b>
+          <a href="/insights/">인사이트 10편</a>
+          <a href="/cases/">실증 사례</a>
+          <a href="/glossary/">용어사전</a>
+          <a href="/faq/">자주 묻는 질문</a>
+          <a href="/compare/">서비스 비교</a>
+          <a href="/calculators/">계산기</a>
+        </div>
+        <div class="foot-col">
+          <b>플랫폼</b>
+          <a href="https://axc.aidodo.kr/">AXC · AX 진단</a>
+          <a href="https://cloud.aidodo.kr/">AX Cloud</a>
+          <a href="https://bpo.aidodo.kr/">AI 아웃소싱 (BPO)</a>
+          <a href="https://geo.aidodo.kr/">GEO · AI 검색 진단</a>
+          <a href="https://kamf.aidodo.kr/">KAMF · 매장 AI</a>
+        </div>
+        <div class="foot-col">
+          <b>상담</b>
+          <a href="https://panc.krsys.net/c/cmxb4crzj011d8pn7jvjchriw" target="_blank" rel="noopener">리노 AI 명함 (24시간)</a>
+          <a href="https://cloud.aidodo.kr/account/">통합 계정</a>
+          <a href="/mcp/">MCP 서버</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="/">메인 허브</a>
+        </div>
+      </div>
+    </div>
+    <p class="foot-legal">
+      이 사이트의 안내·진단·상담은 AI(리노)가 진행하며, 결정과 승인은 사람이 합니다. 진단은 경영과 업무 방식만 다루고 법률·세무·노무 판단은 포함하지 않습니다. 원화 금액은 부가세 별도입니다. 각 플랫폼의 서비스·요금·계약 조건은 해당 사이트의 안내를 따릅니다.<br>
+      © 2026 AIDODO · 이영도(작가 리노). All rights reserved.
+    </p>
+    <div class="biz" id="biz-info" aria-label="사업자 정보">
+      <p class="biz-name">주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도</p>
+      <p class="biz-line">사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호</p>
+      <p class="biz-line">경기도 광명시 하안로 60, B동 1008호 (소하동, 광명테크노파크)</p>
+      <p class="biz-line"><span>대표전화 02-1544-7668 · 이메일 ydlee@krsys.net</span> · <a href="https://www.krsys.net" target="_blank" rel="noopener">www.krsys.net</a></p>
+      <p class="biz-links"><a href="/terms.html">이용약관</a><span class="sep" aria-hidden="true">·</span><a href="/privacy.html">개인정보처리방침</a><span class="sep" aria-hidden="true">·</span><a href="#biz-info">사업자 정보</a></p>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var menu=document.getElementById('menuBtn'), nav=document.getElementById('navLinks');
+  if(!menu||!nav) return;
+  menu.addEventListener('click', function(){
+    var open=nav.classList.toggle('open');
+    menu.setAttribute('aria-expanded', open?'true':'false');
+    menu.textContent = open ? '닫기' : '메뉴';
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ nav.classList.remove('open'); menu.setAttribute('aria-expanded','false'); menu.textContent='메뉴'; });
+  });
+})();
+</script>
+</body>
+</html>
