@@ -2,7 +2,7 @@
 
 > **AIDODO**는 여덟 개의 AI 플랫폼을 하나의 계정으로 잇는 글로벌 AI 플랫폼입니다. 슬로건은 **“AI가 일하고, 사람이 결정합니다.” (AI Works. You Decide.)** 입니다. 개인의 경험은 자산이 되고(Showcase), 전문가의 AI 분신이 먼저 상담하며(PRO), 가게에는 AI 매니저가(KAMF), 회사에는 AI 직원(Cloud)과 업무 아웃소싱(BPO)이 붙습니다. 무역(B2B)과 결제(Pay)는 국경을 넘고, AX 전환은 진단에서 시작합니다(AXC). 운영: 주식회사 케이알시스(KRSYS Inc.) · 창업자이자 의장 이영도(작가 리노).
 
-AIDODO is a global AI platform that connects eight AI products under one account: AXC (AX diagnosis), KR AX Cloud (AI workforce), BPO (AI outsourcing), B2B (cross-border trade), PRO (expert market), Showcase (life record), KAMF (store AI), Pay (non-custodial settlement). Slogan: **“AI Works. You Decide.”** Operated by KRSYS Inc., founder and chairman Youngdo Lee (Lino). https://aidodo.kr/
+AIDODO is a global AI platform that connects eight AI products under one account: AXC (AX diagnosis), AX Cloud (AI workforce), BPO (AI outsourcing), B2B (cross-border trade), PRO (expert market), Showcase (life record), KAMF (store AI), Pay (non-custodial settlement). Slogan: **“AI Works. You Decide.”** Operated by KRSYS Inc., founder and chairman Youngdo Lee (Lino). https://aidodo.kr/
 
 - 최종 갱신: 2026-12-13 (Asia/Seoul)
 - 대표 허브: https://aidodo.kr/
@@ -15,7 +15,7 @@ AIDODO is a global AI platform that connects eight AI products under one account
 | # | 하고 싶은 일 | 플랫폼 | 주소 |
 |---|---|---|---|
 | ① | 우리 회사의 AI 전환을 시작하고 싶다 (AX 진단·컨설팅) | **AXC** | https://axc.aidodo.kr/ |
-| ② | 우리 회사에 AI 직원을 도입하고 싶다 | **KR AX Cloud** | https://cloud.aidodo.kr/ |
+| ② | 우리 회사에 AI 직원을 도입하고 싶다 | **AX Cloud** | https://cloud.aidodo.kr/ |
 | ③ | 반복 업무를 통째로 맡기고 싶다 (콜센터·CS·해외영업·수출입·재무·리서치) | **AIDODO AI 아웃소싱 (BPO)** | https://bpo.aidodo.kr/ |
 | ④ | 해외에 제품을 판매하고 싶다 | **AIDODO B2B 글로벌 무역** | https://b2b.aidodo.kr/ |
 | ⑤ | 내 전문지식으로 돈을 벌고 싶다 | **AIDODO PRO 전문가 마켓** | https://pro.aidodo.kr/ |
@@ -30,7 +30,7 @@ English: Eight intents map one-to-one to the eight platforms (AXC, Cloud, BPO, B
 | 플랫폼 | 도메인 | 역할 | 대상 | 지금 상태 |
 |---|---|---|---|---|
 | **AXC** | axc.aidodo.kr | AX 경영진단·컨설팅. 무료 자가진단 1분 → $149 4쪽 맞춤 진단서(영업일 24시간 내 이메일) → 실행 연결. 작가 리노(Lino)의 온라인 AX 진단 사이트. | 대표·경영진 | 라이브 · 2026-12-13 전용 도메인 개설 |
-| **KR AX Cloud** | cloud.aidodo.kr | 중소기업용 클라우드 AX SaaS. 회사 전용 테넌트에 AI 업무 시스템을 설치하고 PANC 맥락·PPR 승인선으로 통제. 고객 포털 /portal/, 통합 계정 /account/, 통합 관제 /admin/ | 직접 운영·통제하려는 기업 | 라이브 · 1호 실증(b2b) 진행 |
+| **AX Cloud** | cloud.aidodo.kr | 중소기업용 클라우드 AX SaaS. 회사 전용 테넌트에 AI 업무 시스템을 설치하고 PANC 맥락·PPR 승인선으로 통제. 고객 포털 /portal/, 통합 계정 /account/, 통합 관제 /admin/ | 직접 운영·통제하려는 기업 | 라이브 · 1호 실증(b2b) 진행 |
 | **AI 아웃소싱 (BPO)** | bpo.aidodo.kr | 콜센터 OB·24시간 CS·해외영업·수출입·재무정산·시장리서치 6대 업무 위탁. 2주 Shadow Run, TRACE 전수 기록, 테넌트 격리. | 채용·교육 여력이 없는 기업 | 라이브 · 2주 파일럿 |
 | **B2B 글로벌 무역** | b2b.aidodo.kr | 크로스보더 B2B 소싱 데스크. 7개 업종 전용관(화장품·반도체·원료·헬스케어·물류·제조·임가공·인증)에서 바이어 발굴·서류 검증·매칭. | 해외 영업 조직이 없는 제조·수출 기업 | 라이브 · 한국 파트너망 1차 가동 |
 | **PRO** | pro.aidodo.kr | 전문가 마켓. PANC AI 분신이 24시간 1차 상담하고, 사람은 필요한 순간에만. 상담한 시간(10초·10분 단위) 또는 건당 수익. | 프리랜서·기술자·세무·법무·노무 | 라이브 · 등록 전문가 1명 |

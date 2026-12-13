@@ -61,18 +61,18 @@ English: The hub maps eight goal sentences to eight platforms in five languages.
 
 English: AXC turns one task into a four-page AI workflow brief: free 1-minute self-check, $149 brief delivered within one business day, KRW 400k deep-dive, KRW 800k launch pack, KRW 1.5M 60-minute executive live class. It covers management and workflow only — no legal, tax or labour advice.
 
-### 3.2 KR AX Cloud — AI 직원·업무 시스템 (cloud.aidodo.kr)
+### 3.2 AX Cloud — AI 직원·업무 시스템 (cloud.aidodo.kr)
 
 - **무엇**: 중소기업용 클라우드 AX SaaS. 회사 전용 테넌트에 AI 업무 시스템을 설치하고, **PANC**(맥락)와 **PPR**(승인선)로 통제합니다. 고객 포털 `/portal/`, 통합 계정 `/account/`, 통합 관제 `/admin/`.
 - **누구에게**: 직접 운영하며 통제하려는 기업.
 - **지금**: 라이브 · 1호 실증(b2b) 진행.
 - **링크**: https://cloud.aidodo.kr/ · https://cloud.aidodo.kr/account/ · https://cloud.aidodo.kr/llms.txt
 
-English: KR AX Cloud is a cloud AX SaaS for SMBs: an AI work system installed in the company's own tenant, governed by PANC context and PPR approval lines, with a customer portal, one account and an admin console.
+English: AX Cloud is a cloud AX SaaS for SMBs: an AI work system installed in the company's own tenant, governed by PANC context and PPR approval lines, with a customer portal, one account and an admin console.
 
 ### 3.3 AIDODO AI 아웃소싱 (BPO) — bpo.aidodo.kr
 
-- **무엇**: AI 업무 위탁. **콜센터 OB · 24시간 CS · 해외영업 · 수출입 · 재무정산 · 시장리서치** 6대 업무를 KR AX Cloud 엔진 위에서 수행하고, 예외·승인만 고객 담당자에게 넘깁니다.
+- **무엇**: AI 업무 위탁. **콜센터 OB · 24시간 CS · 해외영업 · 수출입 · 재무정산 · 시장리서치** 6대 업무를 AX Cloud 엔진 위에서 수행하고, 예외·승인만 고객 담당자에게 넘깁니다.
 - **통제 원칙**: 결제·환불 단독 확정 금지, 2주 Shadow Run, TRACE 전수 기록, 테넌트 격리.
 - **누구에게**: 사람을 뽑고 교육할 여력이 없는 기업.
 - **지금**: 라이브 · 2주 파일럿.
