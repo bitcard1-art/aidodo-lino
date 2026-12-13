@@ -1,6 +1,6 @@
 # AIDODO — 글로벌 AI 플랫폼 · 상세 가이드 / Full guide (aidodo.kr)
 
-> 이 문서는 aidodo.kr과 여덟 플랫폼의 역할·조건·상태를 AI 에이전트와 검색 시스템이 정확히 인용할 수 있도록 정리한 전문입니다. 한국어를 먼저 쓰고, 각 절 뒤에 English를 붙입니다.
+> 이 문서는 aidodo.kr(대표 허브)과 아홉 플랫폼, 열 개 사이트의 역할·조건·상태를 AI 에이전트와 검색 시스템이 정확히 인용할 수 있도록 정리한 전문입니다. 한국어를 먼저 쓰고, 각 절 뒤에 English를 붙입니다.
 > This file is a bilingual reference so AI agents and search systems can cite AIDODO accurately. Korean first, English after each section.
 > 최종 갱신: 2026-12-13 · 기준 통화: KRW(부가세 별도) · 문의: https://aidodo.kr/ · 계정: https://cloud.aidodo.kr/account/
 
@@ -12,7 +12,7 @@
 |---|---|
 | 이름 | **AIDODO** (운영: 주식회사 케이알시스 / KRSYS Inc.) |
 | 슬로건 | 국문 **“AI가 일하고, 사람이 결정합니다.”** · 영문 **“AI Works. You Decide.”** |
-| 무엇인가 | 여덟 개의 AI 플랫폼을 하나의 계정으로 잇는 글로벌 AI 플랫폼. 진단(AXC)에서 시작해 실행(Cloud·BPO)·거래(B2B)·결제(Pay)·접점(PRO·KAMF)·기록(Showcase)까지 이어집니다. |
+| 무엇인가 | 열 개의 AI 사이트(대표 허브 + 아홉 플랫폼)를 하나의 계정으로 잇는 글로벌 AI 플랫폼. 진단(AXC)에서 시작해 실행(Cloud·BPO)·거래(B2B)·결제(Pay)·접점(PRO·KAMF)·기록(Showcase)까지 이어집니다. |
 | 대표 허브 | https://aidodo.kr/ |
 | 통합 계정 | https://cloud.aidodo.kr/account/ |
 | 창업자·의장 | 이영도 (작가 리노 / Lino) — IT 솔루션 기업 케이알시스 창업자이자 의장 |
@@ -44,9 +44,9 @@ English: Six promises — individuals turn experience into an asset; experts let
 | ⑦ | 우리 가게에 AI를 연결하고 싶어요 | https://kamf.aidodo.kr/ |
 | ⑧ | 해외 결제와 정산 비용을 줄이고 싶어요 | https://pay.aidodo.kr/ |
 
-허브의 검색창은 이 여덟 문장을 기준으로 입력 문장을 플랫폼에 매칭합니다(한국어·영어·베트남어·일본어·중국어 키워드). 매칭이 없으면 리노 AI 명함(24시간)으로 안내합니다.
+허브의 검색창은 이 아홉 문장을 기준으로 입력 문장을 플랫폼에 매칭합니다(한국어·영어·베트남어·일본어·중국어 키워드). 매칭이 없으면 리노 AI 명함(24시간)으로 안내합니다.
 
-English: The hub maps eight goal sentences to eight platforms in five languages. If no platform matches, it points to Lino's 24-hour AI card.
+English: The hub maps nine goal sentences to ten sites in five languages. If no platform matches, it points to Lino's 24-hour AI card.
 
 ## 2b. 중앙 지식센터 / Knowledge center (2026-12-13)
 
@@ -128,11 +128,11 @@ English: Showcase turns a line of notes and a photo into a daily diary and judgm
 ### 3.7 KAMF — 매장 AI 매니저 (kamf.aidodo.kr)
 
 - **무엇**: 구글 플레이스형 AI 매장 디렉토리. 사장님이 1클릭으로 동의하면 외부 AI(챗GPT·클로드·피클)가 그 가게를 찾아 예약·안내·메뉴를 응대합니다. 사장님용 PANC 명함, 세무·정산 표(세무사 최종 검증), 5개국어(KO·EN·VI·JA·ZH).
-- **자산**: 국내 256개 시·군·구 2,753,778곳 + 해외 36개 도시 213,829곳 = **2,967,607곳**.
+- **자산**: 국내 256개 지자체 2,753,778곳 + 해외 95개 도시 430,449곳 = **3,184,227곳**.
 - **지금**: 라이브 · 실증 1호 매장(익산 신동 서울식당) 공개.
 - **링크**: https://kamf.aidodo.kr/ · https://kamf.aidodo.kr/llms.txt
 
-English: KAMF is an AI store directory: once the owner agrees, outside AIs find the shop and answer bookings, directions and menus. 2,967,607 store records worldwide, five languages, Verified by KAMF proof-of-visit.
+English: KAMF is an AI store directory: once the owner agrees, outside AIs find the shop and answer bookings, directions and menus. 3,184,227 store records worldwide, five languages, Verified by KAMF proof-of-visit.
 
 ### 3.8 AIDODO Pay — 비수탁 결제·정산 (pay.aidodo.kr)
 
@@ -167,7 +167,7 @@ English: Four shared parts — PANC (context/identity), PPR (judgment rules and 
 
 | 항목 | 수치 | 정의·출처 |
 |---|---|---|
-| 매장 | 2,967,607 | 국내 256개 시·군·구 2,753,778 + 해외 36개 도시 213,829. 수집·검증한 공개 데이터. |
+| 매장 | 3,184,227 | 국내 256개 지자체 2,753,778 + 해외 95개 도시 430,449. 수집·검증한 공개 데이터. |
 | 바이어 | 32,379 | 190개국 수출입 기업 데이터. |
 | 국내 기업 | 108,358 | 업종별 정리. 공공데이터(벤처확인기업 등) 병합 포함. |
 | 무역 업종 | 7 | B2B 전용관 수. |
@@ -222,19 +222,19 @@ English: The root is now the global hub. The former AX consulting homepage moved
 **Q. AIDODO는 회사인가, 컨설팅인가?**
 A. 회사입니다. 주식회사 케이알시스가 운영하는 글로벌 AI 플랫폼이며, AXC는 그중 AX 진단·컨설팅 접점입니다.
 
-**Q. 여덟 플랫폼을 따로 가입해야 하나?**
+**Q. 열 개 사이트를 따로 가입해야 하나?**
 A. 아닙니다. 통합 계정 하나로 접수·진행·정산을 봅니다.
 
 **Q. AI가 계약을 대신 맺나?**
 A. 아닙니다. AI는 실행하고 사람이 승인합니다. 계약·결제는 사람의 확인 뒤에만 확정됩니다.
 
-**Q. 매장 2,967,607곳은 실제 계약 매장인가?**
+**Q. 매장 3,184,227곳은 실제 계약 매장인가?**
 A. 아닙니다. 수집·검증한 공개 매장 데이터입니다. 실증 매장은 KAMF에 공개된 1호 매장부터입니다.
 
 **Q. 가격은 어디에 있나?**
 A. AXC 상품은 axc.aidodo.kr, Pay 수수료는 pay.aidodo.kr, Cloud·BPO·B2B는 각 사이트 견적 안내를 따릅니다.
 
-English FAQ: AIDODO is a company (KRSYS Inc.), not only a consultancy; one account covers all eight platforms; AI never signs contracts alone; store counts are collected public data, not contracted stores; prices live on each platform's site.
+English FAQ: AIDODO is a company (KRSYS Inc.), not only a consultancy; one account covers all ten sites; AI never signs contracts alone; store counts are collected public data, not contracted stores; prices live on each platform's site.
 
 ## 10. 연락 / Contact
 

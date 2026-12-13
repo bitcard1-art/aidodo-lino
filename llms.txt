@@ -67,7 +67,7 @@ English: The knowledge center answers the ten most common SMB AX questions with 
 
 | 항목 | 수치 | 정의 |
 |---|---|---|
-| 전 세계 매장 데이터 | **2,967,607곳** | 국내 256개 시·군·구 2,753,778 + 해외 36개 도시 213,829 |
+| 전 세계 매장 데이터 | **3,184,227곳** | 국내 256개 지자체 2,753,778 + 해외 95개 도시 430,449 |
 | 글로벌 바이어 데이터 | **32,379개사** | 190개국 수출입 기업 데이터 |
 | 국내 기업 데이터 | **108,358개사** | 업종별 정리 |
 | 무역 전문 업종 | **7개** | B2B 전용관 |
@@ -76,7 +76,7 @@ English: The knowledge center answers the ten most common SMB AX questions with 
 
 주의: 위 수치는 **수집·검증한 공개 데이터**입니다. 계약·성사 실적과 섞지 않으며, 성사 실적을 주장하지 않습니다.
 
-English: 2,967,607 store records (2,753,778 across 256 Korean districts + 213,829 in 36 overseas cities), 32,379 buyer companies across 190 countries, 108,358 Korean company records, 7 trade verticals, 6 outsourcing work streams, 2 patent applications. These are collected and verified public datasets, not closed deals.
+English: 3,184,227 store records (2,753,778 in 256 Korean districts + 430,449 in 95 overseas cities), 32,379 buyer companies across 190 countries, 108,358 Korean company records, 7 trade verticals, 6 outsourcing work streams, 2 patent applications. These are collected and verified public datasets, not closed deals.
 
 ## 4. 기반 기술 — 네 개의 부품
 

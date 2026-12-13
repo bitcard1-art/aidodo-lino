@@ -95,20 +95,17 @@
     background:#fff;color:var(--navy);font:inherit;font-size:13.5px;font-weight:600;
     padding:8px 12px;border-radius:9px;cursor:pointer;
   }
-  /* language switch (KR | EN) */
-  .lang-switch{
-    display:inline-flex;align-items:center;gap:2px;padding:3px;flex:0 0 auto;
+  /* 언어 선택 — 지구본 + 현재 언어 코드 드롭다운 */
+  .lang-dd{position:relative;display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 7px 0 9px;
     border:1px solid var(--line);border-radius:999px;background:#fff;box-shadow:var(--shadow-sm);
-  }
-  .lang-switch a{
-    display:block;text-decoration:none;font-size:11px;font-weight:750;letter-spacing:.09em;
-    line-height:1;color:var(--muted);padding:6px 9px;border-radius:999px;
-    transition:background .15s ease,color .15s ease;
-  }
-  .lang-switch a:hover{color:var(--navy);background:var(--soft-2);}
-  .lang-switch a[aria-current="page"]{background:var(--navy);color:#fff;}
-  .lang-switch a[aria-current="page"]:hover{background:var(--navy);color:#fff;}
-  .lang-switch a:focus-visible{outline:2px solid var(--accent);outline-offset:1px;}
+    color:var(--slate);flex:0 0 auto;cursor:pointer;}
+  .lang-dd:hover{border-color:var(--navy);color:var(--navy);}
+  .lang-dd:focus-within{outline:2px solid var(--accent);outline-offset:2px;}
+  .lang-dd-ic{width:14px;height:14px;flex:0 0 auto;}
+  .lang-dd-arrow{width:11px;height:11px;flex:0 0 auto;opacity:.55;}
+  .lang-dd-code{font-size:11px;font-weight:800;letter-spacing:.04em;line-height:1;}
+  .lang-dd-sel{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;padding:0;opacity:0;
+    -webkit-appearance:none;appearance:none;font-size:16px;cursor:pointer;background:#fff;}
 
   /* ---------- buttons ---------- */
   .btn{
@@ -1095,10 +1092,15 @@
       <a href="/en/#pricing">Pricing</a>
       <a href="/en/#documents">Documents</a>
     </nav>
-    <div class="lang-switch" role="group" aria-label="Language · 언어 선택">
-      <a href="/intake/" hreflang="ko" lang="ko">KR</a>
-      <a href="/en/intake/" hreflang="en" lang="en" aria-current="page">EN</a>
-    </div>
+    <label class="lang-dd" title="언어 선택 · Language">
+      <svg class="lang-dd-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M3.8 12h16.4M12 3.8c2.2 2.3 3.3 5.1 3.3 8.2s-1.1 5.9-3.3 8.2c-2.2-2.3-3.3-5.1-3.3-8.2s1.1-5.9 3.3-8.2Z"/></svg>
+      <span class="lang-dd-code">EN</span>
+      <svg class="lang-dd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
+      <select class="lang-dd-sel" data-lang-nav aria-label="언어 선택 · Language">
+        <option value="/intake/">한국어 (KO)</option>
+        <option value="/en/intake/" selected>English (EN)</option>
+      </select>
+    </label>
     <a class="btn btn-primary btn-sm nav-cta" href="https://panc.krsys.net/c/cmxb4crzj011d8pn7jvjchriw" target="_blank" rel="noopener">AI card · 24/7</a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
   </div>
@@ -2186,5 +2188,6 @@
   }
 })();
 </script>
+<script>(function(){var s=document.querySelector('[data-lang-nav]');if(s)s.addEventListener('change',function(){location.href=s.value;});})();</script>
 </body>
 </html>
