@@ -1244,3 +1244,98 @@ window.AIDODO_I18N = {
     Object.assign(window.AIDODO_I18N[lang], add[lang]);
   });
 })();
+
+/* ---------- 3차 보강: 생태계 플로우·플랫폼 지도 통합(STEP 01~09 카드 한 벌) ---------- */
+(function(){
+  var add = {
+    ko: {
+      "nav.ecosystem":"생태계 · 플랫폼",
+      "eco.eyebrow":"ECOSYSTEM · AI 생태계 선순환 & 플랫폼 지도",
+      "eco.title":"AIDODO 생태계 선순환 · 플랫폼 지도",
+      "eco.lead":"개인의 기록이 소상공인의 손님이 되고, 전문가의 자문이 기업의 AI 인프라로 확장되며, 글로벌 무역과 결제의 실적이 다시 개인과 매장의 신뢰 자산으로 환류합니다. 아홉 플랫폼이 어느 단계에서 무엇을 맡고 지금 어디까지 왔는지를 플랫폼마다 한 카드에 함께 적었습니다.",
+      "eco.grid.note":"STEP 01~09 — 카드 한 장이 플랫폼 하나입니다. 위 원형 플라이휠의 순서대로 돌고, 카드 맨 윗줄의 상태 표시가 지금 어디까지 운영 중인지 보여 줍니다.",
+      "eco.scale":"규모 · 가격",
+      "eco.s1.scale":"메모 1건 → 판단 카드 6칸 · 베타 기록",
+      "eco.s2.scale":"매장 3,184,227곳 데이터 · 실증 1호 공개",
+      "eco.s3.scale":"상담 10초·10분 단위 또는 건당 · 등록 전문가 1명",
+      "eco.s4.scale":"₩0 자가진단 → $149 진단서 · 40·80만 원 · 150만 원 특강",
+      "eco.s5.scale":"월 SaaS · 1호 실증(b2b) 진행",
+      "eco.s6.scale":"6대 업무 위탁 · 2주 파일럿",
+      "eco.s7.scale":"7개 업종 · 190개국 32,379개사 바이어",
+      "eco.s8.scale":"정산 완료 건 기준 0.5% · 파트너 원가는 별도",
+      "eco.s9.scale":"진단 1회 무료 · 16개 항목 100점 만점"
+    },
+    en: {
+      "nav.ecosystem":"Ecosystem & map",
+      "eco.eyebrow":"ECOSYSTEM · VIRTUOUS CYCLE & PLATFORM MAP",
+      "eco.title":"AIDODO virtuous cycle & platform map",
+      "eco.lead":"A personal record becomes a shop's customer, expert advice grows into a company's AI infrastructure, and cross-border trade and settlement flow back as trusted assets. One card now carries each platform's role, scale and how far it runs today.",
+      "eco.grid.note":"STEP 01–09 — one card per platform, turning in flywheel order above. The status chip on each card shows how far that platform runs today.",
+      "eco.scale":"Scale · price",
+      "eco.s1.scale":"1 memo → 6-field judgment card · beta",
+      "eco.s2.scale":"3,184,227 store records · first store live",
+      "eco.s3.scale":"Billed per 10s·10min or per case · 1 expert listed",
+      "eco.s4.scale":"Free self-check → $149 brief · KRW 400k·800k · KRW 1.5M class",
+      "eco.s5.scale":"Monthly SaaS · first tenant live (b2b)",
+      "eco.s6.scale":"6 work streams · 2-week pilot",
+      "eco.s7.scale":"7 sectors · 32,379 buyers in 190 countries",
+      "eco.s8.scale":"0.5% on settled volume · partner costs separate",
+      "eco.s9.scale":"First audit free · 16 checks, 100-point score"
+    },
+    vi: {
+      "nav.ecosystem":"Hệ sinh thái & nền tảng",
+      "eco.eyebrow":"ECOSYSTEM · VÒNG TUẦN HOÀN & BẢN ĐỒ NỀN TẢNG",
+      "eco.title":"Vòng tuần hoàn & bản đồ nền tảng AIDODO",
+      "eco.lead":"Ghi chép của cá nhân trở thành khách của cửa hàng, tư vấn của chuyên gia mở rộng thành hạ tầng AI của doanh nghiệp, còn thương mại và thanh toán lại quay về thành tài sản tín nhiệm. Một thẻ gom đủ vai trò, quy mô và trạng thái hiện tại của từng nền tảng.",
+      "eco.grid.note":"STEP 01–09 — mỗi thẻ là một nền tảng, xoay theo đúng thứ tự vòng tuần hoàn ở trên. Nhãn trạng thái ở đầu thẻ cho biết nền tảng đang chạy tới đâu.",
+      "eco.scale":"Quy mô · giá",
+      "eco.s1.scale":"1 ghi chú → thẻ phán đoán 6 mục · bản beta",
+      "eco.s2.scale":"3.184.227 dữ liệu cửa hàng · 1 cửa hàng thực chứng",
+      "eco.s3.scale":"Tính theo 10 giây·10 phút hoặc theo vụ · 1 chuyên gia",
+      "eco.s4.scale":"Tự chẩn đoán miễn phí → báo cáo $149 · 400k·800k · lớp 1,5 triệu KRW",
+      "eco.s5.scale":"SaaS theo tháng · 1 khách thuê thực chứng (b2b)",
+      "eco.s6.scale":"6 mảng việc · thí điểm 2 tuần",
+      "eco.s7.scale":"7 ngành · 32.379 nhà mua từ 190 quốc gia",
+      "eco.s8.scale":"0,5% trên giao dịch đã tất toán · chi phí đối tác riêng",
+      "eco.s9.scale":"Lần đo đầu miễn phí · 16 mục, thang 100"
+    },
+    ja: {
+      "nav.ecosystem":"エコシステム・プラットフォーム",
+      "eco.eyebrow":"ECOSYSTEM · 好循環とプラットフォーム地図",
+      "eco.title":"AIDODO 好循環とプラットフォーム地図",
+      "eco.lead":"個人の記録が店舗の客になり、専門家の助言が企業のAIインフラへ広がり、貿易と決済の実績が再び信頼資産として還流します。各プラットフォームの役割・規模・現在の状態を一つのカードにまとめました。",
+      "eco.grid.note":"STEP 01〜09 — カード1枚がプラットフォーム1つです。上のフライホイールの順に巡り、カード上部の状態ラベルが現在の稼働範囲を示します。",
+      "eco.scale":"規模・価格",
+      "eco.s1.scale":"メモ1件 → 判断カード6欄 · ベータ",
+      "eco.s2.scale":"店舗3,184,227件のデータ · 実証1号公開",
+      "eco.s3.scale":"10秒・10分単位または件数単位 · 登録専門家1名",
+      "eco.s4.scale":"無料自己診断 → $149診断書 · 40万·80万ウォン · 150万ウォン講演",
+      "eco.s5.scale":"月額SaaS · 1号実証(b2b)進行中",
+      "eco.s6.scale":"6業務の委託 · 2週間パイロット",
+      "eco.s7.scale":"7業種 · 190か国32,379社のバイヤー",
+      "eco.s8.scale":"決済完了分の0.5% · パートナー原価は別",
+      "eco.s9.scale":"初回診断無料 · 16項目100点満点"
+    },
+    zh: {
+      "nav.ecosystem":"生态与平台",
+      "eco.eyebrow":"ECOSYSTEM · 正循环与平台地图",
+      "eco.title":"AIDODO 正循环与平台地图",
+      "eco.lead":"个人记录成为店铺的客人，专家咨询扩展为企业的 AI 基础设施，跨境贸易与结算的实绩又回流为信用资产。一张卡片同时写明九个平台的角色、规模与当前状态。",
+      "eco.grid.note":"STEP 01–09 — 一张卡片对应一个平台，按上方飞轮的顺序运转。卡片顶部的状态标签显示目前的运营范围。",
+      "eco.scale":"规模·价格",
+      "eco.s1.scale":"1 条备忘 → 6 栏判断卡 · 测试版",
+      "eco.s2.scale":"3,184,227 家门店数据 · 首家实证公开",
+      "eco.s3.scale":"按 10 秒·10 分钟或按件计费 · 1 位专家",
+      "eco.s4.scale":"免费自测 → $149 诊断书 · 40万·80万韩元 · 150万韩元讲座",
+      "eco.s5.scale":"按月 SaaS · 首个实证租户(b2b)进行中",
+      "eco.s6.scale":"6 大业务委托 · 2 周试点",
+      "eco.s7.scale":"7 大行业 · 190 国 32,379 家买家",
+      "eco.s8.scale":"按结算完成额 0.5% · 伙伴成本另计",
+      "eco.s9.scale":"首次诊断免费 · 16 项 100 分制"
+    }
+  };
+  Object.keys(add).forEach(function (lang) {
+    if (!window.AIDODO_I18N[lang]) window.AIDODO_I18N[lang] = {};
+    Object.assign(window.AIDODO_I18N[lang], add[lang]);
+  });
+})();
