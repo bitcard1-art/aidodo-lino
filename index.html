@@ -364,16 +364,18 @@
       flex-direction:column;align-items:stretch;padding:10px 16px 16px;gap:2px;box-shadow:var(--shadow);}
     .nav-links.open{display:flex;}
     .nav-links a{padding:11px 12px;font-size:14.5px;}
-    .lang-row{display:flex;}
-  }
-  @media (min-width:366px){
-    .lang-row{display:none;}
     .menu-btn{display:block;}
     .lang-switch{margin-left:auto;}
     .nav-cta{display:none;}
     .vision-grid,.tech-grid,.assets-band .asset-grid,.plat-grid,.infra-grid,.eco-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
     .axc-wrap{grid-template-columns:1fr;gap:24px;}
     .foot-grid{grid-template-columns:1fr;gap:22px;}
+  }
+  @media (max-width:1120px) and (min-width:366px){
+    .lang-row{display:none;}
+  }
+  @media (max-width:1120px) and (max-width:365px){
+    .lang-row{display:flex;}
   }
   @media (max-width:720px){
     .container{padding:0 18px;}
