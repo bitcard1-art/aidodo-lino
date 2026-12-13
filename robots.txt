@@ -1,6 +1,6 @@
-# robots.txt — aidodo.kr
+# robots.txt — aidodo.kr (AIDODO 글로벌 AI 플랫폼 허브)
 # AI 검색·추천(GEO/AEO)을 위해 주요 AI 크롤러와 검색 봇에 전체 공개합니다.
-# 사업자용 내부 페이지(/admin/)만 제외합니다.
+# 사업자용 내부 페이지(/admin/)만 제외합니다. AXC는 별도 도메인 axc.aidodo.kr 입니다.
 
 # ── OpenAI (ChatGPT, Search) ──
 User-agent: GPTBot
@@ -64,3 +64,4 @@ Allow: /
 Disallow: /admin/
 
 Sitemap: https://aidodo.kr/sitemap.xml
+Sitemap: https://axc.aidodo.kr/sitemap.xml

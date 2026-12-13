@@ -1,5 +1,17 @@
 # 배포·검증 기록 — aidodo.kr (aidodo-lino)
 
+## 2026-12-13 — 대표 허브 전면 개편 + AXC 전용 도메인(axc.aidodo.kr) 분리
+
+- **구조 변경**: `aidodo.kr` 은 여덟 플랫폼을 잇는 **글로벌 대표 허브**로 전면 교체. 기존 리노 AX 진단 사이트(구 루트)는 `axc.aidodo.kr`(저장소 `bitcard1-art/axc-aidodo`, CNAME `axc.aidodo.kr`)로 분리해 그대로 보존·배포했다.
+- **허브 첫 화면**: 슬로건 **“AI가 일하고, 사람이 결정합니다.” / “AI Works. You Decide.”**, 목적 검색창(5개국어 키워드 매칭) + **목적별 8개 카드**(① AXC → `https://axc.aidodo.kr`, ② Cloud, ③ BPO, ④ B2B, ⑤ PRO, ⑥ Showcase, ⑦ KAMF, ⑧ Pay).
+- **본문**: 여섯 가지 약속(개인·전문가·소상공인·기업·무역·결제), 기반 기술 4종(PANC·PPR·Pickle·TRACE), 실측 자산(매장 2,967,607 · 바이어 32,379 · 기업 108,358 · 7 업종 · 6 업무 · 특허 2), 플랫폼 지도 8장(역할·대상·현재 상태), AXC 상품 안내(₩0/$149/40·80만/150만), AI 비서용 인프라(llms.txt·MCP·sitemap·JSON-LD).
+- **5개국어**: 상단 KO·EN·VI·JA·ZH 선택기 + 모바일 메뉴 안 언어 행. 문구는 `assets/i18n.js`(약 170키 × 5언어), 선택은 `?lang=` 과 localStorage에 유지. `link[hreflang]` 5종 + x-default.
+- **기존 링크 보존**: `/pro/`·`/intake/`·`/en/`·`/axc/` 는 `axc.aidodo.kr` 의 같은 경로로 **meta refresh + JS 이동**(쿼리·해시 유지). 예전 홈의 해시(`#check`·`#sample`·`#pricing`·`#cases`·`#run`·`#books`·`#documents`·`#terms`·`#faq`)는 허브 스크립트가 `axc.aidodo.kr` 의 같은 절로 넘긴다. `/directory/`·`/b2b/` 는 이 사이트에 유지.
+- **AI 인프라 갱신**: `llms.txt`(허브 라우팅·8플랫폼·실측 데이터·가격·링크 호환)와 `llms-full.txt`(상세·FAQ·계정/API) 전면 재작성, `sitemap.xml`(허브·directory·b2b 7업종·mcp·약관), `robots.txt`(axc sitemap 추가), JSON-LD(`Organization` + 8개 `Service` ItemList), 404 페이지를 8플랫폼 기준으로 교체.
+- **검증**: 로컬 Playwright 1440·1024·390·320 — 가로 넘침 0px(문서·헤더), 카드 8·플랫폼 8, 5개국어 h1 전환 정상, 검색 매칭(해외판매→b2b, AI직원→cloud, 가게홍보→kamf) 정상. 콘솔 에러는 로컬 한정 `api.aidodo.kr` CORS 1종(운영 도메인에서는 허용).
+- **AXC 사이트 검증**: `https://axc.aidodo.kr/` 200 · HTTPS 인증서 발급 · canonical/OG/sitemap 모두 axc 기준, `/pro/`·`/intake/`·`/en/` 200.
+- **남은 일**: 서버 접수 메일 설정(`b2b-aidodo-api` 의 `MAIL_TO`/`MAIL_REPLY_TO`)이 아직 `bitcard1@gmail.com` — 공개 주소만 `ydlee@krsys.net`.
+
 ## 2026-12-13 — QA 수정: 본진 정체성·8개 사이트 지도·동의/회신 기준·404
 
 - **본진 정체성**: 첫 화면 eyebrow·리드를 "AIDODO 본진 · 작가 리노(Lino)의 AX 경영진단", "aidodo.kr은 AIDODO 8개 사이트의 관문"으로 고치고, 주 CTA를 **무료 자가진단 1분**(`#check`)으로 모음(보조: 진단서 견본, 텍스트 링크: /intake/ 12분).
