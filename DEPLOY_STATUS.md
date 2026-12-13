@@ -41,3 +41,9 @@
 - 로그인 회원이면 `member_id` 로 귀속되어 `cloud.aidodo.kr/account/?tab=inquiries` 「내 접수 내역」에 표시. 성공 문구는 서버 응답의 확인 메일 발송 여부를 반영한다.
 - 공통 위젯 `?v=20261212w2`(허브·intake·mcp·b2b·pro·directory·en), `privacy.html` 개정.
 - 검증: 로컬 하네스 POST 201·저장 확인(메일 미설정 경고), 실서버 접수 201. 1440·390 콘솔 에러 0·가로 넘침 0.
+
+## 2026-12-13 — AI 고객센터 임베드 챗봇 (cs.aidodo.kr)
+
+- `index.html` 끝에 한 줄: `<script src="https://cs.aidodo.kr/widget.js" data-site="aidodo" defer></script>` — 우측 하단 「AI 상담」 → 통합 상담 매니저(01) 인사 → 상담 접수·전체 화면(`https://cs.aidodo.kr/?site=aidodo`).
+- 라이브 검증(Playwright 1440×900 · 390×844): 위젯 노출·전담 에이전트 인사말·콘솔 에러 0·페이지 오류 0·가로 넘침 0px(`scrollWidth == innerWidth`).
+- 스크린샷: `work/cs-aidodo/.qa/embed8/aidodo-*.png`
