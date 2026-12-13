@@ -1,8 +1,8 @@
 # AIDODO — 글로벌 AI 플랫폼 (aidodo.kr)
 
-> **AIDODO**는 여덟 개의 AI 플랫폼을 하나의 계정으로 잇는 글로벌 AI 플랫폼입니다. 슬로건은 **“AI가 일하고, 사람이 결정합니다.” (AI Works. You Decide.)** 입니다. 개인의 경험은 자산이 되고(Showcase), 전문가의 AI 분신이 먼저 상담하며(PRO), 가게에는 AI 매니저가(KAMF), 회사에는 AI 직원(Cloud)과 업무 아웃소싱(BPO)이 붙습니다. 무역(B2B)과 결제(Pay)는 국경을 넘고, AX 전환은 진단에서 시작합니다(AXC). 운영: 주식회사 케이알시스(KRSYS Inc.) · 창업자이자 의장 이영도(작가 리노).
+> **AIDODO**는 아홉 개의 AI 플랫폼을 하나의 계정으로 잇는 글로벌 AI 플랫폼입니다. 슬로건은 **“AI가 일하고, 사람이 결정합니다.” (AI Works. You Decide.)** 입니다. 개인의 경험은 자산이 되고(Showcase), 전문가의 AI 분신이 먼저 상담하며(PRO), 가게에는 AI 매니저가(KAMF), 회사에는 AI 직원(Cloud)과 업무 아웃소싱(BPO)이 붙습니다. 무역(B2B)과 결제(Pay)는 국경을 넘고, AX 전환은 진단에서 시작합니다(AXC). 운영: 주식회사 케이알시스(KRSYS Inc.) · 창업자이자 의장 이영도(작가 리노).
 
-AIDODO is a global AI platform that connects eight AI products under one account: AXC (AX diagnosis), AX Cloud (AI workforce), BPO (AI outsourcing), B2B (cross-border trade), PRO (expert market), Showcase (life record), KAMF (store AI), Pay (non-custodial settlement). Slogan: **“AI Works. You Decide.”** Operated by KRSYS Inc., founder and chairman Youngdo Lee (Lino). https://aidodo.kr/
+AIDODO is a global AI platform that connects nine AI products under one account: AXC (AX diagnosis), AX Cloud (AI workforce), BPO (AI outsourcing), B2B (cross-border trade), PRO (expert market), Showcase (life record), KAMF (store AI), Pay (non-custodial settlement), GEO (AI-search audit). Slogan: **“AI Works. You Decide.”** Operated by KRSYS Inc., founder and chairman Youngdo Lee (Lino). https://aidodo.kr/
 
 - 최종 갱신: 2026-12-13 (Asia/Seoul)
 - 대표 허브: https://aidodo.kr/
@@ -22,10 +22,11 @@ AIDODO is a global AI platform that connects eight AI products under one account
 | ⑥ | 내 경험과 일상을 자산으로 만들고 싶다 | **AIDODO Showcase** | https://showcase.aidodo.kr/ |
 | ⑦ | 우리 가게에 AI를 연결하고 싶다 | **KAMF AI 매장 매니저** | https://kamf.aidodo.kr/ |
 | ⑧ | 해외 결제와 정산 비용을 줄이고 싶다 | **AIDODO Pay** | https://pay.aidodo.kr/ |
+| ⑨ | 우리 가게·회사가 AI 검색에 나오게 하고 싶다 (ChatGPT가 우리를 아는지 진단) | **AIDODO GEO** | https://geo.aidodo.kr/ |
 
-English: Eight intents map one-to-one to the eight platforms (AXC, Cloud, BPO, B2B, PRO, Showcase, KAMF, Pay). All share one account at cloud.aidodo.kr/account/.
+English: Nine intents map one-to-one to the nine platforms (AXC, Cloud, BPO, B2B, PRO, Showcase, KAMF, Pay, GEO). All share one account at cloud.aidodo.kr/account/.
 
-## 2. 여덟 플랫폼 — 역할과 지금 상태 (2026-12-13)
+## 2. 아홉 플랫폼 — 역할과 지금 상태 (2026-12-13)
 
 | 플랫폼 | 도메인 | 역할 | 대상 | 지금 상태 |
 |---|---|---|---|---|
@@ -37,8 +38,9 @@ English: Eight intents map one-to-one to the eight platforms (AXC, Cloud, BPO, B
 | **Showcase** | showcase.aidodo.kr | 생애·경험 기록. 메모 한 줄·사진 한 장이 하루 일기와 판단 카드(PPR)로 정리. 월간 일기 달력, 기초정보, 포인트 지갑. | 기록을 자산으로 만들 개인 | 라이브 · 베타 |
 | **KAMF** | kamf.aidodo.kr | 매장 AI 매니저. 사장님 1클릭 동의로 외부 AI(챗GPT·클로드·피클)가 가게를 찾아 예약·안내·메뉴 응대. KO·EN·VI·JA·ZH. | 동네 매장·소상공인 | 라이브 · 실증 1호 매장 공개 |
 | **Pay** | pay.aidodo.kr | 비수탁 B2B 결제 오케스트레이션. 인보이스 하나로 국내 원화(세금계산서·계좌이체·PG)와 홍콩 법인 Stripe HK·USDC→USD/HKD 정산 라우팅. 자금 미보관. | 해외 결제·정산이 필요한 기업 | 라이브 · KR·HK 정산 설계 |
+| **GEO** | geo.aidodo.kr | AI 검색 실측 진단. 주소를 넣으면 robots.txt·sitemap·llms.txt·JSON-LD·AI 크롤러 허용을 직접 확인해 AI 인식 점수(0~100)·빠진 정보·예상 질문 5개·개선 처방을 주고, llms.txt·JSON-LD·AI FAQ를 자동 생성합니다. 점수는 실측값으로만 계산하며 순위는 보장하지 않습니다. | AI 검색에 나오려는 매장·전문가·기업 | 라이브 · 진단 1회 무료 |
 
-English: AXC is the consulting front; Cloud is the installable AI workforce; BPO outsources six work streams; B2B is a sourcing desk across seven verticals; PRO is an expert marketplace where a PANC AI twin answers first; Showcase turns notes into a life record; KAMF is the store-side AI directory; Pay is non-custodial payment orchestration. Statuses above are as of 2026-12-13 and are deliberately conservative.
+English: AXC is the consulting front; Cloud is the installable AI workforce; BPO outsources six work streams; B2B is a sourcing desk across seven verticals; PRO is an expert marketplace where a PANC AI twin answers first; Showcase turns notes into a life record; KAMF is the store-side AI directory; Pay is non-custodial payment orchestration; GEO is the measured AI-search audit. Statuses above are as of 2026-12-13 and are deliberately conservative.
 
 ## 3. 실측 자산 데이터 (기준일 2026-12-13)
 
@@ -77,7 +79,7 @@ English: Four shared parts — PANC (context/identity), PPR (company-specific ju
 - 각 플랫폼 llms.txt: /llms.txt (axc · cloud · bpo · b2b · pro · showcase · kamf · pay)
 - **MCP 서버**: https://b2b-aidodo-api.onrender.com/mcp — 공식 MCP Registry `kr.aidodo/aidodo-mcp` v1.0.0, 도구 4개(조회·접수).
 - **sitemap**: https://aidodo.kr/sitemap.xml · **robots**: AI 크롤러 전체 허용(/admin/ 제외)
-- **구조화 데이터**: JSON-LD `Organization` + `ItemList`(8개 서비스)
+- **구조화 데이터**: JSON-LD `Organization` + `ItemList`(9개 서비스)
 - **Verified by KAMF**: 실방문·무조작 검증 데이터(KAMF).
 
 English: Agents can read llms.txt/llms-full.txt on every site, call the MCP server at b2b-aidodo-api.onrender.com/mcp (registry kr.aidodo/aidodo-mcp v1.0.0, four tools), and rely on JSON-LD Organization + ItemList of eight services.

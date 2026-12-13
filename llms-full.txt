@@ -31,7 +31,7 @@ English: AIDODO is a global AI platform by KRSYS Inc. that connects eight AI pro
 
 English: Six promises — individuals turn experience into an asset; experts let an AI twin answer first; shop owners keep the craft while an AI manager handles the front; companies hire AI employees and outsource repetitive work; trade crosses borders at fair prices; cross-border money moves cheaper and more transparently.
 
-## 2. 목적별 라우팅 (허브 첫 화면의 여덟 카드) / Intent routing
+## 2. 목적별 라우팅 (허브 첫 화면의 아홉 카드) / Intent routing
 
 | # | 문장 | 연결 |
 |---|---|---|
@@ -124,6 +124,16 @@ English: KAMF is an AI store directory: once the owner agrees, outside AIs find 
 - **링크**: https://pay.aidodo.kr/ · https://pay.aidodo.kr/llms.txt
 
 English: Non-custodial B2B payment orchestration routing KRW invoices and Hong Kong settlement, with a 0.5% fee on settled volume invoiced monthly. Funds are never held.
+
+### 3.9 AIDODO GEO — AI 검색 실측 진단 (geo.aidodo.kr)
+
+- **무엇**: 우리 가게·회사가 ChatGPT·Gemini·Perplexity에 어떻게 읽히는지 **실측**하는 GEO(Generative Engine Optimization) 허브. 주소를 넣으면 6개 에이전트가 실제로 돕니다 — ⑥ 기술 최적화(robots.txt·sitemap.xml·llms.txt·llms-full.txt·JSON-LD·AI 크롤러 허용·메타·본문 실측) → ③ 원본 데이터(연락처·소개·서비스 후보) → ① 질문 발굴(예상 질문 5+초안) → ④ 콘텐츠 작성(빠진 정보·처방) → ⑤ 근거 검증(페이지에 없는 수치·보장 문구 제거) → ⑦ 다국어.
+- **점수**: 페이지에서 확인한 16개 항목 합계 100점(A 85~·B 70~·C 50~·D 30~·E). 모델은 점수를 만들지 않습니다. AI 노출 순위는 보장하지 않습니다.
+- **자산 생성**: 진단한 사업장 기준 `llms.txt`·`JSON-LD`(LocalBusiness/Organization + FAQPage)·AI Q&A 5문답 초안. 모르는 값은 `[확인 필요]`.
+- **요금**: 무료 진단 0원 · 소상공인 29,900원/월 · 전문가 59,000원/월 · 기업 Basic 290,000원/월 · Enterprise 별도 협의(부가세 별도). 신청은 접수만 하며 이 화면에서 결제가 일어나지 않습니다.
+- **연결**: 소상공인 → KAMF, 전문가 → PRO, 기업 → AXC·AX Cloud·BPO·B2B.
+- **API/MCP**: `POST https://api.aidodo.kr/v1/geo/audit` · `/v1/geo/generate` · `/v1/geo/lead` · `/v1/geo/plans`. MCP `geo_audit_site`(v1.1.0).
+- **English**: GEO is AIDODO's measured AI-search audit: it fetches the page, measures robots/sitemap/llms.txt/JSON-LD/AI-crawler access, scores AI readiness from measured facts only, and drafts llms.txt, JSON-LD and five AI Q&A. No ranking guarantee; no payment on the site.
 
 ## 4. 기반 기술 / Under the hood
 
