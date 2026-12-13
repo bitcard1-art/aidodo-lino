@@ -10,6 +10,7 @@
 - **AI 인프라 갱신**: `llms.txt`(허브 라우팅·8플랫폼·실측 데이터·가격·링크 호환)와 `llms-full.txt`(상세·FAQ·계정/API) 전면 재작성, `sitemap.xml`(허브·directory·b2b 7업종·mcp·약관), `robots.txt`(axc sitemap 추가), JSON-LD(`Organization` + 8개 `Service` ItemList), 404 페이지를 8플랫폼 기준으로 교체.
 - **검증**: 로컬 Playwright 1440·1024·390·320 — 가로 넘침 0px(문서·헤더), 카드 8·플랫폼 8, 5개국어 h1 전환 정상, 검색 매칭(해외판매→b2b, AI직원→cloud, 가게홍보→kamf) 정상. 콘솔 에러는 로컬 한정 `api.aidodo.kr` CORS 1종(운영 도메인에서는 허용).
 - **AXC 사이트 검증**: `https://axc.aidodo.kr/` 200 · HTTPS 인증서 발급 · canonical/OG/sitemap 모두 axc 기준, `/pro/`·`/intake/`·`/en/` 200.
+- **API CORS**: `b2b-aidodo-api` `src/config.js` 의 `ALWAYS_ALLOWED` 에 `https://axc.aidodo.kr`·`https://www.axc.aidodo.kr` 추가(+ CORS 테스트 2종), 테스트 378건 통과 후 `main` 푸시 → Render 자동 배포. 프리플라이트 204·세션 probe 200 모두 `access-control-allow-origin: https://axc.aidodo.kr` 확인. axc 사이트 `/intake/` 접수·통합 로그인 위젯이 정상 동작.
 - **남은 일**: 서버 접수 메일 설정(`b2b-aidodo-api` 의 `MAIL_TO`/`MAIL_REPLY_TO`)이 아직 `bitcard1@gmail.com` — 공개 주소만 `ydlee@krsys.net`.
 
 ## 2026-12-13 — QA 수정: 본진 정체성·8개 사이트 지도·동의/회신 기준·404

@@ -16,7 +16,7 @@ window.AIDODO_I18N = {
     "hero.en": "AI Works. You Decide.",
     "hero.lead": "여덟 개의 플랫폼이 하나의 계정으로 이어집니다. 개인의 기록은 자산이 되고, 전문가의 AI 분신이 상담하며, 가게에는 AI 매니저가, 회사에는 AI 직원이 붙습니다. 무역과 결제는 국경을 넘고 — 결정은 언제나 사람이 합니다.",
     "hero.search.label": "무엇을 하고 싶으신가요?",
-    "hero.search.ph": "예: 해외에 팔고 싶어요 · AI 직원 · 가게 홍보 · 결제 정산",
+    "hero.search.ph": "예: 해외에 팔고 싶어요 · AI 직원 · 가게 홍보",
     "hero.search.btn": "찾기",
     "hero.search.hint": "하고 싶은 일을 한 문장으로 적으면, 그 일을 맡는 플랫폼으로 바로 안내합니다.",
     "hero.chip1": "해외에 팔고 싶어요",

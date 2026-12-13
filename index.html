@@ -365,6 +365,9 @@
     .nav-links.open{display:flex;}
     .nav-links a{padding:11px 12px;font-size:14.5px;}
     .lang-row{display:flex;}
+  }
+  @media (min-width:366px){
+    .lang-row{display:none;}
     .menu-btn{display:block;}
     .lang-switch{margin-left:auto;}
     .nav-cta{display:none;}
@@ -459,7 +462,7 @@
         <p class="search-label"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.search.label">무엇을 하고 싶으신가요?</span></p>
         <form class="search-form" id="goalForm" role="search" autocomplete="off">
           <label class="skip" for="goalInput">목적 검색</label>
-          <input id="goalInput" type="search" name="q" data-i18n-ph="hero.search.ph" placeholder="예: 해외에 팔고 싶어요 · AI 직원 · 가게 홍보 · 결제 정산">
+          <input id="goalInput" type="search" name="q" data-i18n-ph="hero.search.ph" placeholder="예: 해외에 팔고 싶어요 · AI 직원 · 가게 홍보">
           <button class="btn btn-gold" type="submit" data-i18n="hero.search.btn">찾기</button>
         </form>
         <p class="search-hint" data-i18n="hero.search.hint">하고 싶은 일을 한 문장으로 적으면, 그 일을 맡는 플랫폼으로 바로 안내합니다.</p>
