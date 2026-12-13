@@ -207,8 +207,13 @@
   .nav-links{display:flex;align-items:center;gap:0;margin-left:auto;min-width:0;}
   .nav-links a{padding:8px 9px;border-radius:9px;font-size:13px;font-weight:650;color:var(--slate);white-space:nowrap;}
   .nav-links a:hover{background:var(--soft);color:var(--ink);}
-  /* 지식센터 메뉴 추가로 비한국어 라벨이 길어질 때 언어 전환과 겹치지 않게 */
-  html[lang="en"] .nav-links a,html[lang="vi"] .nav-links a,html[lang="ja"] .nav-links a,html[lang="zh"] .nav-links a{padding:8px 7px;font-size:12.5px;}
+  /* 지식센터 메뉴: 영어·중국어는 라벨이 길어 여백을 줄이고, 베트남어·일본어는
+     기존 라벨만으로도 이미 폭이 넘쳐 데스크톱 상단 메뉴에서만 숨깁니다(모바일 메뉴·푸터에는 유지). */
+  html[lang="en"] .nav-links a,html[lang="zh"] .nav-links a{padding:8px 7px;font-size:12.5px;}
+  @media (min-width:1121px){
+    html[lang="vi"] #navLinks a[data-i18n="nav.insights"],
+    html[lang="ja"] #navLinks a[data-i18n="nav.insights"]{display:none;}
+  }
   .lang-switch{display:flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;padding:2px;flex:0 0 auto;}
   .lang-switch button{border:0;background:transparent;font:inherit;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.02em;
     padding:4px 7px;border-radius:999px;cursor:pointer;line-height:1.3;}
