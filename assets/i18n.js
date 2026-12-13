@@ -58,6 +58,9 @@ window.AIDODO_I18N = {
     "purpose.c8.t": "해외 결제와 정산 비용을 줄이고 싶어요",
     "purpose.c8.d": "비수탁 결제 오케스트레이션. 원화·홍콩 정산 라우팅, 정산 완료 건 기준 0.5% 표준형.",
     "purpose.c8.m": "AIDODO Pay",
+    "purpose.c9.t": "우리 가게·회사가 AI 검색에 나오게 하고 싶어요",
+    "purpose.c9.d": "ChatGPT가 우리를 알고 있는지 무료 실측 진단. llms.txt·JSON-LD·AI FAQ를 자동으로 만들어 드립니다.",
+    "purpose.c9.m": "AIDODO GEO",
     "purpose.note": "①번 AXC는 기존 aidodo.kr/pro/ · aidodo.kr/intake/ 링크도 axc.aidodo.kr로 이어받습니다.",
 
     "vision.eyebrow": "VISION · 여섯 가지 약속",
@@ -1152,6 +1155,76 @@ window.AIDODO_I18N = {
     }
   };
   Object.keys(add).forEach(function(lang){
+    if (!window.AIDODO_I18N[lang]) window.AIDODO_I18N[lang] = {};
+    Object.assign(window.AIDODO_I18N[lang], add[lang]);
+  });
+})();
+
+/* 2026-12-13 — 아홉 번째 사이트 geo.aidodo.kr (AIDODO GEO) 반영: 목적 카드·플랫폼 카드·문구. */
+(function () {
+  var add = {
+    ko: {
+      "nav.platforms": "플랫폼 9",
+      "purpose.lead": "목적을 고르면 그 일을 맡는 플랫폼으로 바로 갑니다. 아홉 곳 모두 같은 AIDODO 계정으로 이어집니다.",
+      "purpose.c9.t": "우리 가게·회사가 AI 검색에 나오게 하고 싶어요",
+      "purpose.c9.d": "ChatGPT가 우리를 알고 있는지 무료 실측 진단. llms.txt·JSON-LD·AI FAQ를 자동으로 만들어 드립니다.",
+      "purpose.c9.m": "AIDODO GEO",
+      "plat.eyebrow": "PLATFORMS · 아홉 개의 문",
+      "plat.n9": "AIDODO GEO — AI 검색 진단",
+      "plat.p9.role": "우리 가게·회사가 AI 검색에 어떻게 읽히는지 실측 진단하고, llms.txt·JSON-LD·AI FAQ를 자동 생성하는 GEO 허브입니다.",
+      "plat.p9.for": "AI 검색에 노출되려는 매장·전문가·기업",
+      "plat.p9.state": "라이브 · 진단 1회 무료"
+    },
+    en: {
+      "nav.platforms": "9 Platforms",
+      "purpose.lead": "Pick a goal and go straight to the platform that handles it. All nine share one AIDODO account.",
+      "purpose.c9.t": "I want my shop or company to show up in AI search",
+      "purpose.c9.d": "A free measured audit of whether ChatGPT knows you, with llms.txt, JSON-LD and an AI FAQ generated for you.",
+      "purpose.c9.m": "AIDODO GEO",
+      "plat.eyebrow": "PLATFORMS · NINE DOORS",
+      "plat.n9": "AIDODO GEO — AI search audit",
+      "plat.p9.role": "A GEO hub that measures how AI search reads your shop or company and drafts llms.txt, JSON-LD and an AI FAQ.",
+      "plat.p9.for": "Shops, experts and companies that want to appear in AI search",
+      "plat.p9.state": "Live · first audit free"
+    },
+    vi: {
+      "nav.platforms": "9 nền tảng",
+      "purpose.lead": "Chọn mục đích và đi thẳng tới nền tảng phụ trách. Cả chín dùng chung một tài khoản AIDODO.",
+      "purpose.c9.t": "Tôi muốn cửa hàng·công ty xuất hiện trên tìm kiếm AI",
+      "purpose.c9.d": "Chẩn đoán miễn phí xem ChatGPT có biết bạn không, kèm tạo llms.txt·JSON-LD·AI FAQ tự động.",
+      "purpose.c9.m": "AIDODO GEO",
+      "plat.eyebrow": "PLATFORMS · CHÍN CÁNH CỬA",
+      "plat.n9": "AIDODO GEO — chẩn đoán tìm kiếm AI",
+      "plat.p9.role": "Hub GEO đo thực tế cách AI đọc cửa hàng·công ty và tự soạn llms.txt, JSON-LD, AI FAQ.",
+      "plat.p9.for": "Cửa hàng, chuyên gia, doanh nghiệp muốn xuất hiện trên AI",
+      "plat.p9.state": "Đang chạy · lần đầu miễn phí"
+    },
+    ja: {
+      "nav.platforms": "9プラットフォーム",
+      "purpose.lead": "目的を選ぶと、その仕事を担うプラットフォームへ直接移動します。九つとも同じAIDODOアカウントです。",
+      "purpose.c9.t": "お店・会社をAI検索に出したい",
+      "purpose.c9.d": "ChatGPTが自分を知っているかの無料実測診断。llms.txt・JSON-LD・AI FAQを自動で作ります。",
+      "purpose.c9.m": "AIDODO GEO",
+      "plat.eyebrow": "PLATFORMS · 九つの扉",
+      "plat.n9": "AIDODO GEO — AI検索診断",
+      "plat.p9.role": "お店・会社がAI検索にどう読まれるかを実測し、llms.txt・JSON-LD・AI FAQを自動生成するGEOハブです。",
+      "plat.p9.for": "AI検索に出たい店舗・専門家・企業",
+      "plat.p9.state": "稼働中 · 初回診断は無料"
+    },
+    zh: {
+      "nav.platforms": "9 个平台",
+      "purpose.lead": "选择目的，直接前往负责它的平台。九个平台共用同一个 AIDODO 账号。",
+      "purpose.c9.t": "想让店铺·公司出现在 AI 搜索里",
+      "purpose.c9.d": "免费实测 ChatGPT 是否认识你，并自动生成 llms.txt·JSON-LD·AI FAQ。",
+      "purpose.c9.m": "AIDODO GEO",
+      "plat.eyebrow": "PLATFORMS · 九扇门",
+      "plat.n9": "AIDODO GEO — AI 搜索诊断",
+      "plat.p9.role": "实测店铺·公司在 AI 搜索中如何被读取，并自动生成 llms.txt、JSON-LD、AI FAQ 的 GEO 中枢。",
+      "plat.p9.for": "希望出现在 AI 搜索中的门店、专家、企业",
+      "plat.p9.state": "已上线 · 首次诊断免费"
+    }
+  };
+  Object.keys(add).forEach(function (lang) {
     if (!window.AIDODO_I18N[lang]) window.AIDODO_I18N[lang] = {};
     Object.assign(window.AIDODO_I18N[lang], add[lang]);
   });
