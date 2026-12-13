@@ -215,6 +215,13 @@
     html[lang="vi"] #navLinks a[data-i18n="nav.insights"],
     html[lang="ja"] #navLinks a[data-i18n="nav.insights"]{display:none;}
   }
+  /* 일본어·중국어는 띄어쓰기가 없어 keep-all 로는 카드 안에서 줄이 바뀌지 않는다 → 이 섹션 글자는 단위 줄바꿈 허용 */
+  html[lang="ja"] #ecosystem p,html[lang="zh"] #ecosystem p,
+  html[lang="ja"] #ecosystem h3,html[lang="zh"] #ecosystem h3,
+  html[lang="ja"] #ecosystem .fly-flow,html[lang="zh"] #ecosystem .fly-flow,
+  html[lang="ja"] #ecosystem .fly-tag,html[lang="zh"] #ecosystem .fly-tag,
+  html[lang="ja"] #ecosystem .fly-meta span,html[lang="zh"] #ecosystem .fly-meta span,
+  html[lang="ja"] #ecosystem .fly-pillar span,html[lang="zh"] #ecosystem .fly-pillar span{word-break:normal;overflow-wrap:anywhere;}
   /* 언어 선택 — 버튼 나열 대신 지구본 + 현재 언어 코드 드롭다운 (전 화면 공통) */
   .lang-dd{position:relative;display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 7px 0 9px;
     border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--slate);flex:0 0 auto;cursor:pointer;}
@@ -442,9 +449,9 @@
   .fly-card p{margin-top:8px;font-size:12.5px;color:#CBD5E1;line-height:1.68;word-break:keep-all;flex:1;}
   .fly-flow{display:block;margin-top:5px;font-size:13px;font-weight:800;letter-spacing:-0.01em;color:#E8D7BC;word-break:keep-all;}
   .fly-meta{margin-top:12px;padding-top:11px;border-top:1px dashed rgba(255,255,255,0.13);display:grid;gap:5px;font-size:11.5px;color:#A8B6C9;line-height:1.55;}
-  .fly-meta div{display:flex;gap:8px;}
-  .fly-meta .k{flex:0 0 52px;font-weight:800;color:#CBD5E1;font-size:10.5px;letter-spacing:.02em;}
-  .fly-meta span:last-child{flex:1;min-width:0;word-break:keep-all;}
+  .fly-meta div{display:grid;grid-template-columns:74px minmax(0,1fr);gap:8px;align-items:start;}
+  .fly-meta .k{font-weight:800;color:#CBD5E1;font-size:10.5px;letter-spacing:.02em;line-height:1.55;white-space:nowrap;}
+  .fly-meta span:last-child{min-width:0;word-break:keep-all;}
   .fly-card-foot{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px;flex-wrap:wrap;}
   .fly-dom{color:#94A3B8;font-weight:650;}
   .fly-open{color:#D8B98B;font-weight:800;}
