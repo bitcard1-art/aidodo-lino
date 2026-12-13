@@ -124,6 +124,10 @@
   p{margin:0;}
   ul{margin:0;padding:0;list-style:none;}
   .container{width:100%;max-width:var(--max);margin:0 auto;padding:0 28px;}
+  /* 한국어는 어절 단위(keep-all)를 지키고, 일본어·중국어·긴 URL 은 좁은 화면에서 넘치지 않게 한다 */
+  .goal h3,.goal p,.goal-meta,.section-lead,.plat-role,.plat-meta div,.price .d,.price .t,.vision-item p,.tech p,
+  .infra p,.legacy p,.asset .s,.eco-role,.foot-legal,.biz,.purpose-note,.search-hint,.hero-lead,.foot-col a,
+  .axc-note,.infra-note,.asset-note,.tech-lead{overflow-wrap:anywhere;}
   section[id]{scroll-margin-top:84px;}
   .skip{position:absolute;left:-9999px;top:0;background:#fff;padding:12px 16px;z-index:200;border-radius:0 0 10px 0;}
   .skip:focus{left:0;}
@@ -236,6 +240,7 @@
   .goal.is-primary .goal-num{background:var(--gold);color:#fff;}
   .goal-ico{display:flex;align-items:center;justify-content:center;color:var(--slate);width:42px;height:42px;border-radius:12px;background:var(--soft);flex:0 0 42px;}
   .goal.is-primary .goal-ico{color:var(--gold);background:var(--gold-soft);}
+  .goal,.plat,.infra,.tech,.vision-item,.eco-card,.price{min-width:0;}
   .ic{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;}
   .plat-ico .ic{width:21px;height:21px;}
   .goal h3{margin-top:2px;font-size:17px;letter-spacing:-0.026em;line-height:1.42;word-break:keep-all;}
@@ -395,6 +400,14 @@
     .nav-inner{padding:0 16px;gap:10px;}
     .lang-switch button{padding:4px 6px;font-size:10.5px;}
     .acct-fallback{display:none;}
+  }
+  @media (max-width:420px){
+    .plat-top{flex-wrap:wrap;}
+    .plat .badge{margin-left:0;order:3;}
+    .plat .dom{overflow-wrap:anywhere;}
+    .plat h3{font-size:16px;}
+    .goal-top{gap:8px;}
+    .asset-mini li{max-width:100%;}
   }
   @media (max-width:365px){
     .lang-switch{display:none;}
