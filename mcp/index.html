@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AIDODO MCP 서버 — AI 비서가 직접 조회·접수 | AIDODO</title>
-<meta name="description" content="AIDODO의 표준 MCP 서버. Claude·Cursor·ChatGPT 같은 AI 비서가 9개 플랫폼(AIDODO·B2B 수출입·AX Cloud·AI BPO·Pay·KAMF·PRO·Showcase·GEO)의 서비스와 가격을 조회하고, 서류 요건을 확인하고, GEO 진단·매장 검색을 돌리고, 사람을 대신해 문의를 접수합니다. 공식 MCP Registry 등록: kr.aidodo/aidodo-mcp v1.1.0.">
+<title>도도(Dodo) — AI 비서가 AIDODO와 조율하는 연결창구 | AIDODO</title>
+<meta name="description" content="도도(Dodo)는 AI 비서가 AIDODO와 조율하는 기술 창구입니다. Claude·Cursor·ChatGPT 같은 AI 비서가 표준 MCP(Streamable HTTP)로 9개 플랫폼(AIDODO·B2B 수출입·AX Cloud·AI BPO·Pay·KAMF·PRO·Showcase·GEO)의 서비스와 가격을 조회하고, 서류 요건을 확인하고, GEO 진단·매장 검색을 돌리고, 사람을 대신해 문의를 접수합니다. 공식 MCP Registry 등록: kr.aidodo/aidodo-mcp v1.1.0.">
 <meta name="author" content="이영도(Lino)">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://aidodo.kr/mcp/">
@@ -15,8 +15,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AIDODO · 실전 AX 컨설팅">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="AIDODO MCP 서버 — AI 비서가 직접 조회·접수">
-<meta property="og:description" content="Streamable HTTP MCP 엔드포인트 하나로 9개 플랫폼의 서비스·가격 조회, 서류 요건 확인, GEO 진단·매장 검색, 문의 접수. 공식 MCP Registry kr.aidodo/aidodo-mcp v1.1.0.">
+<meta property="og:title" content="도도(Dodo) — AI 비서가 AIDODO와 조율하는 연결창구">
+<meta property="og:description" content="도도(Dodo)는 AI 비서가 AIDODO와 조율하는 기술 창구입니다. Streamable HTTP MCP 엔드포인트 하나로 9개 플랫폼의 서비스·가격 조회, 서류 요건 확인, GEO 진단·매장 검색, 문의 접수. 공식 MCP Registry kr.aidodo/aidodo-mcp v1.1.0.">
 <meta property="og:url" content="https://aidodo.kr/mcp/">
 <meta property="og:image" content="https://aidodo.kr/assets/og-aidodo.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -67,7 +67,7 @@
     <a class="brand" href="/" aria-label="AIDODO 홈으로">
       <span class="brand-dot" aria-hidden="true"></span>
       <span class="brand-name">AIDODO</span>
-      <span class="brand-sub">MCP 서버</span>
+      <span class="brand-sub">도도(Dodo)</span>
     </a>
     <nav class="nav-links" id="navLinks" aria-label="주요 메뉴">
       <a href="/">메인</a>
@@ -85,14 +85,15 @@
 
 <section class="mcp-hero">
   <div class="container">
-    <p class="eyebrow">MODEL CONTEXT PROTOCOL · 2025-06-18</p>
-    <h1>AI 비서가 AIDODO를 <br><span class="hl">도구로 직접 씁니다</span></h1>
-    <p class="lead">Claude Desktop · Claude Code · Cursor · ChatGPT 커넥터 같은 AI 비서가 <strong>서비스와 가격을 조회하고, 서류 요건을 확인하고, 사람을 대신해 문의를 접수</strong>할 수 있는 표준 MCP 서버입니다. 진단·리포트·특강은 물론, B2B 수출입·AX Cloud·AI BPO까지 한 엔드포인트에서 응답합니다.</p>
+    <p class="eyebrow">DODO · MODEL CONTEXT PROTOCOL · 2025-06-18</p>
+    <h1>AI 비서는 <span class="hl">도도(Dodo)</span>로<br>AIDODO와 조율합니다</h1>
+    <p class="lead"><strong>도도(Dodo)</strong>는 외부 AI 비서가 AIDODO와 연결해 조율하는 기술 창구입니다. Claude Desktop · Claude Code · Cursor · ChatGPT 커넥터 같은 AI 비서가 <strong>서비스와 가격을 조회하고, 서류 요건을 확인하고, 사람을 대신해 문의를 접수</strong>합니다. 진단·리포트·특강은 물론, B2B 수출입·AX Cloud·AI BPO까지 한 엔드포인트에서 응답합니다. 기술 규격은 MCP(Model Context Protocol)입니다.</p>
     <div class="ep">
       <span>Endpoint</span>
-      <code id="epUrl">https://b2b-aidodo-api.onrender.com/mcp</code>
+      <code id="epUrl">https://api.aidodo.kr/mcp</code>
       <button class="ep-copy" id="epCopy" type="button">주소 복사</button>
     </div>
+    <p class="lead" style="margin-top:16px;font-size:14px">사람의 상담·접수는 <strong>도리(Dori)</strong> — <a href="https://cs.aidodo.kr/" style="color:#E3C89E">cs.aidodo.kr</a>, 대문 응대는 <strong>고도리</strong>(AIDODO 영업대표 · 10대 플랫폼 통합 안내), AI 비서의 연결은 이 창구 <strong>도도(Dodo)</strong>가 맡습니다.</p>
   </div>
 </section>
 
@@ -113,7 +114,7 @@
   </table>
 
   <h2>연결 방법</h2>
-  <p class="sub">Streamable HTTP 전송입니다. 아래 중 쓰는 도구에 맞는 한 줄이면 붙습니다.</p>
+  <p class="sub">도도(Dodo)는 Streamable HTTP 전송입니다. 아래 중 쓰는 도구에 맞는 한 줄이면 붙습니다.</p>
 <pre class="code"><span class="c"># Claude Code</span>
 claude mcp add --transport http aidodo https://api.aidodo.kr/mcp
 
