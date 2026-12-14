@@ -44,6 +44,6 @@
 
 ## 2026-12-13 — AI 고객센터 임베드 챗봇 (cs.aidodo.kr)
 
-- `index.html` 끝에 한 줄: `<script src="https://cs.aidodo.kr/widget.js" data-site="aidodo" defer></script>` — 우측 하단 「AI 상담」 → 통합 상담 매니저(01) 인사 → 상담 접수·전체 화면(`https://cs.aidodo.kr/?site=aidodo`).
+- `index.html` 끝에 한 줄: `<script src="https://cs.aidodo.kr/widget.js" data-site="aidodo" defer></script>` — 우측 하단 「AI 상담」 → 도리(Dori) 창구 · 고도리(01, AIDODO 영업대표) 인사 → 상담 접수·전체 화면(`https://cs.aidodo.kr/?site=aidodo`).
 - 라이브 검증(Playwright 1440×900 · 390×844): 위젯 노출·전담 에이전트 인사말·콘솔 에러 0·페이지 오류 0·가로 넘침 0px(`scrollWidth == innerWidth`).
 - 스크린샷: `work/cs-aidodo/.qa/embed8/aidodo-*.png`
