@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AIDODO MCP 서버 — AI 비서가 직접 조회·접수 | AIDODO</title>
-<meta name="description" content="AIDODO의 표준 MCP 서버. Claude·Cursor·ChatGPT 같은 AI 비서가 4개 플랫폼(AX 경영진단·B2B 수출입·AX Cloud·AI BPO)의 서비스와 가격을 조회하고, 서류 요건을 확인하고, 사람을 대신해 문의를 접수합니다. 공식 MCP Registry 등록: kr.aidodo/aidodo-mcp.">
+<meta name="description" content="AIDODO의 표준 MCP 서버. Claude·Cursor·ChatGPT 같은 AI 비서가 9개 플랫폼(AIDODO·B2B 수출입·AX Cloud·AI BPO·Pay·KAMF·PRO·Showcase·GEO)의 서비스와 가격을 조회하고, 서류 요건을 확인하고, GEO 진단·매장 검색을 돌리고, 사람을 대신해 문의를 접수합니다. 공식 MCP Registry 등록: kr.aidodo/aidodo-mcp v1.1.0.">
 <meta name="author" content="이영도(Lino)">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://aidodo.kr/mcp/">
@@ -16,7 +16,7 @@
 <meta property="og:site_name" content="AIDODO · 실전 AX 컨설팅">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="AIDODO MCP 서버 — AI 비서가 직접 조회·접수">
-<meta property="og:description" content="Streamable HTTP MCP 엔드포인트 하나로 4개 플랫폼의 서비스·가격 조회, 서류 요건 확인, 문의 접수. 공식 MCP Registry kr.aidodo/aidodo-mcp.">
+<meta property="og:description" content="Streamable HTTP MCP 엔드포인트 하나로 9개 플랫폼의 서비스·가격 조회, 서류 요건 확인, GEO 진단·매장 검색, 문의 접수. 공식 MCP Registry kr.aidodo/aidodo-mcp v1.1.0.">
 <meta property="og:url" content="https://aidodo.kr/mcp/">
 <meta property="og:image" content="https://aidodo.kr/assets/og-aidodo.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -98,38 +98,43 @@
 
 <div class="container mcp-body">
 
-  <h2>도구 4개</h2>
-  <p class="sub">읽기 2개 · 접수 1개 · 안내 1개. 접수는 '문의'이며, 가격·일정·계약·결제는 사람의 회신으로만 확정됩니다.</p>
+  <h2>도구 6개</h2>
+  <p class="sub">읽기 2개 · 접수 1개 · 안내 1개 · 실측 진단·검색 2개. 접수는 '문의'이며, 가격·일정·계약·결제는 사람의 회신으로만 확정됩니다.</p>
   <table class="t">
     <thead><tr><th>도구</th><th>성격</th><th>하는 일</th></tr></thead>
     <tbody>
-      <tr><td><code>aidodo_list_services</code></td><td>읽기</td><td>4개 플랫폼(aidodo·b2b·cloud·bpo)의 서비스·패키지 가격(KRW/USD)·제공 범위·판크 명함 URL</td></tr>
+      <tr><td><code>aidodo_list_services</code></td><td>읽기</td><td>9개 플랫폼(aidodo·b2b·cloud·bpo·pay·kamf·pro·showcase·geo)의 서비스·패키지 가격(KRW/USD)·제공 범위·판크 명함 URL</td></tr>
       <tr><td><code>aidodo_get_requirements</code></td><td>읽기</td><td>화장품·반도체·원료·헬스케어·물류·제조·인증·클라우드·BPO·AX 등 10개 대상의 접수 항목·서류 세트·체크리스트</td></tr>
       <tr><td><code>aidodo_submit_request</code></td><td><b>접수</b></td><td>문의 접수 후 접수번호 반환. 원문에 <code>[AI Agent: 이름]</code> · <code>source: mcp-agent</code> 가 남아 사람이 구분합니다</td></tr>
       <tr><td><code>aidodo_check_status</code></td><td>안내</td><td>확인 채널(회신 메일·ydlee@krsys.net·판크 명함)과 KST 업무시간 30분 SLA. 접수 원장은 노출하지 않습니다</td></tr>
+      <tr><td><code>geo_audit_site</code></td><td>진단</td><td>사이트·매장이 AI 검색에 읽히는지 실측 진단(robots·llms.txt·구조화 데이터·HTTP) 후 점수·등급·처방. 점수는 실측값으로만 계산하고 순위를 약속하지 않습니다</td></tr>
+      <tr><td><code>kamf_search_stores</code></td><td>검색</td><td>KAMF 전국 매장 디렉토리(시·군·구 256 · 해외 95개 도시)에서 지역·업종으로 매장 검색. 메뉴·영업시간·예약은 사장님 연결 전 <code>미등록</code>입니다</td></tr>
     </tbody>
   </table>
 
   <h2>연결 방법</h2>
   <p class="sub">Streamable HTTP 전송입니다. 아래 중 쓰는 도구에 맞는 한 줄이면 붙습니다.</p>
 <pre class="code"><span class="c"># Claude Code</span>
-claude mcp add --transport http aidodo https://b2b-aidodo-api.onrender.com/mcp
+claude mcp add --transport http aidodo https://api.aidodo.kr/mcp
 
 <span class="c"># Cursor (~/.cursor/mcp.json) · VS Code · ChatGPT 커넥터</span>
-{ "mcpServers": { "aidodo": { "url": "https://b2b-aidodo-api.onrender.com/mcp" } } }
+{ "mcpServers": { "aidodo": { "url": "https://api.aidodo.kr/mcp" } } }
 
 <span class="c"># 확인 (curl)</span>
-curl -s -X POST https://b2b-aidodo-api.onrender.com/mcp \
+curl -s -X POST https://api.aidodo.kr/mcp \
   -H 'content-type: application/json' -H 'accept: application/json' \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'</pre>
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+
+<span class="c"># 구 주소도 같은 서버로 응답합니다</span>
+# https://b2b-aidodo-api.onrender.com/mcp</pre>
 
   <h2>어디에 등록돼 있나</h2>
   <p class="sub">디렉토리 목록은 2026년 12월 기준이며, 등록 상태는 각 디렉토리에서 직접 확인할 수 있습니다.</p>
   <div class="lis">
     <div class="li">
       <p class="k">Official MCP Registry</p>
-      <b>kr.aidodo/aidodo-mcp v1.0.0</b>
-      <p>modelcontextprotocol 공식 레지스트리에 active 상태로 등재. <a href="https://registry.modelcontextprotocol.io/?q=kr.aidodo" target="_blank" rel="noopener">레지스트리에서 보기</a></p>
+      <b>kr.aidodo/aidodo-mcp v1.1.0</b>
+      <p>modelcontextprotocol 공식 레지스트리에 active 상태로 등재 — 도구 6개 · 엔드포인트 <code>https://api.aidodo.kr/mcp</code>. <a href="https://registry.modelcontextprotocol.io/?q=kr.aidodo" target="_blank" rel="noopener">레지스트리에서 보기</a></p>
     </div>
     <div class="li">
       <p class="k">Glama</p>
