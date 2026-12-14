@@ -38,7 +38,9 @@
   .mcp-body{padding:64px 0 8px;}
   .mcp-body h2{margin:0 0 6px;font-size:clamp(20px,2.2vw,26px);font-weight:800;letter-spacing:-.035em;color:var(--navy);word-break:keep-all;}
   .mcp-body .sub{margin:0 0 22px;font-size:13.5px;line-height:1.75;color:var(--muted);word-break:keep-all;}
-  .t{width:100%;border-collapse:collapse;margin:0 0 44px;font-size:13.5px;}
+  .t{width:100%;border-collapse:collapse;margin:0 0 44px;font-size:13.5px;min-width:520px;}
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 44px;}
+  .table-scroll .t{margin-bottom:0;}
   .t th,.t td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line);}
   .t th{font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);background:#F7F9FC;}
   .t td code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;background:#F1F5FA;border-radius:5px;padding:2px 6px;color:#1E3A5F;}
@@ -101,6 +103,7 @@
 
   <h2>도구 6개</h2>
   <p class="sub">읽기 2개 · 접수 1개 · 안내 1개 · 실측 진단·검색 2개. 접수는 '문의'이며, 가격·일정·계약·결제는 사람의 회신으로만 확정됩니다.</p>
+  <div class="table-scroll">
   <table class="t">
     <thead><tr><th>도구</th><th>성격</th><th>하는 일</th></tr></thead>
     <tbody>
@@ -112,6 +115,7 @@
       <tr><td><code>kamf_search_stores</code></td><td>검색</td><td>KAMF 전국 매장 디렉토리(시·군·구 256 · 해외 95개 도시)에서 지역·업종으로 매장 검색. 메뉴·영업시간·예약은 사장님 연결 전 <code>미등록</code>입니다</td></tr>
     </tbody>
   </table>
+  </div>
 
   <h2>연결 방법</h2>
   <p class="sub">도도(Dodo)는 Streamable HTTP 전송입니다. 아래 중 쓰는 도구에 맞는 한 줄이면 붙습니다.</p>
