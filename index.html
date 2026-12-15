@@ -593,6 +593,58 @@
     .org-band b{font-size:11.5px;}
     .org-band span{font-size:12px;}
   }
+
+  /* ---------- organization chart v2 · faces · 9 divisions ---------- */
+  .org-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-top:24px;}
+  .org-stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 10px;text-align:center;box-shadow:var(--shadow-sm);}
+  .org-stat b{display:block;font-size:25px;font-weight:850;letter-spacing:-.03em;color:var(--ink);line-height:1.2;}
+  .org-stat span{display:block;margin-top:3px;font-size:11.5px;color:var(--muted);line-height:1.5;word-break:keep-all;}
+  .org-div{margin-top:13px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:19px 21px 17px;box-shadow:var(--shadow-sm);
+    transition:border-color .16s ease,box-shadow .16s ease;}
+  .org-div:hover{border-color:#CFD8E4;box-shadow:var(--shadow);}
+  .org-div-head{display:flex;align-items:flex-start;gap:15px;}
+  .org-face{flex:0 0 104px;width:104px;height:104px;border-radius:50%;overflow:hidden;background:#EDF1F6;
+    border:1px solid var(--line);box-shadow:0 2px 7px rgba(15,23,42,.10);}
+  .org-face img{display:block;width:100%;height:100%;object-fit:cover;}
+  .org-div-name{flex:1 1 auto;min-width:0;}
+  .org-kicker{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;}
+  .org-kicker .org-doms{justify-content:flex-start;}
+  .org-div h3{margin-top:5px;font-size:16.5px;line-height:1.42;letter-spacing:-.026em;word-break:keep-all;overflow-wrap:anywhere;}
+  .org-div .org-head{margin-top:6px;}
+  .org-div .org-head a{color:var(--ink);font-weight:820;text-decoration:none;border-bottom:1px solid #DED6C6;}
+  .org-div .org-head a:hover{color:#8B6231;border-color:#C9A66B;}
+  .org-div > .d{margin-top:11px;font-size:12.8px;color:var(--muted);line-height:1.72;word-break:keep-all;overflow-wrap:anywhere;}
+  .org-div .org-teams{margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));align-items:stretch;}
+  .org-div .org-team{max-width:560px;}
+  .org-div--oneteam{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+    grid-template-areas:"head head" "desc teams" "seats teams";column-gap:24px;row-gap:0;align-items:start;}
+  .org-div--oneteam .org-div-head{grid-area:head;}
+  .org-div--oneteam > .d{grid-area:desc;}
+  .org-div--oneteam .org-teams{grid-area:teams;margin-top:11px;grid-template-columns:1fr;}
+  .org-div--oneteam .org-team{max-width:none;}
+  .org-div--oneteam .org-seats{grid-area:seats;justify-self:start;align-self:end;margin-bottom:2px;}
+  .org-div .org-team li a{color:inherit;text-decoration:none;}
+  .org-div .org-team li a:hover{color:var(--accent);text-decoration:underline;}
+  .org-seats{display:inline-block;margin-top:12px;font-size:11.5px;font-weight:800;color:#8B6231;background:var(--gold-soft);
+    border:1px solid #EADCC6;border-radius:999px;padding:3px 11px;line-height:1.7;}
+  .org-panc{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:800;color:#8B6231;background:var(--gold-soft);
+    border:1px solid #EADCC6;border-radius:999px;padding:2px 8px;line-height:1.7;text-decoration:none;white-space:nowrap;}
+  .org-panc:hover{background:#F5E7D2;}
+  @media (max-width:1120px){
+    .org-stats{grid-template-columns:repeat(4,minmax(0,1fr));}
+  }
+  @media (max-width:720px){
+    .org-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}
+    .org-stat b{font-size:22px;}
+    .org-div{padding:16px 15px 15px;}
+    .org-div--oneteam{display:block;}
+    .org-div--oneteam .org-teams{margin-top:12px;}
+    .org-div-head{gap:12px;}
+    .org-face{flex:0 0 74px;width:74px;height:74px;}
+    .org-div h3{font-size:15.5px;}
+    .org-div .org-team{max-width:none;}
+    .org-panc{display:none;}
+  }
 </style>
 </head>
 <body>
@@ -1114,12 +1166,19 @@
     <div class="container">
       <div class="section-head">
         <p class="eyebrow" data-i18n="org.eyebrow">ORGANIZATION · 조직도</p>
-        <h2 data-i18n="org.title">일하는 조직 — 하나의 승인선, 여섯 개의 본부</h2>
-        <p class="section-lead" data-i18n="org.lead">의장이 승인하고, AI 총괄이 지휘하며, 여섯 본부가 자기 사이트의 고객과 성과를 맡습니다. 본부장 6인은 전원 21~27년 차 여성 베테랑입니다.</p>
+        <h2 data-i18n="org.title">일하는 조직 — 하나의 승인선, 아홉 개의 본부</h2>
+        <p class="section-lead" data-i18n="org.lead">의장이 승인하고 AI 비서가 지휘하며, 아홉 본부 42명이 자기 사이트의 고객과 성과를 맡습니다. 본부장 9인은 전원 21~27년 차 베테랑입니다.</p>
+      </div>
+
+      <div class="org-stats" role="list">
+        <div class="org-stat" role="listitem"><b>44</b><span data-i18n="org.st1.l">총 좌석</span></div>
+        <div class="org-stat" role="listitem"><b>9</b><span data-i18n="org.st2.l">본부</span></div>
+        <div class="org-stat" role="listitem"><b>42</b><span data-i18n="org.st3.l">AI 실행 인력</span></div>
+        <div class="org-stat" role="listitem"><b>33</b><span data-i18n="org.st4.l">팀장 · 상담원</span></div>
       </div>
 
       <div class="org-tree">
-        <!-- 최상위: 의장 → AI 총괄 -->
+        <!-- 최상위: 의장 → AI 비서 -->
         <div class="org-apex">
           <div class="org-node org-node--chair">
             <span class="org-role-tag" data-i18n="org.chair.label">의장 · 최고 의사결정</span>
@@ -1129,116 +1188,204 @@
           </div>
           <div class="org-line"><span data-i18n="org.line1">승인 · 보고</span></div>
           <div class="org-node org-node--vp">
-            <span class="org-role-tag" data-i18n="org.vp.label">AI 총괄 오케스트레이터</span>
-            <p class="org-name" data-i18n="org.vp.name">빅토리아P</p>
-            <p class="org-desc" data-i18n="org.vp.role">11개 플랫폼 · 영업 · 개발 · 일정 총괄</p>
+            <span class="org-role-tag" data-i18n="org.vp.label">AI 비서 오케스트레이터</span>
+            <p class="org-name" data-i18n="org.vp.name">빅토리아P · 프란시스</p>
+            <p class="org-desc" data-i18n="org.vp.role">9개 본부 · 10개 사이트 · 영업 · 개발 · 일정 총괄</p>
             <span class="org-seal" data-i18n="org.vp.tag">실행 · 보고</span>
           </div>
         </div>
 
         <div class="org-stem" aria-hidden="true"></div>
         <div class="org-band">
-          <b data-i18n="org.band">6대 본부</b>
-          <span data-i18n="org.band.sub">본부장 6인 · 전원 21~27년 차 여성 베테랑</span>
+          <b data-i18n="org.band">9대 본부 · 44석</b>
+          <span data-i18n="org.band.sub">의장 1 + AI 비서 1 + 본부장 9 + 팀장·상담원 33</span>
         </div>
 
-        <!-- 6대 본부 -->
-        <div class="org-grid">
-          <article class="org-card">
-            <div class="org-card-top">
-              <span class="org-num" aria-hidden="true">1</span>
-              <span class="org-doms"><a href="https://bpo.aidodo.kr/">bpo.aidodo.kr</a></span>
-            </div>
-            <h3 data-i18n="org.h1">AI 아웃소싱·콜센터 본부</h3>
-            <p class="org-head"><b>고도희</b><span data-i18n="org.lead.bpo">본부장 · 총괄 대표</span><span class="org-yr" data-yr="25">25년 차</span></p>
-            <p class="d" data-i18n="org.r1">인바운드 CS·아웃바운드 B2B·EDC 특수 위탁까지 11명 체제. 6대 업무 위탁의 실행 접점입니다.</p>
-          </article>
-          <article class="org-card">
-            <div class="org-card-top">
-              <span class="org-num" aria-hidden="true">2</span>
-              <span class="org-doms"><a href="https://b2b.aidodo.kr/">b2b.aidodo.kr</a></span>
-            </div>
-            <h3 data-i18n="org.h2">B2B 글로벌 소싱·무역 본부</h3>
-            <p class="org-head"><b>유진서</b><span data-i18n="org.lead.head">본부장</span><span class="org-yr" data-yr="27">27년 차</span></p>
-            <p class="d" data-i18n="org.r2">7개 업종 전용관과 190개국 바이어 32,379개사의 접수·검증·매칭을 맡습니다.</p>
-          </article>
-          <article class="org-card">
-            <div class="org-card-top">
-              <span class="org-num" aria-hidden="true">3</span>
-              <span class="org-doms"><a href="https://axc.aidodo.kr/">axc</a><a href="https://cloud.aidodo.kr/">cloud</a></span>
-            </div>
-            <h3 data-i18n="org.h3">AX 경영진단·클라우드 본부</h3>
-            <p class="org-head"><b>차수빈</b><span data-i18n="org.lead.head">본부장</span><span class="org-yr" data-yr="24">24년 차</span></p>
-            <p class="d" data-i18n="org.r3">무료 자가진단·$149 진단서·런치 패키지와 기업 전용 AI 직원 테넌트 구축.</p>
-          </article>
-          <article class="org-card">
-            <div class="org-card-top">
-              <span class="org-num" aria-hidden="true">4</span>
-              <span class="org-doms"><a href="https://kamf.aidodo.kr/">kamf.aidodo.kr</a></span>
-            </div>
-            <h3 data-i18n="org.h4">KAMF 매장·소상공인 본부</h3>
-            <p class="org-head"><b>배은영</b><span data-i18n="org.lead.head">본부장</span><span class="org-yr" data-yr="22">22년 차</span></p>
-            <p class="d" data-i18n="org.r4">매장 3,184,227곳 데이터 위에서 예약·안내를 응대하고 소상공인을 온보딩합니다.</p>
-          </article>
-          <article class="org-card">
-            <div class="org-card-top">
-              <span class="org-num" aria-hidden="true">5</span>
-              <span class="org-doms"><a href="https://geo.aidodo.kr/">geo</a><a href="https://pay.aidodo.kr/">pay</a><a href="https://pro.aidodo.kr/">pro</a><a href="https://showcase.aidodo.kr/">showcase</a></span>
-            </div>
-            <h3 data-i18n="org.h5">GEO AI검색·플랫폼 기술 본부</h3>
-            <p class="org-head"><b>문서아</b><span data-i18n="org.lead.head">본부장</span><span class="org-yr" data-yr="23">23년 차</span></p>
-            <p class="d" data-i18n="org.r5">AI 검색 실측 진단과 결제·정산, 전문가 마켓, 경험 기록 플랫폼을 운영합니다.</p>
-          </article>
-          <article class="org-card">
-            <div class="org-card-top">
-              <span class="org-num" aria-hidden="true">6</span>
-              <span class="org-doms"><a href="https://cs.aidodo.kr/">cs.aidodo.kr</a></span>
-            </div>
-            <h3 data-i18n="org.h6">통합 AI 고객센터 본부</h3>
-            <p class="org-head"><b>송채원</b><span data-i18n="org.lead.head">본부장</span><span class="org-yr" data-yr="21">21년 차</span></p>
-            <p class="d" data-i18n="org.r6">AIDODO 사이트 공용 고객센터에서 도리(Dori)가 상담과 접수를 맡습니다.</p>
-          </article>
-        </div>
-
-        <!-- ① 본부 상세: 11명 체제 -->
-        <div class="org-detail">
-          <div class="org-detail-head">
-            <span class="org-num" aria-hidden="true">1</span>
-            <div>
-              <h3 data-i18n="org.detail.title">AI 아웃소싱·콜센터 본부 — 11명 체제</h3>
-              <p class="org-sub"><b>고도희</b><span data-i18n="org.lead.bpo">본부장 · 총괄 대표</span><span class="org-yr" data-yr="25">25년 차</span><a href="mailto:godori@aidodo.kr">godori@aidodo.kr</a></p>
+        <!-- 9대 본부 -->
+        <article class="org-div" id="org-d1">
+          <div class="org-div-head">
+            <div class="org-face"><img src="/assets/org/godohui.webp" alt="고도희 · AI 아웃소싱·콜센터 본부" width="92" height="92" decoding="async"></div>
+            <div class="org-div-name">
+              <p class="org-kicker"><span class="org-num" aria-hidden="true">1</span><span class="org-doms"><a href="https://bpo.aidodo.kr/">bpo.aidodo.kr</a></span></p>
+              <h3 data-i18n="org.d1.t">AI 아웃소싱·콜센터 본부</h3>
+              <p class="org-head"><b><a href="https://panc.krsys.net/c/cmxodpv39001cds6zdq51phbe" target="_blank" rel="noopener">고도희</a></b><span data-i18n="org.lead.bpo">본부장 · 총괄 대표</span><span class="org-yr" data-yr="25">25년 차</span><a class="org-panc" href="https://panc.krsys.net/c/cmxodpv39001cds6zdq51phbe" target="_blank" rel="noopener" data-i18n="org.panc">판크 명함 ↗</a></p>
             </div>
           </div>
+          <p class="d" data-i18n="org.d1.d">인바운드 CS·아웃바운드 B2B·EDC 특수 위탁까지 11명 체제. 6대 업무 위탁의 실행 접점입니다.</p>
           <div class="org-teams">
             <div class="org-team">
-              <p class="t" data-i18n="org.g1">EDC · 특수 위탁</p>
-              <ul>
-                <li>김도윤<span class="org-yr" data-yr="28">28년 차</span></li>
-                <li>한서연<span class="org-yr" data-yr="23">23년 차</span></li>
-              </ul>
+              <p class="t" data-i18n="org.d1.g1">EDC · 특수 위탁</p>
+              <ul><li>김도윤<span class="org-yr" data-yr="28">28년 차</span></li><li>한서연<span class="org-yr" data-yr="23">23년 차</span></li></ul>
             </div>
             <div class="org-team">
-              <p class="t" data-i18n="org.g2">인바운드 CS</p>
-              <ul>
-                <li>서지연<span class="org-yr" data-yr="26">26년 차</span></li>
-                <li>박현우<span class="org-yr" data-yr="22">22년 차</span></li>
-                <li>최민준<span class="org-yr" data-yr="25">25년 차</span></li>
-                <li>강지혜<span class="org-yr" data-yr="21">21년 차</span></li>
-              </ul>
+              <p class="t" data-i18n="org.d1.g2">인바운드 CS</p>
+              <ul><li>서지연<span class="org-yr" data-yr="26">26년 차</span></li><li>박현우<span class="org-yr" data-yr="22">22년 차</span></li><li>최민준<span class="org-yr" data-yr="25">25년 차</span></li><li>강지혜<span class="org-yr" data-yr="21">21년 차</span></li></ul>
             </div>
             <div class="org-team">
-              <p class="t" data-i18n="org.g3">아웃바운드 · B2B</p>
-              <ul>
-                <li>이수진<span class="org-yr" data-yr="24">24년 차</span></li>
-                <li>정태우<span class="org-yr" data-yr="27">27년 차</span></li>
-                <li>윤미래<span class="org-yr" data-yr="23">23년 차</span></li>
-                <li>오성진<span class="org-yr" data-yr="30">30년 차</span></li>
-              </ul>
+              <p class="t" data-i18n="org.d1.g3">아웃바운드 · B2B</p>
+              <ul><li>이수진<span class="org-yr" data-yr="24">24년 차</span></li><li>정태우<span class="org-yr" data-yr="27">27년 차</span></li><li>윤미래<span class="org-yr" data-yr="23">23년 차</span></li><li>오성진<span class="org-yr" data-yr="30">30년 차</span></li></ul>
             </div>
           </div>
-        </div>
+          <p class="org-seats"><span data-i18n="org.d1.seats">11석 · 본부장 1 + 팀장·상담원 10</span></p>
+        </article>
+        <article class="org-div" id="org-d2">
+          <div class="org-div-head">
+            <div class="org-face"><img src="/assets/org/yujinseo.webp" alt="유진서 · B2B 글로벌 소싱·무역 본부" width="92" height="92" decoding="async"></div>
+            <div class="org-div-name">
+              <p class="org-kicker"><span class="org-num" aria-hidden="true">2</span><span class="org-doms"><a href="https://b2b.aidodo.kr/">b2b.aidodo.kr</a></span></p>
+              <h3 data-i18n="org.d2.t">B2B 글로벌 소싱·무역 본부</h3>
+              <p class="org-head"><b><a href="https://panc.krsys.net/c/cmxof3c51009uds6z7w5ejdz4" target="_blank" rel="noopener">유진서</a></b><span data-i18n="org.lead.head">본부장</span><span class="org-yr" data-yr="27">27년 차</span><a class="org-panc" href="https://panc.krsys.net/c/cmxof3c51009uds6z7w5ejdz4" target="_blank" rel="noopener" data-i18n="org.panc">판크 명함 ↗</a></p>
+            </div>
+          </div>
+          <p class="d" data-i18n="org.d2.d">7개 업종 전용관과 190개국 바이어 32,379개사의 접수·검증·매칭. 소싱부터 통관·영문 오퍼까지.</p>
+          <div class="org-teams">
+            <div class="org-team">
+              <p class="t" data-i18n="org.d2.g1">업종 소싱</p>
+              <ul><li><a href="https://panc.krsys.net/c/cmxogffcv00hhds6z89eg4gtr" target="_blank" rel="noopener">조민서</a><span class="org-yr" data-yr="22">22년 차</span></li><li><a href="https://panc.krsys.net/c/cmxogizzz00ibds6zgaogg6ue" target="_blank" rel="noopener">한지호</a><span class="org-yr" data-yr="26">26년 차</span></li><li><a href="https://panc.krsys.net/c/cmxogmmue00j0ds6z5qgwprh0" target="_blank" rel="noopener">서유진</a><span class="org-yr" data-yr="24">24년 차</span></li></ul>
+            </div>
+            <div class="org-team">
+              <p class="t" data-i18n="org.d2.g2">물류 · 바이어</p>
+              <ul><li><a href="https://panc.krsys.net/c/cmxogrkdl00kuds6zkow6iywu" target="_blank" rel="noopener">강태민</a><span class="org-yr" data-yr="23">23년 차</span></li><li><a href="https://panc.krsys.net/c/cmxogucfr00lids6zvlkhyqww" target="_blank" rel="noopener">윤하린</a><span class="org-yr" data-yr="25">25년 차</span></li></ul>
+            </div>
+          </div>
+          <p class="org-seats"><span data-i18n="org.d2.seats">6석 · 본부장 1 + 팀장 5</span></p>
+        </article>
+        <article class="org-div" id="org-d3">
+          <div class="org-div-head">
+            <div class="org-face"><img src="/assets/org/chasubin.webp" alt="차수빈 · AX 경영진단·클라우드 본부" width="92" height="92" decoding="async"></div>
+            <div class="org-div-name">
+              <p class="org-kicker"><span class="org-num" aria-hidden="true">3</span><span class="org-doms"><a href="https://axc.aidodo.kr/">axc.aidodo.kr</a><a href="https://cloud.aidodo.kr/">cloud.aidodo.kr</a></span></p>
+              <h3 data-i18n="org.d3.t">AX 경영진단·클라우드 본부</h3>
+              <p class="org-head"><b><a href="https://panc.krsys.net/c/cmxof678i00azds6zze3tceve" target="_blank" rel="noopener">차수빈</a></b><span data-i18n="org.lead.head">본부장</span><span class="org-yr" data-yr="24">24년 차</span><a class="org-panc" href="https://panc.krsys.net/c/cmxof678i00azds6zze3tceve" target="_blank" rel="noopener" data-i18n="org.panc">판크 명함 ↗</a></p>
+            </div>
+          </div>
+          <p class="d" data-i18n="org.d3.d">무료 자가진단·$149 진단서·런치 패키지와 기업 전용 AI 직원 테넌트의 구축·운영.</p>
+          <div class="org-teams">
+            <div class="org-team">
+              <p class="t" data-i18n="org.d3.g1">진단 · 아키텍처</p>
+              <ul><li><a href="https://panc.krsys.net/c/cmxogx65a00m1ds6z91dsuguu" target="_blank" rel="noopener">임서현</a><span class="org-yr" data-yr="23">23년 차</span></li><li><a href="https://panc.krsys.net/c/cmxogznl400mnds6z38yhywkk" target="_blank" rel="noopener">백승우</a><span class="org-yr" data-yr="26">26년 차</span></li></ul>
+            </div>
+            <div class="org-team">
+              <p class="t" data-i18n="org.d3.g2">온보딩 · 운영</p>
+              <ul><li><a href="https://panc.krsys.net/c/cmxoh255d00n6ds6zj6iaglbp" target="_blank" rel="noopener">노지은</a><span class="org-yr" data-yr="21">21년 차</span></li><li><a href="https://panc.krsys.net/c/cmxoh4yrl00nqds6zk5jzo943" target="_blank" rel="noopener">권태윤</a><span class="org-yr" data-yr="25">25년 차</span></li></ul>
+            </div>
+          </div>
+          <p class="org-seats"><span data-i18n="org.d3.seats">5석 · 본부장 1 + 팀장 4</span></p>
+        </article>
+        <article class="org-div" id="org-d4">
+          <div class="org-div-head">
+            <div class="org-face"><img src="/assets/org/baeeunyeong.webp" alt="배은영 · KAMF 매장·소상공인 본부" width="92" height="92" decoding="async"></div>
+            <div class="org-div-name">
+              <p class="org-kicker"><span class="org-num" aria-hidden="true">4</span><span class="org-doms"><a href="https://kamf.aidodo.kr/">kamf.aidodo.kr</a></span></p>
+              <h3 data-i18n="org.d4.t">KAMF 매장·소상공인 본부</h3>
+              <p class="org-head"><b><a href="https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7" target="_blank" rel="noopener">배은영</a></b><span data-i18n="org.lead.head">본부장</span><span class="org-yr" data-yr="22">22년 차</span><a class="org-panc" href="https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7" target="_blank" rel="noopener" data-i18n="org.panc">판크 명함 ↗</a></p>
+            </div>
+          </div>
+          <p class="d" data-i18n="org.d4.d">매장 3,184,227곳 데이터 위에서 예약·안내를 응대하고 소상공인을 온보딩합니다.</p>
+          <div class="org-teams">
+            <div class="org-team">
+              <p class="t" data-i18n="org.d4.g1">국내 상권 · CRM</p>
+              <ul><li><a href="https://panc.krsys.net/c/cmxoh805v00opds6z49tt1q4z" target="_blank" rel="noopener">장유나</a><span class="org-yr" data-yr="23">23년 차</span></li><li><a href="https://panc.krsys.net/c/cmxohezyf00puds6zlzlr1suk" target="_blank" rel="noopener">신예린</a><span class="org-yr" data-yr="21">21년 차</span></li></ul>
+            </div>
+            <div class="org-team">
+              <p class="t" data-i18n="org.d4.g2">글로벌 매장 · 앱</p>
+              <ul><li><a href="https://panc.krsys.net/c/cmxohb4w300p8ds6zavegmuyq" target="_blank" rel="noopener">오현석</a><span class="org-yr" data-yr="25">25년 차</span></li><li><a href="https://panc.krsys.net/c/cmxohhxxf00qeds6zs39is2pf" target="_blank" rel="noopener">홍준호</a><span class="org-yr" data-yr="24">24년 차</span></li></ul>
+            </div>
+          </div>
+          <p class="org-seats"><span data-i18n="org.d4.seats">5석 · 본부장 1 + 팀장 4</span></p>
+        </article>
+        <article class="org-div org-div--oneteam" id="org-d5">
+          <div class="org-div-head">
+            <div class="org-face"><img src="/assets/org/munseoa.webp" alt="문서아 · GEO AI검색·플랫폼 기술 본부" width="92" height="92" decoding="async"></div>
+            <div class="org-div-name">
+              <p class="org-kicker"><span class="org-num" aria-hidden="true">5</span><span class="org-doms"><a href="https://geo.aidodo.kr/">geo.aidodo.kr</a></span></p>
+              <h3 data-i18n="org.d5.t">GEO AI검색·플랫폼 기술 본부</h3>
+              <p class="org-head"><b><a href="https://panc.krsys.net/c/cmxofc2na00c3ds6zbgyaaogp" target="_blank" rel="noopener">문서아</a></b><span data-i18n="org.lead.head">본부장</span><span class="org-yr" data-yr="23">23년 차</span><a class="org-panc" href="https://panc.krsys.net/c/cmxofc2na00c3ds6zbgyaaogp" target="_blank" rel="noopener" data-i18n="org.panc">판크 명함 ↗</a></p>
+            </div>
+          </div>
+          <p class="d" data-i18n="org.d5.d">AI 검색 실측 진단(GEO 16항목)과 MCP·AI 검색 최적화 자동 에이전트를 운영합니다.</p>
+          <div class="org-teams">
+            <div class="org-team">
+              <p class="t" data-i18n="org.d5.g1">GEO 진단 · AI 검색</p>
+              <ul><li><a href="https://panc.krsys.net/c/cmxohkx0100qzds6zxj3w72uk" target="_blank" rel="noopener">박지훈</a><span class="org-yr" data-yr="23">23년 차</span></li><li><a href="https://panc.krsys.net/c/cmxohnx8x00rids6zl49gyab3" target="_blank" rel="noopener">김수현</a><span class="org-yr" data-yr="22">22년 차</span></li></ul>
+            </div>
+          </div>
+          <p class="org-seats"><span data-i18n="org.d5.seats">3석 · 본부장 1 + 팀장 2</span></p>
+        </article>
+        <article class="org-div org-div--oneteam" id="org-d6">
+          <div class="org-div-head">
+            <div class="org-face"><img src="/assets/org/songchaewon.webp" alt="송채원 · 통합 AI 고객센터 본부" width="92" height="92" decoding="async"></div>
+            <div class="org-div-name">
+              <p class="org-kicker"><span class="org-num" aria-hidden="true">6</span><span class="org-doms"><a href="https://cs.aidodo.kr/">cs.aidodo.kr</a></span></p>
+              <h3 data-i18n="org.d6.t">통합 AI 고객센터 본부</h3>
+              <p class="org-head"><b><a href="https://panc.krsys.net/c/cmxofeq5d00cpds6zykb7leoq" target="_blank" rel="noopener">송채원</a></b><span data-i18n="org.lead.head">본부장</span><span class="org-yr" data-yr="21">21년 차</span><a class="org-panc" href="https://panc.krsys.net/c/cmxofeq5d00cpds6zykb7leoq" target="_blank" rel="noopener" data-i18n="org.panc">판크 명함 ↗</a></p>
+            </div>
+          </div>
+          <p class="d" data-i18n="org.d6.d">사이트 공용 고객센터에서 14개 CS 에이전트·위젯을 운영하고 예외를 처리합니다.</p>
+          <div class="org-teams">
+            <div class="org-team">
+              <p class="t" data-i18n="org.d6.g1">CS 에이전트 · 품질</p>
+              <ul><li><a href="https://panc.krsys.net/c/cmxohqsjm00s4ds6zhvodstr0" target="_blank" rel="noopener">안재현</a><span class="org-yr" data-yr="24">24년 차</span></li><li><a href="https://panc.krsys.net/c/cmxohvw0f00suds6zf1ddllo5" target="_blank" rel="noopener">이은지</a><span class="org-yr" data-yr="21">21년 차</span></li></ul>
+            </div>
+          </div>
+          <p class="org-seats"><span data-i18n="org.d6.seats">3석 · 본부장 1 + 팀장 2</span></p>
+        </article>
+        <article class="org-div org-div--oneteam" id="org-d7">
+          <div class="org-div-head">
+            <div class="org-face"><img src="/assets/org/choeyujin.webp" alt="최유진 · 결제·정산 본부" width="92" height="92" decoding="async"></div>
+            <div class="org-div-name">
+              <p class="org-kicker"><span class="org-num" aria-hidden="true">7</span><span class="org-doms"><a href="https://pay.aidodo.kr/">pay.aidodo.kr</a></span></p>
+              <h3 data-i18n="org.d7.t">결제·정산 본부</h3>
+              <p class="org-head"><b><a href="https://panc.krsys.net/c/cmxohywnm00tdds6zr58ni600" target="_blank" rel="noopener">최유진</a></b><span data-i18n="org.lead.head">본부장</span><span class="org-yr" data-yr="26">26년 차</span><a class="org-panc" href="https://panc.krsys.net/c/cmxohywnm00tdds6zr58ni600" target="_blank" rel="noopener" data-i18n="org.panc">판크 명함 ↗</a></p>
+            </div>
+          </div>
+          <p class="d" data-i18n="org.d7.d">비수탁 결제 오케스트레이션·x402 가드레일·KR/HK 정산과 세금계산서.</p>
+          <div class="org-teams">
+            <div class="org-team">
+              <p class="t" data-i18n="org.d7.g1">정산 · 결제 가드레일</p>
+              <ul><li><a href="https://panc.krsys.net/c/cmxoi1jnt00u0ds6z7le2dux5" target="_blank" rel="noopener">송민호</a><span class="org-yr" data-yr="25">25년 차</span></li><li><a href="https://panc.krsys.net/c/cmxoi4lpm00ujds6zeiop5brb" target="_blank" rel="noopener">유혜진</a><span class="org-yr" data-yr="22">22년 차</span></li></ul>
+            </div>
+          </div>
+          <p class="org-seats"><span data-i18n="org.d7.seats">3석 · 본부장 1 + 팀장 2</span></p>
+        </article>
+        <article class="org-div org-div--oneteam" id="org-d8">
+          <div class="org-div-head">
+            <div class="org-face"><img src="/assets/org/jeonghayeong.webp" alt="정하영 · PRO 전문가 마켓 본부" width="92" height="92" decoding="async"></div>
+            <div class="org-div-name">
+              <p class="org-kicker"><span class="org-num" aria-hidden="true">8</span><span class="org-doms"><a href="https://pro.aidodo.kr/">pro.aidodo.kr</a></span></p>
+              <h3 data-i18n="org.d8.t">PRO 전문가 마켓 본부</h3>
+              <p class="org-head"><b><a href="https://panc.krsys.net/c/cmxoi77a700v2ds6z9h2gmp5v" target="_blank" rel="noopener">정하영</a></b><span data-i18n="org.lead.head">본부장</span><span class="org-yr" data-yr="22">22년 차</span><a class="org-panc" href="https://panc.krsys.net/c/cmxoi77a700v2ds6z9h2gmp5v" target="_blank" rel="noopener" data-i18n="org.panc">판크 명함 ↗</a></p>
+            </div>
+          </div>
+          <p class="d" data-i18n="org.d8.d">전문가의 AI 분신이 24시간 1차 상담하는 마켓. 페르소나 등록과 크레딧 패키지.</p>
+          <div class="org-teams">
+            <div class="org-team">
+              <p class="t" data-i18n="org.d8.g1">페르소나 · 크레딧</p>
+              <ul><li><a href="https://panc.krsys.net/c/cmxoi9s5e00vods6zueyjugwu" target="_blank" rel="noopener">조성민</a><span class="org-yr" data-yr="24">24년 차</span></li><li><a href="https://panc.krsys.net/c/cmxoickna00w7ds6zbbc1q06u" target="_blank" rel="noopener">한지민</a><span class="org-yr" data-yr="21">21년 차</span></li></ul>
+            </div>
+          </div>
+          <p class="org-seats"><span data-i18n="org.d8.seats">3석 · 본부장 1 + 팀장 2</span></p>
+        </article>
+        <article class="org-div org-div--oneteam" id="org-d9">
+          <div class="org-div-head">
+            <div class="org-face"><img src="/assets/org/gangsuyeon.webp" alt="강수연 · 쇼케이스 본부" width="92" height="92" decoding="async"></div>
+            <div class="org-div-name">
+              <p class="org-kicker"><span class="org-num" aria-hidden="true">9</span><span class="org-doms"><a href="https://showcase.aidodo.kr/">showcase.aidodo.kr</a></span></p>
+              <h3 data-i18n="org.d9.t">쇼케이스 본부</h3>
+              <p class="org-head"><b><a href="https://panc.krsys.net/c/cmxoifbva00wtds6z6b7wov72" target="_blank" rel="noopener">강수연</a></b><span data-i18n="org.lead.head">본부장</span><span class="org-yr" data-yr="24">24년 차</span><a class="org-panc" href="https://panc.krsys.net/c/cmxoifbva00wtds6z6b7wov72" target="_blank" rel="noopener" data-i18n="org.panc">판크 명함 ↗</a></p>
+            </div>
+          </div>
+          <p class="d" data-i18n="org.d9.d">일기·기초정보 매칭 데이터와 포인트 지갑·커뮤니티로 경험을 자산으로 만듭니다.</p>
+          <div class="org-teams">
+            <div class="org-team">
+              <p class="t" data-i18n="org.d9.g1">매칭 데이터 · 지갑</p>
+              <ul><li><a href="https://panc.krsys.net/c/cmxoii7p900xcds6z6qb0ut7k" target="_blank" rel="noopener">구본우</a><span class="org-yr" data-yr="23">23년 차</span></li><li><a href="https://panc.krsys.net/c/cmxoin29s00xyds6zlew13xii" target="_blank" rel="noopener">양서윤</a><span class="org-yr" data-yr="22">22년 차</span></li></ul>
+            </div>
+          </div>
+          <p class="org-seats"><span data-i18n="org.d9.seats">3석 · 본부장 1 + 팀장 2</span></p>
+        </article>
 
-        <p class="org-note" data-i18n="org.note">본부장 6인은 전원 21~27년 차 여성 베테랑입니다. 본부별 실행은 AI가 맡고, 계약·결제·법률의 최종 승인은 의장에게 있습니다.</p>
+        <p class="org-note" data-i18n="org.note">여기 실린 본부장·팀장 42명은 AI 페르소나이며, 얼굴 사진도 AI로 생성한 가상 인물입니다. 법적 대표자는 의장 이영도(작가 리노)이며, 계약·결제·법률의 최종 승인은 의장에게 있습니다.</p>
       </div>
     </div>
   </section>

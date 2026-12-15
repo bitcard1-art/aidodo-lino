@@ -77,27 +77,48 @@ aidodo.kr의 지식센터는 AI 전환의 질문에 **결론을 먼저** 쓰고 
 
 English: The knowledge center answers the ten most common SMB AX questions with the conclusion first, then evidence. Static HTML, no JS required. Cases are KRSYS's own operations, labelled applied / pilot / proposal. Prices are published prices (VAT excluded); no savings or ROI claims are made.
 
-## 2c. 조직 — 의장 · AI 총괄 · 6대 본부 (aidodo.kr/#organization)
+## 2c. 조직 — 의장 · AI 비서 · 9대 본부 44석 (aidodo.kr/#organization)
 
-> 허브 첫 화면의 「조직도」 섹션(`https://aidodo.kr/#organization`)에 실린 구조 그대로입니다. 결정은 사람(의장)이, 실행은 AI와 본부가 맡습니다.
+> 허브 첫 화면의 「조직도」 섹션(`https://aidodo.kr/#organization`)에 실린 구조 그대로입니다. 결정은 사람(의장)이, 실행은 AI 비서와 아홉 본부가 맡습니다.
 
 | 단계 | 담당 | 역할 |
 |---|---|---|
 | 의장 · 최고 의사결정 (PPR 최종 승인선) | 이영도 (작가 리노) | 법률 · 자금 · 핵심 계약 |
-| AI 총괄 오케스트레이터 | 빅토리아P | 11개 플랫폼 · 영업 · 개발 · 일정 총괄 |
+| AI 비서 오케스트레이터 | 빅토리아P · 프란시스 | 9개 본부 · 10개 사이트 · 영업 · 개발 · 일정 총괄 |
 
-| # | 본부 | 사이트 | 본부장 | 경력 |
-|---|---|---|---|---|
-| 1 | AI 아웃소싱·콜센터 본부 (11명 체제) | bpo.aidodo.kr | 고도희 · 총괄 대표 | 25년 차 |
-| 2 | B2B 글로벌 소싱·무역 본부 | b2b.aidodo.kr | 유진서 | 27년 차 |
-| 3 | AX 경영진단·클라우드 본부 | axc.aidodo.kr · cloud.aidodo.kr | 차수빈 | 24년 차 |
-| 4 | KAMF 매장·소상공인 본부 | kamf.aidodo.kr | 배은영 | 22년 차 |
-| 5 | GEO AI검색·플랫폼 기술 본부 | geo.aidodo.kr · pay · pro · showcase | 문서아 | 23년 차 |
-| 6 | 통합 AI 고객센터 본부 | cs.aidodo.kr | 송채원 | 21년 차 |
+**총 44석 = 의장 1 + AI 비서 1 + 본부장 9 + 팀장·상담원 33.**
 
-본부 1은 세 팀으로 나뉩니다 — EDC·특수 위탁(김도윤 28년 차, 한서연 23년 차), 인바운드 CS(서지연 26년 차, 박현우 22년 차, 최민준 25년 차, 강지혜 21년 차), 아웃바운드·B2B(이수진 24년 차, 정태우 27년 차, 윤미래 23년 차, 오성진 30년 차). 본부장 6인은 전원 21~27년 차 여성 베테랑이고, 계약·결제·법률의 최종 승인은 의장에게 있습니다.
+| # | 본부 | 사이트 | 본부장 | 경력 | 좌석 |
+|---|---|---|---|---|---|
+| 1 | AI 아웃소싱·콜센터 본부 | bpo.aidodo.kr | 고도희 · 총괄 대표 | 25년 차 | 11석 |
+| 2 | B2B 글로벌 소싱·무역 본부 | b2b.aidodo.kr | 유진서 | 27년 차 | 6석 |
+| 3 | AX 경영진단·클라우드 본부 | axc.aidodo.kr · cloud.aidodo.kr | 차수빈 | 24년 차 | 5석 |
+| 4 | KAMF 매장·소상공인 본부 | kamf.aidodo.kr | 배은영 | 22년 차 | 5석 |
+| 5 | GEO AI검색·플랫폼 기술 본부 | geo.aidodo.kr | 문서아 | 23년 차 | 3석 |
+| 6 | 통합 AI 고객센터 본부 | cs.aidodo.kr | 송채원 | 21년 차 | 3석 |
+| 7 | 결제·정산 본부 | pay.aidodo.kr | 최유진 | 26년 차 | 3석 |
+| 8 | PRO 전문가 마켓 본부 | pro.aidodo.kr | 정하영 | 22년 차 | 3석 |
+| 9 | 쇼케이스 본부 | showcase.aidodo.kr | 강수연 | 24년 차 | 3석 |
 
-English: The hub's org chart shows the chair (final PPR approval line), the AI chief orchestrator (Victoria P over 11 platforms) and six divisions, each owning one or more sites: BPO (11 people), B2B, AXC·Cloud, KAMF, GEO·Pay·PRO·Showcase, CS. All six division heads are women with 21–27 years of experience. Contracts, payments and legal matters are approved by the chair.
+본부별 팀 (팀장·상담원 33명):
+
+| 본부 | 팀 · 인원 |
+|---|---|
+| 1 | EDC·특수 위탁(김도윤 28년 차, 한서연 23년 차) · 인바운드 CS(서지연 26년 차, 박현우 22년 차, 최민준 25년 차, 강지혜 21년 차) · 아웃바운드·B2B(이수진 24년 차, 정태우 27년 차, 윤미래 23년 차, 오성진 30년 차) |
+| 2 | 업종 소싱(조민서 22년 차, 한지호 26년 차, 서유진 24년 차) · 물류·바이어(강태민 23년 차, 윤하린 25년 차) |
+| 3 | 진단·아키텍처(임서현 23년 차, 백승우 26년 차) · 온보딩·운영(노지은 21년 차, 권태윤 25년 차) |
+| 4 | 국내 상권·CRM(장유나 23년 차, 신예린 21년 차) · 글로벌 매장·앱(오현석 25년 차, 홍준호 24년 차) |
+| 5 | GEO 진단·AI 검색(박지훈 23년 차, 김수현 22년 차) |
+| 6 | CS 에이전트·품질(안재현 24년 차, 이은지 21년 차) |
+| 7 | 정산·결제 가드레일(송민호 25년 차, 유혜진 22년 차) |
+| 8 | 페르소나·크레딧(조성민 24년 차, 한지민 21년 차) |
+| 9 | 매칭 데이터·지갑(구본우 23년 차, 양서윤 22년 차) |
+
+본부장 9인은 전원 21~27년 차 여성 베테랑입니다. 본부장·팀장 42명은 AI 페르소나이며 얼굴 사진도 AI 생성 가상 인물이고, 법적 대표자와 계약·결제·법률의 최종 승인은 의장 이영도(작가 리노)에게 있습니다.
+
+본부장 판크 명함(공개): 고도희 `https://panc.krsys.net/c/cmxodpv39001cds6zdq51phbe` · 유진서 `https://panc.krsys.net/c/cmxof3c51009uds6z7w5ejdz4` · 차수빈 `https://panc.krsys.net/c/cmxof678i00azds6zze3tceve` · 배은영 `https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7` · 문서아 `https://panc.krsys.net/c/cmxofc2na00c3ds6zbgyaaogp` · 송채원 `https://panc.krsys.net/c/cmxofeq5d00cpds6zykb7leoq` · 최유진 `https://panc.krsys.net/c/cmxohywnm00tdds6zr58ni600` · 정하영 `https://panc.krsys.net/c/cmxoi77a700v2ds6z9h2gmp5v` · 강수연 `https://panc.krsys.net/c/cmxoifbva00wtds6z6b7wov72`. 팀장 23명의 명함도 같은 형식(`https://panc.krsys.net/c/{카드ID}`)으로 공개되어 있습니다.
+
+English: The hub's org chart shows the chair (final PPR approval line), the AI assistant orchestrator (Victoria P · Francis over 9 divisions and 10 sites) and nine divisions — 44 seats in total: 1 chair + 1 AI assistant + 9 division heads + 33 team leads and agents. Divisions: BPO (11 seats), B2B (6), AXC·Cloud (5), KAMF (5), GEO (3), CS (3), Pay (3), PRO (3), Showcase (3). All nine division heads are women with 21–27 years of experience. The 42 heads and team members are AI personas and their portraits are AI-generated; the legal representative is Lee Young-do (author Lino), and contracts, payments and legal matters are approved by the chair.
 
 ## 3. 실측 자산 데이터 (기준일 2026-12-13)
 
