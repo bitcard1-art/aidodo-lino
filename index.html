@@ -214,6 +214,9 @@
   @media (min-width:1121px){
     html[lang="vi"] #navLinks a[data-i18n="nav.insights"],
     html[lang="ja"] #navLinks a[data-i18n="nav.insights"]{display:none;}
+    /* 조직도 메뉴: 베트남어·일본어는 라벨이 길어 상단 메뉴가 넘치므로 데스크톱에서만 숨깁니다(모바일 메뉴·푸터에는 유지) */
+    html[lang="vi"] #navLinks a[data-i18n="nav.org"],
+    html[lang="ja"] #navLinks a[data-i18n="nav.org"]{display:none;}
   }
   /* 일본어·중국어는 띄어쓰기가 없어 keep-all 로는 카드 안에서 줄이 바뀌지 않는다 → 이 섹션 글자는 단위 줄바꿈 허용 */
   html[lang="ja"] #ecosystem p,html[lang="zh"] #ecosystem p,
@@ -517,6 +520,79 @@
     .goal-top{gap:8px;}
     .asset-mini li{max-width:100%;}
   }
+
+  /* ---------- organization chart ---------- */
+  .org-tree{margin-top:36px;}
+  .org-apex{display:flex;flex-direction:column;align-items:center;}
+  .org-node{width:100%;max-width:560px;min-width:0;background:#fff;border:1px solid var(--line);
+    border-radius:18px;padding:20px 22px 18px;text-align:center;box-shadow:var(--shadow);}
+  .org-node--chair{border-color:#E2CFB2;background:linear-gradient(180deg,#FFFDF9,#fff);}
+  .org-node--vp{border-color:#CBD8EC;background:linear-gradient(180deg,#F7FAFF,#fff);}
+  .org-role-tag{display:block;font-size:11px;font-weight:850;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);}
+  .org-node--vp .org-role-tag{color:var(--accent);}
+  .org-name{margin-top:7px;font-size:23px;font-weight:820;letter-spacing:-.03em;color:var(--ink);line-height:1.28;}
+  .org-name .sub{display:inline-block;margin-left:7px;font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:0;vertical-align:2px;}
+  .org-desc{margin-top:6px;font-size:13px;color:var(--slate);line-height:1.65;word-break:keep-all;overflow-wrap:anywhere;}
+  .org-seal{display:inline-block;margin-top:11px;font-size:11.5px;font-weight:800;color:#8B6231;
+    background:var(--gold-soft);border:1px solid #EADCC6;border-radius:999px;padding:4px 11px;line-height:1.6;}
+  .org-node--vp .org-seal{color:#1D4ED8;background:#EDF2FF;border-color:#D6E1FA;}
+  .org-line{position:relative;width:100%;height:54px;display:flex;align-items:center;justify-content:center;}
+  .org-line::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;
+    background:repeating-linear-gradient(#CBD5E1 0 5px,transparent 5px 11px);}
+  .org-line span{position:relative;z-index:1;background:var(--bg);border:1px solid var(--line);border-radius:999px;
+    padding:3px 11px;font-size:11px;font-weight:800;letter-spacing:.03em;color:var(--slate);white-space:nowrap;}
+  .org-stem{width:2px;height:26px;margin:0 auto;background:repeating-linear-gradient(#CBD5E1 0 5px,transparent 5px 11px);}
+  .org-band{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px 10px;text-align:center;}
+  .org-band b{background:var(--navy);color:#fff;font-size:12px;font-weight:820;letter-spacing:.02em;border-radius:999px;padding:6px 14px;line-height:1.6;}
+  .org-band span{font-size:12.5px;color:var(--muted);line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;}
+  .org-grid{margin-top:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+  .org-card{display:flex;flex-direction:column;gap:8px;min-width:0;background:#fff;border:1px solid var(--line);
+    border-radius:16px;padding:17px 18px 16px;box-shadow:var(--shadow-sm);
+    transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;}
+  .org-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#CFD8E4;}
+  .org-card-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 8px;}
+  .org-num{flex:0 0 26px;width:26px;height:26px;border-radius:8px;background:var(--gold-soft);color:#8B6231;
+    font-size:12px;font-weight:850;display:flex;align-items:center;justify-content:center;}
+  .org-doms{display:flex;flex-wrap:wrap;gap:4px;min-width:0;justify-content:flex-end;}
+  .org-doms a{font-size:11px;font-weight:750;color:var(--slate);background:var(--soft);border:1px solid var(--line-2);
+    border-radius:999px;padding:3px 8px;white-space:nowrap;line-height:1.6;}
+  .org-doms a:hover{color:var(--accent);border-color:#CBD8EC;background:#F4F8FF;}
+  .org-card h3{font-size:15.5px;line-height:1.42;letter-spacing:-.026em;word-break:keep-all;overflow-wrap:anywhere;}
+  .org-head{display:flex;flex-wrap:wrap;align-items:center;gap:5px 7px;font-size:12.5px;color:var(--muted);line-height:1.6;}
+  .org-head b{font-size:14px;font-weight:820;color:var(--ink);}
+  .org-yr{flex:0 0 auto;font-size:10.5px;font-weight:820;color:var(--ok);background:#E6F4F1;border-radius:999px;
+    padding:2px 7px;white-space:nowrap;line-height:1.7;}
+  .org-card p.d{margin-top:auto;font-size:12.5px;color:var(--muted);line-height:1.74;word-break:keep-all;overflow-wrap:anywhere;}
+  .org-detail{margin-top:16px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);
+    border-radius:16px;padding:20px 22px 18px;box-shadow:var(--shadow-sm);}
+  .org-detail-head{display:flex;gap:12px;align-items:flex-start;}
+  .org-detail-head .org-num{margin-top:1px;}
+  .org-detail-head h3{font-size:16px;line-height:1.44;letter-spacing:-.026em;word-break:keep-all;overflow-wrap:anywhere;}
+  .org-sub{margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;font-size:12.5px;color:var(--muted);line-height:1.6;}
+  .org-sub b{font-size:14px;font-weight:820;color:var(--ink);}
+  .org-sub a{color:var(--accent);font-weight:700;}
+  .org-teams{margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start;}
+  .org-team{min-width:0;background:var(--soft);border:1px solid var(--line-2);border-radius:12px;padding:13px 14px;}
+  .org-team .t{font-size:11.5px;font-weight:820;letter-spacing:.02em;color:var(--gold);line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;}
+  .org-team ul{margin-top:9px;display:flex;flex-wrap:wrap;gap:6px;}
+  .org-team li{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid var(--line);
+    border-radius:999px;padding:4px 9px;font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap;}
+  .org-note{margin-top:16px;font-size:12.5px;color:var(--muted-2);line-height:1.74;word-break:keep-all;overflow-wrap:anywhere;}
+  html[lang="ja"] .org h3,html[lang="zh"] .org h3,
+  html[lang="ja"] .org p,html[lang="zh"] .org p,html[lang="ja"] .org .org-band span,html[lang="zh"] .org .org-band span{word-break:normal;}
+  @media (max-width:1120px){
+    .org-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .org-teams{grid-template-columns:repeat(2,minmax(0,1fr));}
+  }
+  @media (max-width:720px){
+    .org-node{max-width:none;padding:17px 18px 16px;}
+    .org-name{font-size:21px;}
+    .org-grid{grid-template-columns:1fr;}
+    .org-teams{grid-template-columns:1fr;}
+    .org-detail{padding:16px 16px 15px;}
+    .org-band b{font-size:11.5px;}
+    .org-band span{font-size:12px;}
+  }
 </style>
 </head>
 <body>
@@ -542,6 +618,7 @@
     </a>
     <nav class="nav-links" id="navLinks" aria-label="주요 메뉴">
       <a href="#ecosystem" data-i18n="nav.ecosystem">생태계 · 플랫폼</a>
+      <a href="#organization" data-i18n="nav.org">조직도</a>
       <a href="/insights/" data-i18n="nav.insights">지식센터</a>
       <a href="#purpose" data-i18n="nav.purpose">목적별 바로가기</a>
       <a href="#vision" data-i18n="nav.vision">철학</a>
@@ -1032,6 +1109,140 @@
     </div>
   </section>
 
+  <!-- ORGANIZATION -->
+  <section class="section org" id="organization">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="org.eyebrow">ORGANIZATION · 조직도</p>
+        <h2 data-i18n="org.title">일하는 조직 — 하나의 승인선, 여섯 개의 본부</h2>
+        <p class="section-lead" data-i18n="org.lead">의장이 승인하고, AI 총괄이 지휘하며, 여섯 본부가 자기 사이트의 고객과 성과를 맡습니다. 본부장 6인은 전원 21~27년 차 여성 베테랑입니다.</p>
+      </div>
+
+      <div class="org-tree">
+        <!-- 최상위: 의장 → AI 총괄 -->
+        <div class="org-apex">
+          <div class="org-node org-node--chair">
+            <span class="org-role-tag" data-i18n="org.chair.label">의장 · 최고 의사결정</span>
+            <p class="org-name">이영도<span class="sub">Lino</span></p>
+            <p class="org-desc" data-i18n="org.chair.role">법률 · 자금 · 핵심 계약</p>
+            <span class="org-seal" data-i18n="org.chair.tag">PPR 최종 승인선</span>
+          </div>
+          <div class="org-line"><span data-i18n="org.line1">승인 · 보고</span></div>
+          <div class="org-node org-node--vp">
+            <span class="org-role-tag" data-i18n="org.vp.label">AI 총괄 오케스트레이터</span>
+            <p class="org-name" data-i18n="org.vp.name">빅토리아P</p>
+            <p class="org-desc" data-i18n="org.vp.role">11개 플랫폼 · 영업 · 개발 · 일정 총괄</p>
+            <span class="org-seal" data-i18n="org.vp.tag">실행 · 보고</span>
+          </div>
+        </div>
+
+        <div class="org-stem" aria-hidden="true"></div>
+        <div class="org-band">
+          <b data-i18n="org.band">6대 본부</b>
+          <span data-i18n="org.band.sub">본부장 6인 · 전원 21~27년 차 여성 베테랑</span>
+        </div>
+
+        <!-- 6대 본부 -->
+        <div class="org-grid">
+          <article class="org-card">
+            <div class="org-card-top">
+              <span class="org-num" aria-hidden="true">1</span>
+              <span class="org-doms"><a href="https://bpo.aidodo.kr/">bpo.aidodo.kr</a></span>
+            </div>
+            <h3 data-i18n="org.h1">AI 아웃소싱·콜센터 본부</h3>
+            <p class="org-head"><b>고도희</b><span data-i18n="org.lead.bpo">본부장 · 총괄 대표</span><span class="org-yr" data-yr="25">25년 차</span></p>
+            <p class="d" data-i18n="org.r1">인바운드 CS·아웃바운드 B2B·EDC 특수 위탁까지 11명 체제. 6대 업무 위탁의 실행 접점입니다.</p>
+          </article>
+          <article class="org-card">
+            <div class="org-card-top">
+              <span class="org-num" aria-hidden="true">2</span>
+              <span class="org-doms"><a href="https://b2b.aidodo.kr/">b2b.aidodo.kr</a></span>
+            </div>
+            <h3 data-i18n="org.h2">B2B 글로벌 소싱·무역 본부</h3>
+            <p class="org-head"><b>유진서</b><span data-i18n="org.lead.head">본부장</span><span class="org-yr" data-yr="27">27년 차</span></p>
+            <p class="d" data-i18n="org.r2">7개 업종 전용관과 190개국 바이어 32,379개사의 접수·검증·매칭을 맡습니다.</p>
+          </article>
+          <article class="org-card">
+            <div class="org-card-top">
+              <span class="org-num" aria-hidden="true">3</span>
+              <span class="org-doms"><a href="https://axc.aidodo.kr/">axc</a><a href="https://cloud.aidodo.kr/">cloud</a></span>
+            </div>
+            <h3 data-i18n="org.h3">AX 경영진단·클라우드 본부</h3>
+            <p class="org-head"><b>차수빈</b><span data-i18n="org.lead.head">본부장</span><span class="org-yr" data-yr="24">24년 차</span></p>
+            <p class="d" data-i18n="org.r3">무료 자가진단·$149 진단서·런치 패키지와 기업 전용 AI 직원 테넌트 구축.</p>
+          </article>
+          <article class="org-card">
+            <div class="org-card-top">
+              <span class="org-num" aria-hidden="true">4</span>
+              <span class="org-doms"><a href="https://kamf.aidodo.kr/">kamf.aidodo.kr</a></span>
+            </div>
+            <h3 data-i18n="org.h4">KAMF 매장·소상공인 본부</h3>
+            <p class="org-head"><b>배은영</b><span data-i18n="org.lead.head">본부장</span><span class="org-yr" data-yr="22">22년 차</span></p>
+            <p class="d" data-i18n="org.r4">매장 3,184,227곳 데이터 위에서 예약·안내를 응대하고 소상공인을 온보딩합니다.</p>
+          </article>
+          <article class="org-card">
+            <div class="org-card-top">
+              <span class="org-num" aria-hidden="true">5</span>
+              <span class="org-doms"><a href="https://geo.aidodo.kr/">geo</a><a href="https://pay.aidodo.kr/">pay</a><a href="https://pro.aidodo.kr/">pro</a><a href="https://showcase.aidodo.kr/">showcase</a></span>
+            </div>
+            <h3 data-i18n="org.h5">GEO AI검색·플랫폼 기술 본부</h3>
+            <p class="org-head"><b>문서아</b><span data-i18n="org.lead.head">본부장</span><span class="org-yr" data-yr="23">23년 차</span></p>
+            <p class="d" data-i18n="org.r5">AI 검색 실측 진단과 결제·정산, 전문가 마켓, 경험 기록 플랫폼을 운영합니다.</p>
+          </article>
+          <article class="org-card">
+            <div class="org-card-top">
+              <span class="org-num" aria-hidden="true">6</span>
+              <span class="org-doms"><a href="https://cs.aidodo.kr/">cs.aidodo.kr</a></span>
+            </div>
+            <h3 data-i18n="org.h6">통합 AI 고객센터 본부</h3>
+            <p class="org-head"><b>송채원</b><span data-i18n="org.lead.head">본부장</span><span class="org-yr" data-yr="21">21년 차</span></p>
+            <p class="d" data-i18n="org.r6">AIDODO 사이트 공용 고객센터에서 도리(Dori)가 상담과 접수를 맡습니다.</p>
+          </article>
+        </div>
+
+        <!-- ① 본부 상세: 11명 체제 -->
+        <div class="org-detail">
+          <div class="org-detail-head">
+            <span class="org-num" aria-hidden="true">1</span>
+            <div>
+              <h3 data-i18n="org.detail.title">AI 아웃소싱·콜센터 본부 — 11명 체제</h3>
+              <p class="org-sub"><b>고도희</b><span data-i18n="org.lead.bpo">본부장 · 총괄 대표</span><span class="org-yr" data-yr="25">25년 차</span><a href="mailto:godori@aidodo.kr">godori@aidodo.kr</a></p>
+            </div>
+          </div>
+          <div class="org-teams">
+            <div class="org-team">
+              <p class="t" data-i18n="org.g1">EDC · 특수 위탁</p>
+              <ul>
+                <li>김도윤<span class="org-yr" data-yr="28">28년 차</span></li>
+                <li>한서연<span class="org-yr" data-yr="23">23년 차</span></li>
+              </ul>
+            </div>
+            <div class="org-team">
+              <p class="t" data-i18n="org.g2">인바운드 CS</p>
+              <ul>
+                <li>서지연<span class="org-yr" data-yr="26">26년 차</span></li>
+                <li>박현우<span class="org-yr" data-yr="22">22년 차</span></li>
+                <li>최민준<span class="org-yr" data-yr="25">25년 차</span></li>
+                <li>강지혜<span class="org-yr" data-yr="21">21년 차</span></li>
+              </ul>
+            </div>
+            <div class="org-team">
+              <p class="t" data-i18n="org.g3">아웃바운드 · B2B</p>
+              <ul>
+                <li>이수진<span class="org-yr" data-yr="24">24년 차</span></li>
+                <li>정태우<span class="org-yr" data-yr="27">27년 차</span></li>
+                <li>윤미래<span class="org-yr" data-yr="23">23년 차</span></li>
+                <li>오성진<span class="org-yr" data-yr="30">30년 차</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <p class="org-note" data-i18n="org.note">본부장 6인은 전원 21~27년 차 여성 베테랑입니다. 본부별 실행은 AI가 맡고, 계약·결제·법률의 최종 승인은 의장에게 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- VISION -->
   <section class="section section--soft" id="vision">
     <div class="container">
@@ -1250,6 +1461,7 @@
         <div class="foot-col">
           <b data-i18n="foot.col.go">바로가기</b>
           <a href="#ecosystem" data-i18n="nav.ecosystem">생태계 · 플랫폼</a>
+          <a href="#organization" data-i18n="nav.org">조직도</a>
           <a href="#purpose" data-i18n="nav.purpose">목적별 바로가기</a>
           <a href="#assets" data-i18n="nav.assets">자산</a>
           <a href="/insights/">지식센터 · 인사이트 10편</a>
@@ -1276,7 +1488,7 @@
   </div>
 </footer>
 
-<script src="/assets/i18n.js?v=20261213ef"></script>
+<script src="/assets/i18n.js?v=20261215org"></script>
 <script>
 (function(){
   /* ---------- legacy anchors → AXC (기존 책·QR 링크의 #해시 보존) ---------- */
@@ -1320,6 +1532,11 @@
     document.querySelectorAll('[data-i18n-ph]').forEach(function(el){
       var k = el.getAttribute('data-i18n-ph');
       if (d[k] != null) el.setAttribute('placeholder', d[k]);
+    });
+    /* 경력 연차 칩 — 언어별 단위 표기 (예: 25년 차 / 25 yrs / 25年目) */
+    var yrTpl = d['org.yrs'] || '{n}년 차';
+    document.querySelectorAll('[data-yr]').forEach(function(el){
+      el.textContent = yrTpl.replace('{n}', el.getAttribute('data-yr'));
     });
     var sel = document.querySelector('[data-lang-select]');
     if (sel) sel.value = lang;

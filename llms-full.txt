@@ -2,7 +2,7 @@
 
 > 이 문서는 aidodo.kr(대표 허브)과 아홉 플랫폼, 열 개 사이트의 역할·조건·상태를 AI 에이전트와 검색 시스템이 정확히 인용할 수 있도록 정리한 전문입니다. 한국어를 먼저 쓰고, 각 절 뒤에 English를 붙입니다.
 > This file is a bilingual reference so AI agents and search systems can cite AIDODO accurately. Korean first, English after each section.
-> 최종 갱신: 2026-12-13 · 기준 통화: KRW(부가세 별도) · 문의: https://aidodo.kr/ · 계정: https://cloud.aidodo.kr/account/
+> 최종 갱신: 2026-12-15 · 기준 통화: KRW(부가세 별도) · 문의: https://aidodo.kr/ · 계정: https://cloud.aidodo.kr/account/
 
 ---
 
@@ -78,6 +78,28 @@ English: The hub maps nine goal sentences to ten sites in five languages. If no 
 - **직원 30명의 기업이 300명 규모의 경쟁력을 갖추려면 무엇이 필요한가?** — 300명의 사람·시간·데이터를 24시간 접점·데이터 자산·승인 기록으로 메웁니다. 단 데이터는 실적이 아닙니다. · https://aidodo.kr/insights/scale-30-vs-300/
 
 English: Six knowledge-center hubs — insights (10 SMB AX questions), cases (six KRSYS-internal records labelled applied/pilot/proposal), glossary (15 terms), FAQ (24 Q&A), service comparison, calculators. Conclusion-first, evidence after; measured facts only.
+
+## 2c. 조직 — 의장 · AI 총괄 · 6대 본부 (aidodo.kr/#organization)
+
+> 허브 첫 화면의 「조직도」 섹션(`https://aidodo.kr/#organization`)에 실린 구조 그대로입니다. 결정은 사람(의장)이, 실행은 AI와 본부가 맡습니다.
+
+| 단계 | 담당 | 역할 |
+|---|---|---|
+| 의장 · 최고 의사결정 (PPR 최종 승인선) | 이영도 (작가 리노) | 법률 · 자금 · 핵심 계약 |
+| AI 총괄 오케스트레이터 | 빅토리아P | 11개 플랫폼 · 영업 · 개발 · 일정 총괄 |
+
+| # | 본부 | 사이트 | 본부장 | 경력 |
+|---|---|---|---|---|
+| 1 | AI 아웃소싱·콜센터 본부 (11명 체제) | bpo.aidodo.kr | 고도희 · 총괄 대표 | 25년 차 |
+| 2 | B2B 글로벌 소싱·무역 본부 | b2b.aidodo.kr | 유진서 | 27년 차 |
+| 3 | AX 경영진단·클라우드 본부 | axc.aidodo.kr · cloud.aidodo.kr | 차수빈 | 24년 차 |
+| 4 | KAMF 매장·소상공인 본부 | kamf.aidodo.kr | 배은영 | 22년 차 |
+| 5 | GEO AI검색·플랫폼 기술 본부 | geo.aidodo.kr · pay · pro · showcase | 문서아 | 23년 차 |
+| 6 | 통합 AI 고객센터 본부 | cs.aidodo.kr | 송채원 | 21년 차 |
+
+본부 1은 세 팀으로 나뉩니다 — EDC·특수 위탁(김도윤 28년 차, 한서연 23년 차), 인바운드 CS(서지연 26년 차, 박현우 22년 차, 최민준 25년 차, 강지혜 21년 차), 아웃바운드·B2B(이수진 24년 차, 정태우 27년 차, 윤미래 23년 차, 오성진 30년 차). 본부장 6인은 전원 21~27년 차 여성 베테랑이고, 계약·결제·법률의 최종 승인은 의장에게 있습니다.
+
+English: The hub's org chart shows the chair (final PPR approval line), the AI chief orchestrator (Victoria P over 11 platforms) and six divisions, each owning one or more sites: BPO (11 people), B2B, AXC·Cloud, KAMF, GEO·Pay·PRO·Showcase, CS. All six division heads are women with 21–27 years of experience. Contracts, payments and legal matters are approved by the chair.
 
 ## 3. 플랫폼 상세 / Platform details
 
