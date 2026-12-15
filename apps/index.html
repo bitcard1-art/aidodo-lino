@@ -185,9 +185,9 @@
     position:fixed;left:50%;bottom:22px;transform:translate(-50%,14px);
     background:var(--navy);color:#fff;font-size:13px;font-weight:600;
     padding:10px 16px;border-radius:999px;box-shadow:var(--shadow);
-    opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;z-index:50;
+    opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s ease,transform .18s ease,visibility .18s;z-index:50;
   }
-  .toast.on{opacity:1;transform:translate(-50%,0);}
+  .toast.on{opacity:1;visibility:visible;transform:translate(-50%,0);}
 
   @media (min-width:768px){
     .hero{padding:46px 0 40px;}
@@ -340,7 +340,7 @@
   </div>
 </footer>
 
-<div class="toast" id="toast">링크를 복사했습니다</div>
+<div class="toast" id="toast" role="status" aria-live="polite">링크를 복사했습니다</div>
 
 <script>
 (function(){
