@@ -12,7 +12,7 @@
 - **검증(로컬 Playwright, 1440·390 × 5개국어 10회)**: 콘솔 에러 0 · 페이지 에러 0 · 요청 실패 0(로컬 한정 `api.aidodo.kr` 세션 CORS 1종은 오리진 탓으로 분리) · 가로 넘침 **0px** · `org.wk` 키 누락 0 · 비한국어 한글 잔존 0 · 카드 5 · 권역 칩 12. 밴드 크기 1124×661(ko 1440) · 354×1108(ko 390).
 - **검증(실서버 `https://aidodo.kr/`, 같은 10회 — Pages 빌드 `addf3f7` 완료 후)**: 5개국어(KO/EN/VI/JA/ZH) × 1440·390 전부 **콘솔 에러 0건 · 페이지 에러 0건 · 요청 실패 0건 · 가로 넘침 0px**, 언어 드롭다운 전환 정상(밴드 문구·권역 칩이 언어별로 바뀜). 스크린샷 `work/_orgwk/shots/live-{ko,en,vi,ja,zh}-{1440,390}-orgworkers.png`, 결과 JSON `work/_orgwk/shots/qa_wk_live.json` (검증 스크립트 `work/_orgwk/qa_wk.py`).
 - **커밋**: `addf3f7 feat(hub): 조직도 하위 「24시 자동화 워커」 밴드 — 캐미 12권역·보내미·비추미·이어미·셈이 (PPR 인격과 층 분리, 5개국어)`.
-- **남은 일(다른 저장소, 이번에 건드리지 않음)**: `cloud.aidodo.kr/admin/#agentmap` 관제판과 API 워커 라벨(`b2b-aidodo-api` mining `#01~#12` · outreach · rfq · settlement)에 같은 이름표(캐미-권역 · 보내미 · 비추미 · 이어미 · 셈이)를 붙이는 작업은 `kr-ax-cloud`·`b2b-aidodo-api` 담당 작업에서 이어서 하면 된다.
+- **이어서 완료(다른 저장소, 2026-12-15)**: `cloud.aidodo.kr/admin/#agentmap` 에 같은 이름표 밴드(캐미 `KAMI · 12` · 보내미 · 비추미 · 이어미 · 셈이, `GET /v1/admin/divisions/status` 실시간) · 발굴 화면 `캐미 12기 동시 가동`·`캐미-권역 #01` · 영업 실행 `보내미 · BONAEMI 1` 반영(`kr-ax-cloud` 커밋 `eea6763`). API 워커 라벨(`b2b-aidodo-api` mining `name: 캐미-권역`, outreach `보내미`, divisions `WORKER_NAMES`)은 이미 같은 이름으로 동작 중임을 확인)
 
 ## 2026-12-15 (2) — 조직도 `#organization` 9대 본부 · 44석 · 본부장 얼굴 반영
 
