@@ -646,6 +646,54 @@
     .org-div .org-team{max-width:none;}
     .org-panc{display:none;}
   }
+
+  /* ---------- 24h automation workers · discovery & execution engines ---------- */
+  .org-workers{margin-top:22px;padding:24px 24px 20px;border-radius:20px;color:#E8EEF7;
+    background:linear-gradient(160deg,#0B1220 0%,#111C30 62%,#16233A 100%);
+    border:1px solid #24324A;box-shadow:0 24px 48px -30px rgba(11,18,32,.55);}
+  .org-wk-kicker{display:flex;flex-wrap:wrap;align-items:center;gap:7px 9px;font-size:11px;font-weight:850;
+    letter-spacing:.13em;text-transform:uppercase;color:#7FE3D6;line-height:1.6;}
+  .org-wk-kicker .org-dot{flex:0 0 7px;width:7px;height:7px;border-radius:50%;background:#34D3C0;
+    box-shadow:0 0 0 3px rgba(52,211,192,.18);}
+  .org-wk-count{letter-spacing:.02em;font-size:10.5px;font-weight:800;color:#BFE9E2;background:rgba(52,211,192,.12);
+    border:1px solid rgba(52,211,192,.32);border-radius:999px;padding:2px 8px;line-height:1.7;
+    white-space:nowrap;text-transform:none;}
+  .org-workers h3{margin-top:9px;font-size:17.5px;line-height:1.42;letter-spacing:-.026em;color:#F3F7FC;
+    font-weight:820;word-break:keep-all;overflow-wrap:anywhere;}
+  .org-wk-lead{margin-top:8px;max-width:84ch;font-size:12.8px;line-height:1.75;color:#9FB0C6;
+    word-break:keep-all;overflow-wrap:anywhere;}
+  .org-wk-grid{margin-top:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;}
+  .org-wk{min-width:0;display:flex;flex-direction:column;gap:7px;background:rgba(255,255,255,.045);
+    border:1px solid rgba(255,255,255,.10);border-radius:14px;padding:15px 16px 14px;}
+  .org-wk--wide{grid-column:1/-1;}
+  .org-wk-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;}
+  .org-wk-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;font-weight:800;
+    letter-spacing:.06em;color:#8FA4BE;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);
+    border-radius:6px;padding:2px 7px;line-height:1.7;white-space:nowrap;}
+  .org-wk-tag{font-size:10.5px;font-weight:800;color:#7FE3D6;background:rgba(52,211,192,.11);
+    border:1px solid rgba(52,211,192,.30);border-radius:999px;padding:2px 9px;line-height:1.7;white-space:nowrap;}
+  .org-wk-name{font-size:17px;font-weight:850;letter-spacing:-.02em;color:#F7FAFE;line-height:1.34;
+    word-break:keep-all;overflow-wrap:anywhere;}
+  .org-wk-rom{margin-left:7px;font-size:11px;font-weight:700;letter-spacing:.02em;color:#8FA4BE;vertical-align:2px;}
+  .org-wk-desc{font-size:12.4px;line-height:1.72;color:#A9BACE;word-break:keep-all;overflow-wrap:anywhere;}
+  .org-wk-chips{margin-top:2px;display:flex;flex-wrap:wrap;gap:5px;}
+  .org-wk-chips li{max-width:100%;font-size:11.5px;font-weight:700;color:#CFE9E4;background:rgba(52,211,192,.08);
+    border:1px solid rgba(52,211,192,.22);border-radius:999px;padding:3px 9px;line-height:1.6;white-space:nowrap;}
+  .org-wk-foot{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.09);
+    font-size:11.8px;line-height:1.72;color:#8296AE;word-break:keep-all;overflow-wrap:anywhere;}
+  html[lang="ja"] .org-workers h3,html[lang="ja"] .org-workers p,html[lang="ja"] .org-wk-name,
+  html[lang="zh"] .org-workers h3,html[lang="zh"] .org-workers p,html[lang="zh"] .org-wk-name{word-break:normal;}
+  @media (max-width:1120px){
+    .org-wk--wide .org-wk-chips{max-width:100%;}
+  }
+  @media (max-width:720px){
+    .org-workers{padding:18px 15px 16px;border-radius:16px;}
+    .org-wk-grid{grid-template-columns:1fr;gap:9px;}
+    .org-workers h3{font-size:16px;}
+    .org-wk-lead,.org-wk-desc{font-size:12.2px;}
+    .org-wk-name{font-size:16px;}
+    .org-wk-kicker{font-size:10.5px;letter-spacing:.10em;}
+  }
 </style>
 </head>
 <body>
@@ -1386,6 +1434,46 @@
           <p class="org-seats"><span data-i18n="org.d9.seats">3석 · 본부장 1 + 팀장 2</span></p>
         </article>
 
+        <!-- 24시 자동화 워커 — 발굴·실행 엔진 (PPR 판단 인격과 별게) -->
+        <div class="org-workers" id="org-workers">
+          <div class="org-wk-head">
+            <p class="org-wk-kicker"><span class="org-dot" aria-hidden="true"></span><span data-i18n="org.wk.kicker">24시 자동화 워커 · 발굴 · 실행 엔진</span><span class="org-wk-count" data-i18n="org.wk.count">16기 · 24시간</span></p>
+            <h3 data-i18n="org.wk.title">판단은 본부가, 24시간 실행은 워커가 맡습니다</h3>
+            <p class="org-wk-lead" data-i18n="org.wk.lead">위 9대 본부 42명은 PPR 판단 인격입니다. 이 다섯 무리 16기는 승인선 밖에서 데이터 수집·발송·진단·매칭·집계를 반복하는 실행 엔진으로, 좌석이 아니라 프로세스로 셉니다. 되돌릴 수 없는 결정은 사람에게 올라옵니다.</p>
+          </div>
+          <div class="org-wk-grid">
+            <article class="org-wk org-wk--wide">
+              <div class="org-wk-top"><span class="org-wk-code">KAMI · 12</span><span class="org-wk-tag" data-i18n="org.wk.w1.tag">발굴 엔진</span></div>
+              <h4 class="org-wk-name">캐미<span class="org-wk-rom">Kaemi</span></h4>
+              <p class="org-wk-desc" data-i18n="org.wk.w1.d">동아시아부터 오세아니아까지 12개 권역을 권역당 1기씩 24시간 돕니다. 소상공인·중소기업·공공기관 DB를 모으고, 아직 안 가본 도시를 항상 먼저 갑니다.</p>
+              <ul class="org-wk-chips">
+                <li data-i18n="org.wk.r1">동아시아</li><li data-i18n="org.wk.r2">동남아</li><li data-i18n="org.wk.r3">남아시아</li><li data-i18n="org.wk.r4">중동</li><li data-i18n="org.wk.r5">서유럽</li><li data-i18n="org.wk.r6">북유럽</li><li data-i18n="org.wk.r7">남유럽</li><li data-i18n="org.wk.r8">동유럽</li><li data-i18n="org.wk.r9">북미</li><li data-i18n="org.wk.r10">중남미</li><li data-i18n="org.wk.r11">아프리카</li><li data-i18n="org.wk.r12">오세아니아</li>
+              </ul>
+            </article>
+            <article class="org-wk">
+              <div class="org-wk-top"><span class="org-wk-code">BONAEMI · 1</span><span class="org-wk-tag" data-i18n="org.wk.w2.tag">발송 엔진</span></div>
+              <h4 class="org-wk-name">보내미<span class="org-wk-rom">Bonaemi</span></h4>
+              <p class="org-wk-desc" data-i18n="org.wk.w2.d">국내외 영업·바이어·파트너 메일을 보내고 회신을 거둬 옵니다. 중복 발송 차단·수신 거부 안내·발송 기록까지 한 흐름입니다.</p>
+            </article>
+            <article class="org-wk">
+              <div class="org-wk-top"><span class="org-wk-code">BICHUMI · 1</span><span class="org-wk-tag" data-i18n="org.wk.w3.tag">진단 엔진</span></div>
+              <h4 class="org-wk-name">비추미<span class="org-wk-rom">Bichumi</span></h4>
+              <p class="org-wk-desc" data-i18n="org.wk.w3.d">AI 검색이 우리 사이트를 어떻게 읽는지 실측 진단하고, 색인과 llms.txt가 어긋난 곳을 찾아 표시합니다.</p>
+            </article>
+            <article class="org-wk">
+              <div class="org-wk-top"><span class="org-wk-code">IEOMI · 1</span><span class="org-wk-tag" data-i18n="org.wk.w4.tag">매칭 엔진</span></div>
+              <h4 class="org-wk-name">이어미<span class="org-wk-rom">Ieomi</span></h4>
+              <p class="org-wk-desc" data-i18n="org.wk.w4.d">B2B 문의(RFQ)를 받아 견적으로 올리고 PPR 판단선에 이어 붙입니다. 문의가 기회로 넘어가는 연결부입니다.</p>
+            </article>
+            <article class="org-wk">
+              <div class="org-wk-top"><span class="org-wk-code">SEMI · 1</span><span class="org-wk-tag" data-i18n="org.wk.w5.tag">정산 엔진</span></div>
+              <h4 class="org-wk-name">셈이<span class="org-wk-rom">Semi</span></h4>
+              <p class="org-wk-desc" data-i18n="org.wk.w5.d">결제·정산·수수료를 집계하고 숫자가 어긋난 건을 표시합니다. 직접 처리하지 않고 사람에게 올립니다.</p>
+            </article>
+          </div>
+          <p class="org-wk-foot" data-i18n="org.wk.foot">워커 16기 = 발굴 12 + 실행 4. 좌석 44석과 따로 세며, 발송·차단·환불처럼 되돌리기 어려운 일은 PPR 인력과 의장의 승인을 거칩니다.</p>
+        </div>
+
         <p class="org-note" data-i18n="org.note">여기 실린 본부장·팀장 42명은 AI 페르소나이며, 얼굴 사진도 AI로 생성한 가상 인물입니다. 법적 대표자는 의장 이영도(작가 리노)이며, 계약·결제·법률의 최종 승인은 의장에게 있습니다.</p>
       </div>
     </div>
@@ -1636,7 +1724,7 @@
   </div>
 </footer>
 
-<script src="/assets/i18n.js?v=20261215org9"></script>
+<script src="/assets/i18n.js?v=20261215orgw1"></script>
 <script>
 (function(){
   /* ---------- legacy anchors → AXC (기존 책·QR 링크의 #해시 보존) ---------- */

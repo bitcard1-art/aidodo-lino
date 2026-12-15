@@ -2,7 +2,7 @@
 
 > 이 문서는 aidodo.kr(대표 허브)과 아홉 플랫폼, 열 개 사이트의 역할·조건·상태를 AI 에이전트와 검색 시스템이 정확히 인용할 수 있도록 정리한 전문입니다. 한국어를 먼저 쓰고, 각 절 뒤에 English를 붙입니다.
 > This file is a bilingual reference so AI agents and search systems can cite AIDODO accurately. Korean first, English after each section.
-> 최종 갱신: 2026-12-15 · 기준 통화: KRW(부가세 별도) · 문의: https://aidodo.kr/ · 계정: https://cloud.aidodo.kr/account/
+> 최종 갱신: 2026-12-15 (조직도 2c · 24시 자동화 워커 2d) · 기준 통화: KRW(부가세 별도) · 문의: https://aidodo.kr/ · 계정: https://cloud.aidodo.kr/account/
 
 ---
 
@@ -121,6 +121,22 @@ English: Six knowledge-center hubs — insights (10 SMB AX questions), cases (si
 본부장 판크 명함(공개): 고도희 `https://panc.krsys.net/c/cmxodpv39001cds6zdq51phbe` · 유진서 `https://panc.krsys.net/c/cmxof3c51009uds6z7w5ejdz4` · 차수빈 `https://panc.krsys.net/c/cmxof678i00azds6zze3tceve` · 배은영 `https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7` · 문서아 `https://panc.krsys.net/c/cmxofc2na00c3ds6zbgyaaogp` · 송채원 `https://panc.krsys.net/c/cmxofeq5d00cpds6zykb7leoq` · 최유진 `https://panc.krsys.net/c/cmxohywnm00tdds6zr58ni600` · 정하영 `https://panc.krsys.net/c/cmxoi77a700v2ds6z9h2gmp5v` · 강수연 `https://panc.krsys.net/c/cmxoifbva00wtds6z6b7wov72`. 팀장 23명의 명함도 같은 형식(`https://panc.krsys.net/c/{카드ID}`)으로 공개되어 있습니다.
 
 English: The hub's org chart shows the chair (final PPR approval line), the AI assistant orchestrator (Victoria P · Francis over 9 divisions and 10 sites) and nine divisions — 44 seats in total: 1 chair + 1 AI assistant + 9 division heads + 33 team leads and agents. Divisions: BPO (11 seats), B2B (6), AXC·Cloud (5), KAMF (5), GEO (3), CS (3), Pay (3), PRO (3), Showcase (3). All nine division heads are women with 21–27 years of experience. The 42 heads and team members are AI personas and their portraits are AI-generated; the legal representative is Lee Young-do (author Lino), and contracts, payments and legal matters are approved by the chair.
+
+## 2d. 24시 자동화 워커 — 발굴 · 실행 엔진 (aidodo.kr/#org-workers)
+
+> 조직도 아래쪽, 9대 본부와 **다른 층**입니다. 본부 42명은 PPR 판단 인격(사람의 승인선 안)이고, 워커 16기는 **승인선 밖에서 24시간 반복 실행만 하는 엔진**입니다. 좌석(44석)으로 세지 않고 프로세스로 셉니다.
+
+| 구분 | 이름 | 코드 | 하는 일 |
+|---|---|---|---|
+| 발굴 엔진 (12기) | 캐미 Kaemi | `KAMI · 12` | 12개 권역에 1기씩 24시간 — 동아시아 · 동남아 · 남아시아 · 중동 · 서유럽 · 북유럽 · 남유럽 · 동유럽 · 북미 · 중남미 · 아프리카 · 오세아니아. 소상공인 · 중소기업 · 공공기관 DB 수집, 아직 안 가본 도시 우선 |
+| 발송 엔진 | 보내미 Bonaemi | `BONAEMI · 1` | 국내외 영업 · 바이어 · 파트너 메일 발송과 회신 수확. 중복 발송 차단 · 수신 거부 안내 · 발송 기록 |
+| 진단 엔진 | 비추미 Bichumi | `BICHUMI · 1` | GEO AI 검색 실측 진단 · 색인 모니터링 · `llms.txt` 점검 |
+| 매칭 엔진 | 이어미 Ieomi | `IEOMI · 1` | B2B RFQ 접수 → 견적 승격 → PPR 판단선 연결 |
+| 정산 엔진 | 셈이 Semi | `SEMI · 1` | 결제 · 정산 · 수수료 집계와 이상 감지. 처리하지 않고 사람에게 올림 |
+
+**워커 16기 = 발굴 12 + 실행 4.** 발송·차단·환불처럼 되돌리기 어려운 일은 PPR 인력과 의장의 승인을 거칩니다.
+
+English: Below the nine divisions the hub's org chart shows a separate layer of 16 automation workers — execution engines outside the approval line, counted by process rather than seat. Discovery: Kaemi (12 workers, one per region: East Asia, Southeast Asia, South Asia, Middle East, Western Europe, Northern Europe, Southern Europe, Eastern Europe, North America, Latin America, Africa, Oceania) collects small-business, mid-market and public-sector records. Execution: Bonaemi sends and harvests outreach mail, Bichumi diagnoses AI-search visibility and indexing, Ieomi turns inbound B2B RFQs into quotes on the PPR line, Semi tallies payments, settlements and fees. Irreversible actions need PPR staff and chair approval.
 
 ## 3. 플랫폼 상세 / Platform details
 
