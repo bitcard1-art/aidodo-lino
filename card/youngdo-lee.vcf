@@ -1,0 +1,13 @@
+BEGIN:VCARD
+VERSION:3.0
+PRODID:-//AIDODO//Digital Card//KO
+N:Lee;Youngdo;;;
+FN:이영도 (Youngdo Lee)
+ORG:AIDODO;주식회사 케이알시스
+TITLE:AIDODO 의장 · 주식회사 케이알시스 의장
+TEL;TYPE=WORK,VOICE:1544-7668
+EMAIL;TYPE=WORK,INTERNET:godori@aidodo.kr
+URL:https://aidodo.kr/card/
+URL:https://krsys.net/
+NOTE:AI가 실행하고, 사람이 승인합니다. 저서 「AI가 일하는 회사」
+END:VCARD
