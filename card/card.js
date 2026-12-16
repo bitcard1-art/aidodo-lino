@@ -116,9 +116,10 @@
     return ko.filter(function (v) { return /female|여성|Yuna|SunHi|Google/i.test(v.name); })[0] || ko[0] || null;
   }
   function stopSpeaking(barge) {
-    S.spoken = "";
     if (S.speakGuard) { clearTimeout(S.speakGuard); S.speakGuard = null; }
     try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
+    // 말한 문장은 지우지 않고 남긴다 — 마이크가 AI 목소리를 되받은 것인지 6초간 대조한다.
+    S.spokenAt = Date.now();
     if (S.speaking) {
       S.speaking = false;
       if (barge && S.running) turn("system", "끼어들기 감지 — AI 발화를 멈췄습니다(Barge-in)");
@@ -126,6 +127,7 @@
   }
   function speak(text) {
     S.spoken = String(text || "");
+    S.spokenAt = 0;
     if (!S.ttsOn || !text || !("speechSynthesis" in window)) {
       if (S.running) setState("listening", "🎙️ 듣는 중", "말씀하세요 — AI가 듣고 있습니다");
       return false;
@@ -136,7 +138,7 @@
       u.lang = "ko-KR"; u.rate = 1.02; u.pitch = 1;
       var v = pickVoice(); if (v) u.voice = v;
       u.onstart = function () { S.speaking = true; if (S.running) setState("speaking", "🤖 AI가 말하는 중", "끼어들어 말하면 바로 멈춥니다"); };
-      u.onend = function () { S.speaking = false; if (S.running) setState("listening", "🎙️ 듣는 중", "말씀하세요 — AI가 듣고 있습니다"); };
+      u.onend = function () { S.speaking = false; S.spokenAt = Date.now(); if (S.running) setState("listening", "🎙️ 듣는 중", "말씀하세요 — AI가 듣고 있습니다"); };
       u.onerror = u.onend;
       window.speechSynthesis.speak(u);
       S.speaking = true;
@@ -173,7 +175,7 @@
         if (r.isFinal) finalText += r[0].transcript;
         else interim += r[0].transcript;
       }
-      if (interim && S.speaking) stopSpeaking(true);   // AI 말 중 끼어들기
+      if (interim && S.speaking && similar(interim, S.spoken) < 0.5) stopSpeaking(true);   // 진짜 끼어들기만 멈춘다(AI 목소리 반향 제외)
       if (el.interim) {
         el.interim.hidden = !interim;
         el.interim.textContent = interim ? "“" + interim + "”" : "";
@@ -194,9 +196,10 @@
     };
     rec.onend = function () {
       S.listening = false;
-      if (S.running && !S.speaking && !S.busy) {
-        try { rec.start(); } catch (e) {}
-      }
+      // AI가 말하는 중에도 계속 듣는다 — 그래야 끼어들기(Barge-in)가 된다. 반향은 아래 유사도 검사로 버린다.
+      if (S.running) setTimeout(function () {
+        if (S.running && !S.listening) { try { rec.start(); } catch (e) {} }
+      }, 320);
     };
     S.rec = rec;
     try { rec.start(); } catch (e) {}
@@ -273,11 +276,10 @@
   function sendTurn(text, via) {
     text = String(text || "").trim();
     if (!text || !S.running) return;
+    // 마이크가 AI 목소리를 되받은 경우(6초 내 55% 이상 유사)는 발화로 치지 않는다.
+    if (S.spoken && S.spokenAt && Date.now() - S.spokenAt < 6000 && similar(text, S.spoken) > 0.55) return;
     if (S.busy) { toast("AI가 답하는 중입니다 — 잠시 뒤 다시 말씀해 주세요."); return; }
-    if (S.speaking) {
-      if (S.spoken && similar(text, S.spoken) > 0.6) return;  // 마이크가 AI 목소리를 되받은 경우
-      stopSpeaking(true);
-    }
+    if (S.speaking) stopSpeaking(true);
     turn("caller", text);
     S.history.push({ role: "caller", text: text });
     S.busy = true;
