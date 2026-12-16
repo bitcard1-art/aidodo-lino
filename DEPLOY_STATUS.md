@@ -12,7 +12,7 @@
 - **검증(로컬 6뷰포트: 1440·1280·1024·768·390·360)**: 가로 넘침 **0px**, 콘솔 오류 0, 요청 실패 0, 카드 424/584/354/324px, 10개 플랫폼 링크, QR 96×96.
 - **검증(실서버 `https://aidodo.kr/card/`)**: 1440·390 — **가로 넘침 0px · 콘솔 오류 0 · 요청 실패 0**, QR 인라인 SVG 렌더, 10개 플랫폼 링크, `.vcf` 200. 기능: `realtime-session` 200 → `voice-turn` 200(명함 맥락 답변) → `complete` 200(요약: 의도·분류·요약·후속), 콜백 예약 폼 제출 → **접수번호 `CS-20261216-0021` 발급**(검증용 티켓, `card-verify@aidodo.kr`·긴급·"명함 구축 검증(이영도 의장)" — CS 콘솔에서 종결 처리 필요).
 - **스크린샷**: `work/_cardqa/final-1440.png` · `final-390.png` · `final-card-390.png` · `final-aicall-390.png` · `final-call-390.png` · `downloads/aidodo-card-*.png`. 결과 JSON `work/_cardqa/qa_final.json`, `qa_live.json`.
-- **커밋**: `cae50e3 feat(card): 이영도 의장 디지털 명함 — 명함 화면 AI 전화·담당자 연결·긴급 콜백 (모바일 우선·QR·vCard)` · `c878164 fix(card): QR 인라인 SVG(모바일 페인트 보장)·태블릿 폭·앵커 여백`.
+- **커밋**: `cae50e3 feat(card): 이영도 의장 디지털 명함 — 명함 화면 AI 전화·담당자 연결·긴급 콜백 (모바일 우선·QR·vCard)` · `c878164 fix(card): QR 인라인 SVG(모바일 페인트 보장)·태블릿 폭·앵커 여백` · `7756daa fix(card-ai): 끼어들기(Barge-in) 중에도 마이크 유지 + AI 목소리 반향 차단(6초 유사도)`.
 - **이어서(선택)**: ① 백엔드에 `aidodo` 테넌트·지식팩을 넣으면 명함 맥락을 페이지가 아니라 서버가 들고 간다(지금은 `instructions_extra` 로 주입). ② OpenAI Realtime 키를 넣으면 WebRTC 실시간 통화로 자동 전환. ③ `cloud.aidodo.kr/in_call` 의 `#simulator` 앵커는 실제로 없어 링크를 패널 기본 화면으로 걸었다.
 
 ## 2026-12-16 — 📊 「숫자로 보는 AIDODO」 실시간 상황판 (api.aidodo.kr /v1/public/stats · 30초 자동 갱신)
