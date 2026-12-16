@@ -26,7 +26,7 @@ English: AIDODO is a global AI platform by KRSYS Inc. that connects eight AI pro
 |---|---|---|
 | **고도리 (GoDori)** | aidodo.kr 대문 응대 · **AIDODO 영업대표 · 10대 플랫폼 통합 안내**(허브 + 아홉 플랫폼) | https://aidodo.kr/ |
 | **도리 (Dori)** | 사람의 **대화·접수 채널** — 14개 에이전트가 5개국어로 1차 응대하고 접수번호(CS-YYYYMMDD-NNNN)를 발급 | https://cs.aidodo.kr/ |
-| **도도 (Dodo)** | 외부 AI 비서가 AIDODO와 연결하는 **기술 창구**(MCP · Streamable HTTP) — 조회·서류 확인·문의 접수 | https://api.aidodo.kr/mcp |
+| **도도 (Dodo)** | 외부 AI 비서가 AIDODO와 연결하는 **기술 창구**(MCP · Streamable HTTP) — 조회·서류 확인·해외무역(수입 수요·FTA/인증·법인 실증)·나라장터 입찰공고·DB 총량 조회·문의 접수 (도구 24개) | https://api.aidodo.kr/mcp |
 
 사람에게 먼저 답하는 것은 고도리, 그 대화와 접수를 받아 남기는 곳은 도리, AI 비서가 같은 내용을 조회·접수할 때 쓰는 창구는 도도입니다. 세 창구 모두 공개 표기 가격만 인용하고, 접수는 '문의'로만 남기며, 가격·일정·계약·결제는 사람의 회신으로만 확정합니다.
 
