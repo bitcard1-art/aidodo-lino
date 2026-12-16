@@ -362,6 +362,34 @@
   .asset-mini .fourth{margin-left:auto;background:var(--gold-soft);border-color:#EADCC6;}
   .asset-mini .fw{font-size:12px;font-weight:800;color:var(--slate);}
   .asset-note{margin-top:16px;font-size:12px;color:#8FA0B7;line-height:1.7;max-width:66em;}
+  /* 실시간 상황판 — api.aidodo.kr /v1/public/stats (30초 자동 갱신) */
+  .live-board{margin-top:20px;border:1px solid rgba(52,211,192,.22);border-radius:16px;background:linear-gradient(180deg,rgba(16,29,51,.94),rgba(11,18,32,.94));padding:20px 22px 18px;}
+  .live-board-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;}
+  .live-kicker{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:850;letter-spacing:.14em;text-transform:uppercase;color:#34D3C0;}
+  .live-dot{width:7px;height:7px;border-radius:50%;background:#34D3C0;box-shadow:0 0 0 3px rgba(52,211,192,.16);}
+  .live-board h3{margin-top:7px;font-size:clamp(17px,2vw,22px);font-weight:820;letter-spacing:-.02em;color:#F7FAFE;line-height:1.35;}
+  .live-stamp{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;color:#8FA0B7;white-space:nowrap;}
+  .live-stamp b{color:#DCE7F5;font-variant-numeric:tabular-nums;font-weight:750;}
+  .live-refresh{border:1px solid rgba(52,211,192,.28);border-radius:999px;padding:2px 8px;font-size:10.5px;font-weight:750;color:#9BE7DB;}
+  .live-grid{margin-top:16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.08);border-radius:12px;overflow:hidden;}
+  .live-cell{background:#0E1728;padding:14px 16px 15px;min-width:0;}
+  .live-cell.main{background:linear-gradient(180deg,#12233D,#0E1728);}
+  .live-cell .k{display:block;font-size:11.5px;font-weight:700;color:#93A5BC;letter-spacing:.01em;}
+  .live-cell b{display:block;margin-top:4px;font-size:clamp(20px,2.2vw,27px);font-weight:820;letter-spacing:-.035em;color:#fff;line-height:1.1;font-variant-numeric:tabular-nums;}
+  .live-cell.main b{color:#7DF2E2;}
+  .live-cell .s{display:block;margin-top:4px;font-size:11px;color:#7F92AA;line-height:1.45;}
+  .live-workers{margin-top:14px;display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;}
+  .live-workers-k{font-size:11.5px;font-weight:750;color:#93A5BC;}
+  .live-workers-k b{color:#DCE7F5;font-variant-numeric:tabular-nums;}
+  .live-worker-list{display:flex;flex-wrap:wrap;gap:6px;}
+  .live-worker{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;color:#D6E2F0;background:rgba(255,255,255,.03);}
+  .live-worker i{width:6px;height:6px;border-radius:50%;background:#34D3C0;font-style:normal;flex:0 0 auto;}
+  .live-worker i.run{background:#F0B43C;animation:livePulse 1.2s infinite;}
+  .live-worker i.err{background:#E5674E;}
+  .live-worker small{font-size:10px;font-weight:650;color:#8FA0B7;}
+  @keyframes livePulse{0%,100%{opacity:1}50%{opacity:.35}}
+  @media (max-width:900px){ .live-grid{grid-template-columns:repeat(2,minmax(0,1fr));} }
+  @media (max-width:520px){ .live-board{padding:16px 14px 14px;} .live-cell{padding:12px 12px 13px;} .live-cell b{font-size:20px;} .live-stamp{white-space:normal;} }
 
 
   /* axc */
@@ -1519,28 +1547,86 @@
       </div>
       <div class="asset-grid">
         <div class="asset">
-          <b>3,184,227</b>
+          <b id="assetStores">3,184,227</b>
           <p class="l" data-i18n="assets.a1">매장 데이터</p>
-          <p class="s" data-i18n="assets.a1s">국내 256개 지자체 2,753,778 + 해외 95개 도시 430,449 = 3,184,227</p>
+          <p class="s" id="assetStoresSub" data-i18n="assets.a1s">국내 256개 지자체 2,753,778 + 해외 95개 도시 430,449 = 3,184,227</p>
         </div>
         <div class="asset">
-          <b>32,379</b>
+          <b id="assetBuyers">32,379</b>
           <p class="l" data-i18n="assets.a2">글로벌 바이어</p>
           <p class="s" data-i18n="assets.a2s">190개국에 걸친 수출입 기업 데이터</p>
         </div>
         <div class="asset">
-          <b>108,358</b>
+          <b id="assetCompanies">108,358</b>
           <p class="l" data-i18n="assets.a3">국내 기업</p>
           <p class="s" data-i18n="assets.a3s">업종별로 정리한 국내 기업 데이터베이스</p>
         </div>
       </div>
+
+      <!-- 실시간 상황판 — api.aidodo.kr/v1/public/stats · 30초 자동 갱신 -->
+      <div class="live-board" id="liveBoard" aria-live="polite">
+        <div class="live-board-head">
+          <div>
+            <p class="live-kicker"><span class="live-dot" aria-hidden="true"></span><span data-i18n="live.kicker">실시간 상황판</span></p>
+            <h3 data-i18n="live.title">캐미가 쌓는 매장 DB — 지금 이 순간의 숫자</h3>
+          </div>
+          <p class="live-stamp"><span data-i18n="live.updated">갱신</span> <b id="liveUpdated">—</b><span class="live-refresh" data-i18n="live.auto">30초 자동 갱신</span></p>
+        </div>
+        <div class="live-grid">
+          <div class="live-cell main">
+            <span class="k" data-i18n="live.stores">수집 매장 DB</span>
+            <b id="liveStoresTotal">—</b>
+            <span class="s" data-i18n="live.storesSub">해외 도시 매장 — Overture + Google Places 실적재</span>
+          </div>
+          <div class="live-cell">
+            <span class="k">Overture</span>
+            <b id="liveOverture">—</b>
+            <span class="s" data-i18n="live.overtureSub">무료 Places 데이터</span>
+          </div>
+          <div class="live-cell">
+            <span class="k">Google Places</span>
+            <b id="liveGoogle">—</b>
+            <span class="s" data-i18n="live.googleSub">실시간 검색 수집</span>
+          </div>
+          <div class="live-cell">
+            <span class="k" data-i18n="live.email">이메일 확보</span>
+            <b id="liveEmail">—</b>
+            <span class="s" data-i18n="live.emailSub">MX 검증 포함 공개 이메일</span>
+          </div>
+          <div class="live-cell">
+            <span class="k" data-i18n="live.sns">SNS 확보</span>
+            <b id="liveSns">—</b>
+            <span class="s" data-i18n="live.snsSub">공개 SNS 링크</span>
+          </div>
+          <div class="live-cell">
+            <span class="k" data-i18n="live.domestic">국내 매장 데이터</span>
+            <b id="liveDomestic">—</b>
+            <span class="s" data-i18n="live.domesticSub">256개 지자체 공공데이터</span>
+          </div>
+          <div class="live-cell">
+            <span class="k" data-i18n="live.leads">발굴 리드</span>
+            <b id="liveLeads">—</b>
+            <span class="s" id="liveLeadsSub" data-i18n="live.leadsSub">발굴 리드 누적</span>
+          </div>
+          <div class="live-cell">
+            <span class="k" data-i18n="live.cities">수집 도시</span>
+            <b id="liveCities">—</b>
+            <span class="s" id="liveCitiesSub">—</span>
+          </div>
+        </div>
+        <div class="live-workers">
+          <p class="live-workers-k"><span data-i18n="live.workers">24시 수집 워커</span> <b id="liveWorkerCount">—</b></p>
+          <div class="live-worker-list" id="liveWorkers"><span class="live-worker" data-i18n="live.loading">불러오는 중…</span></div>
+        </div>
+      </div>
+
       <ul class="asset-mini">
         <li><b data-i18n="assets.s1v">7</b><span data-i18n="assets.s1l">무역 전문 업종</span></li>
         <li><b data-i18n="assets.s2v">6</b><span data-i18n="assets.s2l">아웃소싱 핵심 업무</span></li>
         <li><b data-i18n="assets.s3v">2</b><span data-i18n="assets.s3l">특허 출원</span></li>
         <li class="fourth"><b>9</b><span><b class="fw" data-i18n="assets.a4">플랫폼</b> · <span data-i18n="assets.a4s">하나의 계정, 하나의 결제, 하나의 기록</span></span></li>
       </ul>
-      <p class="asset-note" data-i18n="assets.note">집계 기준일 2026-12-13. 매장·바이어·기업 수는 수집·검증한 공개 데이터 기준이며, 계약·성사 실적과는 다릅니다. 특허 출원번호 10-2026-0142305 · 10-2026-0142332.</p>
+      <p class="asset-note" id="assetNote" data-i18n="assets.note">수집·검증한 공개 데이터 기준이며, 계약·성사 실적과는 다릅니다. 특허 출원번호 10-2026-0142305 · 10-2026-0142332.</p>
     </div>
   </section>
 
@@ -1724,7 +1810,7 @@
   </div>
 </footer>
 
-<script src="/assets/i18n.js?v=20261215orgw1"></script>
+<script src="/assets/i18n.js?v=20261216live1"></script>
 <script>
 (function(){
   /* ---------- legacy anchors → AXC (기존 책·QR 링크의 #해시 보존) ---------- */
@@ -1790,6 +1876,8 @@
       var q = document.getElementById('goalInput').value;
       runSearch(q);
     }
+    // 실시간 상황판 — 숫자는 언어와 무관하지만 워커 이름·상태·설명은 현재 언어로 다시 칠한다
+    if (window.__paintLive) window.__paintLive();
   }
   var langSel = document.querySelector('[data-lang-select]');
   if (langSel) langSel.addEventListener('change', function(){ applyLang(langSel.value); });
@@ -1893,6 +1981,105 @@
       else done();
     });
   });
+  /* ---------- 실시간 상황판 — api.aidodo.kr /v1/public/stats (30초 자동 갱신) ---------- */
+  var LIVE_STATS_URL = 'https://api.aidodo.kr/v1/public/stats';
+  var liveData = null;
+  var liveLastAt = 0;
+  function liveEsc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+  function liveNum(n){ return (typeof n === 'number' && isFinite(n)) ? n.toLocaleString('en-US') : '—'; }
+  function liveDict(){ return I18N[document.documentElement.lang] || I18N.ko; }
+  function liveT(key, fallback){ var d = liveDict(); return (d[key] != null ? d[key] : (fallback != null ? fallback : '')); }
+  function liveFill(id, val){ var el = document.getElementById(id); if (el) el.textContent = val; }
+  function liveUpdatedText(iso){
+    var dt = new Date(iso);
+    if (isNaN(dt.getTime())) return '—';
+    try {
+      return dt.toLocaleString(document.documentElement.lang || 'ko', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+    } catch(e) { return dt.toISOString().slice(5, 19).replace('T', ' '); }
+  }
+  function paintLive(){
+    if (!liveData) return;
+    var dir = liveData.directory || {};
+    var db = liveData.databases || {};
+    var st = liveData.stores || {};
+    var mn = liveData.mining || {};
+    var co = liveData.collect || {};
+
+    // ① 큰 숫자 카드 — /v1/db/stats 원본
+    if (dir.total != null) liveFill('assetStores', liveNum(dir.total));
+    if (db.buyers != null) liveFill('assetBuyers', liveNum(db.buyers));
+    if (db.kr_companies != null) liveFill('assetCompanies', liveNum(db.kr_companies));
+    var subEl = document.getElementById('assetStoresSub');
+    if (subEl && dir.total != null) {
+      subEl.innerHTML = liveT('assets.a1sLive', '{domestic} + {overseas} = {total}')
+        .replace('{domestic}', liveNum(dir.domestic))
+        .replace('{overseas}', liveNum(dir.overseas))
+        .replace('{cities}', dir.overseas_cities != null ? String(dir.overseas_cities) : '—')
+        .replace('{total}', liveNum(dir.total));
+    }
+
+    // ② 실시간 수집 현황
+    liveFill('liveStoresTotal', liveNum(st.total));
+    liveFill('liveOverture', liveNum(st.overture));
+    liveFill('liveGoogle', liveNum(st.google_places));
+    liveFill('liveEmail', liveNum(st.email));
+    liveFill('liveSns', liveNum(st.sns));
+    liveFill('liveDomestic', liveNum(dir.domestic));
+    liveFill('liveLeads', liveNum(mn.total));
+    liveFill('liveCities', liveNum(co.cities));
+    var citiesSub = document.getElementById('liveCitiesSub');
+    if (citiesSub && co.cities != null) {
+      citiesSub.textContent = liveT('live.citiesSub', '{focus} · {keywords}')
+        .replace('{focus}', co.focus_cities != null ? String(co.focus_cities) : '—')
+        .replace('{keywords}', co.all_keywords != null ? String(co.all_keywords) : (co.keywords != null ? String(co.keywords) : '—'));
+    }
+    liveFill('liveUpdated', liveUpdatedText(liveData.updated_at));
+    var leadSub = document.getElementById('liveLeadsSub');
+    if (leadSub) {
+      if (mn.today != null) leadSub.textContent = liveT('live.leadsToday', '+{today}').replace('{today}', liveNum(mn.today));
+      else leadSub.textContent = liveT('live.leadsSub', '');
+    }
+
+    // ③ 24시 수집 워커 5기
+    var workers = co.workers || [];
+    liveFill('liveWorkerCount', liveT('live.workerUnit', '{n}').replace('{n}', String(workers.length)));
+    var box = document.getElementById('liveWorkers');
+    if (box) {
+      box.innerHTML = workers.length ? workers.map(function(w){
+        var key = String(w.key || '').toUpperCase();
+        var idx = key.replace(/^W/, '') || '';
+        var nm = liveT('live.workerName', 'Kami-{n}').replace('{n}', idx);
+        var rg = liveT('live.w' + idx, '');
+        var stt = String(w.status || 'idle');
+        var stLabel = liveT('live.status.' + stt, stt);
+        var cls = (stt === 'collecting' || stt === 'enriching') ? 'run' : (stt === 'error' ? 'err' : '');
+        return '<span class="live-worker" title="' + liveEsc(rg) + '"><i' + (cls ? ' class="' + cls + '"' : '') + '></i>' + liveEsc(nm) +
+          (rg ? ' <small>' + liveEsc(rg) + '</small>' : '') + ' <small>· ' + liveEsc(stLabel) + '</small></span>';
+      }).join('') : '<span class="live-worker"><i class="err"></i>' + liveEsc(liveT('live.error', '')) + '</span>';
+    }
+
+    // ④ 각주 — 실시간 갱신 시각
+    var noteEl = document.getElementById('assetNote');
+    if (noteEl) {
+      noteEl.innerHTML = liveT('assets.noteLive', '').replace('{updated}', liveUpdatedText(liveData.updated_at));
+    }
+  }
+  function loadLiveStats(){
+    if (typeof fetch !== 'function') return;
+    liveLastAt = Date.now();
+    fetch(LIVE_STATS_URL, { cache: 'no-store', headers: { Accept: 'application/json' } })
+      .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function(d){ if (!d || !d.ok) throw new Error('bad payload'); liveData = d; paintLive(); })
+      .catch(function(){
+        if (liveData) return;
+        var box = document.getElementById('liveWorkers');
+        if (box) box.innerHTML = '<span class="live-worker"><i class="err"></i>' + liveEsc(liveT('live.error', '')) + '</span>';
+      });
+  }
+  window.__paintLive = paintLive;
+  loadLiveStats();
+  setInterval(function(){ if (!document.hidden && Date.now() - liveLastAt >= 29000) loadLiveStats(); }, 30000);
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden && Date.now() - liveLastAt >= 10000) loadLiveStats(); });
 })();
 </script>
 <script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261212w2" defer></script>
