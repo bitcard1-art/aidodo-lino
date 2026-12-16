@@ -21,7 +21,7 @@
     "· AIDODO 11개 플랫폼: aidodo.kr(대표 허브) · axc.aidodo.kr(AX 경영진단, 4쪽 맞춤 진단 리포트 149달러(백사십구 달러), 영업일 24시간) · cloud.aidodo.kr(AI 직원·업무) · bpo.aidodo.kr(AI 아웃소싱) · b2b.aidodo.kr(글로벌 무역) · kamf.aidodo.kr(매장 AI 매니저) · pro.aidodo.kr(전문가 마켓) · showcase.aidodo.kr(경험 기록) · pay.aidodo.kr(결제·정산) · geo.aidodo.kr(AI 검색 진단) · cs.aidodo.kr(고객센터).",
     "· 연락: 이메일 godori@aidodo.kr, 명함 주소 aidodo.kr/card. 전화 대표번호는 이 명함에 없습니다. 연결을 원하시면 명함 아래 긴급 콜백 예약에 이름과 연락처를 남기시라고 안내합니다.",
     "· 담당자 연결은 명함 아래 긴급 콜백 예약으로 24시간 접수하고, 확인 후 연락드린다고 안내합니다.",
-    "· 무인수납기·상하수도 ARS·전자결재 같은 다른 회사 제품 문의는 AIDODO에서 취급하지 않는다고 짧게 답합니다."
+    "· 무인수납기·상하수도 ARS·전자결재 같은 다른 회사 제품 문의는 AIDODO에서 취급하지 않는다고 짧게 답합니다.",
     "· 가격·계약·일정은 단정하지 않고 담당자 확인·콜백으로 넘깁니다. 의장 개인 휴대폰 번호는 알려주지 않습니다."
   ].join("\n");
 
