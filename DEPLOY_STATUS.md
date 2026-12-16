@@ -1,5 +1,16 @@
 # 배포·검증 기록 — aidodo.kr (aidodo-lino)
 
+## 2026-12-16 — 📊 「숫자로 보는 AIDODO」 실시간 상황판 (api.aidodo.kr /v1/public/stats · 30초 자동 갱신)
+
+- **요청**: 의장 지시(2026-12-16 13:45) *"Aidodo.kr 상황판에 숫자를 실시간 적용해"*
+- **API**: `GET /v1/public/stats` (b2b-aidodo-api `4cc7a0e` v1.44.0 · 공개 · 60초 캐시) — `directory`(국내 2,753,778 · 해외 430,449 = 3,184,227), `databases`(바이어 32,379 · 국내 기업 108,295), `stores`(kamf_place_scores 186,781 = Overture 181,424 + Google 4,461 + 기타 896 · 이메일 175,808 · SNS 180,551), `mining`(mined_leads 누적·오늘), `collect`(캐미-매장-1~5 워커 상태 · 수집 도시 98 · 키워드 52)
+- **변경(`index.html` #assets)**: ① 큰 숫자 카드 3장(`#assetStores`·`#assetBuyers`·`#assetCompanies`)과 매장 내역 줄을 API 값으로 교체 ② `#liveBoard` 실시간 상황판 신설 — 수집 매장 DB 186,781(틸 강조) · Overture · Google Places · 이메일 · SNS · 국내 2,753,778 · 발굴 리드(오늘 +N) · 수집 도시 98, 하단 `캐미-매장-1~5` 상태 칩 ③ 갱신 시각 + 「30초 자동 갱신」 배지, 페이지 로드 즉시 1회 + 30초마다(탭 숨김 시 멈춤) + 탭 복귀 시 갱신 ④ 각주를 "실시간 갱신 {시각} · …"으로
+- **5개국어(ko·en·vi·ja·zh)**: `assets/i18n.js` 에 `live.*` 34키 + `assets.a1sLive`·`assets.noteLive` 추가(언어별 416키 누락 0, 캐시 `?v=20261216live1`). 워커 이름·권역·상태·도시/키워드 문구가 언어 전환 때 다시 칠해짐(`applyLang` → `window.__paintLive`)
+- **검증(라이브 2026-12-16 13:59 +07, `https://aidodo.kr/?lang=…#assets`)**: 5개국어 × 1440·390 = 10회 — **콘솔 에러 0 · 페이지 에러 0 · 가로 넘침 0px** · `/v1/public/stats` 200 · `186,781 / 181,424 / 4,461 / 175,808 / 180,551 / 2,753,778` · 워커 칩 5기 · 한국어 `발굴 리드 47,849 오늘 +44,219`(발굴 진행 중이라 실시간 변동)
+- **스크린샷**: `downloads/aidodo-live-stats-1440.png` · `-390.png` (ko, `#liveBoard`) · `work/_liveassets/live-{ko,en,vi,ja,zh}-{1440,390}.png` · 결과 JSON `work/_liveassets/live_qa.json`
+- **커밋**: `b071271 feat(hub): 숫자로 보는 AIDODO 실시간 상황판 — api.aidodo.kr/v1/public/stats 30초 자동 갱신 (5개국어)`
+- **이어서(다른 저장소)**: `cloud.aidodo.kr/admin/` 통합 대시보드·`#mining` 에 해외 매장 수집 DB 카드(`kr-ax-cloud` `820f082`)
+
 ## 2026-12-15 (3) — 조직도 하위 「24시 자동화 워커」 밴드 (캐미 · 보내미 · 비추미 · 이어미 · 셈이)
 
 - **요청**: 이영도 님 — 발굴(12권역)·실행 에이전트 이름을 **도도 패밀리 순우리말**로 확정(2026-12-15 20:30 선택 카드 1번). 조직도에 반영해 라이브 배포.
