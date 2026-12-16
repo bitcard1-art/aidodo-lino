@@ -7,10 +7,14 @@
 - **판크 연결 3곳**: ① 빠른 실행 2번째 「🪪 판크(PANC) AI 명함」(틸 포인트 · `의장 AI와 바로 대화`) ② 연락처 행 ③ 담당자 연결 패널 최상단 카드(직통 전화 카드를 대체). 히어로·푸터에는 넣지 않아 명함 본문은 AIDODO만 남겼다.
 - **빠른 실행**: 3버튼 → 4버튼(AI 전화 · 판크 AI 명함 · AI 채팅 · 이메일), 데스크톱 2열·모바일 1열. **AI 채팅**은 내부 시연 콘솔(`cloud.aidodo.kr/in_call?tenant=krsys`) 대신 고객용 **`cs.aidodo.kr`** 로 교체.
 - **플랫폼 밴드**: `AIDODO 9대 플랫폼 + 고객센터` → **`AIDODO 11대 플랫폼`**(대표 허브 `aidodo.kr` 포함 11칩).
-- **AI 전화·콜백(`card/card.js`)**: 대화 테넌트 `aidodo`(서버가 400 없이 수락 — 지식팩은 기본 팩으로 폴백). `instructions_extra`(863자, 상한 1200자)를 AIDODO 11개 플랫폼 전용으로 재작성 — 다른 회사명·대표번호·계열사·무인수납기/상하수도 ARS/전자결재 언급 금지, 연락은 `godori@aidodo.kr`+긴급 콜백, 담당자 연결은 24시간 콜백 접수. 인사말·오류 문구에서 `1544-7668` 제거(→ 명함 아래 긴급 콜백 / `godori@aidodo.kr`). **CS 접수(`/v1/in-call/complete`)는 `TICKET_TENANT="krsys"`** — cs-suite 테넌트 목록에 `aidodo`가 없어 접수번호는 기존 원장으로만 발급된다(화면 비노출, 코드 상수 1줄).
+- **AI 전화·콜백(`card/card.js`)**: 대화 테넌트 `aidodo`(서버가 400 없이 수락 — 지식팩은 기본 팩으로 폴백). `instructions_extra`(934자, 상한 1200자)를 AIDODO 11개 플랫폼 전용으로 재작성 — 다른 회사명·대표번호·계열사·무인수납기/상하수도 ARS/전자결재 언급 금지, 연락은 `godori@aidodo.kr`+긴급 콜백, 담당자 연결은 24시간 콜백 접수. 인사말·오류 문구에서 `1544-7668` 제거(→ 명함 아래 긴급 콜백 / `godori@aidodo.kr`). **CS 접수(`/v1/in-call/complete`)는 `TICKET_TENANT="krsys"`** — cs-suite 테넌트 목록에 `aidodo`가 없어 접수번호는 기존 원장으로만 발급된다(화면 비노출, 코드 상수 1줄).
 - **og-card.jpg 재생성·vCard**: 1200×630 다시 렌더 — `AIDODO 의장 (Chairman, AIDODO)` · `godori@aidodo.kr · aidodo.kr/card` · 하단 `AI 전화 · 판크(PANC) AI 명함 · 긴급 콜백`. `youngdo-lee.vcf` 는 `ORG:AIDODO`·`TEL` 제거·판크 URL 추가.
 - **테스트 티켓 정리**: 라이브 검증으로 생긴 `CS-20261216-0019`·`0020`·`0021`(전부 `[웹 AI 통화 시연]` IN_CALL)을 확인 후 **하드 삭제**(`DELETE /v1/cs-suite/api/v1/cs/tickets/<접수번호>?tenant=krsys` — 테스트·샘플 정리용 엔드포인트). krsys CS 원장 11건 → **8건**(실제 문의만 남음).
 - **검증(로컬 1440·390)**: 가로 넘침 **0px** · 콘솔 오류 0 · 요청 실패 0 · 화면 텍스트 `krsys`/`1544`/`케이알시스` **0건**(소스에 `krsys` 3건은 판크 명함 URL뿐) · 플랫폼 11 · `tel:` 0.
+- **검증(라이브 `https://aidodo.kr/card/`, Pages `built` 후)**: 1440·390 — 가로 넘침 **0px** · 콘솔 오류 0 · 요청 실패 0 · 화면 텍스트 `krsys`/`1544`/`케이알시스` **0건** · `panc-verify=PANC-DZYQT5` 유지 · 판크 링크 3곳 · 플랫폼 11 · `tel:` 0 · `.vcf` 200(ORG `AIDODO`·TEL 없음) · `og-card.jpg` 200(1200×630).
+- **기능 검증(라이브·390 자동화)**: AI 전화 시작 → `realtime-session` 200 → `voice-turn` 3회 200 → `complete` 200(요약 표시) → 긴급 콜백 예약 → **접수번호 `CS-20261216-0020` 발급** → 검증 티켓 즉시 삭제(원장 8건 유지). 응답: "AX 진단 얼마예요"→"백사십구 달러·사쪽 맞춤 진단 리포트·영업일 24시간", "전화번호 알려주세요"→"명함에 전화번호 없음, 긴급 콜백 예약으로", "회사가 어디세요"→"AIDODO", "케이알시스 아세요"→"제 자료에 없다, 담당자 확인"(회사명 주장 없음), "무인수납기 견적"→"AIDODO에서 취급하지 않는다".
+- **오류 복구 기록**: 1차 푸시(`c41a679`)에서 `CARD_CONTEXT` 배열 마지막 항목의 쉼표 누락으로 `card.js`가 `Unexpected string` 문법 오류로 로드되지 않아 약 5분간 명함의 AI 전화 버튼이 동작하지 않았다 — `987b224`로 수정·재배포 후 `window.__cardAi` 정상·전 기능 재검증 통과(이후 `node --check` 문법 검사 단계 추가).
+- **커밋**: `c299717 feat(card): 순수 AIDODO 전용 명함` · `c41a679 fix(card-ai): AX 진단 가격 149달러 명시 + 타사 제품은 AIDODO 미취급` · `987b224 fix(card-ai): 지식맥락 배열 쉼표 누락(문법 오류) 수정` · `6c02c52 chore(card): card.js 캐시 버전 갱신(cardf)` — `index.html`이 `?v=20261216f` 참조.
 - **스크린샷**: `work/_card2/local-1440-*` · `local-390-*` · 라이브 `live-*`(같은 폴더), 결과 JSON `work/_card2/qa_local.json` · `qa_live.json`.
 
 ## 2026-12-16 (3) — 🪪 판크 명함 웹사이트 인증 메타 (`aidodo.kr/card/`)
