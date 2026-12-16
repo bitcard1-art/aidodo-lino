@@ -1,8 +1,8 @@
 # AIDODO — 글로벌 AI 플랫폼 · 상세 가이드 / Full guide (aidodo.kr)
 
-> 이 문서는 aidodo.kr(대표 허브)과 아홉 플랫폼, 열 개 사이트의 역할·조건·상태를 AI 에이전트와 검색 시스템이 정확히 인용할 수 있도록 정리한 전문입니다. 한국어를 먼저 쓰고, 각 절 뒤에 English를 붙입니다.
+> 이 문서는 aidodo.kr(대표 허브)과 9대 핵심 플랫폼, 통합 고객센터 cs.aidodo.kr의 역할·조건·상태를 AI 에이전트와 검색 시스템이 정확히 인용할 수 있도록 정리한 전문입니다. 한국어를 먼저 쓰고, 각 절 뒤에 English를 붙입니다.
 > This file is a bilingual reference so AI agents and search systems can cite AIDODO accurately. Korean first, English after each section.
-> 최종 갱신: 2026-12-15 (조직도 2c · 24시 자동화 워커 2d) · 기준 통화: KRW(부가세 별도) · 문의: https://aidodo.kr/ · 계정: https://cloud.aidodo.kr/account/
+> 최종 갱신: 2026-12-17 (수치 기준·플랫폼 개수·상태 표기 통일) · 기준 통화: KRW(부가세 별도) · 문의: https://aidodo.kr/ · 계정: https://cloud.aidodo.kr/account/
 
 ---
 
@@ -12,25 +12,25 @@
 |---|---|
 | 이름 | **AIDODO** (운영: 주식회사 케이알시스 / KRSYS Inc.) |
 | 슬로건 | 국문 **“AI가 일하고, 사람이 결정합니다.”** · 영문 **“AI Works. You Decide.”** |
-| 무엇인가 | 열 개의 AI 사이트(대표 허브 + 아홉 플랫폼)를 하나의 계정으로 잇는 글로벌 AI 플랫폼. 진단(AXC)에서 시작해 실행(Cloud·BPO)·거래(B2B)·결제(Pay)·접점(PRO·KAMF)·기록(Showcase)까지 이어집니다. |
+| 무엇인가 | 9대 핵심 플랫폼(AXC·Cloud·BPO·B2B·PRO·Showcase·KAMF·Pay·GEO)과 대표 허브 aidodo.kr, 통합 고객센터 cs.aidodo.kr을 하나의 계정으로 잇는 글로벌 AI 플랫폼. 진단(AXC)에서 시작해 실행(Cloud·BPO)·거래(B2B)·결제(Pay)·접점(PRO·KAMF)·기록(Showcase)까지 이어집니다. |
 | 대표 허브 | https://aidodo.kr/ |
 | 통합 계정 | https://cloud.aidodo.kr/account/ |
 | 창업자·의장 | 이영도 (작가 리노 / Lino) — IT 솔루션 기업 케이알시스 창업자이자 의장 |
 | AI 고객용 | llms.txt · llms-full.txt · MCP · JSON-LD · Verified by KAMF |
 
-English: AIDODO is a global AI platform by KRSYS Inc. that connects eight AI products under one account — diagnosis (AXC), execution (Cloud, BPO), trade (B2B), payments (Pay), touchpoints (PRO, KAMF) and records (Showcase). Slogan: “AI Works. You Decide.”
+English: AIDODO is a global AI platform by KRSYS Inc. that connects nine core platforms under one account — diagnosis (AXC), execution (Cloud, BPO), trade (B2B), payments (Pay, reference implementation), touchpoints (PRO, KAMF) and records (Showcase), plus GEO (AI-search audit) — together with the main hub aidodo.kr and the customer center cs.aidodo.kr. Slogan: “AI Works. You Decide.”
 
 ## 0-1. 세 이름 — 고도리 · 도리 · 도도 / Three names
 
 | 이름 | 역할 | 주소 |
 |---|---|---|
-| **고도리 (GoDori)** | aidodo.kr 대문 응대 · **AIDODO 영업대표 · 10대 플랫폼 통합 안내**(허브 + 아홉 플랫폼) | https://aidodo.kr/ |
+| **고도리 (GoDori)** | aidodo.kr 대문 응대 · **AIDODO 영업대표 · 9대 핵심 플랫폼 + 대표 허브·통합 고객센터 통합 안내** | https://aidodo.kr/ |
 | **도리 (Dori)** | 사람의 **대화·접수 채널** — 14개 에이전트가 5개국어로 1차 응대하고 접수번호(CS-YYYYMMDD-NNNN)를 발급 | https://cs.aidodo.kr/ |
 | **도도 (Dodo)** | 외부 AI 비서가 AIDODO와 연결하는 **기술 창구**(MCP · Streamable HTTP) — 조회·서류 확인·해외무역(수입 수요·FTA/인증·법인 실증)·나라장터 입찰공고·DB 총량 조회·문의 접수 (도구 24개) | https://api.aidodo.kr/mcp |
 
 사람에게 먼저 답하는 것은 고도리, 그 대화와 접수를 받아 남기는 곳은 도리, AI 비서가 같은 내용을 조회·접수할 때 쓰는 창구는 도도입니다. 세 창구 모두 공개 표기 가격만 인용하고, 접수는 '문의'로만 남기며, 가격·일정·계약·결제는 사람의 회신으로만 확정합니다.
 
-English: GoDori is the front desk (AIDODO sales representative, guidance across all ten platforms); Dori (cs.aidodo.kr) is the human conversation and intake channel that issues a receipt number; Dodo (api.aidodo.kr/mcp) is the MCP technical window external AI assistants use. All three quote only published prices, record requests as enquiries, and never confirm price, timing, contract or payment without a human reply.
+English: GoDori is the front desk (AIDODO sales representative, guidance across the nine core platforms, the main hub and the customer center); Dori (cs.aidodo.kr) is the human conversation and intake channel that issues a receipt number; Dodo (api.aidodo.kr/mcp) is the MCP technical window external AI assistants use. All three quote only published prices, record requests as enquiries, and never confirm price, timing, contract or payment without a human reply.
 
 ## 1. 철학 — 여섯 가지 약속 / Six promises
 
@@ -43,7 +43,7 @@ English: GoDori is the front desk (AIDODO sales representative, guidance across 
 
 English: Six promises — individuals turn experience into an asset; experts let an AI twin answer first; shop owners keep the craft while an AI manager handles the front; companies hire AI employees and outsource repetitive work; trade crosses borders at fair prices; cross-border money moves cheaper and more transparently.
 
-## 2. 목적별 라우팅 (허브 첫 화면의 아홉 카드) / Intent routing
+## 2. 목적별 라우팅 (허브 첫 화면의 9대 카드) / Intent routing
 
 | # | 문장 | 연결 |
 |---|---|---|
@@ -58,7 +58,7 @@ English: Six promises — individuals turn experience into an asset; experts let
 
 허브의 검색창은 이 아홉 문장을 기준으로 입력 문장을 플랫폼에 매칭합니다(한국어·영어·베트남어·일본어·중국어 키워드). 매칭이 없으면 리노 AI 명함(24시간)으로 안내합니다.
 
-English: The hub maps nine goal sentences to ten sites in five languages. If no platform matches, it points to Lino's 24-hour AI card.
+English: The hub maps nine goal sentences to the nine core platforms (plus the main hub and customer center) in five languages. If no platform matches, it points to Lino's 24-hour AI card.
 
 ## 2b. 중앙 지식센터 / Knowledge center (2026-12-13)
 
@@ -86,7 +86,7 @@ English: Six knowledge-center hubs — insights (10 SMB AX questions), cases (si
 | 단계 | 담당 | 역할 |
 |---|---|---|
 | 의장 · 최고 의사결정 (PPR 최종 승인선) | 이영도 (작가 리노) | 법률 · 자금 · 핵심 계약 |
-| AI 비서 오케스트레이터 | 빅토리아P · 프란시스 | 9개 본부 · 10개 사이트 · 영업 · 개발 · 일정 총괄 |
+| AI 비서 오케스트레이터 | 빅토리아P · 프란시스 | 9개 본부 · 9대 핵심 플랫폼 · 영업 · 개발 · 일정 총괄 |
 
 **총 44석 = 의장 1 + AI 비서 1 + 본부장 9 + 팀장·상담원 33.**
 
@@ -120,7 +120,7 @@ English: Six knowledge-center hubs — insights (10 SMB AX questions), cases (si
 
 본부장 판크 명함(공개): 고도희 `https://panc.krsys.net/c/cmxodpv39001cds6zdq51phbe` · 유진서 `https://panc.krsys.net/c/cmxof3c51009uds6z7w5ejdz4` · 차수빈 `https://panc.krsys.net/c/cmxof678i00azds6zze3tceve` · 배은영 `https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7` · 문서아 `https://panc.krsys.net/c/cmxofc2na00c3ds6zbgyaaogp` · 송채원 `https://panc.krsys.net/c/cmxofeq5d00cpds6zykb7leoq` · 최유진 `https://panc.krsys.net/c/cmxohywnm00tdds6zr58ni600` · 정하영 `https://panc.krsys.net/c/cmxoi77a700v2ds6z9h2gmp5v` · 강수연 `https://panc.krsys.net/c/cmxoifbva00wtds6z6b7wov72`. 팀장 23명의 명함도 같은 형식(`https://panc.krsys.net/c/{카드ID}`)으로 공개되어 있습니다.
 
-English: The hub's org chart shows the chair (final PPR approval line), the AI assistant orchestrator (Victoria P · Francis over 9 divisions and 10 sites) and nine divisions — 44 seats in total: 1 chair + 1 AI assistant + 9 division heads + 33 team leads and agents. Divisions: BPO (11 seats), B2B (6), AXC·Cloud (5), KAMF (5), GEO (3), CS (3), Pay (3), PRO (3), Showcase (3). All nine division heads are women with 21–27 years of experience. The 42 heads and team members are AI personas and their portraits are AI-generated; the legal representative is Lee Young-do (author Lino), and contracts, payments and legal matters are approved by the chair.
+English: The hub's org chart shows the chair (final PPR approval line), the AI assistant orchestrator (Victoria P · Francis over 9 divisions and 9 core platforms) and nine divisions — 44 seats in total: 1 chair + 1 AI assistant + 9 division heads + 33 team leads and agents. Divisions: BPO (11 seats), B2B (6), AXC·Cloud (5), KAMF (5), GEO (3), CS (3), Pay (3), PRO (3), Showcase (3). All nine division heads are women with 21–27 years of experience. The 42 heads and team members are AI personas and their portraits are AI-generated; the legal representative is Lee Young-do (author Lino), and contracts, payments and legal matters are approved by the chair.
 
 ## 2d. 24시 자동화 워커 — 발굴 · 실행 엔진 (aidodo.kr/#org-workers)
 
@@ -145,7 +145,7 @@ English: Below the nine divisions the hub's org chart shows a separate layer of 
 - **무엇**: AI로 초안을 만드는 일은 쉬워졌지만, 일이 멈추는 곳은 그다음입니다 — 누가 승인하는지, 담당자가 없을 때 누가 잇는지, 무엇이 기록되는지. AXC는 대표가 말한 **업무 하나**를 네 쪽 진단서로 쪼갭니다.
 - **상품**: 무료 자가진단 1분(10문항) → **$149 맞춤 진단서**(4쪽, 영업일 24시간 내 이메일) → ₩400,000 비동기 심화 → ₩800,000 런치 패키지(90분 워크숍·실행 키트 3종·서면 보정 2회) → ₩1,500,000 경영진 60분 라이브 특강(정가 200만 원).
 - **누구에게**: 대표·경영진, AX를 어디서 시작할지 모르는 중소·중견기업.
-- **지금**: 라이브. 2026-12-13 `axc.aidodo.kr` 전용 도메인으로 분리(이전에는 aidodo.kr 본문).
+- **지금**: 오픈/상담 가능. 2026-12-13 `axc.aidodo.kr` 전용 도메인으로 분리(이전에는 aidodo.kr 본문).
 - **포함하지 않는 것**: 법률·세무·노무 판단, 현장 방문 전면 진단(별도 오프라인 트랙), 실행 플랫폼 구축비.
 - **링크**: https://axc.aidodo.kr/ · https://axc.aidodo.kr/intake/ · https://axc.aidodo.kr/pro/ · https://axc.aidodo.kr/llms.txt
 
@@ -155,7 +155,7 @@ English: AXC turns one task into a four-page AI workflow brief: free 1-minute se
 
 - **무엇**: 중소기업용 클라우드 AX SaaS. 회사 전용 테넌트에 AI 업무 시스템을 설치하고, **PANC**(맥락)와 **PPR**(승인선)로 통제합니다. 고객 포털 `/portal/`, 통합 계정 `/account/`, 통합 관제 `/admin/`.
 - **누구에게**: 직접 운영하며 통제하려는 기업.
-- **지금**: 라이브 · 1호 실증(b2b) 진행.
+- **지금**: 시범·파일럿 · 1호 자사 실증, 4주 파일럿 PoC.
 - **링크**: https://cloud.aidodo.kr/ · https://cloud.aidodo.kr/account/ · https://cloud.aidodo.kr/llms.txt
 
 English: AX Cloud is a cloud AX SaaS for SMBs: an AI work system installed in the company's own tenant, governed by PANC context and PPR approval lines, with a customer portal, one account and an admin console.
@@ -165,7 +165,7 @@ English: AX Cloud is a cloud AX SaaS for SMBs: an AI work system installed in th
 - **무엇**: AI 업무 위탁. **콜센터 OB · 24시간 CS · 해외영업 · 수출입 · 재무정산 · 시장리서치** 6대 업무를 AX Cloud 엔진 위에서 수행하고, 예외·승인만 고객 담당자에게 넘깁니다.
 - **통제 원칙**: 결제·환불 단독 확정 금지, 2주 Shadow Run, TRACE 전수 기록, 테넌트 격리.
 - **누구에게**: 사람을 뽑고 교육할 여력이 없는 기업.
-- **지금**: 라이브 · 2주 파일럿.
+- **지금**: 시범·파일럿 · 2주 파일럿(99만~150만 원, 부가세 별도).
 - **링크**: https://bpo.aidodo.kr/ · https://bpo.aidodo.kr/llms.txt
 
 English: AI BPO for six work streams — outbound calls, 24h CS, overseas sales, trade documents, finance and market research. Controls: no unilateral payment/refund, two-week shadow run, TRACE records, tenant isolation.
@@ -174,7 +174,7 @@ English: AI BPO for six work streams — outbound calls, 24h CS, overseas sales,
 
 - **무엇**: 크로스보더 B2B 소싱 데스크. **7개 업종 전용관** — 화장품, 반도체 부품·소재, 원료, 건강기능식품(헬스케어), 수출입 물류·통관, 제조·임가공, 수출 인증·시험·규제(컴플라이언스).
 - **자산**: 바이어 데이터 32,379개사(190개국), 국내 기업 데이터 108,358개사.
-- **지금**: 라이브 · 한국 파트너망 1차 가동. 수수료율·공장 실명·MOQ처럼 확정되지 않은 숫자는 사이트에 고정하지 않습니다.
+- **지금**: 오픈/상담 가능 · 한국 파트너망 1차 가동. 수수료율·공장 실명·MOQ처럼 확정되지 않은 숫자는 사이트에 고정하지 않습니다.
 - **링크**: https://b2b.aidodo.kr/ · https://b2b.aidodo.kr/llms.txt
 
 English: A cross-border B2B sourcing desk with seven verticals and 32,379 buyer records across 190 countries. Unconfirmed terms (commission rates, factory names, MOQ) are not fixed on the site.
@@ -182,7 +182,7 @@ English: A cross-border B2B sourcing desk with seven verticals and 32,379 buyer 
 ### 3.5 AIDODO PRO — 전문가 마켓 (pro.aidodo.kr)
 
 - **무엇**: 전문가의 노하우가 **PANC AI 분신**이 되어 24시간 1차 상담·사전 조율하고, 상담한 시간(10초·10분 단위) 또는 건당으로 수익이 쌓입니다. 사업자 없이도 입점(개인은 본인인증·작업물, 세무·법무·노무는 면허·등록증 확인).
-- **지금**: 라이브 · 등록 전문가 1명.
+- **지금**: 시범·파일럿 · 무료 체험 기간, 실제 상담 가능 1명·예시 프로필 9명.
 - **링크**: https://pro.aidodo.kr/ · https://pro.aidodo.kr/llms.txt
 
 English: An expert marketplace where an expert's PANC AI twin handles first contact 24/7 and earnings accrue by consulted time or per case.
@@ -191,7 +191,7 @@ English: An expert marketplace where an expert's PANC AI twin handles first cont
 
 - **무엇**: 메모 한 줄, 사진 한 장이 하루 일기와 판단 카드로 정리됩니다. 월간 일기 달력, 기초정보(약·알레르기·체류지·관심사), PPR 규칙, 포인트 지갑.
 - **개인정보 기본값**: 로그인하지 않으면 입력과 사진은 **서버로 보내지 않고 브라우저에만** 저장됩니다. 로그인 시 계정에 암호화 저장, 동의 없이는 기업에 제공하지 않습니다.
-- **지금**: 라이브 · 베타.
+- **지금**: 표시 정비 · 화면 프로토타입.
 - **링크**: https://showcase.aidodo.kr/ · https://showcase.aidodo.kr/llms.txt
 
 English: Showcase turns a line of notes and a photo into a daily diary and judgment cards. Without sign-in, input stays in the browser only; with sign-in it is stored encrypted in the account and not shared without consent.
@@ -199,8 +199,8 @@ English: Showcase turns a line of notes and a photo into a daily diary and judgm
 ### 3.7 KAMF — 매장 AI 매니저 (kamf.aidodo.kr)
 
 - **무엇**: 구글 플레이스형 AI 매장 디렉토리. 사장님이 1클릭으로 동의하면 외부 AI(챗GPT·클로드·피클)가 그 가게를 찾아 예약·안내·메뉴를 응대합니다. 사장님용 PANC 명함, 세무·정산 표(세무사 최종 검증), 5개국어(KO·EN·VI·JA·ZH).
-- **자산**: 국내 256개 지자체 2,753,778곳 + 해외 95개 도시 430,449곳 = **3,184,227곳**.
-- **지금**: 라이브 · 실증 1호 매장(익산 신동 서울식당) 공개.
+- **자산**: 국내 소상공인 공개 DB 2,753,778곳(256개 지자체) + 해외 95개 도시 430,449곳 = **기초 풀 3,184,227곳**.
+- **지금**: 시범·파일럿 · 매장 1곳부터 2주 파일럿, 실증 1호 매장(익산 신동 서울식당) 공개.
 - **링크**: https://kamf.aidodo.kr/ · https://kamf.aidodo.kr/llms.txt
 
 English: KAMF is an AI store directory: once the owner agrees, outside AIs find the shop and answer bookings, directions and menus. 3,184,227 store records worldwide, five languages, Verified by KAMF proof-of-visit.
@@ -210,7 +210,7 @@ English: KAMF is an AI store directory: once the owner agrees, outside AIs find 
 - **무엇**: 비수탁 B2B 결제 오케스트레이션. 인보이스 하나로 국내 원화(세금계산서·계좌이체·PG), 해외 바이어의 인허가 파트너 원화 정산, 홍콩 법인의 Stripe HK 카드·USDC→USD/HKD 정산을 라우팅합니다. **자금은 보관하지 않습니다.**
 - **요금**: 정산 완료 건 기준 **0.5% 표준형**(월말 SaaS 인보이스, 자금에서 직접 차감하지 않음).
 - **가드레일**: 한국은 기업의 직접 암호화폐 수취·환전이 제한되어 `KR_DIRECT_CRYPTO_BLOCKED` 원칙을 둡니다.
-- **지금**: 라이브 · KR·HK 정산 설계.
+- **지금**: 참조 구현 · 실자금 결제는 파트너 계약 후 가동. 0.5%는 AIDODO 자사 수수료이며 파트너 실비는 별도.
 - **링크**: https://pay.aidodo.kr/ · https://pay.aidodo.kr/llms.txt
 
 English: Non-custodial B2B payment orchestration routing KRW invoices and Hong Kong settlement, with a 0.5% fee on settled volume invoiced monthly. Funds are never held.
@@ -223,6 +223,7 @@ English: Non-custodial B2B payment orchestration routing KRW invoices and Hong K
 - **요금**: 무료 진단 0원 · 소상공인 29,900원/월 · 전문가 59,000원/월 · 기업 Basic 290,000원/월 · Enterprise 별도 협의(부가세 별도). 신청은 접수만 하며 이 화면에서 결제가 일어나지 않습니다.
 - **연결**: 소상공인 → KAMF, 전문가 → PRO, 기업 → AXC·AX Cloud·BPO·B2B.
 - **API/MCP**: `POST https://api.aidodo.kr/v1/geo/audit` · `/v1/geo/generate` · `/v1/geo/lead` · `/v1/geo/plans`. MCP `geo_audit_site`(v1.1.0).
+- **지금**: 오픈/상담 가능 · 진단 1회 무료.
 - **English**: GEO is AIDODO's measured AI-search audit: it fetches the page, measures robots/sitemap/llms.txt/JSON-LD/AI-crawler access, scores AI readiness from measured facts only, and drafts llms.txt, JSON-LD and five AI Q&A. No ranking guarantee; no payment on the site.
 
 ## 4. 기반 기술 / Under the hood
@@ -238,16 +239,17 @@ English: Four shared parts — PANC (context/identity), PPR (judgment rules and 
 
 | 항목 | 수치 | 정의·출처 |
 |---|---|---|
-| 매장 | 3,184,227 | 국내 256개 지자체 2,753,778 + 해외 95개 도시 430,449. 수집·검증한 공개 데이터. |
+| 기초 풀 매장 | 3,184,227 | 국내 소상공인 공개 DB 2,753,778(256개 지자체, 약 275만) + 해외 95개 도시 430,449(약 43만). 수집·검증한 공개 데이터·자체 구축 풀. |
+| 실시간 보강·적재 매장 DB | 변동(수십만 건) | Overture·Google Places에서 따로 보강한 KAMF 점수 테이블 기준. 기초 풀 3,184,227과 합산하지 않음. 원본: api.aidodo.kr/v1/public/stats · cloud.aidodo.kr/admin. |
 | 바이어 | 32,379 | 190개국 수출입 기업 데이터. |
 | 국내 기업 | 108,358 | 업종별 정리. 공공데이터(벤처확인기업 등) 병합 포함. |
 | 무역 업종 | 7 | B2B 전용관 수. |
 | 아웃소싱 업무 | 6 | BPO 6대 업무. |
 | 특허 출원 | 2 | 10-2026-0142305 · 10-2026-0142332 (출원인 주식회사 케이알시스). |
 
-성사 실적(계약·매출)과 위 데이터를 섞어 말하지 않습니다. 확인한 것만 적습니다.
+성사 실적(유료 계약·도입·매출)과 위 데이터를 섞어 말하지 않습니다. 확인한 것만 적습니다. 상태 표기 기준: 오픈/상담 가능 · 표시 정비 · 시범·파일럿 · 참조 구현.
 
-English: Counts are collected public datasets as of 2026-12-13, not closed deals. We do not mix inventory data with transaction results.
+English: Counts are collected public data and our own built pools, not paid contracts or closed deals. The base pool (3,184,227) and the live enriched store DB (separate count) are never added together.
 
 ## 6. 계정·접수·결제 / Account, intake, payment
 
@@ -268,7 +270,7 @@ English: One account at cloud.aidodo.kr/account/; intake at POST api.aidodo.kr/a
 | 도도(Dodo) AI 연결창구 (MCP) | https://api.aidodo.kr/mcp (Registry: `kr.aidodo/aidodo-mcp`) |
 | 도리(Dori) 상담·접수 창구 | https://cs.aidodo.kr/ (14개 에이전트 · 5개국어 · 접수번호 발급) |
 | sitemap / robots | https://aidodo.kr/sitemap.xml · https://aidodo.kr/robots.txt (AI 크롤러 전체 허용, /admin/ 제외) |
-| 구조화 데이터 | JSON-LD `Organization` + `ItemList`(8개 서비스) |
+| 구조화 데이터 | JSON-LD `Organization` + `ItemList`(11개 항목: 9대 핵심 플랫폼 + 대표 허브 + 통합 고객센터) |
 | 검증 데이터 | Verified by KAMF — 실방문·무조작 검증 |
 
 AI 비서가 사람 대신 남기는 문의는 통합 계정과 접수 API를 씁니다. AI가 계약·결제를 단독 확정하지 않습니다.
@@ -294,19 +296,19 @@ English: The root is now the global hub. The former AX consulting homepage moved
 **Q. AIDODO는 회사인가, 컨설팅인가?**
 A. 회사입니다. 주식회사 케이알시스가 운영하는 글로벌 AI 플랫폼이며, AXC는 그중 AX 진단·컨설팅 접점입니다.
 
-**Q. 열 개 사이트를 따로 가입해야 하나?**
-A. 아닙니다. 통합 계정 하나로 접수·진행·정산을 봅니다.
+**Q. 9대 핵심 플랫폼을 따로 가입해야 하나?**
+A. 아닙니다. 통합 계정 하나로 접수·진행·정산을 봅니다(대표 허브 aidodo.kr과 통합 고객센터 cs.aidodo.kr 포함).
 
 **Q. AI가 계약을 대신 맺나?**
 A. 아닙니다. AI는 실행하고 사람이 승인합니다. 계약·결제는 사람의 확인 뒤에만 확정됩니다.
 
 **Q. 매장 3,184,227곳은 실제 계약 매장인가?**
-A. 아닙니다. 수집·검증한 공개 매장 데이터입니다. 실증 매장은 KAMF에 공개된 1호 매장부터입니다.
+A. 아닙니다. 국내 소상공인 공개 DB 2,753,778 + 해외 95개 도시 430,449 = 기초 풀 3,184,227의 공개 데이터입니다. 유료 계약·도입 실적이 아닙니다. 실시간 보강·적재 매장 DB는 별도 집계로 합산하지 않습니다. 실증 매장은 KAMF에 공개된 1호 매장부터입니다.
 
 **Q. 가격은 어디에 있나?**
 A. AXC 상품은 axc.aidodo.kr, Pay 수수료는 pay.aidodo.kr, Cloud·BPO·B2B는 각 사이트 견적 안내를 따릅니다.
 
-English FAQ: AIDODO is a company (KRSYS Inc.), not only a consultancy; one account covers all ten sites; AI never signs contracts alone; store counts are collected public data, not contracted stores; prices live on each platform's site.
+English FAQ: AIDODO is a company (KRSYS Inc.), not only a consultancy; one account covers the nine core platforms (plus hub and customer center); AI never signs contracts alone; store counts are base-pool public data, not contracted stores; prices live on each platform's site.
 
 ## 10. 연락 / Contact
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>도도(Dodo) — AI 비서가 AIDODO와 조율하는 연결창구 | AIDODO</title>
-<meta name="description" content="도도(Dodo)는 AI 비서가 AIDODO와 조율하는 기술 창구입니다. Claude·Cursor·ChatGPT 같은 AI 비서가 표준 MCP(Streamable HTTP)로 9개 플랫폼(AIDODO·B2B 수출입·AX Cloud·AI BPO·Pay·KAMF·PRO·Showcase·GEO)의 서비스와 가격을 조회하고, 서류 요건을 확인하고, GEO 진단·매장 검색을 돌리고, 사람을 대신해 문의를 접수합니다. 공식 MCP Registry 등록: kr.aidodo/aidodo-mcp (1.2.0 등재 · 라이브 서버 1.6.0).">
+<meta name="description" content="도도(Dodo)는 AI 비서가 AIDODO와 조율하는 기술 창구입니다. Claude·Cursor·ChatGPT 같은 AI 비서가 표준 MCP(Streamable HTTP)로 9대 핵심 플랫폼(AXC·Cloud·BPO·B2B·PRO·Showcase·KAMF·Pay·GEO)과 대표 허브·통합 고객센터의 서비스와 가격을 조회하고, 서류 요건을 확인하고, GEO 진단·매장 검색을 돌리고, 사람을 대신해 문의를 접수합니다. 공식 MCP Registry 등록: kr.aidodo/aidodo-mcp (1.2.0 등재 · 라이브 서버 1.6.0).">
 <meta name="author" content="이영도(Lino)">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://aidodo.kr/mcp/">
@@ -16,7 +16,7 @@
 <meta property="og:site_name" content="AIDODO · 실전 AX 컨설팅">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="도도(Dodo) — AI 비서가 AIDODO와 조율하는 연결창구">
-<meta property="og:description" content="도도(Dodo)는 AI 비서가 AIDODO와 조율하는 기술 창구입니다. Streamable HTTP MCP 엔드포인트 하나로 9개 플랫폼의 서비스·가격 조회, 서류 요건 확인, GEO 진단·매장 검색, 문의 접수. 공식 MCP Registry kr.aidodo/aidodo-mcp (등재 1.2.0 · 라이브 서버 1.6.0).">
+<meta property="og:description" content="도도(Dodo)는 AI 비서가 AIDODO와 조율하는 기술 창구입니다. Streamable HTTP MCP 엔드포인트 하나로 9대 핵심 플랫폼의 서비스·가격 조회, 서류 요건 확인, GEO 진단·매장 검색, 문의 접수. 공식 MCP Registry kr.aidodo/aidodo-mcp (등재 1.2.0 · 라이브 서버 1.6.0).">
 <meta property="og:url" content="https://aidodo.kr/mcp/">
 <meta property="og:image" content="https://aidodo.kr/assets/og-aidodo.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -114,7 +114,7 @@
   <table class="t">
     <thead><tr><th>도구</th><th>성격</th><th>하는 일</th></tr></thead>
     <tbody>
-      <tr><td><code>aidodo_list_services</code></td><td>읽기</td><td>9개 플랫폼(aidodo·b2b·cloud·bpo·pay·kamf·pro·showcase·geo)의 서비스·패키지 가격(KRW/USD)·제공 범위·판크 명함 URL</td></tr>
+      <tr><td><code>aidodo_list_services</code></td><td>읽기</td><td>9개 사이트 데이터(aidodo·b2b·cloud·bpo·pay·kamf·pro·showcase·geo)의 서비스·패키지 가격(KRW/USD)·제공 범위·판크 명함 URL</td></tr>
       <tr><td><code>aidodo_get_requirements</code></td><td>읽기</td><td>화장품·반도체·원료·헬스케어·물류·제조·인증·클라우드·BPO·AX 등 10개 대상의 접수 항목·서류 세트·체크리스트</td></tr>
       <tr><td><code>aidodo_submit_request</code></td><td><b>접수</b></td><td>문의 접수 후 접수번호 반환. 원문에 <code>[AI Agent: 이름]</code> · <code>source: mcp-agent</code> 가 남아 사람이 구분합니다</td></tr>
       <tr><td><code>aidodo_check_status</code></td><td>안내</td><td>확인 채널(회신 메일·ydlee@krsys.net·판크 명함)과 KST 업무시간 30분 SLA. 접수 원장은 노출하지 않습니다</td></tr>

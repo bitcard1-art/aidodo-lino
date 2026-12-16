@@ -56,7 +56,7 @@
 
 - 도도(Dodo) 주소: https://api.aidodo.kr/mcp (Streamable HTTP · JSON-RPC 2.0)
 - 연결(Claude Code): `claude mcp add --transport http dodo https://api.aidodo.kr/mcp`
-- 사람의 상담·접수는 도리(Dori, https://cs.aidodo.kr)로, 대문 응대는 고도리(AIDODO 영업대표 · 10대 플랫폼 통합 안내)가 맡습니다.
+- 사람의 상담·접수는 도리(Dori, https://cs.aidodo.kr)로, 대문 응대는 고도리(AIDODO 영업대표 · 9대 핵심 플랫폼 + 대표 허브·통합 고객센터 통합 안내)가 맡습니다.
 - 도구:
   - `aidodo_get_requirements` — 업종별 접수 항목, 서류 세트(발급 주체·증명 내용·데스크 점검 항목), 체크리스트, 수입국 메모, 진행 순서, `market` 으로 수입국 필터
   - `aidodo_submit_request` — `platform: "b2b"` + 업종·목적국·수량·필요 시점으로 접수. 접수번호 반환
