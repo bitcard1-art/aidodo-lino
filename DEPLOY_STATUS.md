@@ -1,5 +1,18 @@
 # 배포·검증 기록 — aidodo.kr (aidodo-lino)
 
+## 2026-12-16 (4) — 🪪 `aidodo.kr/card/` 순수 AIDODO 전용 정리 + 판크(PANC) AI 명함 연결
+
+- **요청**: 핸드오프 `🪪 aidodo.kr/card 순수 AIDODO 전용 정리 및 판크 연결` — 명함에서 KRSYS/케이알시스 흔적을 전부 걷어내고 AIDODO 전용으로, 판크 명함(`https://panc.krsys.net/c/cmxq3nh1h008jjgl13l813fgl`)과 연결.
+- **명함(`card/index.html`)**: 직함 `AIDODO 의장 (Chairman, AIDODO)` · 연락 `godori@aidodo.kr` · `aidodo.kr/card` · `aidodo.kr`. **제거**: `주식회사 케이알시스` 표기(직함·푸터·JSON-LD `legalName`/`sameAs`), 대표전화 `1544-7668`(명함·연락처 행·담당자 직통 카드·JSON-LD `telephone`), `krsys.net` 링크. 페이지 내 `tel:` 링크 **0건**. `panc-verify` 메타(`PANC-DZYQT5`)는 그대로 유지.
+- **판크 연결 3곳**: ① 빠른 실행 2번째 「🪪 판크(PANC) AI 명함」(틸 포인트 · `의장 AI와 바로 대화`) ② 연락처 행 ③ 담당자 연결 패널 최상단 카드(직통 전화 카드를 대체). 히어로·푸터에는 넣지 않아 명함 본문은 AIDODO만 남겼다.
+- **빠른 실행**: 3버튼 → 4버튼(AI 전화 · 판크 AI 명함 · AI 채팅 · 이메일), 데스크톱 2열·모바일 1열. **AI 채팅**은 내부 시연 콘솔(`cloud.aidodo.kr/in_call?tenant=krsys`) 대신 고객용 **`cs.aidodo.kr`** 로 교체.
+- **플랫폼 밴드**: `AIDODO 9대 플랫폼 + 고객센터` → **`AIDODO 11대 플랫폼`**(대표 허브 `aidodo.kr` 포함 11칩).
+- **AI 전화·콜백(`card/card.js`)**: 대화 테넌트 `aidodo`(서버가 400 없이 수락 — 지식팩은 기본 팩으로 폴백). `instructions_extra`(863자, 상한 1200자)를 AIDODO 11개 플랫폼 전용으로 재작성 — 다른 회사명·대표번호·계열사·무인수납기/상하수도 ARS/전자결재 언급 금지, 연락은 `godori@aidodo.kr`+긴급 콜백, 담당자 연결은 24시간 콜백 접수. 인사말·오류 문구에서 `1544-7668` 제거(→ 명함 아래 긴급 콜백 / `godori@aidodo.kr`). **CS 접수(`/v1/in-call/complete`)는 `TICKET_TENANT="krsys"`** — cs-suite 테넌트 목록에 `aidodo`가 없어 접수번호는 기존 원장으로만 발급된다(화면 비노출, 코드 상수 1줄).
+- **og-card.jpg 재생성·vCard**: 1200×630 다시 렌더 — `AIDODO 의장 (Chairman, AIDODO)` · `godori@aidodo.kr · aidodo.kr/card` · 하단 `AI 전화 · 판크(PANC) AI 명함 · 긴급 콜백`. `youngdo-lee.vcf` 는 `ORG:AIDODO`·`TEL` 제거·판크 URL 추가.
+- **테스트 티켓 정리**: 라이브 검증으로 생긴 `CS-20261216-0019`·`0020`·`0021`(전부 `[웹 AI 통화 시연]` IN_CALL)을 확인 후 **하드 삭제**(`DELETE /v1/cs-suite/api/v1/cs/tickets/<접수번호>?tenant=krsys` — 테스트·샘플 정리용 엔드포인트). krsys CS 원장 11건 → **8건**(실제 문의만 남음).
+- **검증(로컬 1440·390)**: 가로 넘침 **0px** · 콘솔 오류 0 · 요청 실패 0 · 화면 텍스트 `krsys`/`1544`/`케이알시스` **0건**(소스에 `krsys` 3건은 판크 명함 URL뿐) · 플랫폼 11 · `tel:` 0.
+- **스크린샷**: `work/_card2/local-1440-*` · `local-390-*` · 라이브 `live-*`(같은 폴더), 결과 JSON `work/_card2/qa_local.json` · `qa_live.json`.
+
 ## 2026-12-16 (3) — 🪪 판크 명함 웹사이트 인증 메타 (`aidodo.kr/card/`)
 
 - **요청**: 판크 `godori@aidodo.kr` 의 `이영도 · AIDODO 의장` 명함(`cmxq3nh1h008jjgl13l813fgl`) 웹사이트 칸을 `https://aidodo.kr` → `https://aidodo.kr/card/` 로 바꾸면서 판크가 요구한 소유 인증.

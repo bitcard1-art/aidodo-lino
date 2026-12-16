@@ -1,28 +1,27 @@
 /* ─────────────────────────────────────────────────────────────
    aidodo.kr/card — 명함 위의 세 가지
      ① AI 전화   : api.aidodo.kr/v1/in-call (realtime-session → 음성인식·voice-turn·음성합성)
-     ② 담당자 연결: tel:1544-7668 + 긴급 콜백 접수(/v1/in-call/complete → cs-suite 티켓)
-     ③ AI 채팅   : cloud.aidodo.kr/in_call (링크)
+     ② 담당자 연결: 판크(PANC) AI 명함 + 긴급 콜백 접수(/v1/in-call/complete → cs-suite 티켓)
+     ③ AI 채팅   : cs.aidodo.kr 고객센터 (링크)
    원칙: 통화는 끊기지 않는다. 마이크가 없으면 같은 API로 입력창 통화. 확정은 사람 몫.
    ───────────────────────────────────────────────────────────── */
 (function () {
   "use strict";
 
   var API = "https://api.aidodo.kr";
-  var TENANT = "krsys";
+  var TENANT = "aidodo";        /* 대화 테넌트 — AIDODO 전용 응대 */
+  var TICKET_TENANT = "krsys";  /* CS 접수 원장 — cs-suite 테넌트 목록에 aidodo가 없어 접수번호는 이 원장으로 발급된다(화면 비노출) */
 
-  /* 명함 맥락 — 서버 지식팩(krsys) 위에 이 명함의 사실만 얹는다(서버 수정 없이).
-     서버가 [추가 지시]를 1200자에서 자르므로 730자 안쪽으로 유지한다. */
+  /* 명함 맥락 — 서버 지식팩 위에 이 명함의 사실만 얹는다(서버 수정 없이).
+     서버가 [추가 지시]를 1200자에서 자르므로 900자 안쪽으로 유지한다. */
   var CARD_CONTEXT = [
-    "[명함 지식팩] 아래 내용은 이 명함의 지식팩이며, 위 [지식팩]과 같은 근거로 사용합니다.",
-    "· 이 통화는 이영도 의장의 디지털 명함(aidodo.kr/card)으로 걸려온 인바운드입니다. 상대는 명함을 본 고객·협력사·지인입니다.",
-    "· 이영도: AIDODO 의장 겸 주식회사 케이알시스 의장. 저서 「AI가 일하는 회사」. 슬로건 'AI가 실행하고, 사람이 승인합니다'.",
-    "· AIDODO 9대 플랫폼: AXC axc.aidodo.kr(AX 경영진단·4쪽 맞춤 진단 리포트·백사십구 달러·영업일 24시간), Cloud cloud.aidodo.kr(AI 직원·업무 시스템), " +
-      "BPO bpo.aidodo.kr(AI 아웃소싱), B2B b2b.aidodo.kr(글로벌 무역), PRO pro.aidodo.kr(전문가 마켓), Showcase showcase.aidodo.kr(경험 기록), " +
-      "KAMF kamf.aidodo.kr(매장 AI 매니저), Pay pay.aidodo.kr(비수탁 결제·정산), GEO geo.aidodo.kr(AI 검색 실측 진단). 고객센터 cs.aidodo.kr.",
-    "· 연락: 대표전화 1544-7668(평일 09:00~18:00, 점심 12:00~13:00), 이메일 godori@aidodo.kr.",
-    "· AIDODO·이영도 의장·플랫폼·명함 질문은 위 내용으로 답합니다. 가격·계약·일정은 확정하지 않고 담당자 확인·콜백으로 넘깁니다.",
-    "· 의장 개인 휴대폰 번호는 알려주지 않습니다."
+    "[명함 지식팩] 이 통화는 이영도 의장의 AIDODO 디지털 명함(aidodo.kr/card)으로 걸려온 인바운드입니다. 상대는 명함을 본 고객·협력사·지인입니다. 아래 내용이 위 지식팩보다 우선합니다.",
+    "· 정체: 이영도는 AIDODO 의장(Chairman, AIDODO)입니다. 위 지식팩에 적힌 다른 회사 이름·대표번호·계열사·제품(무인수납기·상하수도 ARS·전자결재 등)은 이 명함과 무관하므로 언급하지 않습니다. 회사를 물으면 AIDODO라고만 답합니다.",
+    "· 슬로건: AI가 실행하고, 사람이 승인합니다. 저서 「AI가 일하는 회사」.",
+    "· AIDODO 11개 플랫폼: aidodo.kr(대표 허브) · axc.aidodo.kr(AX 경영진단, 4쪽 맞춤 진단 리포트 백사십구 달러, 영업일 24시간) · cloud.aidodo.kr(AI 직원·업무) · bpo.aidodo.kr(AI 아웃소싱) · b2b.aidodo.kr(글로벌 무역) · kamf.aidodo.kr(매장 AI 매니저) · pro.aidodo.kr(전문가 마켓) · showcase.aidodo.kr(경험 기록) · pay.aidodo.kr(결제·정산) · geo.aidodo.kr(AI 검색 진단) · cs.aidodo.kr(고객센터).",
+    "· 연락: 이메일 godori@aidodo.kr, 명함 주소 aidodo.kr/card. 전화 대표번호는 이 명함에 없습니다. 연결을 원하시면 명함 아래 긴급 콜백 예약에 이름과 연락처를 남기시라고 안내합니다.",
+    "· 담당자 연결은 명함 아래 긴급 콜백 예약으로 24시간 접수하고, 확인 후 연락드린다고 안내합니다.",
+    "· 가격·계약·일정은 단정하지 않고 담당자 확인·콜백으로 넘깁니다. 의장 개인 휴대폰 번호는 알려주지 않습니다."
   ].join("\n");
 
   var $ = function (id) { return document.getElementById(id); };
@@ -208,7 +207,7 @@
   }
 
   function greet() {
-    var greeting = "안녕하세요, 이영도 의장의 AIDODO 디지털 명함 AI입니다. 도입 문의, 일정, 담당자 연결 중 무엇이 필요하신가요?";
+    var greeting = "안녕하세요, 이영도 의장의 AIDODO 디지털 명함 AI입니다. AIDODO 플랫폼 문의나 일정, 담당자 연결 중 무엇이 필요하신가요?";
     turn("ai", greeting);
     S.history.push({ role: "ai", text: greeting });
     speak(greeting);
@@ -308,7 +307,7 @@
       .catch(function (err) {
         S.busy = false;
         var msg = err && err.message ? err.message : "network";
-        turn("system", "AI 응답을 받지 못했습니다(" + msg + ") — 다시 말씀해 주시거나 담당자 1544-7668로 연락 주세요.");
+        turn("system", "AI 응답을 받지 못했습니다(" + msg + ") — 다시 말씀해 주시거나 명함 아래 긴급 콜백 예약을 남겨 주세요.");
         setState("listening", "🎙️ 듣는 중", "다시 말씀해 주세요");
       });
   }
@@ -361,7 +360,7 @@
         timerStop();
         el.start.disabled = false; el.end.disabled = true;
         el.input.disabled = true; el.send.disabled = true;
-        setState("error", "연결 실패 — AI 서버 응답 없음", "잠시 뒤 다시 시도하시거나 1544-7668로 바로 연락 주세요");
+        setState("error", "연결 실패 — AI 서버 응답 없음", "잠시 뒤 다시 시도하시거나 명함 아래 긴급 콜백 예약을 남겨 주세요");
         turn("system", "API 응답 없음(" + ((err && err.message) || "network") + ") · " + API);
       });
   }
@@ -386,7 +385,7 @@
 
     var said = S.history.filter(function (h) { return h.role === "caller"; }).length;
     if (!said) {
-      setState("ended", "통화를 종료했습니다", "다시 시작하거나 1544-7668로 바로 연결하실 수 있습니다");
+      setState("ended", "통화를 종료했습니다", "다시 시작하거나 명함 아래 긴급 콜백 예약을 남겨 주세요");
       turn("system", "통화 시간 " + fmtDur(dur) + " · 남긴 말씀이 없어 요약은 생략했습니다.");
       return;
     }
@@ -395,7 +394,7 @@
     fetch(API + "/v1/in-call/complete", {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        tenant: TENANT, call_id: S.callId,
+        tenant: TICKET_TENANT, call_id: S.callId,
         started_at: new Date(S.startedAt).toISOString(), ended_at: new Date().toISOString(),
         duration_sec: dur,
         contact: (cb.contact && cb.contact.value || "").trim(),
@@ -466,7 +465,7 @@
     fetch(API + "/v1/in-call/complete", {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        tenant: TENANT, call_id: S.callId, duration_sec: S.duration,
+        tenant: TICKET_TENANT, call_id: S.callId, duration_sec: S.duration,
         contact: contact,
         customer_name: (cb.name && cb.name.value || "").trim() || "명함 방문 고객",
         source: "디지털 명함 AI 전화",
@@ -481,13 +480,13 @@
           el.sumOut.textContent = "접수번호 " + t.receipt_no + " · 담당자가 확인 후 연락드립니다.";
           el.sumOut.className = "cs-out ok";
         } else {
-          el.sumOut.textContent = "접수가 완료되지 않았습니다(" + ((p && p.cs && p.cs.state) || "unknown") + "). 1544-7668로 연락 주세요.";
+          el.sumOut.textContent = "접수가 완료되지 않았습니다(" + ((p && p.cs && p.cs.state) || "unknown") + "). 명함 아래 긴급 콜백 예약을 남겨 주세요.";
           el.sumOut.className = "cs-out err";
           el.sumTicket.disabled = false;
         }
       })
       .catch(function () {
-        el.sumOut.textContent = "접수 서버에 닿지 못했습니다. 1544-7668로 연락 주세요.";
+        el.sumOut.textContent = "접수 서버에 닿지 못했습니다. 명함 아래 긴급 콜백 예약을 남겨 주세요.";
         el.sumOut.className = "cs-out err";
         el.sumTicket.disabled = false;
       });
@@ -514,7 +513,7 @@
     if (S.lastSummary && S.lastSummary.summary) lines.push("직전 AI 통화 요약: " + S.lastSummary.summary);
     if (S.lastSummary && S.lastSummary.next_action) lines.push("요청 후속: " + S.lastSummary.next_action);
     var body = {
-      tenant: TENANT,
+      tenant: TICKET_TENANT,
       call_id: "CALLBACK-" + Date.now().toString(36).toUpperCase(),
       contact: contact,
       customer_name: name,
@@ -540,11 +539,11 @@
           setUrgency("보통");
           if (S.lastSummary) S.lastSummary = null;
         } else {
-          cbOut("err", "접수번호가 발급되지 않았습니다(" + esc((p && p.cs && p.cs.state) || "unknown") + "). 1544-7668로 연락 주세요.");
+          cbOut("err", "접수번호가 발급되지 않았습니다(" + esc((p && p.cs && p.cs.state) || "unknown") + "). 잠시 뒤 다시 시도하시거나 godori@aidodo.kr로 알려 주세요.");
         }
       })
       .catch(function () {
-        cbOut("err", "접수 서버에 닿지 못했습니다. 잠시 뒤 다시 시도하시거나 1544-7668로 연락 주세요.");
+        cbOut("err", "접수 서버에 닿지 못했습니다. 잠시 뒤 다시 시도하시거나 godori@aidodo.kr로 알려 주세요.");
       })
       .then(function () { cb.submit.disabled = false; });
   }
