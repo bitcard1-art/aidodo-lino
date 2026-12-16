@@ -1,5 +1,13 @@
 # 배포·검증 기록 — aidodo.kr (aidodo-lino)
 
+## 2026-12-16 (3) — 🪪 판크 명함 웹사이트 인증 메타 (`aidodo.kr/card/`)
+
+- **요청**: 판크 `godori@aidodo.kr` 의 `이영도 · AIDODO 의장` 명함(`cmxq3nh1h008jjgl13l813fgl`) 웹사이트 칸을 `https://aidodo.kr` → `https://aidodo.kr/card/` 로 바꾸면서 판크가 요구한 소유 인증.
+- **변경**: `card/index.html` `<head>` 에 `<meta name="panc-verify" content="PANC-DZYQT5">` 1줄 추가(그 외 변경 없음).
+- **커밋**: `3195754 chore(card): 판크 웹사이트 인증 메타 추가 (panc-verify PANC-DZYQT5)` → push(main) · Pages `built` · `https://aidodo.kr/card/` 200, 메타 서빙 확인.
+- **결과**: 판크 명함 웹사이트 칸 `AIDODO · 인증됨`(owner_code) 로 저장됨.
+- **남은 것**: `aidodo.kr/card/` 페이지 본문에는 아직 케이알시스 표기(`주식회사 케이알시스 의장`, `krsys.net` 링크 행, `1544-7668` 대표전화·직통 연결·푸터·vCard·`card.js` 지식팩/오류 문구)가 남아 있다 — 판크 명함은 순수 AIDODO 로 정리됐지만 이 페이지는 별도 정리 필요(전화번호를 빼면 남는 연결 창구는 페이지 내장 AI 전화 + 긴급 콜백).
+
 ## 2026-12-16 (2) — 🪪 `aidodo.kr/card/` 이영도 의장 디지털 명함 + 명함 안 AI 전화
 
 - **요청**: 이영도 의장 지시 — "AIDODO 디지털 명함 페이지를 만들고, 명함 화면에서 AI와 바로 통화되게" (핸드오프 `🪪 aidodo.kr/card 이영도 의장 디지털 명함·AI전화 구축`).
