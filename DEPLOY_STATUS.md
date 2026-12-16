@@ -1,5 +1,15 @@
 # 배포·검증 기록 — aidodo.kr (aidodo-lino)
 
+## 2026-12-17 — 🏠 본진 수치·상태·톤 통일 정비 (9대 핵심 플랫폼 + 허브·CS / 공개 데이터 기초 풀 / 상태 배지)
+
+- **요청**: 핸드오프 `🏠 aidodo.kr 본진 수치·상태·톤 통일 정비` — 2026-12-17 라이브 분석의 지적사항 3건 해소.
+- **① 플랫폼 개수·도메인 혼재 통일**: 기준을 **9대 핵심 플랫폼(AXC·Cloud·BPO·B2B·PRO·Showcase·KAMF·Pay·GEO) + 대표 허브(aidodo.kr) + 통합 고객센터(cs.aidodo.kr)** 로 고정. 「9개 플랫폼 / 10개 사이트 / 11개 도메인」 혼용을 index.html·i18n.js(5개국어)·FAQ·약관·개인정보·404·용어사전·MCP·카드·디렉터리·b2b 사본·llms.txt/llms-full.txt에서 정리. 히어로 사실 칸 10→**9**(`9대 핵심 플랫폼 · 한 계정`)과 구조 줄(`9대 핵심 플랫폼 + 대표 허브 aidodo.kr + 통합 고객센터 cs.aidodo.kr (도메인 11개 · 플랫폼은 9개)`) 추가. JSON-LD ItemList 11항목(9+허브+CS), 푸터 생태계에 CS 카드 추가, 약관 표에 cs.aidodo.kr 행 추가.
+- **② 매장·DB 수치 기준 통일 + 첫 화면 고지**: 히어로 리드 바로 아래 금색 고지 띠 `※ 매장·바이어·기업 수치는 공개 데이터·자체 구축 풀 기준이며, 유료 계약·도입 실적이 아닙니다.` 추가(데스크톱 첫 화면 y≈469px). `#assets`에 「수치 기준 — 무엇을 세는 숫자인가」 박스 신설: **기초 풀 3,184,227 = 국내 소상공인 공개 DB 2,753,778(256개 지자체, 약 275만) + 해외 95개 도시 430,449(약 43만)**, Cloud·KAMF의 275만·43만은 기초 풀의 부분집합, **실시간 보강·적재 매장 DB(상황판 947,835)는 Overture·Google Places 보강 KAMF 점수 테이블 기준으로 기초 풀과 합산하지 않음 — 원본 api.aidodo.kr/v1/public/stats · cloud.aidodo.kr/admin**. 상황판 제목·라벨을 `실시간 보강·적재 매장 DB`로, 국내 칸을 `기초 풀 국내 매장 데이터(275만)`으로 변경.
+- **③ 플랫폼별 상태 배지 + 보장 톤 완화**: 목적별 카드 9장·생태계 STEP 01~09 카드·푸터 카드에 상태 배지 — **오픈/상담 가능**(AXC·B2B·GEO) · **표시 정비**(Showcase 화면 프로토타입) · **시범·파일럿**(Cloud·BPO·PRO·KAMF) · **참조 구현**(Pay). 상태 기준 문장과 범례를 카드 안내에 명시. 보장·과장 톤 완화 — eco.lead/loop(「무한 선순환 환류 구조」→「선순환 구조 (설계)」, 「검증된 신용 자산으로 축적됩니다」→「이어지는 설계입니다, 어떤 성과·수익도 보장하지 않습니다」), Pay(「안전 결제·0.5%로 낮추고 안전하게 정산」→ 참조 구현·0.5% 자사 수수료·파트너 실비 별도·실자금 결제는 파트너 계약 후 가동), GEO(「AI 검색에 나오게 합니다」→ 기술 항목 준비도·노출 순위 비보장), PRO(수익 쌓임→무료 체험 기간), KAMF(自動 조율→공개 데이터 기초 풀·2주 파일럿), B2B(연결합니다→연결하도록 돕습니다).
+- **커밋**: `ccd7410` (23 files, +630/−271) — `aidodo-lino` main push → GitHub Pages `built` 확인. `sitemap.xml` 홈·/faq/ lastmod 2026-12-17.
+- **검증(라이브 Playwright, 5개국어 KO·EN·VI·JA·ZH × 1440·390 = 10회)**: **콘솔 에러 0 · 페이지 에러 0 · 가로 넘침 0px** · JSON-LD 2블록 파싱 ok · 옛 표기(`열 개|10개 사이트|9개 플랫폼|11대 플랫폼`) 히어로·본문 0건 · 배지 9개 언어별 정상 · 상황판 라이브 값 947,835 로드. 하위 페이지(`/faq/`·`/card/`·`/terms.html`·`/404.html`·`/mcp/`·`/directory/`) 1440·390 = 12회 전부 200 · 넘침 0 · 콘솔 에러 0. `i18n.js?v=20261217hub1` 서빙 확인.
+- **스크린샷**: `downloads/aidodo-hub-live-1440-top.png` · `-390-top.png` · `-en-1440-top.png` · `-en-390-top.png` · `aidodo-hub-live-{1440,390}-db-basis.png` · `-fly-cards.png` · `-footer.png` · `aidodo-hub-live-en-1440-db-basis.png`. QA JSON: `work/_hubfix/live_out/qa_live.json`, `work/_hubfix/live_out/qa_pages.json`.
+
 ## 2026-12-16 (4) — 🪪 `aidodo.kr/card/` 순수 AIDODO 전용 정리 + 판크(PANC) AI 명함 연결
 
 - **요청**: 핸드오프 `🪪 aidodo.kr/card 순수 AIDODO 전용 정리 및 판크 연결` — 명함에서 KRSYS/케이알시스 흔적을 전부 걷어내고 AIDODO 전용으로, 판크 명함(`https://panc.krsys.net/c/cmxq3nh1h008jjgl13l813fgl`)과 연결.
