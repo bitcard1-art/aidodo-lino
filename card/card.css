@@ -61,6 +61,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 /* ── 레이아웃 ── */
 .layout{max-width:var(--max);margin:0 auto;padding:22px 18px 40px;display:flex;flex-direction:column;gap:16px}
 .col-a,.col-b,.band{display:contents}
+@media (min-width:700px) and (max-width:899px){.layout{max-width:620px}}
+#aiCall,#staff,.blk{scroll-margin-top:84px}
 @media (max-width:899px){
   .vcard{order:1}.acts{order:2}#aiCall{order:3}#staff{order:4}
   .blk--contact{order:5}.blk--pf{order:6}.blk--save{order:7}
@@ -157,7 +159,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 /* ── QR · 저장 ── */
 .save-in{display:flex;gap:14px;align-items:center}
 .qr{flex:0 0 auto;background:#fff;border-radius:12px;padding:7px;line-height:0;box-shadow:0 8px 20px -12px rgba(0,0,0,.8)}
-.qr img{width:96px;height:96px}
+.qr img,.qr svg,.qr .qr-svg{width:96px;height:96px;display:block}
 .save-txt{min-width:0}
 .save-p{font-size:12.5px;color:var(--muted);line-height:1.55}
 .save-btns{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
