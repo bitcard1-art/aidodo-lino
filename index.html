@@ -770,15 +770,19 @@
   }
 
   /* ============================================================
-     2026-12-17 — 좌측 테마 레일(264px) · 모바일 ☰ 서랍
-     b2b.aidodo.kr · bpo.aidodo.kr와 같은 문법. 상단 메뉴는 레일로 옮기고
-     헤더에는 ☰ · 로고 · 🌐 KO · 통합 계정만 남긴다.
+     2026-12-17 — 좌측 테마 레일 · 전 화면 공통 ☰ 서랍(기본 접힘)
+     b2b.aidodo.kr · bpo.aidodo.kr · cs.aidodo.kr와 같은 문법. 상단 메뉴는 레일로 옮기고
+     헤더에는 ☰ · 로고 · 🌐 KO · 통합 계정만 남긴다. 큰 화면에서도 본문은 전체 폭이고,
+     ☰ 를 눌렀을 때만 드로어가 열린다.
      ============================================================ */
   .hub-rail{
-    position:fixed;top:0;left:0;bottom:0;width:264px;z-index:95;
+    position:fixed;top:0;left:-320px;bottom:0;width:min(300px,86vw);z-index:95;
     background:#fff;border-right:1px solid var(--line);
     display:flex;flex-direction:column;overflow:hidden;
+    transition:left .22s ease;visibility:hidden;
+    box-shadow:0 24px 60px -28px rgba(15,23,42,.5);
   }
+  body.rail-open .hub-rail{left:0;visibility:visible;}
   .hub-rail .rail-top{
     flex:0 0 auto;height:66px;display:flex;align-items:center;gap:10px;
     padding:0 12px 0 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2;
@@ -791,7 +795,7 @@
   .hub-rail .rail-x{
     margin-left:auto;appearance:none;border:1px solid var(--line);background:#fff;color:var(--muted);
     width:30px;height:30px;border-radius:9px;font-size:14px;line-height:1;cursor:pointer;flex:0 0 auto;
-    align-items:center;justify-content:center;display:none;
+    align-items:center;justify-content:center;display:inline-flex;
   }
   .hub-rail .rail-nav{
     padding:14px 11px 8px;display:flex;flex-direction:column;gap:15px;flex:1 1 auto;
@@ -832,7 +836,7 @@
   .rail-veil{position:fixed;inset:0;background:rgba(11,18,32,.48);z-index:94;}
   .rail-veil[hidden]{display:none;}
   .rail-toggle{
-    display:none;appearance:none;width:38px;height:38px;flex:0 0 auto;border:1px solid var(--line);
+    display:inline-flex;appearance:none;width:38px;height:38px;flex:0 0 auto;border:1px solid var(--line);
     border-radius:10px;background:#fff;color:var(--navy);cursor:pointer;align-items:center;justify-content:center;padding:0;
   }
   .rail-toggle:hover{border-color:#C9D2DE;background:var(--soft);}
@@ -843,24 +847,14 @@
   body.has-rail .nav-inner{justify-content:flex-end;gap:10px;}
   body.has-rail .brand{margin-right:auto;}
   main[id]{scroll-margin-top:70px;}
-  /* 데스크톱 — 레일 고정, 본문은 그만큼 오른쪽에서 시작 */
-  @media (min-width:1120px){
-    body.has-rail{padding-left:264px;}
-    body.has-rail .site-header{left:264px;}
-    body.has-rail .site-header .brand{display:none;}
-  }
-  /* 모바일·태블릿 — 레일은 ☰ 서랍 */
+  /* 전 화면 공통 — 레일은 기본 접힘. ☰ 로 열고 베일·✕·ESC·메뉴 클릭으로 닫힌다 */
+  body.rail-open{overflow:hidden;}
+  /* 서랍이 열린 동안 헤더의 backdrop-filter 레이어를 끈다 */
+  body.rail-open .site-header{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff;}
+  /* 계정 위젯은 shadow root 안에서 visibility 를 되살리므로 display 로 가린다 */
+  body.rail-open #aidodoAccount{display:none;}
   @media (max-width:1119px){
     body.has-rail .nav-inner{padding:0 14px;gap:9px;}
-    .rail-toggle{display:inline-flex;}
-    .hub-rail{left:-320px;width:min(300px,86vw);transition:left .22s ease;box-shadow:0 24px 60px -28px rgba(15,23,42,.5);visibility:hidden;}
-    body.rail-open .hub-rail{left:0;visibility:visible;}
-    body.rail-open{overflow:hidden;}
-    .hub-rail .rail-x{display:inline-flex;}
-    /* 서랍이 열린 동안 헤더의 backdrop-filter 레이어를 끈다 */
-    body.rail-open .site-header{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff;}
-    /* 계정 위젯은 shadow root 안에서 visibility 를 되살리므로 display 로 가린다 */
-    body.rail-open #aidodoAccount{display:none;}
   }
   @media (prefers-reduced-motion:reduce){
     .hub-rail{transition:none;}
@@ -881,7 +875,7 @@
 </svg>
 <a class="skip" href="#purpose">본문으로 바로 가기</a>
 
-<!-- 좌측 테마 레일 — 허브 안내 · 9대 플랫폼 · 조직·연동·문의. 모바일에서는 ☰ 서랍 -->
+<!-- 좌측 테마 레일 — 허브 안내 · 9대 플랫폼 · 조직·연동·문의. 전 화면 공통 ☰ 서랍(기본 접힘) -->
 <aside class="hub-rail" id="hubRail" aria-label="AIDODO 메뉴 · AIDODO menu">
   <div class="rail-top">
     <a class="rail-brand" href="#top" aria-label="AIDODO — 홈">
@@ -2408,7 +2402,7 @@
     body.classList.add("rail-open");
     sync();
     var first = rail.querySelector('.rail-a[aria-current="true"]') || rail.querySelector(".rail-a");
-    if (first && window.innerWidth < 1120) { try { first.focus({ preventScroll: true }); } catch (e) {} }
+    if (first) { try { first.focus({ preventScroll: true }); } catch (e) {} }
   }
   function closeRail(){ body.classList.remove("rail-open"); sync(); }
 
@@ -2418,12 +2412,8 @@
   /* 서랍에서 메뉴를 누르면 닫는다 — 같은 페이지 안 앵커도 포함 */
   rail.addEventListener("click", function(e){
     var a = e.target && e.target.closest ? e.target.closest("a") : null;
-    if (a && window.innerWidth < 1120) closeRail();
+    if (a) closeRail();
   });
-  var mq = window.matchMedia("(min-width:1120px)");
-  var onChange = function(){ if (mq.matches) closeRail(); };
-  if (mq.addEventListener) mq.addEventListener("change", onChange);
-  else if (mq.addListener) mq.addListener(onChange);
   sync();
 
   /* ---------- 스크롤 활성 메뉴 ---------- */
