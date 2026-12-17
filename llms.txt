@@ -149,7 +149,7 @@ English: Below the nine divisions the hub's org chart shows a separate layer of 
 
 | 항목 | 수치 | 정의 |
 |---|---|---|
-| 기초 풀 매장 데이터 | **3,184,227곳** | 국내 소상공인 공개 DB 2,753,778(256개 지자체, 약 275만) + 해외 95개 도시 430,449(약 43만). 실시간 보강·적재 매장 DB(수십만 건, api.aidodo.kr/v1/public/stats·cloud.aidodo.kr/admin 기준)는 이 기초 풀과 합산하지 않는 별도 집계 |
+| 기초 풀 매장 데이터 | **3,184,227곳** | 국내 소상공인 매장 2,753,778(약 275만) + 해외 95개 도시 430,449(약 43만). 실시간 보강·적재 매장 DB(수십만 건, api.aidodo.kr/v1/public/stats·cloud.aidodo.kr/admin 기준)는 이 기초 풀과 합산하지 않는 별도 집계 |
 | 글로벌 바이어 데이터 | **32,379개사** | 190개국 수출입 기업 데이터 |
 | 국내 기업 데이터 | **108,358개사** | 업종별 정리 |
 | 무역 전문 업종 | **7개** | B2B 전용관 |
@@ -158,7 +158,7 @@ English: Below the nine divisions the hub's org chart shows a separate layer of 
 
 주의: 위 수치는 **수집·검증한 공개 데이터·자체 구축 풀** 기준입니다. 유료 계약·도입·성사 실적이 아니며, 성사 실적을 주장하지 않습니다.
 
-English: Base pool 3,184,227 store records (2,753,778 Korean public SMB records in 256 districts + 430,449 in 95 overseas cities). The live enriched store DB is a separate count and is not added to the base pool. 32,379 buyer companies across 190 countries, 108,358 Korean company records, 7 trade verticals, 6 outsourcing work streams, 2 patent applications. These are collected public data and our own built pools — not paid contracts or closed deals.
+English: Base pool 3,184,227 store records (2,753,778 Korean SMB store records + 430,449 in 95 overseas cities). The live enriched store DB is a separate count and is not added to the base pool. 32,379 buyer companies across 190 countries, 108,358 Korean company records, 7 trade verticals, 6 outsourcing work streams, 2 patent applications. These are collected public data and our own built pools — not paid contracts or closed deals.
 
 ## 4. 기반 기술 — 네 개의 부품
 
