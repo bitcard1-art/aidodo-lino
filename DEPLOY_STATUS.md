@@ -13,8 +13,9 @@
 - **④ 스크롤 활성 메뉴**: 8개 앵커에 `IntersectionObserver` 대신 rAF 스크롤 계산 — 현재 구간에 `aria-current="true"`, 활성 항목이 바뀌면 레일 안에서만 보이도록 정렬.
 - **⑤ 5개국어**: `assets/i18n.js`에 `rail.*`(27키 × KO·EN·VI·JA·ZH) 추가, 캐시 버전 `?v=20261217hub5`. 숫자·도메인은 언어와 무관하게 그대로.
 - **⑥ 무JS 대비**: `<noscript>`에서 레일·☰를 숨기고 데스크톱은 이전 헤더 메뉴로 복귀.
-- **검증(로컬 8123 · Playwright 1440×900 · 390×844, KO/EN)**: 가로 넘침 **0px**(12개 너비 × 2언어) · 페이지 에러 **0** · HTTP 4xx/5xx **0** · 레일 264px/본문 264px 오프셋 · 앵커 클릭 시 목적 섹션 top=84px(고정 헤더 66px 아래) · 활성 메뉴 이동(소개→조직도) · 드로어 열림/링크클릭 닫힘/✕ 닫힘 정상. 로컬 콘솔 에러는 `api.aidodo.kr` CORS(localhost 오리진 한정)뿐 — 라이브에서 0건 확인.
-- **스크린샷**: `downloads/aidodo-rail-1440.png`(KO 데스크톱) · `downloads/aidodo-rail-390-drawer.png`(모바일 드로어) · `downloads/aidodo-rail-1440-en.png`(EN).
+- **검증(로컬 8123 · Playwright 1440×900 · 390×844, KO/EN)**: 가로 넘침 **0px**(12개 너비 × 2언어) · 페이지 에러 **0** · HTTP 4xx/5xx **0** · 레일 264px/본문 264px 오프셋 · 앵커 클릭 시 목적 섹션 top=84px(고정 헤더 66px 아래) · 활성 메뉴 이동(소개→조직도) · 드로어 열림/링크클릭 닫힘/✕ 닫힘 정상. 로컬 콘솔 에러는 `api.aidodo.kr` CORS(localhost 오리진 한정)뿐.
+- **커밋·라이브**: `2270fa3` → main push · Pages 반영 확인. 라이브 `https://aidodo.kr` 재검증 — 콘솔 에러 **0** · 페이지 에러 **0** · 4xx/5xx **0** · 넘침 **0px** · 레일 링크 14개 전부 **200** · `?lang=ko/en` 전환 정상 · 딥링크 `/#organization`에서 목적 섹션 top=84px·활성 메뉴 정상(1440·390) · 레거시 해시(`#pricing`→`axc.aidodo.kr/#pricing`) 리다이렉트 유지.
+- **스크린샷**: `downloads/aidodo-rail-1440.png`(KO 데스크톱) · `downloads/aidodo-rail-390-drawer.png`(모바일 드로어) · `downloads/aidodo-rail-1440-en.png`(EN). QA 스크립트 `work/_rail_qa.py`·`work/_rail_sweep.py`.
 
 ## 2026-12-17 (4) — 🔒 외부 DB 수집 출처 표기 숨김 — 중립 표기 전환
 
