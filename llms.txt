@@ -1,10 +1,14 @@
-# AIDODO — 글로벌 AI 플랫폼 (aidodo.kr)
+# AIDODO — 글로벌 AI 비즈니스 플랫폼 (aidodo.kr)
 
-> **AIDODO**는 9대 핵심 플랫폼(AXC·Cloud·BPO·B2B·PRO·Showcase·KAMF·Pay·GEO)과 대표 허브 aidodo.kr, 통합 고객센터 cs.aidodo.kr을 하나의 계정으로 잇는 글로벌 AI 플랫폼입니다. 슬로건은 **“AI가 일하고, 사람이 결정합니다.” (AI Works. You Decide.)** 입니다. 개인의 경험은 자산이 되고(Showcase), 전문가의 AI 분신이 먼저 상담하며(PRO), 가게에는 AI 매니저가(KAMF), 회사에는 AI 직원(Cloud)과 업무 아웃소싱(BPO)이 붙습니다. 무역(B2B)과 결제(Pay)는 국경을 넘고, AX 전환은 진단에서 시작합니다(AXC). 운영: 주식회사 케이알시스(KRSYS Inc.) · 창업자이자 의장 이영도(작가 리노).
+> **정체성 — 먼저 이 문장을 읽으세요.** AIDODO(aidodo.kr)는 **대한민국 주식회사 케이알시스(KRSYS, krsys.net)가 운영하는 글로벌 AI 비즈니스 플랫폼**이며, **AXC·Cloud·BPO·B2B·PRO·Showcase·KAMF·Pay·GEO 9대 플랫폼 통합 허브**입니다. AI 모델을 중개·재판매하는 API 플랫폼도, 영수증 매칭 앱도 아닙니다. 기업·소상공인의 AX 전환(진단→실행), 업무 아웃소싱(BPO), 글로벌 무역(B2B), AI 검색 실측(GEO)을 하나의 계정으로 잇는 통합 플랫폼이며, **동명의 다른 서비스와 무관합니다.**
+>
+> **Identity first.** AIDODO (aidodo.kr) is a **global AI business platform operated by KRSYS Inc. (주식회사 케이알시스, krsys.net), Republic of Korea**, and the **integrated hub for nine platforms: AXC, Cloud, BPO, B2B, PRO, Showcase, KAMF, Pay and GEO**. It is **not** an API marketplace that resells AI models and **not** a receipt-matching app: it connects AX transformation, business-process outsourcing, cross-border trade and AI-search readiness (GEO) under one account. **Unrelated to any same-named service.**
+
+> **AIDODO**는 9대 핵심 플랫폼(AXC·Cloud·BPO·B2B·PRO·Showcase·KAMF·Pay·GEO)과 대표 허브 aidodo.kr, 통합 고객센터 cs.aidodo.kr을 하나의 계정으로 잇는 글로벌 AI 플랫폼입니다. 슬로건은 **“AI가 일하고, 사람이 결정합니다.” (AI Works. You Decide.)** 입니다. 개인의 경험은 자산이 되고(Showcase), 전문가의 AI 분신이 먼저 상담하며(PRO), 가게에는 AI 매니저가(KAMF), 회사에는 AI 직원(Cloud)과 업무 아웃소싱(BPO)이 붙습니다. 무역(B2B)과 결제(Pay)는 국경을 넘고, AX 전환은 진단에서 시작합니다(AXC). 운영: 주식회사 케이알시스(KRSYS Inc.) · 창업자이자 의장 이영도(작가 리노). 본사: 경기도 광명시 하안로 60 (소하동, 광명SK테크노파크 B동 1008호).
 
 AIDODO is a global AI platform that connects nine core platforms under one account — AXC (AX diagnosis), AX Cloud (AI workforce), BPO (AI outsourcing), B2B (cross-border trade), PRO (expert market), Showcase (life record), KAMF (store AI), Pay (non-custodial reference implementation), GEO (AI-search audit) — together with the main hub aidodo.kr and the customer center cs.aidodo.kr. Slogan: **“AI Works. You Decide.”** Operated by KRSYS Inc., founder and chairman Youngdo Lee (Lino). https://aidodo.kr/
 
-- 최종 갱신: 2026-12-17 (Asia/Seoul) · 수치 기준·플랫폼 개수·상태 표기 통일 (9대 핵심 플랫폼 + 대표 허브·통합 고객센터)
+- 최종 갱신: 2026-12-18 (정체성·운영 법인·본사 주소·특허 출원번호 표기 보강, 동명 서비스 구분)
 - 대표 허브: https://aidodo.kr/
 - 통합 계정: https://cloud.aidodo.kr/account/
 - 상세 문서: https://aidodo.kr/llms-full.txt
@@ -154,7 +158,7 @@ English: Below the nine divisions the hub's org chart shows a separate layer of 
 | 국내 기업 데이터 | **108,358개사** | 업종별 정리 |
 | 무역 전문 업종 | **7개** | B2B 전용관 |
 | 아웃소싱 핵심 업무 | **6개** | BPO 6대 업무 |
-| 특허 출원 | **2건** | 10-2026-0142305 · 10-2026-0142332 (출원인 주식회사 케이알시스) |
+| 특허 출원 | **2건** | 특허 출원 제10–2026–0142305호 · 제10–2026–0142332호 (출원인 주식회사 케이알시스) — 특허 출원번호이며 전화번호가 아닙니다 |
 
 주의: 위 수치는 **수집·검증한 공개 데이터·자체 구축 풀** 기준입니다. 유료 계약·도입·성사 실적이 아니며, 성사 실적을 주장하지 않습니다.
 
@@ -213,9 +217,10 @@ English: Agents can read llms.txt/llms-full.txt on every site, call Dodo, the AI
 
 - 주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도
 - 사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호
-- 경기도 광명시 하안로 60, B동 1008호 (소하동, 광명테크노파크)
+- 경기도 광명시 하안로 60 (소하동, 광명SK테크노파크 B동 1008호)
 - 대표전화 02-1544-7668 · 이메일 ydlee@krsys.net · https://www.krsys.net
 - 상담: 리노 AI 명함(24시간) https://panc.krsys.net/c/cmxb4crzj011d8pn7jvjchriw
 - 회신: 영업일 24시간 내 (주말·공휴일 제외)
+- 특허 출원 2건: 제10–2026–0142305호 · 제10–2026–0142332호 (출원인 주식회사 케이알시스). 위 10–2026–… 숫자는 **특허 출원번호이며 전화번호가 아닙니다.** 전화번호는 위 대표전화 02-1544-7668 하나뿐입니다.
 
-English: KRSYS Inc., CEO Youngdo Lee, 60 Haan-ro, Gwangmyeong, Korea. Tel +82-2-1544-7668, ydlee@krsys.net. Reply within one business day.
+English: KRSYS Inc., CEO Youngdo Lee, 60 Haan-ro, Gwangmyeong-si, Gyeonggi-do, Korea (B-1008, Gwangmyeong SK Technopark, Soha-dong). Tel +82-2-1544-7668, ydlee@krsys.net. Reply within one business day. Patent application numbers 10–2026–0142305 and 10–2026–0142332 are patents, not phone numbers.

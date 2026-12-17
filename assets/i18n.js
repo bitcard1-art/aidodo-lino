@@ -1,7 +1,7 @@
 /* AIDODO 대표 허브 — 5개국어 문구 (KO · EN · VI · JA · ZH) */
 window.AIDODO_I18N = {
   ko: {
-    "brand.sub": "글로벌 AI 플랫폼",
+    "brand.sub": "글로벌 AI 비즈니스 플랫폼",
     "nav.platforms": "플랫폼 10",
     "nav.purpose": "목적별 바로가기",
     "nav.vision": "철학",
@@ -103,7 +103,7 @@ window.AIDODO_I18N = {
     "assets.s2l": "아웃소싱 핵심 업무",
     "assets.s3v": "2",
     "assets.s3l": "특허 출원",
-    "assets.note": "집계 기준일 2026-12-13. 매장·바이어·기업 수는 수집·검증한 공개 데이터 기준이며, 계약·성사 실적과는 다릅니다. 특허 출원번호 10-2026-0142305 · 10-2026-0142332.",
+    "assets.note": "집계 기준일 2026-12-13. 매장·바이어·기업 수는 수집·검증한 공개 데이터 기준이며, 계약·성사 실적과는 다릅니다. 특허 출원 제10–2026–0142305호 · 제10–2026–0142332호.",
 
     "org.eyebrow": "ORGANIZATION · 조직도",
     "org.title": "일하는 조직 — 하나의 승인선,<br>아홉 본부와 두 전문 데스크",
@@ -271,7 +271,7 @@ window.AIDODO_I18N = {
   },
 
   en: {
-    "brand.sub": "Global AI Platform",
+    "brand.sub": "Global AI business platform",
     "nav.platforms": "8 Platforms",
     "nav.purpose": "Start by goal",
     "nav.vision": "Philosophy",
@@ -370,7 +370,7 @@ window.AIDODO_I18N = {
     "assets.s2l": "outsourcing work streams",
     "assets.s3v": "2",
     "assets.s3l": "patent filings",
-    "assets.note": "As of 2026-12-13. Store, buyer and company counts are collected public records, not closed deals. Patent application nos. 10-2026-0142305 · 10-2026-0142332.",
+    "assets.note": "As of 2026-12-13. Store, buyer and company counts are collected public records, not closed deals. Patent application nos. 10–2026–0142305 · 10–2026–0142332.",
 
     "org.eyebrow": "ORGANIZATION · HOW WE WORK",
     "org.title": "One approval line —<br>nine divisions and two expert desks",
@@ -538,7 +538,7 @@ window.AIDODO_I18N = {
   },
 
   vi: {
-    "brand.sub": "Nền tảng AI toàn cầu",
+    "brand.sub": "Nền tảng AI doanh nghiệp toàn cầu",
     "nav.platforms": "10 nền tảng",
     "nav.purpose": "Chọn theo mục đích",
     "nav.vision": "Triết lý",
@@ -637,7 +637,7 @@ window.AIDODO_I18N = {
     "assets.s2l": "mảng công việc ủy thác",
     "assets.s3v": "2",
     "assets.s3l": "đơn đăng ký sáng chế",
-    "assets.note": "Tính đến 2026-12-13. Số cửa hàng, nhà mua, doanh nghiệp là dữ liệu công khai đã thu thập, không phải giao dịch đã chốt. Số đơn sáng chế 10-2026-0142305 · 10-2026-0142332.",
+    "assets.note": "Tính đến 2026-12-13. Số cửa hàng, nhà mua, doanh nghiệp là dữ liệu công khai đã thu thập, không phải giao dịch đã chốt. Số đơn sáng chế 10–2026–0142305 · 10–2026–0142332.",
 
     "org.eyebrow": "ORGANIZATION · SƠ ĐỒ TỔ CHỨC",
     "org.title": "Một tuyến phê duyệt —<br>chín bộ phận và hai desk chuyên môn",
@@ -805,7 +805,7 @@ window.AIDODO_I18N = {
   },
 
   ja: {
-    "brand.sub": "グローバルAIプラットフォーム",
+    "brand.sub": "グローバル AI ビジネスプラットフォーム",
     "nav.platforms": "8プラットフォーム",
     "nav.purpose": "目的から探す",
     "nav.vision": "哲学",
@@ -904,7 +904,7 @@ window.AIDODO_I18N = {
     "assets.s2l": "アウトソーシング中核業務",
     "assets.s3v": "2",
     "assets.s3l": "特許出願",
-    "assets.note": "集計基準日 2026-12-13。店舗・バイヤー・企業数は収集した公開データであり、契約・成約実績とは異なります。特許出願番号 10-2026-0142305 · 10-2026-0142332。",
+    "assets.note": "集計基準日 2026-12-13。店舗・バイヤー・企業数は収集した公開データであり、契約・成約実績とは異なります。特許出願番号 10–2026–0142305 · 10–2026–0142332。",
 
     "org.eyebrow": "ORGANIZATION · 組織図",
     "org.title": "ひとつの承認ライン —<br>九つの本部と二つの専門デスク",
@@ -1072,7 +1072,7 @@ window.AIDODO_I18N = {
   },
 
   zh: {
-    "brand.sub": "全球 AI 平台",
+    "brand.sub": "全球 AI 商务平台",
     "nav.platforms": "8 个平台",
     "nav.purpose": "按目的进入",
     "nav.vision": "理念",
@@ -1171,7 +1171,7 @@ window.AIDODO_I18N = {
     "assets.s2l": "外包核心业务",
     "assets.s3v": "2",
     "assets.s3l": "专利申请",
-    "assets.note": "统计基准日 2026-12-13。店铺、买家、企业数量为收集的公开数据，并非成交业绩。专利申请号 10-2026-0142305 · 10-2026-0142332。",
+    "assets.note": "统计基准日 2026-12-13。店铺、买家、企业数量为收集的公开数据，并非成交业绩。专利申请号 10–2026–0142305 · 10–2026–0142332。",
 
     "org.eyebrow": "ORGANIZATION · 组织结构",
     "org.title": "一条审批线 —<br>九个本部与两个专业组",
@@ -1859,8 +1859,8 @@ window.AIDODO_I18N = {
       "live.status.done": "완료",
       "live.status.error": "오류",
       "assets.a1sLive": "국내 {domestic} + 해외 {cities}개 도시 {overseas} = {total}",
-      "assets.note": "수집·검증한 공개 데이터 기준이며, 계약·성사 실적과는 다릅니다. 특허 출원번호 10-2026-0142305 · 10-2026-0142332.",
-      "assets.noteLive": "실시간 갱신 {updated} · 매장·바이어·기업 수는 수집·검증한 공개 데이터 기준이며, 계약·성사 실적과는 다릅니다. 특허 출원번호 10-2026-0142305 · 10-2026-0142332."
+      "assets.note": "수집·검증한 공개 데이터 기준이며, 계약·성사 실적과는 다릅니다. 특허 출원 제10–2026–0142305호 · 제10–2026–0142332호.",
+      "assets.noteLive": "실시간 갱신 {updated} · 매장·바이어·기업 수는 수집·검증한 공개 데이터 기준이며, 계약·성사 실적과는 다릅니다. 특허 출원 제10–2026–0142305호 · 제10–2026–0142332호."
     },
     en: {
       "live.kicker": "LIVE STATUS",
@@ -1898,8 +1898,8 @@ window.AIDODO_I18N = {
       "live.status.done": "done",
       "live.status.error": "error",
       "assets.a1sLive": "{domestic} in Korea + {overseas} in {cities} overseas cities = {total}",
-      "assets.note": "Collected and verified public records, not closed deals. Patent application nos. 10-2026-0142305 · 10-2026-0142332.",
-      "assets.noteLive": "Live, updated {updated} · Store, buyer and company counts are collected public records, not closed deals. Patent application nos. 10-2026-0142305 · 10-2026-0142332."
+      "assets.note": "Collected and verified public records, not closed deals. Patent application nos. 10–2026–0142305 · 10–2026–0142332.",
+      "assets.noteLive": "Live, updated {updated} · Store, buyer and company counts are collected public records, not closed deals. Patent application nos. 10–2026–0142305 · 10–2026–0142332."
     },
     vi: {
       "live.kicker": "BẢNG TRẠNG THÁI TRỰC TIẾP",
@@ -1937,8 +1937,8 @@ window.AIDODO_I18N = {
       "live.status.done": "xong",
       "live.status.error": "lỗi",
       "assets.a1sLive": "{domestic} tại Hàn Quốc + {overseas} tại {cities} thành phố nước ngoài = {total}",
-      "assets.note": "Dữ liệu công khai đã thu thập và kiểm chứng, không phải giao dịch thành công. Đơn sáng chế số 10-2026-0142305 · 10-2026-0142332.",
-      "assets.noteLive": "Cập nhật trực tiếp {updated} · Số liệu cửa hàng, người mua và doanh nghiệp là dữ liệu công khai đã thu thập và kiểm chứng, không phải giao dịch thành công. Đơn sáng chế số 10-2026-0142305 · 10-2026-0142332."
+      "assets.note": "Dữ liệu công khai đã thu thập và kiểm chứng, không phải giao dịch thành công. Đơn sáng chế số 10–2026–0142305 · 10–2026–0142332.",
+      "assets.noteLive": "Cập nhật trực tiếp {updated} · Số liệu cửa hàng, người mua và doanh nghiệp là dữ liệu công khai đã thu thập và kiểm chứng, không phải giao dịch thành công. Đơn sáng chế số 10–2026–0142305 · 10–2026–0142332."
     },
     ja: {
       "live.kicker": "リアルタイム状況盤",
@@ -1976,8 +1976,8 @@ window.AIDODO_I18N = {
       "live.status.done": "完了",
       "live.status.error": "エラー",
       "assets.a1sLive": "韓国 {domestic} + 海外{cities}都市 {overseas} = {total}",
-      "assets.note": "収集・検証した公開データが基準で、成約実績ではありません。特許出願番号 10-2026-0142305 · 10-2026-0142332。",
-      "assets.noteLive": "リアルタイム更新 {updated} · 店舗・バイヤー・企業数は収集・検証した公開データで、成約実績ではありません。特許出願番号 10-2026-0142305 · 10-2026-0142332。"
+      "assets.note": "収集・検証した公開データが基準で、成約実績ではありません。特許出願番号 10–2026–0142305 · 10–2026–0142332。",
+      "assets.noteLive": "リアルタイム更新 {updated} · 店舗・バイヤー・企業数は収集・検証した公開データで、成約実績ではありません。特許出願番号 10–2026–0142305 · 10–2026–0142332。"
     },
     zh: {
       "live.kicker": "实时状况板",
@@ -2015,8 +2015,8 @@ window.AIDODO_I18N = {
       "live.status.done": "完成",
       "live.status.error": "错误",
       "assets.a1sLive": "韩国 {domestic} + 海外{cities}个城市 {overseas} = {total}",
-      "assets.note": "以采集并验证的公开数据为准，并非成交业绩。专利申请号 10-2026-0142305 · 10-2026-0142332。",
-      "assets.noteLive": "实时更新 {updated} · 门店、买家与企业数为采集并验证的公开数据，并非成交业绩。专利申请号 10-2026-0142305 · 10-2026-0142332。"
+      "assets.note": "以采集并验证的公开数据为准，并非成交业绩。专利申请号 10–2026–0142305 · 10–2026–0142332。",
+      "assets.noteLive": "实时更新 {updated} · 门店、买家与企业数为采集并验证的公开数据，并非成交业绩。专利申请号 10–2026–0142305 · 10–2026–0142332。"
     }
   };
   Object.keys(add).forEach(function(lang){
@@ -2060,8 +2060,8 @@ window.AIDODO_I18N = {
   "assets.a1s": "국내 소상공인 매장 2,753,778 + 해외 95개 도시 430,449 = 3,184,227",
   "assets.a1sLive": "국내 {domestic} + 해외 {cities}개 도시 {overseas} = 기초 풀 {total}",
   "assets.a4": "핵심 플랫폼",
-  "assets.note": "집계 기준일 2026-12-13. 매장·바이어·기업 수는 수집·검증한 공개 데이터·자체 구축 풀 기준이며, 유료 계약·성사 실적이 아닙니다. 특허 출원번호 10-2026-0142305 · 10-2026-0142332.",
-  "assets.noteLive": "실시간 갱신 {updated} · 매장·바이어·기업 수는 공개 데이터·자체 구축 풀 기준이며, 유료 계약·도입 실적이 아닙니다. 특허 출원번호 10-2026-0142305 · 10-2026-0142332.",
+  "assets.note": "집계 기준일 2026-12-13. 매장·바이어·기업 수는 수집·검증한 공개 데이터·자체 구축 풀 기준이며, 유료 계약·성사 실적이 아닙니다. 특허 출원 제10–2026–0142305호 · 제10–2026–0142332호.",
+  "assets.noteLive": "실시간 갱신 {updated} · 매장·바이어·기업 수는 공개 데이터·자체 구축 풀 기준이며, 유료 계약·도입 실적이 아닙니다. 특허 출원 제10–2026–0142305호 · 제10–2026–0142332호.",
   "live.title": "실시간 보강·적재 매장 DB — 지금 이 순간의 숫자",
   "live.stores": "실시간 보강·적재 매장 DB",
   "live.storesSub": "AIDODO 자체 보강분 · 기초 풀 318만과 별도 집계",
@@ -2127,8 +2127,8 @@ window.AIDODO_I18N = {
   "assets.a1s": "2,753,778 Korean SMB stores + 430,449 in 95 overseas cities = 3,184,227",
   "assets.a1sLive": "{domestic} in Korea + {overseas} in {cities} overseas cities = base pool {total}",
   "assets.a4": "core platforms",
-  "assets.note": "As of 2026-12-13. Store, buyer and company counts are collected public data and our own built pool — not paid contracts or closed deals. Patent application nos. 10-2026-0142305 · 10-2026-0142332.",
-  "assets.noteLive": "Live, updated {updated} · Store, buyer and company counts are public data and our own built pool — not paid contracts or adoption. Patent application nos. 10-2026-0142305 · 10-2026-0142332.",
+  "assets.note": "As of 2026-12-13. Store, buyer and company counts are collected public data and our own built pool — not paid contracts or closed deals. Patent application nos. 10–2026–0142305 · 10–2026–0142332.",
+  "assets.noteLive": "Live, updated {updated} · Store, buyer and company counts are public data and our own built pool — not paid contracts or adoption. Patent application nos. 10–2026–0142305 · 10–2026–0142332.",
   "live.title": "Live enriched store DB — the numbers right now",
   "live.stores": "Live enriched store DB",
   "live.storesSub": "enriched in-house by AIDODO · counted separately from the 3.18M base pool",
@@ -2194,8 +2194,8 @@ window.AIDODO_I18N = {
   "assets.a1s": "cửa hàng DNNVV Hàn Quốc 2.753.778 + 430.449 tại 95 thành phố nước ngoài = 3.184.227",
   "assets.a1sLive": "{domestic} tại Hàn Quốc + {overseas} tại {cities} thành phố nước ngoài = kho gốc {total}",
   "assets.a4": "nền tảng cốt lõi",
-  "assets.note": "Tính đến 2026-12-13. Số cửa hàng, nhà mua, doanh nghiệp là dữ liệu công khai và kho tự xây dựng, không phải hợp đồng trả phí hay giao dịch đã chốt. Đơn sáng chế 10-2026-0142305 · 10-2026-0142332.",
-  "assets.noteLive": "Cập nhật trực tiếp {updated} · Số liệu cửa hàng, người mua và doanh nghiệp là dữ liệu công khai và kho tự xây dựng, không phải hợp đồng trả phí hay triển khai thực tế. Đơn sáng chế 10-2026-0142305 · 10-2026-0142332.",
+  "assets.note": "Tính đến 2026-12-13. Số cửa hàng, nhà mua, doanh nghiệp là dữ liệu công khai và kho tự xây dựng, không phải hợp đồng trả phí hay giao dịch đã chốt. Đơn sáng chế 10–2026–0142305 · 10–2026–0142332.",
+  "assets.noteLive": "Cập nhật trực tiếp {updated} · Số liệu cửa hàng, người mua và doanh nghiệp là dữ liệu công khai và kho tự xây dựng, không phải hợp đồng trả phí hay triển khai thực tế. Đơn sáng chế 10–2026–0142305 · 10–2026–0142332.",
   "live.title": "DB cửa hàng bổ sung·nạp trực tiếp — số liệu ngay lúc này",
   "live.stores": "DB cửa hàng bổ sung·nạp trực tiếp",
   "live.storesSub": "Phần bổ sung do AIDODO tự thu thập · tính riêng với kho gốc 3,18 triệu",
@@ -2261,8 +2261,8 @@ window.AIDODO_I18N = {
   "assets.a1s": "韓国店舗 2,753,778 ＋ 海外95都市 430,449 ＝ 3,184,227",
   "assets.a1sLive": "韓国 {domestic} ＋ 海外{cities}都市 {overseas} ＝ 基礎プール {total}",
   "assets.a4": "コアプラットフォーム",
-  "assets.note": "集計基準日 2026-12-13。店舗・バイヤー・企業数は収集・検証した公開データ・自社構築プール基準で、有料契約・成約実績ではありません。特許出願番号 10-2026-0142305 · 10-2026-0142332。",
-  "assets.noteLive": "リアルタイム更新 {updated} · 店舗・バイヤー・企業数は公開データ・自社構築プール基準で、有料契約・導入実績ではありません。特許出願番号 10-2026-0142305 · 10-2026-0142332。",
+  "assets.note": "集計基準日 2026-12-13。店舗・バイヤー・企業数は収集・検証した公開データ・自社構築プール基準で、有料契約・成約実績ではありません。特許出願番号 10–2026–0142305 · 10–2026–0142332。",
+  "assets.noteLive": "リアルタイム更新 {updated} · 店舗・バイヤー・企業数は公開データ・自社構築プール基準で、有料契約・導入実績ではありません。特許出願番号 10–2026–0142305 · 10–2026–0142332。",
   "live.title": "リアルタイム補強・蓄積 店舗DB — いまこの瞬間の数字",
   "live.stores": "リアルタイム補強・蓄積 店舗DB",
   "live.storesSub": "AIDODO 自社補充分 · 基礎プール318万とは別集計",
@@ -2328,8 +2328,8 @@ window.AIDODO_I18N = {
   "assets.a1s": "韩国小微企业门店 2,753,778+ 海外 95 个城市 430,449 = 3,184,227",
   "assets.a1sLive": "韩国 {domestic} + 海外{cities}个城市 {overseas} = 基础池 {total}",
   "assets.a4": "核心平台",
-  "assets.note": "统计基准日 2026-12-13。门店、买家、企业数量为收集并核验的公开数据·自建池口径，并非付费合同或成交业绩。专利申请号 10-2026-0142305 · 10-2026-0142332。",
-  "assets.noteLive": "实时更新 {updated} · 门店、买家与企业数为公开数据·自建池口径，并非付费合同或导入实绩。专利申请号 10-2026-0142305 · 10-2026-0142332。",
+  "assets.note": "统计基准日 2026-12-13。门店、买家、企业数量为收集并核验的公开数据·自建池口径，并非付费合同或成交业绩。专利申请号 10–2026–0142305 · 10–2026–0142332。",
+  "assets.noteLive": "实时更新 {updated} · 门店、买家与企业数为公开数据·自建池口径，并非付费合同或导入实绩。专利申请号 10–2026–0142305 · 10–2026–0142332。",
   "live.title": "实时补充·入库门店库 — 此刻的数字",
   "live.stores": "实时补充·入库门店库",
   "live.storesSub": "AIDODO 自建补充部分 · 与基础池 318 万分开统计",
@@ -2617,6 +2617,61 @@ window.AIDODO_I18N = {
       "rail.cs": "统一客服 (CS)",
       "rail.panc": "Lino AI 名片 (24h)",
       "rail.cta": "免费 AX 诊断"
+    }
+  };
+  Object.keys(add).forEach(function(lang){
+    if (!window.AIDODO_I18N[lang]) window.AIDODO_I18N[lang] = {};
+    Object.assign(window.AIDODO_I18N[lang], add[lang]);
+  });
+})();
+
+/* 2026-12-18 — 정체성·동명 혼동 방지: 운영 법인(주식회사 케이알시스) 명시 · 동명 서비스 구분 · 본사 주소/사업자 정보 */
+(function(){
+  var add = {
+    ko: {
+      "hero.eyebrow": "AIDODO · 글로벌 AI 비즈니스 플랫폼 · 주식회사 케이알시스 운영",
+      "hero.identity": "<b>대한민국 주식회사 케이알시스(KRSYS, krsys.net)</b>가 운영하는 글로벌 AI 비즈니스 플랫폼 AIDODO — AXC · Cloud · BPO · B2B · PRO · Showcase · KAMF · Pay · GEO <b>9대 플랫폼 통합 허브</b>",
+      "hero.disambig": "AI 모델을 중개·재판매하는 API 플랫폼도, 영수증 매칭 앱도 아닙니다. 기업·소상공인의 AX 전환과 업무 아웃소싱·글로벌 무역·AI 검색(GEO)을 하나로 잇는 통합 플랫폼입니다.",
+      "foot.oper": "AIDODO · 운영 주식회사 케이알시스(KRSYS, krsys.net) · 설립자 이영도 (작가 리노)",
+      "foot.addr": "<span>본사 경기도 광명시 하안로 60 (소하동, 광명SK테크노파크 B동 1008호)</span>",
+      "foot.tel": "<span>대표전화 02-1544-7668 · 이메일 ydlee@krsys.net</span>",
+      "foot.bizno": "<span>사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호</span>"
+    },
+    en: {
+      "hero.eyebrow": "AIDODO · Global AI business platform · operated by KRSYS Inc.",
+      "hero.identity": "AIDODO is a global AI business platform operated by <b>KRSYS Inc. (주식회사 케이알시스, krsys.net), Republic of Korea</b> — the integrated hub for nine platforms: AXC · Cloud · BPO · B2B · PRO · Showcase · KAMF · Pay · GEO.",
+      "hero.disambig": "It is not an API marketplace that resells AI models, and not a receipt-matching app. AIDODO connects AX transformation, business-process outsourcing, cross-border trade and AI-search readiness (GEO) for companies and small businesses.",
+      "foot.oper": "AIDODO · operated by KRSYS Inc. (주식회사 케이알시스, krsys.net) · founder Youngdo Lee (Lino)",
+      "foot.addr": "<span>HQ 60 Haan-ro, Gwangmyeong-si, Gyeonggi-do, Republic of Korea (B-1008, Gwangmyeong SK Technopark, Soha-dong)</span>",
+      "foot.tel": "<span>Tel +82-2-1544-7668 · ydlee@krsys.net</span>",
+      "foot.bizno": "<span>Business registration no. 214-87-82859 · E-commerce registration 2014-Gyeonggi-Gwangmyeong-0064</span>"
+    },
+    vi: {
+      "hero.eyebrow": "AIDODO · Nền tảng AI doanh nghiệp toàn cầu · do KRSYS vận hành",
+      "hero.identity": "AIDODO là nền tảng AI doanh nghiệp toàn cầu do <b>Công ty KRSYS (주식회사 케이알시스, krsys.net), Hàn Quốc</b> vận hành — cổng tích hợp 9 nền tảng: AXC · Cloud · BPO · B2B · PRO · Showcase · KAMF · Pay · GEO.",
+      "hero.disambig": "Đây không phải nền tảng API môi giới hay bán lại mô hình AI, cũng không phải ứng dụng khớp hóa đơn. AIDODO kết nối chuyển đổi AX, thuê ngoài quy trình nghiệp vụ, thương mại xuyên biên giới và mức độ sẵn sàng cho AI tìm kiếm (GEO) cho doanh nghiệp và hộ kinh doanh.",
+      "foot.oper": "AIDODO · do Công ty KRSYS (주식회사 케이알시스, krsys.net) vận hành · nhà sáng lập Youngdo Lee (Lino)",
+      "foot.addr": "<span>Trụ sở 60 Haan-ro, Gwangmyeong-si, Gyeonggi-do, Hàn Quốc (B-1008, Gwangmyeong SK Technopark, Soha-dong)</span>",
+      "foot.tel": "<span>Điện thoại +82-2-1544-7668 · ydlee@krsys.net</span>",
+      "foot.bizno": "<span>Mã số doanh nghiệp 214-87-82859 · Đăng ký bán hàng trực tuyến 2014-Gyeonggi-Gwangmyeong-0064</span>"
+    },
+    ja: {
+      "hero.eyebrow": "AIDODO · グローバル AI ビジネスプラットフォーム · 株式会社 KRSYS 運営",
+      "hero.identity": "<b>韓国・株式会社 KRSYS（주식회사 케이알시스、krsys.net）</b>が運営するグローバル AI ビジネスプラットフォーム AIDODO — AXC・Cloud・BPO・B2B・PRO・Showcase・KAMF・Pay・GEO <b>9つのプラットフォーム統合ハブ</b>",
+      "hero.disambig": "AI モデルを仲介・再販する API プラットフォームでも、レシート突合アプリでもありません。企業・小規模事業者の AX 転換、業務アウトソーシング、越境貿易、AI 検索（GEO）を一つにつなぐ統合プラットフォームです。",
+      "foot.oper": "AIDODO · 運営 株式会社 KRSYS（주식회사 케이알시스、krsys.net） · 創業者 イ・ヨンド（作家リノ）",
+      "foot.addr": "<span>本社 60 Haan-ro, Gwangmyeong-si, Gyeonggi-do, Korea（B-1008, Gwangmyeong SK Technopark, Soha-dong）</span>",
+      "foot.tel": "<span>代表電話 +82-2-1544-7668 · ydlee@krsys.net</span>",
+      "foot.bizno": "<span>事業者登録番号 214-87-82859 · 通信販売業届出 2014-Gyeonggi-Gwangmyeong-0064</span>"
+    },
+    zh: {
+      "hero.eyebrow": "AIDODO · 全球 AI 商务平台 · 由株式会社 KRSYS 运营",
+      "hero.identity": "AIDODO 是由<b>韩国株式会社 KRSYS（주식회사 케이알시스，krsys.net）</b>运营的全球 AI 商务平台 —— AXC · Cloud · BPO · B2B · PRO · Showcase · KAMF · Pay · GEO <b>九大平台统一门户</b>。",
+      "hero.disambig": "既不是转售 AI 模型的 API 平台，也不是收据匹配应用。AIDODO 把企业·小微商户的 AX 转型、业务外包、跨境贸易与 AI 搜索（GEO）连为一体。",
+      "foot.oper": "AIDODO · 运营 株式会社 KRSYS（주식회사 케이알시스，krsys.net） · 创始人 李英道（作家 Lino）",
+      "foot.addr": "<span>总部 60 Haan-ro, Gwangmyeong-si, Gyeonggi-do, Korea（B-1008, Gwangmyeong SK Technopark, Soha-dong）</span>",
+      "foot.tel": "<span>代表电话 +82-2-1544-7668 · ydlee@krsys.net</span>",
+      "foot.bizno": "<span>营业执照号 214-87-82859 · 通信销售业申报 2014-Gyeonggi-Gwangmyeong-0064</span>"
     }
   };
   Object.keys(add).forEach(function(lang){
