@@ -1,5 +1,14 @@
 # 배포·검증 기록 — aidodo.kr (aidodo-lino)
 
+## 2026-12-17 (6) — ☰ 전 화면 공통 드로어(기본 접힘)
+
+- **요청**: 핸드오프 `🎨 aidodo.kr 전 화면 ☰ 접힘형 통일`. 데스크톱(1440px 등)에서도 좌측 레일을 기본 접힘으로 두고, 헤더 좌측 ☰ 를 눌렀을 때만 드로어로 연다. 레퍼런스는 `cs.aidodo.kr`·`kr-ax-cloud`의 전 화면 공통 ☰ 서랍.
+- **CSS**: `.hub-rail` 264px 고정 레일 → `left:-320px` · `width:min(300px,86vw)` · `visibility:hidden` · `transition:left .22s` · 그림자. `body.rail-open .hub-rail{left:0;visibility:visible}`. `.rail-toggle`·`.rail-x`를 전 폭에서 표시. 데스크톱 전용 `body.has-rail{padding-left:264px}` · `header{left:264px}` · `header .brand{display:none}` 삭제 — 본문은 전체 폭, 헤더에는 ☰ · AIDODO 로고 · 🌐 KO · 통합 계정 유지. 열린 동안 `body{overflow:hidden}`, 헤더 backdrop-filter 해제(딤 레이어가 덮이도록), 계정 위젯 `display:none`.
+- **JS**: 메뉴 클릭 자동 닫힘·열 때 첫 항목 포커스의 `window.innerWidth < 1120` 조건 제거(전 폭 공통), 브레이크포인트 `matchMedia` 자동 닫힘 제거. 앵커 이동·스크롤 활성 메뉴(`aria-current`)·ESC·베일·✕ 닫힘 로직은 그대로.
+- **유지**: 3개 테마군 23행, 9개 앵커, 하단 CTA, 5개국어(`rail.*`), `<noscript>` 폴백, 섹션·기능은 변경 없음(48줄 중 19추가·29삭제, 레일 CSS·JS만).
+- **검증(로컬 8128 · 라이브 aidodo.kr · Playwright 1440×900 · 390×844, KO/EN)**: 기본 상태 레일 left **-320px**·visibility hidden·`body padding-left 0px`·header 폭 1440/390·로고 표시·☰ 표시·**가로 넘침 0px**. ☰ 클릭 → left **0**·폭 300·베일 표시·`aria-expanded=true`. 닫기 4경로(메뉴 클릭 · ✕ · 베일 · ESC) 모두 정상, 링크 클릭 후 목적 섹션 top=**84px**·활성 메뉴 이동·스크롤 위치 유지(5214→5214). 열린 동안 넘침 0px·본문 스크롤 잠금. 5개국어 라벨 전환·넘침 0. **콘솔 에러 0 · 페이지 에러 0 · HTTP 4xx/5xx 0.** 딥링크 `/#organization`에서 드로어 닫힘 유지·섹션 top=84px.
+- **스크린샷**: `downloads/aidodo-drawer-1440.png`(데스크톱 기본 접힘) · `downloads/aidodo-drawer-1440-open.png`(데스크톱 드로어) · `downloads/aidodo-drawer-390.png` · `downloads/aidodo-drawer-390-open.png` · `downloads/aidodo-drawer-1440-open-en.png`. QA 스크립트 `work/_hub_drawer_qa.py`, 결과 `work/_hub_qa_local.json`·`work/_hub_qa_live.json`.
+
 ## 2026-12-17 (5) — 🧭 대표 허브 좌측 테마별 사이드메뉴(264px 고정 레일)
 
 - **요청**: 핸드오프 `🎨 aidodo.kr 대표 허브 좌측 테마별 사이드메뉴 추가`. `b2b.aidodo.kr`·`bpo.aidodo.kr`와 통일된 264px 좌측 레일을 허브에도 넣는다. 섹션·앵커·다국어·기존 기능은 그대로. (직전에 검토된 「피클·판크 위임 카드」 추가 지시는 철회 — 허브에는 실행 기능이 없으므로 안내만 유지)
