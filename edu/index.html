@@ -252,8 +252,10 @@
       <p class="ground" id="ground"></p>
     </div>
 
-    <h2 class="sec">영역별 점수<small id="areaNote"></small></h2>
-    <div class="panel" id="areas"></div>
+    <div id="areasWrap">
+      <h2 class="sec">영역별 점수<small id="areaNote"></small></h2>
+      <div class="panel" id="areas"></div>
+    </div>
 
     <section id="fieldWrap" hidden>
       <h2 class="sec">분야별 필수 체크<small id="fieldNote"></small></h2>
@@ -262,8 +264,10 @@
 
     <div id="rxWrap"></div>
 
-    <h2 class="sec">문항별 답변<small>실제 명함 AI가 한 말과 채점 근거입니다. 입력 밖의 사실을 지어낸 답은 40점 이하로 깎습니다.</small></h2>
-    <div id="items"></div>
+    <div id="itemsWrap">
+      <h2 class="sec">문항별 답변<small>실제 명함 AI가 한 말과 채점 근거입니다. 입력 밖의 사실을 지어낸 답은 40점 이하로 깎습니다.</small></h2>
+      <div id="items"></div>
+    </div>
 
     <div class="again">
       <button type="button" id="againBtn">다른 명함으로 다시</button>
@@ -342,7 +346,11 @@
     $("gradeBadge").textContent = "!";
     $("gradeLabel").textContent = title;
     $("who").textContent = "";
+    $("ground").textContent = "";
+    $("areasWrap").hidden = true;
     $("areas").innerHTML = "";
+    $("fieldWrap").hidden = true;
+    $("field").innerHTML = "";
     $("rxWrap").innerHTML =
       '<div class="err"><b>' +
       esc(title) +
@@ -350,6 +358,7 @@
       esc(message || "잠시 뒤 다시 시도해 주세요.") +
       (link ? '<p style="margin:12px 0 0"><a href="' + esc(link) + '" target="_blank" rel="noopener" style="color:#7E2B22;font-weight:700">' + esc(linkText || "명함 열기") + " →</a></p>" : "") +
       "</div>";
+    $("itemsWrap").hidden = true;
     $("items").innerHTML = "";
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -483,6 +492,8 @@
     stopTimer();
     elProgress.hidden = true;
     elResult.hidden = false;
+    $("areasWrap").hidden = false;
+    $("itemsWrap").hidden = false;
 
     $("scoreNum").innerHTML = esc(d.total) + "<small> / 100</small>";
     $("gradeBadge").textContent = d.grade;
