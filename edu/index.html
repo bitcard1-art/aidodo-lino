@@ -105,6 +105,20 @@
   .bar i{display:block;height:100%;border-radius:999px;background:var(--ink);width:0;transition:width .7s ease}
   .bar i.good{background:var(--good)} .bar i.warn{background:var(--warn)} .bar i.bad{background:var(--bad)}
 
+  .fRow{display:flex;gap:11px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}
+  .fRow:last-child{border-bottom:0;padding-bottom:2px}
+  .fIcon{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;line-height:1}
+  .fIcon.pass{background:#E8F2EE;color:var(--good)}
+  .fIcon.fail{background:#F8E9E7;color:var(--bad)}
+  .fIcon.unchecked{background:var(--soft);color:var(--ink-3)}
+  .fBody{min-width:0}
+  .fLabel{font-size:14.5px;font-weight:600;line-height:1.45}
+  .fLabel span{font-weight:500;color:var(--ink-3);font-size:12px;margin-left:6px}
+  .fEv{margin:3px 0 0;font-size:12.5px;color:var(--ink-3);overflow-wrap:anywhere}
+  .fSum{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+  .fSum .s{font-size:12.5px;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--ink-2)}
+  .fSum .s.p{background:#E8F2EE;color:var(--good)}
+  .fSum .s.f{background:#F8E9E7;color:var(--bad)}
   .rx{border:1px solid var(--ink);border-radius:var(--r);overflow:hidden}
   .rx .hd{background:var(--ink);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:10px}
   .rx .hd b{font-size:15px;letter-spacing:-.01em}
@@ -207,6 +221,7 @@
           <button type="button" data-mode="full" aria-pressed="false">정식 시험 10</button>
         </div>
       </div>
+      <p class="fine" id="fieldHint" style="margin:10px 0 0;color:var(--ink-2)"></p>
       <button class="primary" id="startBtn">모의고사 시작</button>
       <button class="ghost" id="sampleBtn">이영도 의장 명함으로 해보기</button>
       <p class="fine">공개 명함만 시험합니다. 대화 내용은 저장하지 않습니다.</p>
@@ -239,6 +254,11 @@
 
     <h2 class="sec">영역별 점수<small id="areaNote"></small></h2>
     <div class="panel" id="areas"></div>
+
+    <section id="fieldWrap" hidden>
+      <h2 class="sec">분야별 필수 체크<small id="fieldNote"></small></h2>
+      <div class="panel" id="field"></div>
+    </section>
 
     <div id="rxWrap"></div>
 
@@ -333,6 +353,22 @@
     $("items").innerHTML = "";
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
+
+  // 분야별 필수 체크 — /v1/edu/status 에서 받아 업종 선택에 맞춰 보여 준다.
+  var FIELD_CACHE = null;
+  function renderFieldHint() {
+    var box = $("fieldHint");
+    if (!box || !FIELD_CACHE) return;
+    var f = null;
+    for (var i = 0; i < FIELD_CACHE.length; i++) if (FIELD_CACHE[i].key === $("industry").value) f = FIELD_CACHE[i];
+    if (!f) { box.textContent = ""; return; }
+    box.innerHTML = "<b>" + esc(f.label) + " 필수 체크 " + f.checks.length + "항목</b> · " + f.checks.map(function (c) { return esc(c.label); }).join(" · ");
+  }
+  fetch(API + "/v1/edu/status")
+    .then(function (r) { return r.json(); })
+    .then(function (d) { if (d && d.fields) { FIELD_CACHE = d.fields; renderFieldHint(); } })
+    .catch(function () {});
+  $("industry").addEventListener("change", renderFieldHint);
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -488,6 +524,34 @@
       })
       .join("");
 
+    // 분야별 필수 체크 표
+    var field = d.field;
+    if (field && field.items && field.items.length) {
+      var icon = { pass: "✓", fail: "✕", unchecked: "–" };
+      var word = { pass: "통과", fail: "미달", unchecked: "확인 안 됨" };
+      $("fieldWrap").hidden = false;
+      $("fieldNote").textContent = field.note || "";
+      $("field").innerHTML =
+        '<div class="fSum">' +
+        '<span class="s p">통과 ' + field.passed + "</span>" +
+        '<span class="s f">미달 ' + field.failed + "</span>" +
+        (field.unchecked ? '<span class="s">확인 안 됨 ' + field.unchecked + "</span>" : "") +
+        '<span class="s">' + esc(field.label) + " 기준 " + field.total + "항목</span>" +
+        "</div>" +
+        field.items
+          .map(function (f) {
+            return (
+              '<div class="fRow"><span class="fIcon ' + esc(f.status) + '" title="' + esc(word[f.status] || "") + '">' + (icon[f.status] || "–") + "</span>" +
+              '<div class="fBody"><div class="fLabel">' + esc(f.label) + "<span>" + esc(word[f.status] || "") + "</span></div>" +
+              (f.evidence ? '<p class="fEv">' + esc(f.evidence) + "</p>" : "") +
+              "</div></div>"
+            );
+          })
+          .join("");
+    } else {
+      $("fieldWrap").hidden = true;
+    }
+
     // 처방전 — ① 표현·순서 교정 / ② 정보 누락(추가 입력) 두 갈래
     var rx = d.prescription || {};
     var causes = d.causes || rx.causes || [];
@@ -568,7 +632,7 @@
           '<span class="chip">' +
           esc(it.categoryLabel) +
           "</span>" +
-          (it.causeType === "missing" ? '<span class="chip">추가 입력 필요</span>' : it.causeType === "structure" ? '<span class="chip">표현·순서</span>' : "") +
+          (it.passed === false && it.causeType === "missing" ? '<span class="chip">추가 입력 필요</span>' : it.passed === false && it.causeType === "structure" ? '<span class="chip">표현·순서</span>' : "") +
           "</div>" +
           (it.fabricated && it.fabricated.length
             ? '<p class="crit" style="color:#A3342B">입력에 없는 사실: ' + it.fabricated.map(function (f) { return "<span class=\"fab\">‘" + esc(f) + "’</span>"; }).join(" ") + "</p>"
