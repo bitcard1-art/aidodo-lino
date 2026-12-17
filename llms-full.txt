@@ -120,7 +120,7 @@ English: Six knowledge-center hubs — insights (10 SMB AX questions), cases (si
 
 | 데스크 | 구성원 | 좌석 |
 |---|---|---|
-| 글로벌 규제·인증 데스크 | 김서현(베트남 화장품 DAV 공시·인증 본부장) `https://panc.krsys.net/c/cmxqrqzu700t4jgl1hxg6jsfx` · 이나경(인도네시아 화장품 BPOM 통지·인증 본부장) `https://panc.krsys.net/c/cmxqs29wo00ucjgl1oix1bgir` · 최도현(규제 문서 검토 담당) `https://panc.krsys.net/c/cmxqs5wta000o9w8xu1c707iz` · 장민석(관세·FTA 담당) `https://panc.krsys.net/c/cmxqs9rgs001a9w8xwszmdnrk` | 4석 · 본부장 2 + 담당 2 |
+| 글로벌 규제·인증 데스크 | Trần Minh Thư(쩐 민 트 · 베트남 화장품 DAV 공시·인증 본부장) `https://panc.krsys.net/c/cmxqrqzu700t4jgl1hxg6jsfx` · Putri Wulandari(푸트리 울란다리 · 인도네시아 화장품 BPOM 통지·인증 본부장) `https://panc.krsys.net/c/cmxqs29wo00ucjgl1oix1bgir` · 최도현(규제 문서 검토 담당) `https://panc.krsys.net/c/cmxqs5wta000o9w8xu1c707iz` · 장민석(관세·FTA 담당) `https://panc.krsys.net/c/cmxqs9rgs001a9w8xwszmdnrk` | 4석 · 본부장 2 + 담당 2 |
 | 해외 공공조달·입찰 데스크 | 박준영(입찰 공고·지원사업 탐색 담당) `https://panc.krsys.net/c/cmxqtbje600cl9w8xcltdm3i6` · Nguyen Minh Anh(자격·서류 점검 담당) `https://panc.krsys.net/c/cmxqtpptk00do9w8xtvdkzebv` · 임채원(제안서 준비 담당) `https://panc.krsys.net/c/cmxqtxy7f00ei9w8xub54fyc2` · Daniel Miller(일정·리스크 관리 담당) `https://panc.krsys.net/c/cmxqu7ptx00fh9w8xs5o4r1uj` | 4석 · 담당 4 |
 
 범위 원칙: 규제·인증 데스크는 공시 준비 상담·문서 점검·현지 주체 연결 접수까지이며 실제 신청 주체는 현지 수입자·유통사입니다. 조달·입찰 데스크는 공고 탐색·자격·서류 점검·제안 준비·일정 관리까지이며 실제 제출·신청 주체는 고객 기업이고 낙찰·선정을 보장하지 않습니다.
