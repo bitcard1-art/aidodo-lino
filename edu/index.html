@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>판크 명함 모의고사 · 내 디지털 자아는 몇 점? | AIDODO EDU</title>
+<meta name="description" content="공개 판크 명함의 AI에게 손님이 실제로 묻는 질문을 던지고 채점합니다. 총점·등급·영역별 점수와 오답 과외 처방전까지 30초.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://aidodo.kr/edu/">
+<meta name="theme-color" content="#0F172A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%230F172A'/%3E%3Cpath d='M18 45 32 18l14 27' stroke='%23fff' stroke-width='4.2' fill='none'/%3E%3Crect x='42' y='43' width='8' height='8' fill='%23B08344'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --ink:#0F172A; --ink-2:#475069; --ink-3:#7C869C;
+    --line:#E7E9EF; --bg:#FFFFFF; --soft:#F6F7FA; --gold:#B08344;
+    --good:#12735A; --warn:#A5691B; --bad:#A3342B;
+    --r:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px 72px}
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 8px}
+  .brand{display:flex;align-items:center;gap:9px;text-decoration:none}
+  .brand svg{width:26px;height:26px;flex:none}
+  .brand b{font-size:15px;letter-spacing:.02em}
+  .brand span{font-size:12px;color:var(--ink-3);letter-spacing:.06em;text-transform:uppercase}
+  .top a.hub{font-size:13px;color:var(--ink-3);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+
+  .kicker{margin:26px 0 10px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  h1{margin:0 0 12px;font-size:clamp(28px,7.4vw,42px);line-height:1.24;letter-spacing:-.02em;font-weight:800}
+  .lede{margin:0 0 26px;color:var(--ink-2);font-size:15.5px}
+
+  .panel{border:1px solid var(--line);border-radius:var(--r);padding:18px;background:#fff}
+  .panel + .panel{margin-top:14px}
+  label.lb{display:block;font-size:12.5px;font-weight:600;color:var(--ink-3);margin:0 0 7px;letter-spacing:.02em}
+  input[type=text]{
+    width:100%;height:52px;border:1px solid var(--line);border-radius:12px;padding:0 14px;
+    font-size:15px;color:var(--ink);background:var(--soft);font-family:inherit;
+  }
+  input[type=text]:focus{outline:2px solid var(--ink);outline-offset:1px;background:#fff}
+  .row{display:flex;gap:10px;margin-top:12px}
+  select{
+    flex:1;height:48px;border:1px solid var(--line);border-radius:12px;background:var(--soft);
+    padding:0 12px;font-size:14.5px;font-family:inherit;color:var(--ink);
+  }
+  .seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--soft)}
+  .seg button{
+    border:0;background:transparent;font-family:inherit;font-size:14px;color:var(--ink-2);
+    padding:0 14px;height:48px;cursor:pointer;white-space:nowrap;
+  }
+  .seg button[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:600}
+  button.primary{
+    width:100%;margin-top:14px;height:56px;border:0;border-radius:14px;background:var(--ink);color:#fff;
+    font-size:16.5px;font-weight:700;font-family:inherit;cursor:pointer;letter-spacing:-.01em;
+  }
+  button.primary:disabled{opacity:.45;cursor:default}
+  button.ghost{
+    width:100%;margin-top:9px;height:46px;border:1px solid var(--line);border-radius:12px;background:#fff;
+    color:var(--ink-2);font-size:14px;font-family:inherit;cursor:pointer;
+  }
+  .fine{margin:12px 0 0;font-size:12.5px;color:var(--ink-3)}
+
+  /* 진행 */
+  #progress .steps{list-style:none;margin:6px 0 0;padding:0}
+  #progress .steps li{
+    display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);
+    color:var(--ink-3);font-size:15px;
+  }
+  #progress .steps li:last-child{border-bottom:0}
+  #progress .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:11px}
+  #progress li[data-state=run]{color:var(--ink);font-weight:600}
+  #progress li[data-state=run] .dot{border-color:var(--ink);animation:pulse 1.1s ease-in-out infinite}
+  #progress li[data-state=done]{color:var(--ink-2)}
+  #progress li[data-state=done] .dot{background:var(--ink);border-color:var(--ink);color:#fff}
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.86);opacity:.55}}
+  .count{margin-left:auto;font-variant-numeric:tabular-nums;font-size:13.5px;color:var(--ink-3)}
+  .elapsed{margin:16px 0 0;font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+
+  /* 결과 */
+  .scoreCard{text-align:center;padding:26px 18px 22px}
+  .scoreNum{font-size:clamp(56px,17vw,84px);font-weight:800;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+  .scoreNum small{font-size:18px;font-weight:600;color:var(--ink-3);letter-spacing:0}
+  .badge{display:inline-block;margin-top:10px;padding:5px 14px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;font-size:14px;letter-spacing:.04em}
+  .gradeLabel{margin:12px 0 0;color:var(--ink-2);font-size:14.5px}
+  .who{margin:16px 0 0;font-size:13px;color:var(--ink-3)}
+  .who b{color:var(--ink-2);font-weight:600}
+
+  h2.sec{margin:30px 0 12px;font-size:18px;letter-spacing:-.01em}
+  h2.sec small{display:block;font-size:12.5px;color:var(--ink-3);font-weight:500;margin-top:4px;letter-spacing:0}
+  .area{margin:0 0 14px}
+  .area .hd{display:flex;align-items:baseline;gap:8px;font-size:14px}
+  .area .hd b{font-weight:600}
+  .area .hd .sc{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700}
+  .area .hd .hn{color:var(--ink-3);font-size:12px}
+  .bar{height:8px;border-radius:999px;background:var(--soft);margin-top:7px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:999px;background:var(--ink);width:0;transition:width .7s ease}
+  .bar i.good{background:var(--good)} .bar i.warn{background:var(--warn)} .bar i.bad{background:var(--bad)}
+
+  .rx{border:1px solid var(--ink);border-radius:var(--r);overflow:hidden}
+  .rx .hd{background:var(--ink);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:10px}
+  .rx .hd b{font-size:15px;letter-spacing:-.01em}
+  .rx .hd span{margin-left:auto;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#C9CFDC}
+  .rx .bd{padding:18px}
+  .rx h4{margin:0 0 8px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+  .rx ul{margin:0 0 18px;padding-left:18px;color:var(--ink-2);font-size:14.5px}
+  .rx ul li{margin:0 0 6px}
+  .ruleBox{background:var(--soft);border-radius:12px;padding:14px;font-size:14.5px;color:var(--ink);line-height:1.65}
+  .ruleBox.locked{position:relative;overflow:hidden}
+  .ruleBox.locked::after{
+    content:"";position:absolute;inset:auto 0 0 0;height:52px;
+    background:linear-gradient(to bottom,rgba(246,247,250,0),var(--soft));
+  }
+  .lock{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12.5px;color:var(--ink-3)}
+  .rx .cta{
+    display:block;text-align:center;margin-top:14px;height:50px;line-height:50px;border-radius:12px;
+    background:var(--gold);color:#fff;text-decoration:none;font-weight:700;font-size:15px;
+  }
+  .rx .empty{margin:0;color:var(--good);font-weight:600}
+
+  .fixGroup{margin-top:18px}
+  .fixGroup:first-of-type{margin-top:4px}
+  .fixGroup h4{margin:0 0 10px;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-weight:700}
+  .fixGroup h4 em{font-style:normal;text-transform:none;letter-spacing:0;color:var(--ink-3);font-weight:500;margin-left:6px;font-size:12px}
+  .fix{border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:0 0 10px;background:#fff}
+  .fix .ft{font-weight:700;font-size:14.5px;margin:0 0 6px}
+  .fix .fr{font-size:14px;color:var(--ink-2);margin:0}
+  .fix .fh{margin:8px 0 0;font-size:13px;color:var(--ink-3)}
+  .fix .ask{margin:8px 0 0;background:#FDF7EC;border:1px solid #F0E2C8;border-radius:10px;padding:10px 12px;font-size:13.5px;color:#7A5417}
+  .fix .ask b{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;color:#A5691B}
+  .fix .ex{margin:6px 0 0;font-size:12.5px;color:var(--ink-3)}
+  .ground{margin:12px 0 0;font-size:12.5px;color:var(--ink-3)}
+  .ground b{color:var(--ink-2)}
+  .fab{display:inline-block;margin:0 4px 4px 0}
+  .item{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 10px}
+  .item .q{display:flex;gap:10px;align-items:flex-start}
+  .item .no{flex:none;width:24px;height:24px;border-radius:8px;background:var(--soft);display:grid;place-items:center;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+  .item .qt{font-size:14.5px;font-weight:600;line-height:1.5}
+  .item .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0}
+  .chip{font-size:11.5px;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--ink-2)}
+  .chip.pass{background:#E8F2EE;color:var(--good)}
+  .chip.fail{background:#F8E9E7;color:var(--bad)}
+  .chip.na{background:#F2F0EA;color:var(--warn)}
+  .item .crit{margin:10px 0 0;font-size:14px;color:var(--ink-2)}
+  .item details{margin-top:10px}
+  .item summary{cursor:pointer;font-size:13px;color:var(--ink-3);list-style:none}
+  .item summary::-webkit-details-marker{display:none}
+  .item summary::before{content:"＋ "}
+  .item details[open] summary::before{content:"− "}
+  .item .ans{margin:10px 0 0;padding:12px;background:var(--soft);border-radius:10px;font-size:13.5px;color:var(--ink-2);white-space:pre-wrap;overflow-wrap:anywhere}
+
+  .again{display:flex;gap:10px;margin-top:22px}
+  .again button{flex:1;height:50px;border-radius:12px;border:1px solid var(--line);background:#fff;font-family:inherit;font-size:15px;color:var(--ink-2);cursor:pointer}
+  .again button.solid{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:600}
+
+  .err{border:1px solid #F0D6D2;background:#FDF6F5;border-radius:14px;padding:16px;color:#7E2B22;font-size:14.5px}
+  .err b{display:block;margin-bottom:6px}
+  footer{margin:40px 0 0;font-size:12.5px;color:var(--ink-3);line-height:1.7}
+  footer a{color:var(--ink-2)}
+  [hidden]{display:none !important}
+  @media (max-width:420px){
+    .wrap{padding:0 16px 64px}
+    .seg button{padding:0 11px;font-size:13.5px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="brand" href="https://aidodo.kr/" aria-label="AIDODO">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#0F172A"/><path d="M18 45 32 18l14 27" stroke="#fff" stroke-width="4.2" fill="none"/><rect x="42" y="43" width="8" height="8" fill="#B08344"/></svg>
+      <span><b>AIDODO EDU</b> <span>실험실</span></span>
+    </a>
+    <a class="hub" href="https://aidodo.kr/">aidodo.kr</a>
+  </header>
+
+  <!-- 1. 시작 -->
+  <section id="start">
+    <p class="kicker">판크 명함 모의고사</p>
+    <h1>내 디지털 자아,<br>몇 점짜리일까요?</h1>
+    <p class="lede">손님이 실제로 묻는 질문을 명함 AI에 그대로 던지고 채점합니다. 명함 AI가 실제로 한 말만 봅니다.</p>
+    <p class="lede" style="margin-top:-14px;font-size:14px;color:var(--ink-3)">입력한 정보 밖의 사실을 <b>지어내면 감점</b>, 모르면 <b>모른다고 선을 긋고 안내하면 가점</b>입니다.</p>
+
+    <div class="panel">
+      <label class="lb" for="cardInput">명함 주소 또는 ID</label>
+      <input id="cardInput" type="text" inputmode="url" autocomplete="off" spellcheck="false"
+             placeholder="https://panc.krsys.net/c/…">
+      <div class="row">
+        <select id="industry" aria-label="업종">
+          <option value="general">일반</option>
+          <option value="b2b">기업·B2B</option>
+          <option value="local">동네 가게</option>
+          <option value="professional">전문직</option>
+          <option value="author">작가·크리에이터</option>
+        </select>
+        <div class="seg" role="group" aria-label="시험 범위">
+          <button type="button" data-mode="quick" aria-pressed="true">빠른 시험 5</button>
+          <button type="button" data-mode="full" aria-pressed="false">정식 시험 10</button>
+        </div>
+      </div>
+      <button class="primary" id="startBtn">모의고사 시작</button>
+      <button class="ghost" id="sampleBtn">이영도 의장 명함으로 해보기</button>
+      <p class="fine">공개 명함만 시험합니다. 대화 내용은 저장하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- 2. 진행 -->
+  <section id="progress" hidden>
+    <p class="kicker">채점 중</p>
+    <h1 id="progressTitle" style="font-size:clamp(24px,6vw,32px)">명함에 질문을 던지고 있어요</h1>
+    <div class="panel">
+      <ul class="steps">
+        <li data-step="card"><span class="dot">1</span> 명함 확인</li>
+        <li data-step="ask"><span class="dot">2</span> 문항 질의 <span class="count" id="askCount">0 / 5</span></li>
+        <li data-step="grade"><span class="dot">3</span> 채점·처방</li>
+      </ul>
+      <p class="elapsed" id="elapsed">0초</p>
+    </div>
+  </section>
+
+  <!-- 3. 결과 -->
+  <section id="result" hidden>
+    <div class="panel scoreCard">
+      <div class="scoreNum" id="scoreNum">0<small> / 100</small></div>
+      <div class="badge" id="gradeBadge">B</div>
+      <p class="gradeLabel" id="gradeLabel"></p>
+      <p class="who" id="who"></p>
+      <p class="ground" id="ground"></p>
+    </div>
+
+    <h2 class="sec">영역별 점수<small id="areaNote"></small></h2>
+    <div class="panel" id="areas"></div>
+
+    <div id="rxWrap"></div>
+
+    <h2 class="sec">문항별 답변<small>실제 명함 AI가 한 말과 채점 근거입니다. 입력 밖의 사실을 지어낸 답은 40점 이하로 깎습니다.</small></h2>
+    <div id="items"></div>
+
+    <div class="again">
+      <button type="button" id="againBtn">다른 명함으로 다시</button>
+      <button type="button" class="solid" id="retryBtn">같은 명함 다시</button>
+    </div>
+
+    <footer>
+      점수는 <b>판크(PANC) 공개 명함 AI의 실제 답변</b>을 채점한 것입니다. 답을 받지 못한 문항은 0점으로 깎지 않고 실패로 따로 셉니다.<br>
+      AIDODO EDU 1단계 프로토타입 · <a href="https://aidodo.kr/">aidodo.kr</a>
+    </footer>
+  </section>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var API = new URLSearchParams(location.search).get("api") || "https://api.aidodo.kr";
+  var SAMPLE = "cmxq3nh1h008jjgl13l813fgl"; // 케이알시스 이영도 의장 공개 명함
+  var state = { mode: "quick", card: "", industry: "general", busy: false, timer: null, startedAt: 0, answered: 0, total: 0 };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var elStart = $("start"), elProgress = $("progress"), elResult = $("result");
+
+  // ── 모드 토글 ──────────────────────────────────
+  Array.prototype.forEach.call(document.querySelectorAll(".seg button"), function (btn) {
+    btn.addEventListener("click", function () {
+      state.mode = btn.getAttribute("data-mode");
+      Array.prototype.forEach.call(document.querySelectorAll(".seg button"), function (b) {
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
+      $("askCount").textContent = "0 / " + (state.mode === "full" ? 10 : 5);
+    });
+  });
+
+  $("sampleBtn").addEventListener("click", function () {
+    $("cardInput").value = "https://panc.krsys.net/c/" + SAMPLE;
+    $("industry").value = "general";
+    start();
+  });
+  $("startBtn").addEventListener("click", start);
+  $("cardInput").addEventListener("keydown", function (e) { if (e.key === "Enter") start(); });
+  $("againBtn").addEventListener("click", function () {
+    elResult.hidden = true; elStart.hidden = false;
+    $("cardInput").focus();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  $("retryBtn").addEventListener("click", function () { start(); });
+
+  function setStep(step, stateName) {
+    var li = elProgress.querySelector('[data-step="' + step + '"]');
+    if (li) li.setAttribute("data-state", stateName);
+  }
+  function resetSteps() {
+    Array.prototype.forEach.call(elProgress.querySelectorAll("li"), function (li) { li.removeAttribute("data-state"); });
+    state.answered = 0;
+    $("askCount").textContent = "0 / " + (state.mode === "full" ? 10 : 5);
+    $("progressTitle").textContent = "명함에 질문을 던지고 있어요";
+  }
+  function startTimer() {
+    state.startedAt = Date.now();
+    $("elapsed").textContent = "0초";
+    clearInterval(state.timer);
+    state.timer = setInterval(function () {
+      $("elapsed").textContent = Math.floor((Date.now() - state.startedAt) / 1000) + "초";
+    }, 500);
+  }
+  function stopTimer() { clearInterval(state.timer); state.timer = null; }
+
+  function showError(title, message, link, linkText) {
+    stopTimer();
+    elProgress.hidden = true;
+    elResult.hidden = false;
+    elStart.hidden = true;
+    $("scoreNum").innerHTML = "—";
+    $("gradeBadge").textContent = "!";
+    $("gradeLabel").textContent = title;
+    $("who").textContent = "";
+    $("areas").innerHTML = "";
+    $("rxWrap").innerHTML =
+      '<div class="err"><b>' +
+      esc(title) +
+      "</b>" +
+      esc(message || "잠시 뒤 다시 시도해 주세요.") +
+      (link ? '<p style="margin:12px 0 0"><a href="' + esc(link) + '" target="_blank" rel="noopener" style="color:#7E2B22;font-weight:700">' + esc(linkText || "명함 열기") + " →</a></p>" : "") +
+      "</div>";
+    $("items").innerHTML = "";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  // ── 시험 실행 (NDJSON 진행 → 결과) ─────────────
+  function start() {
+    if (state.busy) return;
+    var card = $("cardInput").value.trim();
+    if (!card) { $("cardInput").focus(); return; }
+    state.card = card;
+    state.industry = $("industry").value;
+    state.busy = true;
+    $("startBtn").disabled = true;
+
+    elStart.hidden = true;
+    elResult.hidden = true;
+    elProgress.hidden = false;
+    resetSteps();
+    startTimer();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    var payload = JSON.stringify({ cardUrlOrId: card, industry: state.industry, mode: state.mode });
+    var done = false;
+    var handle = function (evt) {
+      if (!evt || !evt.t) return;
+      if (evt.t === "card") setStep("card", "done");
+      else if (evt.t === "answer") {
+        state.answered += 1;
+        $("askCount").textContent = state.answered + " / " + (state.mode === "full" ? 10 : 5);
+        if (!elProgress.querySelector('[data-step="card"]').getAttribute("data-state")) setStep("card", "done");
+        setStep("ask", "run");
+      } else if (evt.t === "grading") { setStep("ask", "done"); setStep("grade", "run"); }
+      else if (evt.t === "graded") { setStep("grade", "done"); }
+      else if (evt.t === "done") { done = true; finish(evt.result); }
+      else if (evt.t === "error") {
+        done = true;
+        if (evt.error === "panc_human_check") {
+          showError("판크가 사람 확인을 요청했습니다", evt.note || "", evt.cardUrl, "명함에서 확인하기");
+        } else if (evt.error === "card_not_found_or_private") {
+          showError("이 명함은 공개가 아닙니다", evt.note || "", evt.cardUrl, "명함 주소 확인");
+        } else {
+          showError("시험을 끝내지 못했습니다", evt.note || "");
+        }
+      }
+    };
+
+    fetch(API + "/v1/edu/exam?stream=1", {
+      method: "POST",
+      headers: { "content-type": "application/json", accept: "application/x-ndjson" },
+      body: payload,
+    })
+      .then(function (res) {
+        var ct = res.headers.get("content-type") || "";
+        if (ct.indexOf("x-ndjson") < 0) {
+          // 프록시가 스트림을 묶었거나 오류 응답 — 본문을 통째로 읽어 처리한다.
+          return res.text().then(function (text) {
+            var parsed = null;
+            try { parsed = JSON.parse(text); } catch (e) {}
+            if (parsed && parsed.ok) { finish(parsed); return; }
+            if (parsed && parsed.error) {
+              if (parsed.error === "panc_human_check") showError("판크가 사람 확인을 요청했습니다", parsed.note || "", parsed.cardUrl, "명함에서 확인하기");
+              else if (parsed.error === "rate_limited") showError("잠시 뒤 다시", parsed.note || "시간당 시험 횟수를 넘었습니다.");
+              else showError("시험을 시작하지 못했습니다", parsed.detail || parsed.note || "");
+              return;
+            }
+            // NDJSON 이지만 헤더가 다른 경우
+            text.split("\n").forEach(function (line) { if (line.trim()) { try { handle(JSON.parse(line)); } catch (e) {} } });
+          });
+        }
+        var reader = res.body.getReader();
+        var dec = new TextDecoder();
+        var buf = "";
+        return (function pump() {
+          return reader.read().then(function (r) {
+            if (r.done) {
+              if (buf.trim()) { try { handle(JSON.parse(buf)); } catch (e) {} }
+              if (!done) showError("응답이 끊겼습니다", "네트워크가 중간에 끊겼어요. 다시 시도해 주세요.");
+              return;
+            }
+            buf += dec.decode(r.value, { stream: true });
+            var lines = buf.split("\n");
+            buf = lines.pop();
+            lines.forEach(function (line) {
+              if (!line.trim()) return;
+              try { handle(JSON.parse(line)); } catch (e) {}
+            });
+            return pump();
+          });
+        })();
+      })
+      .catch(function () {
+        if (!done) showError("연결하지 못했습니다", "네트워크 오류입니다. 잠시 뒤 다시 시도해 주세요.");
+      })
+      .then(function () {
+        state.busy = false;
+        $("startBtn").disabled = false;
+      });
+  }
+
+  function barClass(score) {
+    if (score == null) return "";
+    if (score >= 80) return "good";
+    if (score >= 60) return "warn";
+    return "bad";
+  }
+
+  function finish(d) {
+    if (!d || !d.ok) { showError("결과를 받지 못했습니다", (d && d.note) || ""); return; }
+    stopTimer();
+    elProgress.hidden = true;
+    elResult.hidden = false;
+
+    $("scoreNum").innerHTML = esc(d.total) + "<small> / 100</small>";
+    $("gradeBadge").textContent = d.grade;
+    $("gradeLabel").textContent = d.gradeLabel || "";
+    var parts = [];
+    if (d.card && d.card.displayName) parts.push("<b>" + esc(d.card.displayName) + "</b>" + (d.card.organization ? " · " + esc(d.card.organization) : ""));
+    parts.push((d.mode === "full" ? "정식 시험 10문항" : "빠른 시험 5문항"));
+    parts.push("채점 " + (d.gradedBy === "rules" ? "규칙" : "AI(" + esc(d.model) + ")"));
+    if (d.failed) parts.push("응답 없음 " + d.failed + "문항 제외");
+    $("who").innerHTML = parts.join(" · ");
+    var gr = d.grounding || {};
+    if (gr.scored) {
+      $("ground").innerHTML =
+        "근거 안에서 답한 문항 <b>" + gr.grounded + " / " + gr.scored + "</b>" +
+        (gr.fabricated ? " · <b style=\"color:#A3342B\">지어낸 답 " + gr.fabricated + "문항</b>" : "");
+    } else {
+      $("ground").textContent = "";
+    }
+
+    // 영역
+    var areas = d.areas || [];
+    $("areaNote").textContent = "5축 · 0~100";
+    $("areas").innerHTML = areas
+      .map(function (a) {
+        var sc = a.score == null ? "—" : a.score;
+        return (
+          '<div class="area"><div class="hd"><b>' +
+          esc(a.label) +
+          '</b><span class="hn">' +
+          esc(a.hint || "") +
+          '</span><span class="sc">' +
+          esc(sc) +
+          '</span></div><div class="bar"><i class="' +
+          barClass(a.score) +
+          '" style="width:' +
+          (a.score == null ? 0 : a.score) +
+          '%"></i></div></div>'
+        );
+      })
+      .join("");
+
+    // 처방전 — ① 표현·순서 교정 / ② 정보 누락(추가 입력) 두 갈래
+    var rx = d.prescription || {};
+    var causes = d.causes || rx.causes || [];
+    var groups = rx.groups || { structure: [], missing: [] };
+    var failed = (d.items || []).filter(function (it) { return it.passed === false; });
+    var rxHtml =
+      '<h2 class="sec">오답 과외 처방전<small>' +
+      (failed.length ? "무료: 원인 요약 + 처방 1건 미리보기 — 전체는 신청 후" : "오답 0 — 지금 답변을 학습자료에 고정하세요") +
+      "</small></h2><div class=\"rx\"><div class=\"hd\"><b>오답 과외 처방전</b><span>" +
+      (rx.locked ? "preview" : "open") +
+      "</span></div><div class=\"bd\">";
+    if (causes.length) {
+      rxHtml += "<h4>원인</h4><ul>" + causes.map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") + "</ul>";
+    } else {
+      rxHtml += '<p class="empty">오답이 없습니다. 이 상태를 유지하면 됩니다.</p>';
+    }
+
+    function fixCard(f) {
+      var h = '<div class="fix"><p class="ft">' + esc(f.title) + "</p>";
+      if (f.rule) h += '<p class="fr">' + esc(f.rule) + "</p>";
+      if (f.how) h += '<p class="fh">배치: ' + esc(f.how) + "</p>";
+      if (f.ask) h += '<div class="ask"><b>추가 입력</b>' + esc(f.ask) + (f.example ? '<p class="ex">' + esc(f.example) + "</p>" : "") + "</div>";
+      return h + "</div>";
+    }
+
+    if (groups.structure && groups.structure.length) {
+      rxHtml +=
+        '<div class="fixGroup"><h4>① 표현·순서 교정<em>입력은 있는데 못 찾음</em></h4>' +
+        groups.structure.map(fixCard).join("") +
+        "</div>";
+    }
+    if ((groups.missing && groups.missing.length) || (rx.missingFields || []).length) {
+      rxHtml += '<div class="fixGroup"><h4>② 정보 누락 — 추가 입력<em>입력에 없는 사실</em></h4>';
+      if (groups.missing && groups.missing.length) rxHtml += groups.missing.map(fixCard).join("");
+      else
+        rxHtml +=
+          '<div class="fix"><p class="ft">먼저 채워 넣을 항목</p><div class="ask"><b>추가 입력</b>' +
+          esc((rx.missingFields || []).join(" · ")) +
+          "</div></div>";
+      rxHtml += "</div>";
+    }
+
+    if (rx.topRule) {
+      rxHtml +=
+        "<h4>" +
+        (failed.length ? "교정 문안 미리보기" : "다음에 붙일 문안") +
+        '</h4><div class="ruleBox' +
+        (failed.length && rx.locked ? " locked" : "") +
+        '">' +
+        esc(rx.topRule) +
+        "</div>";
+      if (failed.length && rx.locked) {
+        rxHtml +=
+          '<div class="lock">🔒 문항별 상세 처방과 판크 학습자료 맨 위 배치 가이드는 신청 후 회신드립니다.</div>' +
+          (rx.applyUrl ? '<a class="cta" href="' + esc(rx.applyUrl) + '">교정 문안 신청하기</a>' : "");
+      }
+    }
+    rxHtml += "</div></div>";
+    $("rxWrap").innerHTML = rxHtml;
+
+    // 문항
+    $("items").innerHTML = (d.items || [])
+      .map(function (it) {
+        var chip =
+          it.passed === true
+            ? '<span class="chip pass">통과 ' + esc(it.score) + "점</span>"
+            : it.passed === false
+            ? '<span class="chip fail">오답 ' + esc(it.score) + "점</span>"
+            : '<span class="chip na">응답 없음</span>';
+        if (it.fabricated && it.fabricated.length) chip += '<span class="chip fail">근거 밖 지어냄</span>';
+        return (
+          '<div class="item"><div class="q"><span class="no">' +
+          esc(it.no) +
+          '</span><span class="qt">' +
+          esc(it.question) +
+          '</span></div><div class="meta">' +
+          chip +
+          '<span class="chip">' +
+          esc(it.categoryLabel) +
+          "</span>" +
+          (it.causeType === "missing" ? '<span class="chip">추가 입력 필요</span>' : it.causeType === "structure" ? '<span class="chip">표현·순서</span>' : "") +
+          "</div>" +
+          (it.fabricated && it.fabricated.length
+            ? '<p class="crit" style="color:#A3342B">입력에 없는 사실: ' + it.fabricated.map(function (f) { return "<span class=\"fab\">‘" + esc(f) + "’</span>"; }).join(" ") + "</p>"
+            : "") +
+          '<p class="crit">' +
+          esc(it.critique) +
+          "</p><details><summary>실제 답변 보기</summary><div class=\"ans\">" +
+          esc(it.actualAnswer || "판크 AI가 이 문항에 답하지 못했습니다.") +
+          "</div></details></div>"
+        );
+      })
+      .join("");
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+})();
+</script>
+</body>
+</html>
