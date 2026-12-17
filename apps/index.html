@@ -74,8 +74,23 @@
     margin-top:22px;background:rgba(255,255,255,.055);
     border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:13px 14px;
   }
+  .share-main{
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    width:100%;min-height:54px;appearance:none;cursor:pointer;font-family:inherit;
+    font-size:clamp(15px,4vw,16px);font-weight:800;letter-spacing:-.022em;
+    color:#12203A;background:linear-gradient(180deg,#F7DDB6,#E9C893);
+    border:0;border-radius:12px;padding:14px 16px;line-height:1.25;
+    box-shadow:0 12px 24px -14px rgba(233,200,147,.9),inset 0 1px 0 rgba(255,255,255,.7);
+    transition:background .15s ease,transform .1s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .share-main:hover{background:linear-gradient(180deg,#FBE6C6,#F0D4A7);}
+  .share-main:active{transform:scale(.99);}
+  .share-main .ico{width:19px;height:19px;flex:0 0 auto;}
+  .share-main span[aria-hidden]{font-size:17px;line-height:1;}
+  .share-hint{margin-top:9px;font-size:12px;line-height:1.55;color:#9FB0C8;text-align:center;}
   .share-label{font-size:11.5px;font-weight:700;letter-spacing:.1em;color:#9FB0C8;}
-  .share-row{display:flex;gap:8px;align-items:center;margin-top:7px;flex-wrap:wrap;}
+  .share-row{display:flex;gap:8px;align-items:center;margin-top:11px;flex-wrap:wrap;}
   .share-url{
     flex:1 1 190px;min-width:0;font-size:13.5px;font-weight:600;color:#FFFFFF;
     background:rgba(0,0,0,.26);border:1px solid rgba(255,255,255,.14);
@@ -105,6 +120,8 @@
     transition:box-shadow .18s ease,border-color .18s ease,transform .18s ease;
   }
   .card:hover{box-shadow:var(--shadow);border-color:#D3DCE8;}
+  .card{scroll-margin-top:16px;}
+  .card:target{border-color:#E9C893;box-shadow:0 0 0 3px rgba(233,200,147,.32),var(--shadow);}
   .card-top{display:flex;gap:12px;align-items:flex-start;}
   .glyph{
     flex:0 0 auto;width:46px;height:46px;border-radius:12px;
@@ -117,6 +134,20 @@
   .card-head{min-width:0;flex:1 1 auto;}
   .app-name{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
   .app-name h3{font-size:17.5px;}
+  .share-sm{
+    flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:48px;appearance:none;cursor:pointer;font-family:inherit;
+    font-size:13.5px;font-weight:700;letter-spacing:-.01em;color:#41506A;
+    background:#fff;border:1px solid var(--line);border-radius:11px;padding:0 15px;line-height:1.3;
+    transition:border-color .15s ease,background .15s ease,color .15s ease,transform .1s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .share-sm:hover{border-color:#C9D4E2;background:var(--soft);color:var(--navy);}
+  .share-sm:active{transform:scale(.97);}
+  .share-sm .ico{width:15px;height:15px;flex:0 0 auto;opacity:.8;}
+  .card-actions{display:flex;align-items:stretch;gap:8px;margin-top:14px;}
+  .card-actions .dl{margin-top:0;flex:1 1 auto;width:auto;}
+  .card-actions .share-sm{align-self:stretch;}
   .ver{
     font-size:11.5px;font-weight:700;color:var(--gold);
     background:var(--gold-soft);border-radius:6px;padding:2px 7px;line-height:1.5;
@@ -204,8 +235,9 @@
   footer a:hover{border-color:var(--slate);}
   .toast{
     position:fixed;left:50%;bottom:22px;transform:translate(-50%,14px);
+    max-width:calc(100% - 32px);text-align:center;
     background:var(--navy);color:#fff;font-size:13px;font-weight:600;
-    padding:10px 16px;border-radius:999px;box-shadow:var(--shadow);
+    padding:11px 16px;border-radius:14px;box-shadow:var(--shadow);
     opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s ease,transform .18s ease,visibility .18s;z-index:50;
   }
   .toast.on{opacity:1;visibility:visible;transform:translate(-50%,0);}
@@ -215,6 +247,7 @@
     main{padding:34px 0 12px;}
     .card{padding:18px 20px;display:flex;align-items:center;gap:18px;}
     .card-top{flex:1 1 auto;}
+    .card-actions{flex:0 0 auto;margin-top:0;align-items:center;}
     .dl{width:auto;flex:0 0 auto;margin-top:0;padding:0 20px;min-width:190px;}
     .panel{padding:22px 22px;}
     .steps{grid-template-columns:1fr 1fr;gap:16px 24px;}
@@ -236,7 +269,10 @@
     </div>
 
     <div class="share">
-      <div class="share-label">이 링크를 그대로 보내 주세요</div>
+      <button class="share-main" type="button" id="shareMain">
+        <span aria-hidden="true">💬</span> 카톡/문자로 지인에게 보내기
+      </button>
+      <p class="share-hint">폰에서는 카톡·문자 목록이 바로 열립니다. PC에서는 링크가 복사됩니다.</p>
       <div class="share-row">
         <div class="share-url" id="shareUrl">https://aidodo.kr/apps/</div>
         <button class="copy-btn" type="button" id="copyBtn">링크 복사</button>
@@ -261,7 +297,7 @@
 
     <div class="apps">
 
-      <article class="card">
+      <article class="card" id="kamf">
         <div class="card-top">
           <div class="glyph" aria-hidden="true">K</div>
           <div class="card-head">
@@ -275,13 +311,19 @@
             </div>
           </div>
         </div>
-        <a class="dl" href="./aidodo-kamf-v1.0.10.apk" download="aidodo-kamf-v1.0.10.apk" type="application/vnd.android.package-archive">
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
-          APK 다운로드 <span class="sz">11.9MB</span>
-        </a>
+        <div class="card-actions">
+          <a class="dl" href="./aidodo-kamf-v1.0.10.apk" download="aidodo-kamf-v1.0.10.apk" type="application/vnd.android.package-archive">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
+            APK 다운로드 <span class="sz">11.9MB</span>
+          </a>
+          <button class="share-sm" type="button" data-share="kamf" aria-label="KAMF 앱 공유하기">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="m8 7 4-4 4 4"/><path d="M12 3v13"/></svg>
+            공유
+          </button>
+        </div>
       </article>
 
-      <article class="card">
+      <article class="card" id="pro">
         <div class="card-top">
           <div class="glyph g2" aria-hidden="true">P</div>
           <div class="card-head">
@@ -295,13 +337,19 @@
             </div>
           </div>
         </div>
-        <a class="dl" href="./aidodo-pro-v1.0.8.apk" download="aidodo-pro-v1.0.8.apk" type="application/vnd.android.package-archive">
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
-          APK 다운로드 <span class="sz">23.0MB</span>
-        </a>
+        <div class="card-actions">
+          <a class="dl" href="./aidodo-pro-v1.0.8.apk" download="aidodo-pro-v1.0.8.apk" type="application/vnd.android.package-archive">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
+            APK 다운로드 <span class="sz">23.0MB</span>
+          </a>
+          <button class="share-sm" type="button" data-share="pro" aria-label="PRO 앱 공유하기">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="m8 7 4-4 4 4"/><path d="M12 3v13"/></svg>
+            공유
+          </button>
+        </div>
       </article>
 
-      <article class="card">
+      <article class="card" id="showcase">
         <div class="card-top">
           <div class="glyph g3" aria-hidden="true">S</div>
           <div class="card-head">
@@ -315,10 +363,16 @@
             </div>
           </div>
         </div>
-        <a class="dl" href="./aidodo-showcase-v1.0.7.apk" download="aidodo-showcase-v1.0.7.apk" type="application/vnd.android.package-archive">
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
-          APK 다운로드 <span class="sz">8.2MB</span>
-        </a>
+        <div class="card-actions">
+          <a class="dl" href="./aidodo-showcase-v1.0.7.apk" download="aidodo-showcase-v1.0.7.apk" type="application/vnd.android.package-archive">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
+            APK 다운로드 <span class="sz">8.2MB</span>
+          </a>
+          <button class="share-sm" type="button" data-share="showcase" aria-label="Showcase 앱 공유하기">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="m8 7 4-4 4 4"/><path d="M12 3v13"/></svg>
+            공유
+          </button>
+        </div>
       </article>
 
     </div>
@@ -382,13 +436,23 @@
 
 <script>
 (function(){
-  var btn=document.getElementById('copyBtn');
+  var BASE='https://aidodo.kr/apps/';
+  var MSG_COPY='복사됐어요! 카톡에 그대로 붙여넣어 보내세요';
+  var MSG_FAIL='주소창의 주소를 직접 복사해 주세요';
+  var mainBtn=document.getElementById('shareMain');
+  var copyBtn=document.getElementById('copyBtn');
   var toast=document.getElementById('toast');
-  var url='https://aidodo.kr/apps/';
   var t;
+
+  var APPS={
+    kamf:{url:BASE+'#kamf',title:'AIDODO KAMF v1.0.10 앱 테스트',text:'AIDODO KAMF — 소상공인 매장 AI 디렉토리·고객관리 앱 (안드로이드 테스트 빌드)'},
+    pro:{url:BASE+'#pro',title:'AIDODO PRO v1.0.8 앱 테스트',text:'AIDODO PRO — 전문가 매칭·상담 플랫폼 앱 (안드로이드 테스트 빌드)'},
+    showcase:{url:BASE+'#showcase',title:'AIDODO Showcase v1.0.7 앱 테스트',text:'AIDODO Showcase — 플랫폼 쇼케이스 앱 (안드로이드 테스트 빌드)'}
+  };
+
   function show(msg){
     toast.textContent=msg;toast.classList.add('on');
-    clearTimeout(t);t=setTimeout(function(){toast.classList.remove('on');},1800);
+    clearTimeout(t);t=setTimeout(function(){toast.classList.remove('on');},2800);
   }
   function legacy(text){
     var ta=document.createElement('textarea');
@@ -400,14 +464,49 @@
     document.body.removeChild(ta);
     return ok;
   }
-  btn.addEventListener('click',function(){
+  function copyText(text,done){
     if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(url).then(function(){show('링크를 복사했습니다');},function(){
-        show(legacy(url)?'링크를 복사했습니다':'주소창의 주소를 복사해 주세요');
-      });
+      navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(legacy(text));});
     }else{
-      show(legacy(url)?'링크를 복사했습니다':'주소창의 주소를 복사해 주세요');
+      done(legacy(text));
     }
+  }
+  function copyWithToast(text){
+    copyText(text,function(ok){show(ok?MSG_COPY:MSG_FAIL);});
+  }
+
+  /* 폰(모바일)에서만 기본 공유 시트를 열고, PC·미지원 브라우저에서는 링크 복사 */
+  var isMobile=/(Android|iPhone|iPad|iPod|Mobile|KAKAOTALK)/i.test(navigator.userAgent||'');
+  function share(payload){
+    if(isMobile&&navigator.share){
+      try{
+        navigator.share(payload).catch(function(err){
+          if(err&&(err.name==='AbortError'||err.name==='NotAllowedError')){return;}
+          copyWithToast(payload.url);
+        });
+        return;
+      }catch(e){/* 공유 시트를 못 열면 복사로 */}
+    }
+    copyWithToast(payload.url);
+  }
+
+  mainBtn.addEventListener('click',function(){
+    share({
+      title:'AIDODO 앱 3종 테스트 다운로드',
+      text:'AIDODO 앱 3종(KAMF·PRO·Showcase) 안드로이드 테스트 빌드입니다. 폰에서 바로 설치해 보세요.',
+      url:BASE
+    });
+  });
+
+  copyBtn.addEventListener('click',function(){
+    copyWithToast(BASE);
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-share]'),function(b){
+    b.addEventListener('click',function(){
+      var a=APPS[b.getAttribute('data-share')];
+      if(a){share(a);}
+    });
   });
 })();
 </script>
