@@ -1,5 +1,22 @@
 # 배포·검증 기록 — aidodo.kr (aidodo-lino)
 
+## 2026-12-18 (2) — 🏢 도도 오피스(DODO OFFICE) 별도 오피스 신설 — `aidodo.kr/office/`
+
+- **요청**: 핸드오프 `🏢 도도 오피스 협업 저장공간 & 판크·피클 연동 구축` + 방향 정정 4건(① 어드민 탭이 아니라 **별도 오피스** ② 우리 내부용이 아니라 **클라우드·CS·영업에서 오피스까지 진행 과정을 고객사·도입 검토자가 직접 확인** ③ `aidodo.kr/office/` 경로 ④ KR-OFFICE 캡처(HR·Finance) 참조해 **HR·Finance 모듈**까지).
+- **화면**: `office/index.html` (정적 1장, Pretendard · 허브 톤). 구성 —
+  - **CS → 영업 → 도도 오피스 연결 흐름**(6단계, 단계마다 모듈 배지 `PANC · PPR · Agent Hub · TRACE · 도도 오피스` — 4모듈 설계서 정합)
+  - ① **협업 저장공간** 타임라인 · 안건/참여자/출처 필터 · 검색 · 상세(모듈 역할·게이트·판크 응답·다음 행동·TRACE·피클 전달) · 직접 등록
+  - ② **외부 일 → 판크·피클** — 경로 A(영업·CS 유입 테스트) / 경로 B(판크 명함 AI 전달 → 응답 자동 적재 → 피클 전달 큐)
+  - ③ **HR** — AI봇 활동 현황(휴가·초과근로·연차촉진·근태마감), 봇 승인 대기, 봇 실행 폼(KR-OFFICE HR 캡처의 통계 카드·표·승인 대기 구성 참조)
+  - ④ **Finance** — 전표 처리 현황(계정과목 초안·자동/대기), AI 학습 규칙, 전표 등록·규칙 등록 폼(KR-OFFICE Finance 캡처의 카드·표 구성 참조)
+  - ⑤ **결재함 · 판단코어 · 통합 TRACE** — A4/A5 대기 목록·승인/반려(운영자), TRACE 6단계 단계 표시, 모듈 범례
+  - **운영자 모드**: 통합 로그인(cloud.aidodo.kr SSO 쿠키) 자동 인식 또는 관리자 키(탭 세션에만 보관). 체험(비로그인)은 **데모 기록만** 조회하고, 실행한 테스트도 데모 기록으로 저장된다.
+- **API**: `api.aidodo.kr` — `/v1/dodo/*`(공개·체험) · `/v1/admin/dodo/*`(관리자) · 유입 훅(b2b RFQ·CS 접수·CS→영업·판크 브리지). 상세는 `work/b2b-aidodo-api/README.md` 의 「🏢 도도 오피스」 절.
+- **연결 위치**: 허브 레일 「조직·연동·문의」에 `도도 오피스 (DODO OFFICE)`, sitemap `/office/`, cloud.aidodo.kr/admin 사이드바에 `🏢 도도 오피스 ↗`(새 탭) 한 줄.
+- **검증(라이브 `https://aidodo.kr/office/` · Playwright 1440×900 · 390×844)**: 섹션 7곳 전부 **가로 넘침 0px** · **콘솔 에러 0 · 페이지 에러 0 · HTTP 4xx/5xx 0** · 타임라인 8건 렌더 · 기록 클릭 → 상세 패널 표시 · 경로 A/경로 B/HR봇/전표 폼 실제 제출 → 결과 패널 + 타임라인 반영 확인(경로 B는 판크 AI 실제 응답 220자 적재) · 운영자 모드 모달 열림.
+- **스크린샷**: `downloads/office-live-1440.png` · `office-live-390.png` · `office-detail-1440.png` · `office-hr-1440.png` · `office-finance-1440.png` · `office-governance-1440.png` · `office-dispatch-result-1440.png` · `office-auth-modal-1440.png`(각 390 짝). QA `work/_dodo_office_qa.py`·`_dodo_office_interaction.py` → `work/_dodo_office_*json`.
+- **커밋**: `1013ffc feat(office): 도도 오피스…` → main push · Pages 반영 확인(office/ 신설, index.html 레일 1줄, sitemap 1건).
+
 ## 2026-12-18 — 🏷️ 정체성·동명 혼동 방지 + 본사 주소·특허번호 표기 보강
 
 - **요청**: 핸드오프 `🏷️ aidodo.kr 동명 혼동 방지 및 본사 주소 보강`. 외부 AI(Gemini·ChatGPT)가 동명의 해외 AI API 플랫폼이나 옛 영수증 매칭 앱과 혼동하지 않도록 정체성을 명시하고, MCP `geo_audit_site`가 지적한 `address_hint` 누락·특허번호 전화번호 오인을 해소.
