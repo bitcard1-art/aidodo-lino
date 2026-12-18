@@ -1,5 +1,7 @@
 # AIDODO AI 디렉터리 신청본 3종 + 공식 MCP Registry 확인 (2026-12-18)
 
+> **갱신(2026-12-18 15:40 KST):** 같은 날 Official MCP Registry에 **1.7.0 게시 완료** — active · isLatest · 29개 도구 · 무토큰 18개(공개 14 + 게스트 2 + 사례키 2) · 위임 토큰 10 · admin 1. 아래 1.6.0 표기는 작성 당시(오전) 기준 기록입니다.
+
 > 대상: Claude 커넥터 디렉터리 · ChatGPT 앱/커넥터(플러그인) 디렉터리 · Meta Muse 커넥터 디렉터리 · Official MCP Registry(`kr.aidodo/aidodo-mcp`)
 > 작성 근거: 2026-12-18 라이브 `https://api.aidodo.kr/mcp` `initialize`/`tools/list` 실측, `work/b2b-aidodo-api/mcp/server.json`(읽기 전용), 각 디렉터리 공개 요건(2026-12 기준 문서), Registry API 조회 결과
 > 상태: **신청문 초안 완성 — 제출은 아직 하지 않았습니다.** 제출은 계정 로그인·조직 인증·도메인 인증 챌린지 파일이 필요한 사람 단계입니다(§8).

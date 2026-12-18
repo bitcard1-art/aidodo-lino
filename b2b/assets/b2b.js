@@ -27,7 +27,7 @@
   var enDesc = descEl ? descEl.getAttribute("content") : "";
 
   var current = "en";
-  /* 접수 API: 기본값은 Render 에 배포된 b2b-aidodo-api. 페이지에서 window.B2B_ENDPOINT 를
+  /* 접수 API: 기본값은 https://api.aidodo.kr/api/rfq (b2b-aidodo-api). 페이지에서 window.B2B_ENDPOINT 를
      먼저 선언하면 그 값이 우선한다(스테이징 등). */
   var ENDPOINT = window.B2B_ENDPOINT || "https://api.aidodo.kr/api/rfq";
   var result = document.getElementById("result");
