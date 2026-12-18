@@ -261,6 +261,12 @@
     .kv{grid-template-columns:76px minmax(0,1fr)}
     .wrap{padding:0 14px 56px}
     .top-in{padding:10px 14px}
+    /* 표는 좁은 폭에서 핵심 열만 남긴다 — 봇 설명·마지막 실행은 숨기고 이름 폭을 확보 */
+    .tbl td,.tbl th{padding:8px 9px}
+    .tbl .sub{display:none}
+    .hr-tbl th:nth-child(5),.hr-tbl td:nth-child(5){display:none}
+    .hr-tbl th:nth-child(2),.hr-tbl td:nth-child(2){width:42px}
+    .fin-tbl th:nth-child(2),.fin-tbl td:nth-child(2){font-size:11.5px}
   }
 </style>
 </head>
@@ -474,7 +480,7 @@
         <div class="card">
           <div class="card-h"><b>AI봇 활동 현황</b><span class="tag" id="hrScope">—</span></div>
           <div class="tbl-wrap">
-            <table class="tbl" id="hrBots">
+            <table class="tbl hr-tbl" id="hrBots">
               <thead><tr><th>봇</th><th>게이트</th><th>실행</th><th>대기</th><th>마지막 실행</th></tr></thead>
               <tbody><tr><td colspan="5" style="color:var(--muted-2)">불러오는 중…</td></tr></tbody>
             </table>
@@ -541,7 +547,7 @@
         <div class="card">
           <div class="card-h"><b>전표 처리 현황</b><span class="tag" id="finScope">—</span></div>
           <div class="tbl-wrap">
-            <table class="tbl" id="finVouchers">
+            <table class="tbl fin-tbl" id="finVouchers">
               <thead><tr><th>전표</th><th>계정과목</th><th>금액</th><th>상태</th></tr></thead>
               <tbody><tr><td colspan="4" style="color:var(--muted-2)">불러오는 중…</td></tr></tbody>
             </table>
