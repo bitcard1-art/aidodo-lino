@@ -14,7 +14,9 @@
 - **수치 정합**: `#assets` 첫 카드 `1억+ 글로벌 DB 풀`(자체 구축 매장 792만·글로벌 기업 527만·국내 중소기업 125만 + Overture 글로벌 원천 9,902만 실시간 연결) — JS 실시간 덮어쓰기 제외(`paintLive`), 실시간 상황판은 종전대로 `/v1/public/stats` 30초 갱신. KAMF 목적·생태계 카드·조직 4본부·`db.basis`·`live.*Sub` 문구도 새 풀 기준으로 통일. "공개 데이터·자체 구축 풀 기준이며 유료 계약·도입 실적이 아닙니다" 고지 유지.
 - **다국어(ko·en·vi·ja·zh)**: `assets/i18n.js` 말미에 10대·1억+·Trade 키 49종 × 5개 언어 오버라이드 블록 추가, `eco.s8→s9·s9→s10` 키 이전. 캐시 `i18n.js?v=20261219ew1` · `eco-world.js?v=20261219ew1`.
 - **로컬 검증(Playwright, 5개국어 × 1440·390 = 10회)**: 가로 넘침 **0px** · 콘솔 에러 0 · 페이지 에러 0 · 목적 카드 10 · 생태계 카드 STEP 01~10 · 칩 10 · 레일 10 · 푸터 카드 12 · 구 표기(`9대 핵심 플랫폼`·`3,184,227`) 노출 0. 상호작용: Trade 칩 호버 → `STEP 08 · Trade — AI 비서끼리 24시간 협상하는 무역장터 …`, GEO 칩 → `STEP 10`, 허브 툴팁(광명·서울/나트랑), 검색 "무역장터" → AIDODO Trade, 화면 밖 정지·복귀 재생, reduced-motion 정적, 60fps(1440·390 DPR3→1.75 상한). JSON-LD 2블록 파싱 ok(ItemList 12항목 · FAQ 13문항).
-- **커밋**: (아래 해시).
+- **라이브 검증(`https://aidodo.kr/`, Playwright · 5개국어 KO·EN·VI·JA·ZH × 1440·390 = 10회 + `/card/` 2회)**: **가로 넘침 0px · 콘솔 에러 0 · 페이지 에러 0 · 실패 요청 0**. 히어로 KPI `10 · 190+개국 · 1억+`(언어별 `100M+`·`1億+`·`1亿+`·`100 triệu+`), 목적 카드 10 · 생태계 카드 STEP 01~10 · 지도 칩 10 · 레일 10 · 푸터 생태계 카드 12 · 구 표기(`9대 핵심 플랫폼`·`3,184,227`) 0. 세계지도 Canvas 상태 9 hubs · 21 routes · 521 lights · elapsed 진행(1440·390), 의장 사진 `youngdo.webp` 400×400 로드(조직도·명함), Trade 칩 호버 캡션·허브 툴팁·언어 전환(ko→en→ja 실시간)·`/card/` 0 오류. 스크린샷 `downloads/aidodo-live-hero-ko-{1440,390}.png` · `aidodo-live-ecoworld-ko-{1440,390}.png` · `aidodo-live-chair-ko-{1440,390}.png` · `aidodo-live-card-ko-{1440,390}.png`, 결과 JSON `work/tmp/ew_live_qa.json`.
+- **참고**: `trade.aidodo.kr` 도메인은 DNS가 GitHub Pages(185.199.108~111)를 향하지만 아직 사이트 페이지가 배포되지 않아 응답이 없습니다(기획서 v1.0 · 1차 구축 착수 단계). 페이지에는 10대 플랫폼 5번으로 링크·설명을 반영해 두었으니, trade 저장소 배포가 끝나면 그대로 살아납니다.
+- **커밋**: `404b577 feat(hub): 세계지도 야경 시뮬레이션·의장 사진 + 10대 핵심 플랫폼(trade.aidodo.kr)·KPI 1억+ (5개국어)` → main push · Pages 반영 확인(라이브 `ecoWorldCanvas`·`eco-world.js` 200·`youngdo.webp` 200).
 ## 2026-12-18 (4) — 🧭 GEO 1단계 — 브랜드 구분(爱多多·aidodo.org 무관) · PotentialAction(ContactAction) · FAQ 4문항
 
 - **요청**: 핸드오프 `🚀 aidodo.kr 1단계 GEO 보강 실행`.
