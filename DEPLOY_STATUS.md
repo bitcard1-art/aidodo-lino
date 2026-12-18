@@ -8,7 +8,8 @@
 - **DB 출처 권장안(2026-12-19 04:42 사용자 `권장안대로`) 정합**: 첫 화면·본문의 `글로벌 DB 풀` → **`AIDODO 글로벌 통합 DB`**, 404b577에서 다시 들어온 `Overture … 9,902만` 표기 → **`공개 원천 9,902만`**으로 중립화(히어로 KPI·meta description·og·JSON-LD·목적·생태계·조직 d4·자산·db.basis·live.*Sub·FAQ·llms). 구체 출처는 **하단 고지(`foot.source`, 5개국어)와 `terms.html` 제11조**에만 남김 — `Overture Maps(CDLA-Permissive-2.0) · Google Places · 공공데이터포털 등`. 첫 화면 문구는 `AIDODO 글로벌 통합 DB (공개 원천 + 자체 AI 검증·연락처 보강)`. i18n 캐시 `?v=20261219tr1`.
 - **llms.txt · llms-full.txt**: §2c 조직(10대 본부·56석 · Trade 4석 · 본부장/팀장 판크 URL)·§2d 워커 문단·DB 표기 동기화.
 - **로컬 검증(Playwright headless, 5개국어 × 1440·390 = 10회)**: 가로 넘침 0px · 콘솔/페이지 에러 0 · `#organization .org-div` 12(본부 10 + 데스크 2) · `#org-d10` 링크 4장 판크 정확 · 구 표기(`52석`·`9대 본부`·`9 divisions`) 0 · `Overture`는 하단 고지 1건만.
-- **커밋**: (아래 해시) → main push · 라이브 검증.
+- **라이브 검증(`https://aidodo.kr/`, Playwright headless · 5개국어 × 1440·390 = 10회, 2026-12-19 05:2x +07)**: 가로 넘침 0px · 콘솔/페이지 에러 0 · `.org-div` 12 · `#org-d10`·판크 링크 4장 실재 · `56석/10+2/54/42` ko·en·vi·ja·zh 반영 · 구 표기 0 · `Overture` 하단 고지 1건만.
+- **커밋**: `b7d9a20 feat(hub): AIDODO Trade 외국인 제10본부(56석) + 글로벌 통합 DB 출처 정합(첫 화면 중립·출처는 하단·약관)` → main push · Pages 반영 확인(i18n `?v=20261219tr1`·`#org-d10` 라이브 200).
 
 ## 2026-12-19 — 🪪 의장 사진 + 🌌 세계지도 야경 시뮬레이션 + 🏷️ 10대 핵심 플랫폼(trade.aidodo.kr) · KPI 최신화
 
