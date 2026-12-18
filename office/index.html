@@ -883,7 +883,7 @@
       '<div class="reply" style="background:var(--soft);border-color:var(--line);color:var(--slate)"><span class="who">협업 내용</span>' + nl(item.content || "") + "</div>" +
       (item.panc_reply ? '<div class="reply"><span class="who">판크 AI 응답 · ' + esc(item.panc_card_name || item.panc_card_id) + "</span>" + nl(item.panc_reply) + "</div>" : "") +
       acts +
-      '<div class="gate"><span class="badge trace">' + esc(gate.level || "A2") + " · " + esc(gate.decision || "AUTO_EXECUTE_BOUNDED") + "</span></div>" +
+      '<div class="gate"><span class="badge trace">' + esc(gate.level || "A2") + " · " + esc(DECISION_KO[gate.decision] || gate.decision || "자동 협업") + "</span>" + (gate.d_gate ? '<span class="badge">' + esc(gate.d_gate) + "</span>" : "") + (gate.reasons && gate.reasons[0] ? '<span class="badge">' + esc(gate.reasons[0]) + "</span>" : "") + "</div>" +
       '<div class="mods">' + mods + "</div>";
   }
 
@@ -906,6 +906,7 @@
       (extra ? '<div class="mini">' + extra + "</div>" : "");
   }
 
+  const DECISION_KO = { AUTO_EXECUTE_BOUNDED: "자동 협업", REQUIRE_APPROVAL: "사람 승인", BATCH_APPROVAL: "묶음 승인", DENY: "차단", HOLD: "보류" };
   const PATH_LABEL = { cs: "CS 유입", sales: "영업 유입", panc_ai: "판크 경유", pickle: "피클", external_work: "직접 기록", mcp: "MCP 유입", owner: "대표 기록", director_lee: "이동수 이사" };
 
   // ── HR · 인사 ───────────────────────────────────────────────
@@ -1009,7 +1010,7 @@
           (a) =>
             '<div class="appr"><div class="t">' + esc(a.title || "(제목 없음)") + "</div>" +
             '<div class="m">' + esc(a.external_id || "") + " · " + esc(a.status || "") + " · " + esc(whenText(a.requested_at)) + "</div>" +
-            '<div class="row"><span class="badge trace">' + esc((a.gate && a.gate.level) || "A4") + " · " + esc((a.gate && a.gate.decision) || "REQUIRE_APPROVAL") + "</span>" +
+            '<div class="row"><span class="badge trace">' + esc((a.gate && a.gate.level) || "A4") + " · " + esc(DECISION_KO[(a.gate && a.gate.decision)] || (a.gate && a.gate.decision) || "사람 승인") + "</span>" +
             '<span class="badge">' + esc(a.mode || "") + "</span></div>" +
             (a.judgment_summary ? '<div class="sum">' + esc(a.judgment_summary) + "</div>" : "") +
             '<div class="row"><button class="btn btn-sm btn-dark" data-approve="' + esc(a.external_id) + '" type="button">승인</button>' +
