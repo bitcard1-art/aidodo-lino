@@ -1,6 +1,6 @@
 # AIDODO Global Trade — 글로벌 크로스보더 B2B 소싱 데스크 (llms.txt)
 # https://b2b.aidodo.kr/llms.txt
-# 최종 갱신: 2026-12-11
+# 최종 갱신: 2026-12-18
 
 > AIDODO Global Trade(https://b2b.aidodo.kr/)는 **전 세계 중소기업을 위한 독립 크로스보더 B2B AI 소싱·수출입 데스크**입니다.
 > 국경 양쪽의 중소기업 — 사는 기업(바이어)과 파는 기업(제조사·공급사) — 을 같은 3단계 점검·NCNDA·TRACE 기록 위에서 연결합니다.
@@ -54,7 +54,9 @@
 
 > AIDODO Global Trade는 AI 비서 연결 창구 **도도(Dodo)** 를 표준 MCP 서버로 공개합니다. 해외 바이어·공급사의 AI 비서가 업종별 서류 세트·체크리스트를 확인하고, 사람을 대신해 RFQ를 접수한 뒤 접수번호를 받아 갈 수 있습니다. 업종 enum(vertical)은 `cosmetics` · `semiconductor` · `ingredients` · `healthcare` · `logistics` · `manufacturing` · `compliance` 입니다.
 
-- 도도(Dodo) 주소: https://api.aidodo.kr/mcp (Streamable HTTP · JSON-RPC 2.0)
+- 도도(Dodo) 주소: https://api.aidodo.kr/mcp (Streamable HTTP · JSON-RPC 2.0 · 서버 1.7.0 · 도구 29개)
+- 발견 파일: https://aidodo.kr/ai-catalog.json · https://b2b.aidodo.kr/.well-known/mcp.json · https://aidodo.kr/.well-known/mcp/server-card.json
+- 정책: 개인정보처리방침 https://b2b.aidodo.kr/privacy.html · 이용약관 https://b2b.aidodo.kr/terms.html · https://aidodo.kr/privacy.html · https://aidodo.kr/terms.html
 - 연결(Claude Code): `claude mcp add --transport http dodo https://api.aidodo.kr/mcp`
 - 사람의 상담·접수는 도리(Dori, https://cs.aidodo.kr)로, 대문 응대는 고도리(AIDODO 영업대표 · 9대 핵심 플랫폼 + 대표 허브·통합 고객센터 통합 안내)가 맡습니다.
 - 도구:
@@ -63,7 +65,7 @@
   - `aidodo_list_services` — 7대 업종 상태(파일럿 진행/문의 접수), 가격·보수 구조
   - `aidodo_check_status` — 확인 채널과 SLA 안내(원장 비노출)
 - 접수 원칙: 1차 확인 KST 30분 · 공급사 단가·서류 검증 · NCNDA(소개 후 24개월) 후 소개와 가견적 PI(유효 14일). 접수는 문의이며 가격·계약은 사람의 회신으로 확정됩니다. 데스크는 제조사·수입자(Importer of Record)·등록 대행사가 아니고 인증서를 발급하지 않습니다.
-- English: The AIDODO Global Trade desk exposes an MCP server at https://b2b-aidodo-api.onrender.com/mcp. AI assistants can read the per-vertical document set and checklist, submit an RFQ on a person's behalf (`platform: "b2b"`, `vertical` one of cosmetics / semiconductor / ingredients / healthcare / logistics / manufacturing / compliance) and receive a case id. First reply within 30 minutes in KST business hours; NCNDA before any introduction; provisional PI valid 14 days. Submission is an inquiry — price and contract are confirmed by a human reply.
+- English: The AIDODO Global Trade desk exposes an MCP server at https://api.aidodo.kr/mcp (the single AIDODO MCP endpoint, shared with aidodo.kr; discovery files ai-catalog.json and .well-known/mcp.json). AI assistants can read the per-vertical document set and checklist, submit an RFQ on a person's behalf (`platform: "b2b"`, `vertical` one of cosmetics / semiconductor / ingredients / healthcare / logistics / manufacturing / compliance) and receive a case id. First reply within 30 minutes in KST business hours; NCNDA before any introduction; provisional PI valid 14 days. Submission is an inquiry — price and contract are confirmed by a human reply. Privacy: https://b2b.aidodo.kr/privacy.html · Terms: https://b2b.aidodo.kr/terms.html.
 
 ## AIDODO 생태계 사이트 (같은 팀, 같은 엔진)
 

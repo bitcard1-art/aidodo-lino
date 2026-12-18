@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>도도(Dodo) — AI 비서가 AIDODO와 조율하는 연결창구 | AIDODO</title>
-<meta name="description" content="도도(Dodo)는 AI 비서가 AIDODO와 조율하는 기술 창구입니다. Claude·Cursor·ChatGPT 같은 AI 비서가 표준 MCP(Streamable HTTP)로 9대 핵심 플랫폼(AXC·Cloud·BPO·B2B·PRO·Showcase·KAMF·Pay·GEO)과 대표 허브·통합 고객센터의 서비스와 가격을 조회하고, 서류 요건을 확인하고, GEO 진단·매장 검색을 돌리고, 사람을 대신해 문의를 접수합니다. 공식 MCP Registry 등록: kr.aidodo/aidodo-mcp (1.2.0 등재 · 라이브 서버 1.6.0).">
+<meta name="description" content="도도(Dodo)는 AI 비서가 AIDODO와 조율하는 기술 창구입니다. Claude·Cursor·ChatGPT 같은 AI 비서가 표준 MCP(Streamable HTTP)로 9대 핵심 플랫폼(AXC·Cloud·BPO·B2B·PRO·Showcase·KAMF·Pay·GEO)과 대표 허브·통합 고객센터의 서비스와 가격을 조회하고, 서류 요건을 확인하고, GEO 진단·AI별 인용 시험·매장 검색을 돌리고, 사람을 대신해 문의를 접수합니다. 공식 MCP Registry kr.aidodo/aidodo-mcp (등재 최신 1.6.0 · 라이브 서버 1.7.0 · 도구 29개).">
 <meta name="author" content="이영도(Lino)">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://aidodo.kr/mcp/">
@@ -12,11 +12,13 @@
 <link rel="alternate" hreflang="en" href="https://aidodo.kr/mcp/">
 <link rel="alternate" hreflang="x-default" href="https://aidodo.kr/mcp/">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt (AI용 사이트 안내)">
+<link rel="ai-catalog" href="/ai-catalog.json" type="application/ai-catalog+json">
+<link rel="mcp-server" href="https://api.aidodo.kr/mcp">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AIDODO · 실전 AX 컨설팅">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="도도(Dodo) — AI 비서가 AIDODO와 조율하는 연결창구">
-<meta property="og:description" content="도도(Dodo)는 AI 비서가 AIDODO와 조율하는 기술 창구입니다. Streamable HTTP MCP 엔드포인트 하나로 9대 핵심 플랫폼의 서비스·가격 조회, 서류 요건 확인, GEO 진단·매장 검색, 문의 접수. 공식 MCP Registry kr.aidodo/aidodo-mcp (등재 1.2.0 · 라이브 서버 1.6.0).">
+<meta property="og:description" content="도도(Dodo)는 AI 비서가 AIDODO와 조율하는 기술 창구입니다. Streamable HTTP MCP 엔드포인트 하나로 9대 핵심 플랫폼의 서비스·가격 조회, 서류 요건 확인, GEO 진단·AI별 인용 시험·매장 검색, 문의 접수. 공식 MCP Registry kr.aidodo/aidodo-mcp (등재 최신 1.6.0 · 라이브 서버 1.7.0 · 도구 29개).">
 <meta property="og:url" content="https://aidodo.kr/mcp/">
 <meta property="og:image" content="https://aidodo.kr/assets/og-aidodo.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -108,26 +110,45 @@
 
 <div class="container mcp-body">
 
-  <h2>도구 24개</h2>
-  <p class="sub">조회·검색 6개 · 무역·공공조달 4개 · 접수·실행 4개 · 기업 CS·영업 2개 · 브릿지 8개. 무역·조달·DB 조회는 모두 읽기 전용이고, 접수는 '문의'이며, 가격·일정·계약·결제는 사람의 회신으로만 확정됩니다.</p>
+  <h2>도구 29개</h2>
+  <p class="sub">2026-12-18 라이브 tools/list 기준(서버 1.7.0). 서비스·요건 2 · 접수·상태 2 · GEO 2 · KAMF 3 · B2B 4 · BPO 1 · PRO 3 · Showcase 2 · 영업·관리 4 · 기업 CS 1 · 무역·조달·DB 5. 인증: 공개 15 · 게스트/사례키 4(B2B 견적·사전조율·문서함 2) · 위임 토큰(dt_…) 9 · admin 1. 무역·조달·DB 조회는 모두 읽기 전용이고, 접수는 '문의'이며, 가격·일정·계약·결제는 사람의 회신으로만 확정됩니다.</p>
   <div class="table-scroll">
   <table class="t">
     <thead><tr><th>도구</th><th>성격</th><th>하는 일</th></tr></thead>
     <tbody>
-      <tr><td><code>aidodo_list_services</code></td><td>읽기</td><td>9개 사이트 데이터(aidodo·b2b·cloud·bpo·pay·kamf·pro·showcase·geo)의 서비스·패키지 가격(KRW/USD)·제공 범위·판크 명함 URL</td></tr>
-      <tr><td><code>aidodo_get_requirements</code></td><td>읽기</td><td>화장품·반도체·원료·헬스케어·물류·제조·인증·클라우드·BPO·AX 등 10개 대상의 접수 항목·서류 세트·체크리스트</td></tr>
-      <tr><td><code>aidodo_submit_request</code></td><td><b>접수</b></td><td>문의 접수 후 접수번호 반환. 원문에 <code>[AI Agent: 이름]</code> · <code>source: mcp-agent</code> 가 남아 사람이 구분합니다</td></tr>
-      <tr><td><code>aidodo_check_status</code></td><td>안내</td><td>확인 채널(회신 메일·ydlee@krsys.net·판크 명함)과 KST 업무시간 30분 SLA. 접수 원장은 노출하지 않습니다</td></tr>
+      <tr><td><code>aidodo_list_services</code></td><td>읽기</td><td>9개 사이트 데이터(aidodo·b2b·cloud·bpo·pay·kamf·pro·showcase·geo)의 서비스·7대 B2B 업종·패키지 가격(KRW/USD)·제공 범위·판크 명함 URL. 접수하지 않습니다</td></tr>
+      <tr><td><code>aidodo_get_requirements</code></td><td>읽기</td><td>화장품·반도체·원료·헬스케어·물류·제조·인증·클라우드·BPO·AX 등 10개 대상의 접수 항목·규제 서류 세트·체크리스트·접수 payload 견본</td></tr>
+      <tr><td><code>aidodo_submit_request</code></td><td><b>접수</b></td><td>문의 접수 후 접수번호 반환. 원문에 <code>[AI Agent: 이름]</code> · <code>source: mcp-agent</code> 가 남아 사람이 구분합니다. 회사·담당자·이메일이 확인된 경우에만</td></tr>
+      <tr><td><code>aidodo_check_status</code></td><td>확인</td><td>접수번호(request_id 전체 uuid 또는 앞 8자리)로 그 건의 실제 상태(접수·검토중·견적·수주·종료)·영업단계·견적 승인 대기 여부·문서 수 조회. 본문·내부 원가·메모·타사 문의 비노출, 번호가 없으면 채널·SLA 안내</td></tr>
       <tr><td><code>geo_audit_site</code></td><td>진단</td><td>사이트·매장이 AI 검색에 읽히는지 실측 진단(robots·llms.txt·구조화 데이터·HTTP) 후 점수·등급·처방. 점수는 실측값으로만 계산하고 순위를 약속하지 않습니다</td></tr>
-      <tr><td><code>kamf_search_stores</code></td><td>검색</td><td>KAMF 전국 매장 디렉토리(시·군·구 256 · 해외 95개 도시)에서 지역·업종으로 매장 검색. 메뉴·영업시간·예약은 사장님 연결 전 <code>미등록</code>입니다</td></tr>
+      <tr><td><code>geo_visibility_check</code></td><td>진단</td><td>Gemini·ChatGPT·Perplexity·Claude·Grok·네이버 실제 API로 인용 여부·순서·발훌·경쟁사 최대 3곳을 실측하고, 피클·메타 뮤즈 AI 비서 준비도(llms.txt·JSON-LD·예약·MCP)와 미인용 엔진 처방 패치를 반환. 키 없는 엔진은 '미측정'(더미 수치 없음), 노출·순위 보장 없음</td></tr>
+      <tr><td><code>kamf_search_stores</code></td><td>검색</td><td>KAMF 전국 매장 디렉토리(시·군·구 256 · 해외 95개 도시)와 구글 Places를 합쳐 지역·업종·이름 검색(다국어 동의어). 메뉴·영업시간·예약은 사장님 연결 전 <code>미등록</code>입니다</td></tr>
+      <tr><td><code>kamf_book</code></td><td>요청 · <code>kamf:book</code></td><td>매장 예약·문의를 <b>요청</b>(pending_owner)으로 접수. 확정은 매장 사장님(사람)만 하며, 사장님 미동의 매장은 waiting_consent. 결제·외부 발송 없음</td></tr>
+      <tr><td><code>b2b_request_quote</code></td><td>접수 · 게스트 / <code>b2b:rfq</code></td><td>구조화된 B2B 견적(RFQ) 접수. 토큰 없으면 게스트 접수로 접수번호 반환, b2b:rfq 토큰이면 회원 승인 대기 큐로. 가격·납기·계약 합의·결제 없음(사람 회신), 제재국·태그뿐 본문은 blocked</td></tr>
+      <tr><td><code>b2b_pre_negotiate</code></td><td>사전 조율 · 게스트 / <code>b2b:rfq</code></td><td>판크 데스크·PPR 기준으로 단가·수량·납기·인증서류·독점·여신을 AI가 항목별 사전 조율(agreed/adjusted/held/refused)하고 합의안 1장 반환. commit:true면 문의+영업기회(OPP)+가견적 초안(QT)+TRACE 등록. 내부 하한가 비노출, 가격·납기 확정·계약·결제 없음</td></tr>
+      <tr><td><code>bpo_submit_task</code></td><td>접수 · <code>bpo:submit</code></td><td>AI 아웃소싱(콜센터·24h CS·해외영업·수출서류·재정산·리서치·규제인증·해외 공공조달) 업무를 사람 승인 대기 큐로 접수. 계약·착수·외부 발신 없음</td></tr>
+      <tr><td><code>showcase_memo_list</code></td><td>조회 · <code>showcase:memo</code></td><td>위임한 본인의 쇼케이스 메모를 최신순으로 조회(남의 기록 불가, 변경 없음)</td></tr>
+      <tr><td><code>showcase_memo_save</code></td><td>저장 · <code>showcase:memo</code></td><td>본인 쇼케이스에 메모 추가(같은 내용은 한 줄로 합쳐짐). 삭제·발송·게시 없음</td></tr>
+      <tr><td><code>pro_avatar_list</code></td><td>조회 · <code>pro:knowledge</code></td><td>본인의 PRO AI 분신(전문가 카드)과 쇼케이스 반영 상태 조회(읽기 전용)</td></tr>
+      <tr><td><code>pro_sync_from_showcase</code></td><td>반영 · <code>pro:knowledge</code></td><td>본인 쇼케이스 메모·[규칙]을 PRO 분신 응대 지침에 반영(apply=false는 미리보기). 자동 동기화 블록만 교체, 사람이 쓴 지침 유지, 발송·게시 없음</td></tr>
+      <tr><td><code>pro_match_experts</code></td><td>매칭 · 공개</td><td>지금 실제 상담 가능한 PRO 전문가를 학습된 순위(키워드 적합×실제 상담 성과, 성과 수치 비공개)로 매칭. 검색은 수요·공급 결손으로 기록, 결과 0건은 정직한 답</td></tr>
+      <tr><td><code>kamf_store_upsert</code></td><td>초안 · <code>kamf:store</code></td><td>본인 매장 정보·영업시간·홍보 문구·공지를 초안(draft)으로 저장. 손님 화면 비노출, 게시는 사장님(사람). 게시 매장 덮어쓰기·발송·삭제 없음</td></tr>
+      <tr><td><code>sales_pipeline_summary</code></td><td>조회 · <code>sales:draft</code></td><td>영업 파이프라인(단계·견적 상태·진행 금액·상위 기회) 요약 — 내부 원가 제외, 읽기 전용</td></tr>
+      <tr><td><code>sales_draft_opportunity</code></td><td>초안 · <code>sales:draft</code></td><td>영업기회를 '접수' 단계 초안으로 적재. 고객 메일·견적 발행·승인·수주 확정 없음</td></tr>
+      <tr><td><code>admin_overview</code></td><td>관리자 · <code>admin:read</code></td><td>관리자가 발급한 토큰으로 통합 현황(문의·고객사 승인 대기·신규 가입·PRO 심사·CS 예외·정산 대기·매장 초안) 조회. 승인·발송·삭제 없음</td></tr>
+      <tr><td><code>company_cs_inquire</code></td><td>CS 접수 · 공개</td><td>KRSYS·AIDODO AI 고객센터에 문의 접수 후 1차 답변과 CS 접수번호(연락처가 있을 때). 견적·도입 의도면 영업 '접수' 초안. 가격·견적 발행·계약·결제 없음</td></tr>
+      <tr><td><code>company_sales_talk</code></td><td>영업 채널 · 공개</td><td>판크 AI·직원 비서가 영업 AI 조직(거래처·유지보수 / 원가·단가표 / 영업 기획 / 영업 5축)에 조회·계산·드래프트·PPR 상신(승인 대기)을 요청하는 소통 채널. 승인·고객 메일·계약·결제 없음</td></tr>
       <tr><td><code>trade_demand_search</code></td><td>무역 조회</td><td>UN Comtrade 통관 신고 원본으로 국가별·HS 품목별 <b>실제 수입 규모</b>·전년 대비·연평균 성장·상위 교역국. HS 2·4·6자리 또는 '화장품·반도체' 키워드. 신고가 없는 해는 0 이 아니라 '자료 없음'</td></tr>
       <tr><td><code>trade_compliance_check</code></td><td>무역 조회</td><td>국가·품목별 관세율(MFN)·한-해당국 FTA 협정세율·원산지 증명·추가관세·현지 부가세·<b>필수 인증</b>(인도네시아 BPOM·할랄, 미국 MoCRA, EU CPNP, 중국 NMPA 등)과 통관 주의. 검증 안 된 조합은 '확인 필요'로 답합니다</td></tr>
       <tr><td><code>trade_verify_entity</code></td><td>무역 조회</td><td>해외 바이어·공급사가 실제 등록 법인인지 <b>GLEIF LEI 원장</b>으로 확인 — 법인 상태·등록 상태·소재지·등록일·원장 링크. LEI 없음이 '없는 회사'를 뜻하지는 않습니다</td></tr>
       <tr><td><code>g2b_notices_search</code></td><td>공공조달</td><td>나라장터 입찰공고를 키워드로 검색하고 공고마다 <b>5축 Bid/No-Bid 점수</b>·판정·근거·영업기회 초안을 제공. 조달청 OpenAPI 인증키가 없으면 공고를 지어내지 않고 대기 안내를 돌려줍니다</td></tr>
       <tr><td><code>aidodo_db_overview</code></td><td>DB 총량</td><td>AIDODO가 보유한 소상공인·매장 디렉토리, 전 세계 중소기업, 국내 기업, 해외 바이어·수입 인콰이어리, 자체 수집 매장 DB, 발굴 리드의 <b>실시간 집계</b>. 연락처·개인정보는 나가지 않습니다</td></tr>
+      <tr><td><code>b2b_upload_document</code></td><td>문서함 · 접수번호+이메일</td><td>B2B 접수 건 문서함에 NCNDA·사양서·CoA·견적서·PI·상업송장·포장명세서·B/L 업로드(최대 5MB, PDF·HWPX·DOCX·XLSX·CSV·PNG·JPG·TXT·MD). 게스트는 토큰 없이, 계약·가격·납기 확정 없음</td></tr>
+      <tr><td><code>b2b_list_documents</code></td><td>문서함 · 접수번호+이메일</td><td>한 B2B 접수 건에서 오고 간 문서 전체와 다운로드 URL 조회(파일 메타만, 본문·내부 메모 비노출)</td></tr>
     </tbody>
   </table>
   </div>
+  <p class="sub">도구별 한/영 설명·호출 조건·금지선·입력 스키마는 <a href="/ai-catalog.json">ai-catalog.json</a>과 <a href="/.well-known/mcp.json">.well-known/mcp.json</a>에 있습니다. 보장 표현 금지, 돈·법률·계약 건은 PPR 사람 승인 필수.</p>
 
   <h2>연결 방법</h2>
   <p class="sub">도도(Dodo)는 Streamable HTTP 전송입니다. 아래 중 쓰는 도구에 맞는 한 줄이면 붙습니다.</p>
@@ -150,8 +171,8 @@ curl -s -X POST https://api.aidodo.kr/mcp \
   <div class="lis">
     <div class="li">
       <p class="k">Official MCP Registry</p>
-      <b>kr.aidodo/aidodo-mcp</b> <span style="opacity:.7">등재 1.2.0 · 라이브 서버 1.6.0</span>
-      <p>modelcontextprotocol 공식 레지스트리에 active 상태로 등재 — 도구 <b>24개</b> · 엔드포인트 <code>https://api.aidodo.kr/mcp</code>. <a href="https://registry.modelcontextprotocol.io/?q=kr.aidodo" target="_blank" rel="noopener">레지스트리에서 보기</a></p>
+      <b>kr.aidodo/aidodo-mcp</b> <span style="opacity:.7">최신 등재 1.6.0 · 라이브 서버 1.7.0</span>
+      <p>modelcontextprotocol 공식 레지스트리에 active 상태로 등재 — 최신 게시 1.6.0 · 라이브 서버 1.7.0 · 도구 <b>29개</b> · 엔드포인트 <code>https://api.aidodo.kr/mcp</code>. 1.7.0 게시본이 준비되어 있습니다. <a href="https://registry.modelcontextprotocol.io/?q=kr.aidodo" target="_blank" rel="noopener">레지스트리에서 보기</a></p>
     </div>
     <div class="li">
       <p class="k">Glama</p>
@@ -164,9 +185,14 @@ curl -s -X POST https://api.aidodo.kr/mcp \
       <p>무료 디렉토리에 제출 완료 · 심사 중(최대 2주). 승인되면 목록에 표시됩니다.</p>
     </div>
     <div class="li">
-      <p class="k">사이트 안내</p>
-      <b>llms.txt · llms-full.txt</b>
-      <p>AI 비서용 안내문에 MCP 주소·도구·가격·원칙이 함께 실려 있습니다. <a href="/llms.txt">llms.txt 보기</a></p>
+      <p class="k">AI 발견 파일</p>
+      <b>ai-catalog.json · .well-known/mcp.json · MCP Server Card</b>
+      <p><a href="/ai-catalog.json">/ai-catalog.json</a> (루트 카탈로그) · <a href="/.well-known/ai-catalog.json">/.well-known/ai-catalog.json</a> · <a href="/.well-known/ard.json">/.well-known/ard.json</a> · <a href="/.well-known/mcp.json">/.well-known/mcp.json</a> · <a href="/.well-known/mcp/server-card.json">/.well-known/mcp/server-card.json</a></p>
+    </div>
+    <div class="li">
+      <p class="k">사이트 안내 · 정책</p>
+      <b>llms.txt · llms-full.txt · 개인정보처리방침 · 이용약관</b>
+      <p>AI 비서용 안내문에 MCP 주소·도구·가격·원칙이 함께 실려 있습니다. <a href="/llms.txt">llms.txt 보기</a> · <a href="/privacy.html">개인정보처리방침</a> · <a href="/terms.html">이용약관</a></p>
     </div>
   </div>
 

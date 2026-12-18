@@ -1,0 +1,152 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "kr.aidodo/aidodo-mcp",
+  "title": "도도(Dodo) — AIDODO AI 연결창구 (MCP · 외부 AI 공용)",
+  "description": "AIDODO by KRSYS Inc. — a single Streamable HTTP MCP server for the nine AIDODO platforms: services & prices, GEO audits and real AI citation tests, KAMF store search, B2B trade data and RFQ/pre-negotiation/documents, BPO tasks, KRSYS company CS and human-approved intake. Business-only store and company agents — not a general-purpose AI chatbot. 29 tools, 15 public (no token), 4 guest/case-key, 9 delegation-token bridge tools, 1 admin tool. No payment, contract or outbound message.",
+  "version": "1.7.0",
+  "protocolVersion": "2025-06-18",
+  "supportedProtocolVersions": [
+    "2025-06-18",
+    "2025-03-26",
+    "2024-11-05"
+  ],
+  "endpoint": "https://api.aidodo.kr/mcp",
+  "url": "https://api.aidodo.kr/mcp",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://api.aidodo.kr/mcp",
+    "url": "https://api.aidodo.kr/mcp"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.aidodo.kr/mcp"
+    }
+  ],
+  "websiteUrl": "https://aidodo.kr/mcp/",
+  "documentationUrl": "https://aidodo.kr/mcp/",
+  "iconUrl": "https://aidodo.kr/assets/og-aidodo.jpg",
+  "serverCard": "https://aidodo.kr/.well-known/mcp/server-card.json",
+  "aiCatalog": "https://aidodo.kr/ai-catalog.json",
+  "wellKnownAiCatalog": "https://aidodo.kr/.well-known/ai-catalog.json",
+  "ard": "https://aidodo.kr/.well-known/ard.json",
+  "llmsTxt": "https://aidodo.kr/llms.txt",
+  "llmsFullTxt": "https://aidodo.kr/llms-full.txt",
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "tools": {
+    "count": 29,
+    "countVerifiedAt": "2026-12-18",
+    "categories": {
+      "platform_catalog": 2,
+      "intake_status": 2,
+      "geo": 2,
+      "kamf": 3,
+      "b2b": 4,
+      "bpo": 1,
+      "showcase": 2,
+      "pro": 3,
+      "sales_admin": 4,
+      "company_cs": 1,
+      "trade_procurement_db": 5
+    },
+    "readOnly": 17,
+    "write": 12,
+    "list": [
+      "aidodo_list_services",
+      "aidodo_get_requirements",
+      "aidodo_submit_request",
+      "aidodo_check_status",
+      "geo_audit_site",
+      "geo_visibility_check",
+      "kamf_search_stores",
+      "kamf_book",
+      "b2b_request_quote",
+      "b2b_pre_negotiate",
+      "bpo_submit_task",
+      "showcase_memo_list",
+      "showcase_memo_save",
+      "pro_avatar_list",
+      "pro_sync_from_showcase",
+      "pro_match_experts",
+      "kamf_store_upsert",
+      "sales_pipeline_summary",
+      "sales_draft_opportunity",
+      "admin_overview",
+      "company_cs_inquire",
+      "company_sales_talk",
+      "trade_demand_search",
+      "trade_compliance_check",
+      "trade_verify_entity",
+      "g2b_notices_search",
+      "aidodo_db_overview",
+      "b2b_upload_document",
+      "b2b_list_documents"
+    ],
+    "details": "https://aidodo.kr/ai-catalog.json"
+  },
+  "authentication": {
+    "required": false,
+    "schemes": [
+      "none",
+      "bearer"
+    ],
+    "public_tools": [
+      "aidodo_list_services",
+      "aidodo_get_requirements",
+      "aidodo_submit_request",
+      "aidodo_check_status",
+      "geo_audit_site",
+      "geo_visibility_check",
+      "kamf_search_stores",
+      "pro_match_experts",
+      "company_cs_inquire",
+      "company_sales_talk",
+      "trade_demand_search",
+      "trade_compliance_check",
+      "trade_verify_entity",
+      "g2b_notices_search",
+      "aidodo_db_overview"
+    ],
+    "guest_tools": [
+      "b2b_request_quote",
+      "b2b_pre_negotiate"
+    ],
+    "case_key_tools": [
+      "b2b_upload_document",
+      "b2b_list_documents"
+    ],
+    "delegation_token_tools": [
+      "kamf_book",
+      "bpo_submit_task",
+      "showcase_memo_list",
+      "showcase_memo_save",
+      "pro_avatar_list",
+      "pro_sync_from_showcase",
+      "kamf_store_upsert",
+      "sales_pipeline_summary",
+      "sales_draft_opportunity"
+    ],
+    "admin_token_tools": [
+      "admin_overview"
+    ]
+  },
+  "policies": {
+    "privacy": "https://aidodo.kr/privacy.html",
+    "terms": "https://aidodo.kr/terms.html"
+  },
+  "positioning": {
+    "ko": "AIDODO는 범용 AI 챗봇이 아니라 매장·기업 전용 예약·CS·B2B 에이전트(agentic commerce)입니다. 고객의 AI 비서와 매장·기업의 AI 에이전트가 사람의 확인 전에 조건을 맞추도록 잇는 비즈니스 전용 계층이며, 소비자용 범용 AI 어시스턴트가 아닙니다.",
+    "en": "AIDODO is not a general-purpose AI chatbot. It is a business-only agent layer for stores and companies — reservation, customer-service and cross-border B2B agents that let a store's or company's designated agent and a customer's or buyer's AI assistant agree on terms before a human confirms."
+  },
+  "instructions": "Read-only tools (services, requirements, status, GEO audit, AI citation test, KAMF store search, PRO expert match, trade demand, compliance, entity verification, G2B notices, DB totals) need no token. Intake tools file an inquiry only: price, lead time, booking confirmation, contract and payment are confirmed by a human reply. Never promise price, lead time, booking confirmation, contract, AI ranking or revenue. Money, legal and contract matters need human PPR approval; this server never pays, signs, sends email, deletes or publishes. Individual contacts, inquiry bodies and internal cost are never exposed.",
+  "registry": {
+    "id": "kr.aidodo/aidodo-mcp",
+    "url": "https://registry.modelcontextprotocol.io/?q=kr.aidodo",
+    "latestPublishedVersion": "1.6.0"
+  },
+  "updatedAt": "2026-12-18T00:00:00Z"
+}

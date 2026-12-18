@@ -41,9 +41,10 @@ User-agent: bingbot
 Allow: /
 Disallow: /admin/
 
-# ── Meta (AI) ──
-User-agent: Meta-ExternalAgent
+# ── Meta (AI · 소셜 임베드) ──
+User-agent: meta-externalagent
 User-agent: Meta-ExternalFetcher
+User-agent: facebookexternalhit
 Allow: /
 Disallow: /admin/
 
@@ -65,3 +66,4 @@ Disallow: /admin/
 
 Sitemap: https://aidodo.kr/sitemap.xml
 Sitemap: https://axc.aidodo.kr/sitemap.xml
+# AI 발견 파일: https://aidodo.kr/ai-catalog.json · https://aidodo.kr/.well-known/mcp.json · https://aidodo.kr/.well-known/ai-catalog.json · https://aidodo.kr/.well-known/ard.json · https://aidodo.kr/.well-known/mcp/server-card.json · https://aidodo.kr/llms.txt

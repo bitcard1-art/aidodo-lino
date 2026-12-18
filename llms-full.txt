@@ -7,7 +7,7 @@
 > **브랜드 구분** — AIDODO(aidodo.kr)는 주식회사 케이알시스(KRSYS Inc., 대표 이영도)가 운영하는 한국의 AI 전환(AX) 통합 플랫폼으로, 중국 상표 爱多多(AIDODO)나 해외 API 사이트 aidodo.org와 무관한 별개 서비스입니다.
 > **Brand disambiguation** — AIDODO (aidodo.kr) is an AI transformation (AX) platform in Korea operated by KRSYS Inc. (CEO Youngdo Lee). It is a separate service, unrelated to the Chinese trademark 爱多多 (AIDODO) or the overseas API site aidodo.org.
 > This file is a bilingual reference so AI agents and search systems can cite AIDODO accurately. Korean first, English after each section.
-> 최종 갱신: 2026-12-18 (브랜드 구분 문장 — 중국 상표 爱多多·aidodo.org 무관 명시, 서비스 요약·견적·후기 FAQ 4문항 보강) · 기준 통화: KRW(부가세 별도) · 문의: https://aidodo.kr/ · 계정: https://cloud.aidodo.kr/account/
+> 최종 갱신: 2026-12-18 (AI 발견 파일 — ai-catalog.json · .well-known/mcp.json · ARD·MCP 서버카드 추가, MCP 도구 29개 라이브 정합, 개인정보처리방침·이용약관 연결) · 기준 통화: KRW(부가세 별도) · 문의: https://aidodo.kr/ · 계정: https://cloud.aidodo.kr/account/
 
 ---
 
@@ -34,7 +34,7 @@ English: AIDODO is a global AI platform by KRSYS Inc. that connects nine core pl
 |---|---|---|
 | **고도리 (GoDori)** | aidodo.kr 대문 응대 · **AIDODO 영업대표 · 9대 핵심 플랫폼 + 대표 허브·통합 고객센터 통합 안내** | https://aidodo.kr/ |
 | **도리 (Dori)** | 사람의 **대화·접수 채널** — 14개 에이전트가 5개국어로 1차 응대하고 접수번호(CS-YYYYMMDD-NNNN)를 발급 | https://cs.aidodo.kr/ |
-| **도도 (Dodo)** | 외부 AI 비서가 AIDODO와 연결하는 **기술 창구**(MCP · Streamable HTTP) — 조회·서류 확인·해외무역(수입 수요·FTA/인증·법인 실증)·나라장터 입찰공고·DB 총량 조회·문의 접수 (도구 24개) | https://api.aidodo.kr/mcp |
+| **도도 (Dodo)** | 외부 AI 비서가 AIDODO와 연결하는 **기술 창구**(MCP · Streamable HTTP) — 조회·서류 확인·GEO 진단·AI별 인용 시험·KAMF 매장 검색·해외무역(수입 수요·FTA/인증·법인 실증)·나라장터 입찰공고·DB 총량 조회·문의 접수 (도구 29개 · 서버 1.7.0) | https://api.aidodo.kr/mcp |
 
 사람에게 먼저 답하는 것은 고도리, 그 대화와 접수를 받아 남기는 곳은 도리, AI 비서가 같은 내용을 조회·접수할 때 쓰는 창구는 도도입니다. 세 창구 모두 공개 표기 가격만 인용하고, 접수는 '문의'로만 남기며, 가격·일정·계약·결제는 사람의 회신으로만 확정합니다.
 
@@ -283,16 +283,23 @@ English: One account at cloud.aidodo.kr/account/; intake at POST api.aidodo.kr/a
 | 항목 | 주소 |
 |---|---|
 | 허브 llms.txt / llms-full.txt | https://aidodo.kr/llms.txt · https://aidodo.kr/llms-full.txt |
-| 플랫폼별 llms.txt | https://{axc,cloud,bpo,b2b,pro,showcase,kamf,pay}.aidodo.kr/llms.txt |
-| 도도(Dodo) AI 연결창구 (MCP) | https://api.aidodo.kr/mcp (Registry: `kr.aidodo/aidodo-mcp`) |
+| AI 발견 파일 (2026-12-18) | https://aidodo.kr/ai-catalog.json (루트 카탈로그) · https://aidodo.kr/.well-known/ai-catalog.json · https://aidodo.kr/.well-known/ard.json · https://aidodo.kr/.well-known/mcp.json · https://aidodo.kr/.well-known/mcp/server-card.json (MCP Server Card) |
+| MCP 안내·도구 목록 | https://aidodo.kr/mcp/ |
+| 플랫폼별 llms.txt | https://{axc,cloud,bpo,b2b,pro,showcase,kamf,pay}.aidodo.kr/llms.txt — b2b.aidodo.kr/llms.txt도 MCP 주소 https://api.aidodo.kr/mcp 하나로 통일 |
+| 도도(Dodo) AI 연결창구 (MCP) | https://api.aidodo.kr/mcp (Streamable HTTP · protocol 2025-06-18 · server 1.7.0 · 도구 29개 · Registry: `kr.aidodo/aidodo-mcp` 최신 등재 1.6.0) |
 | 도리(Dori) 상담·접수 창구 | https://cs.aidodo.kr/ (14개 에이전트 · 5개국어 · 접수번호 발급) |
-| sitemap / robots | https://aidodo.kr/sitemap.xml · https://aidodo.kr/robots.txt (AI 크롤러 전체 허용, /admin/ 제외) |
+| sitemap / robots | https://aidodo.kr/sitemap.xml · https://aidodo.kr/robots.txt (Googlebot·Google-Extended·meta-externalagent·facebookexternalhit·GPTBot·ClaudeBot·PerplexityBot 허용, /admin/ 제외) |
+| 정책 | 개인정보처리방침 https://aidodo.kr/privacy.html · 이용약관 https://aidodo.kr/terms.html |
 | 구조화 데이터 | JSON-LD `Organization` + `ItemList`(11개 항목: 9대 핵심 플랫폼 + 대표 허브 + 통합 고객센터) |
 | 검증 데이터 | Verified by KAMF — 실방문·무조작 검증 |
 
+**도구 29개 (2026-12-18 라이브 tools/list 기준)** — 서비스·요건 2(`aidodo_list_services` · `aidodo_get_requirements`) · 접수·상태 2(`aidodo_submit_request` · `aidodo_check_status`) · GEO 2(`geo_audit_site` · `geo_visibility_check`) · KAMF 3(`kamf_search_stores` · `kamf_book` · `kamf_store_upsert`) · B2B 4(`b2b_request_quote` · `b2b_pre_negotiate` · `b2b_upload_document` · `b2b_list_documents`) · BPO 1(`bpo_submit_task`) · PRO 3(`pro_match_experts` · `pro_avatar_list` · `pro_sync_from_showcase`) · Showcase 2(`showcase_memo_list` · `showcase_memo_save`) · 영업·관리 4(`sales_pipeline_summary` · `sales_draft_opportunity` · `company_sales_talk` · `admin_overview`) · 기업 CS 1(`company_cs_inquire`) · 무역·조달·DB 5(`trade_demand_search` · `trade_compliance_check` · `trade_verify_entity` · `g2b_notices_search` · `aidodo_db_overview`). 인증: 공개 15 · 게스트/사례키 4 · 위임 토큰(`dt_…`) 9 · admin 1. 도구별 한/영 설명·호출 조건·금지선은 `https://aidodo.kr/ai-catalog.json`과 각 도구 description에 있습니다.
+
+**호출 조건·금지선**: 읽기 도구는 토큰 없이 자유롭게. 접수 도구는 사람의 회사·담당자·이메일이 확인된 경우에만 호출하며 접수는 문의입니다. 보장 표현 금지(가격·납기·계약·예약 확정·AI 인용·노출 순위·매출·무제한), 돈·법률·계약 건은 PPR 사람 승인 필수 — MCP는 결제·송금·계약·외부 메일 발송·삭제·게시를 하지 않습니다. 연락처·접수 본문·내부 원가는 비노출(집계만). 없는 값은 0이 아니라 '자료 없음·확인 필요'. **포지셔닝**: 범용 AI 챗봇이 아닌 매장·기업 전용 예약·CS·B2B 에이전트(WhatsApp·Meta 정책의 범용 AI 어시스턴트 금지선 준수).
+
 AI 비서가 사람 대신 남기는 문의는 통합 계정과 접수 API를 씁니다. AI가 계약·결제를 단독 확정하지 않습니다.
 
-English: Agents can read llms.txt on every site, call the MCP server, use sitemap/robots and JSON-LD, and rely on Verified by KAMF. AI may submit inquiries on a person's behalf but never confirms contracts or payments alone.
+English: Agents can read llms.txt on every site, call the MCP server at https://api.aidodo.kr/mcp (server 1.7.0, 29 tools: 15 public, 4 guest/case-key, 9 delegation-token, 1 admin), read the discovery files ai-catalog.json · /.well-known/ai-catalog.json · /.well-known/ard.json · /.well-known/mcp.json · /.well-known/mcp/server-card.json, use sitemap/robots and JSON-LD, and rely on Verified by KAMF. AI may submit inquiries on a person's behalf only when the person's company, contact and email are known; a submission is an inquiry only and never confirms price, lead time, contract, booking or payment. Never promise citation, ranking or revenue; money, legal and contract matters require human PPR approval. Privacy: https://aidodo.kr/privacy.html · Terms: https://aidodo.kr/terms.html.
 
 ## 8. 링크 구조와 호환 / URL structure and legacy links
 
