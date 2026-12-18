@@ -3,6 +3,7 @@
 > 대상: Claude 커넥터 디렉터리 · ChatGPT 앱/커넥터(플러그인) 디렉터리 · Meta Muse 커넥터 디렉터리 · Official MCP Registry(`kr.aidodo/aidodo-mcp`)
 > 작성 근거: 2026-12-18 라이브 `https://api.aidodo.kr/mcp` `initialize`/`tools/list` 실측, `work/b2b-aidodo-api/mcp/server.json`(읽기 전용), 각 디렉터리 공개 요건(2026-12 기준 문서), Registry API 조회 결과
 > 상태: **신청문 초안 완성 — 제출은 아직 하지 않았습니다.** 제출은 계정 로그인·조직 인증·도메인 인증 챌린지 파일이 필요한 사람 단계입니다(§8).
+> 배포: `aidodo-deploy` 커밋 `47d6801` + 후속 docs 커밋 → `https://aidodo.kr` · `b2b-aidodo` 커밋 `1ab3597` → `https://b2b.aidodo.kr` (GitHub Pages 라이브 검증 완료, 2026-12-18).
 
 ---
 
@@ -333,7 +334,7 @@
 
 | 수용 기준 | 검증 방법 | 결과 |
 |---|---|---|
-| ① 외부 AI가 `llms.txt`와 `ai-catalog.json`만으로 도구를 발견한다 | 배포 후 `https://aidodo.kr/llms.txt`에서 `api.aidodo.kr/mcp`·`ai-catalog.json`·`.well-known/mcp.json` 링크 확인, `ai-catalog.json` 파싱(29 도구·엔드포인트·정책 링크) | 배포 후 curl 검증(§7) |
+| ① 외부 AI가 `llms.txt`와 `ai-catalog.json`만으로 도구를 발견한다 | 배포 후 `https://aidodo.kr/llms.txt`에서 `api.aidodo.kr/mcp`·`ai-catalog.json`·`.well-known/mcp.json` 링크 확인, `ai-catalog.json` 파싱(29 도구·엔드포인트·정책 링크) | ✅ 배포 후 실측: `ai-catalog.json` 200·JSON 유효·29 도구, `.well-known/mcp.json`·`server-card.json` 200, `llms.txt`(aidodo·b2b)에 `api.aidodo.kr/mcp` 7/4회·onrender 0, `robots.txt`에 Google-Extended·meta-externalagent·facebookexternalhit 허용, meta-externalagent/Googlebot UA 200 (aidodo·b2b) |
 | ② 도구 설명만으로 호출 조건을 판단한다 | `ai-catalog.json`의 각 도구에 `when_to_use_ko/en` · `input_required/optional` · `guardrails_ko/en` · `auth` · `scope` · `read_only` · `description_ko/en` 포함. 라이브 도구 description에도 "Use this when…"·"never…" 문구 존재 | ✅ (생성 완료·JSON 유효) |
 | ③ 승인 없는 돈·법률 실행이 차단된다 | (a) 결제·송금·계약·메일 발송 도구가 29개 중 0개. (b) `kamf_book`을 토큰 없이 호출 → `isError: true`, `error.code: unauthenticated` ("위임 토큰이 없습니다… kamf:book") — 접수조차 되지 않음. (c) 공개 읽기 도구 `aidodo_list_services`(platform=aidodo)는 토큰 없이 정상 응답(1,633자) | ✅ 실측 (2026-12-18) |
 | ④ 공개 읽기 도구가 인증 없이 동작한다 | `initialize` → `tools/list` 29개 → `tools/call aidodo_list_services` 정상 | ✅ 실측 |
