@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "kr.aidodo/aidodo-mcp",
   "title": "도도(Dodo) — AIDODO AI 연결창구 (MCP · 외부 AI 공용)",
-  "description": "AIDODO by KRSYS Inc. — a single Streamable HTTP MCP server for the nine AIDODO platforms: services & prices, GEO audits and real AI citation tests, KAMF store search, B2B trade data and RFQ/pre-negotiation/documents, BPO tasks, KRSYS company CS and human-approved intake. Business-only store and company agents — not a general-purpose AI chatbot. 29 tools, 15 public (no token), 4 guest/case-key, 9 delegation-token bridge tools, 1 admin tool. No payment, contract or outbound message.",
+  "description": "AIDODO by KRSYS Inc. — a single Streamable HTTP MCP server for the nine AIDODO platforms: services & prices, GEO audits and real AI citation tests, KAMF store search, B2B trade data and RFQ/pre-negotiation/documents, BPO tasks, KRSYS company CS and human-approved intake. Business-only store and company agents — not a general-purpose AI chatbot. 29 tools, 14 public (no token), 4 guest/case-key, 10 delegation-token tools, 1 admin tool. Anonymous responses mask personal email addresses and phone numbers. No payment, contract or outbound message.",
   "version": "1.7.0",
   "protocolVersion": "2025-06-18",
   "supportedProtocolVersions": [
@@ -104,7 +104,6 @@
       "kamf_search_stores",
       "pro_match_experts",
       "company_cs_inquire",
-      "company_sales_talk",
       "trade_demand_search",
       "trade_compliance_check",
       "trade_verify_entity",
@@ -128,11 +127,15 @@
       "pro_sync_from_showcase",
       "kamf_store_upsert",
       "sales_pipeline_summary",
-      "sales_draft_opportunity"
+      "sales_draft_opportunity",
+      "company_sales_talk"
     ],
     "admin_token_tools": [
       "admin_overview"
-    ]
+    ],
+    "contact_privacy": "Anonymous responses mask personal email addresses and phone numbers and expose only has_contact / contact_channel (aidodo_cs_or_panc); raw contacts require an authorised delegation-token scope or an admin token.",
+    "forbidden_execution": "Arguments requesting direct payment, approval, signing, sending or publishing are refused with forbidden_action; money, legal and contract matters need human PPR approval.",
+    "abuse_guard": "Per-IP and per-session rate limits plus an abuse guard for unknown-tool probes, oversized batches and malformed payloads; blocks are recorded in TRACE (mcp_tool_calls)."
   },
   "policies": {
     "privacy": "https://aidodo.kr/privacy.html",
@@ -142,7 +145,7 @@
     "ko": "AIDODO는 범용 AI 챗봇이 아니라 매장·기업 전용 예약·CS·B2B 에이전트(agentic commerce)입니다. 고객의 AI 비서와 매장·기업의 AI 에이전트가 사람의 확인 전에 조건을 맞추도록 잇는 비즈니스 전용 계층이며, 소비자용 범용 AI 어시스턴트가 아닙니다.",
     "en": "AIDODO is not a general-purpose AI chatbot. It is a business-only agent layer for stores and companies — reservation, customer-service and cross-border B2B agents that let a store's or company's designated agent and a customer's or buyer's AI assistant agree on terms before a human confirms."
   },
-  "instructions": "Read-only tools (services, requirements, status, GEO audit, AI citation test, KAMF store search, PRO expert match, trade demand, compliance, entity verification, G2B notices, DB totals) need no token. Intake tools file an inquiry only: price, lead time, booking confirmation, contract and payment are confirmed by a human reply. Never promise price, lead time, booking confirmation, contract, AI ranking or revenue. Money, legal and contract matters need human PPR approval; this server never pays, signs, sends email, deletes or publishes. Individual contacts, inquiry bodies and internal cost are never exposed.",
+  "instructions": "Read-only tools (services, requirements, status, GEO audit, AI citation test, KAMF store search, PRO expert match, trade demand, compliance, entity verification, G2B notices, DB totals) need no token. Intake tools file an inquiry only: price, lead time, booking confirmation, contract and payment are confirmed by a human reply. Never promise price, lead time, booking confirmation, contract, AI ranking or revenue. Money, legal and contract matters need human PPR approval; this server never pays, signs, sends email, deletes or publishes. Individual contacts, inquiry bodies and internal cost are never exposed. Anonymous responses hide personal email addresses and phone numbers (has_contact / contact_channel = aidodo_cs_or_panc); raw contacts require an authorised delegation token. company_sales_talk requires a delegation token (sales:draft).",
   "registry": {
     "id": "kr.aidodo/aidodo-mcp",
     "url": "https://registry.modelcontextprotocol.io/?q=kr.aidodo",
