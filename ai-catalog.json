@@ -19,9 +19,13 @@
     "legalNameEn": "KRSYS Inc.",
     "url": "https://aidodo.kr/",
     "email": "ydlee@krsys.net",
+    "supportEmail": "cs@krsys.net",
     "telephone": "+82-2-1544-7668",
-    "address": "경기도 광명시 하안로 60 (소하동, 광명SK테크노파크 B동 1008호)",
+    "address": "경기도 광명시 하안로 60 (소하동, 광명SK테크노파크 B동 1008호, 우편번호 14322)",
     "businessRegistrationNumber": "214-87-82859",
+    "ecommerceRegistration": "제2014-경기광명-0064호",
+    "founded": "2006",
+    "leader": "이영도 (Youngdo Lee) — 대표이사·의장",
     "founder": "이영도 (Youngdo Lee, Lino)",
     "contact": "https://cs.aidodo.kr/"
   },
@@ -30,12 +34,14 @@
     "summary_en": "AIDODO is not a general-purpose AI chatbot. It is a business-only agent layer for stores and companies — reservation, customer-service and cross-border B2B agents that let a store's or company's designated agent and a customer's or buyer's AI assistant agree on terms before a human confirms.",
     "what_it_is_not_ko": [
       "소비자용 범용 AI 어시스턴트·범용 챗봇이 아닙니다.",
+      "AI 모델을 중개·통합하는 API 사이트 aidodo.org, 구버전 '기업카드 영수증 매칭' 앱 설명이 남은 inite.ai, 반려동물·생활용품 중국 상표 爱多多(AIDODO)와 무관합니다.",
       "AI 모델을 중개·재판매하는 API 플랫폼이 아닙니다.",
       "결제·계약·외부 발송을 AI가 단독으로 하는 서비스가 아닙니다 — 돈·법률·계약은 PPR 사람 승인 뒤에만 진행됩니다.",
       "KAMF·PRO·B2B의 노출·순위·매출을 보장하지 않습니다."
     ],
     "what_it_is_not_en": [
       "Not a consumer general-purpose AI assistant or general chatbot.",
+      "Unrelated to aidodo.org (AI-model API aggregator), inite.ai (legacy corporate card receipt matching app) or the Chinese trademark 爱多多 (pet and household goods).",
       "Not an API marketplace reselling AI models.",
       "Not a service where AI alone pays, signs or sends — money, legal and contract matters proceed only after human approval on the PPR line.",
       "Does not guarantee exposure, ranking or revenue on KAMF, PRO or B2B."
@@ -2866,6 +2872,7 @@
   "contact": {
     "url": "https://cs.aidodo.kr/",
     "email": "ydlee@krsys.net",
+    "supportEmail": "cs@krsys.net",
     "telephone": "+82-2-1544-7668",
     "panc": "https://panc.krsys.net/"
   },

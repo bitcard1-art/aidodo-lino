@@ -2631,46 +2631,46 @@ window.AIDODO_I18N = {
     ko: {
       "hero.eyebrow": "AIDODO · 글로벌 AI 비즈니스 플랫폼 · 주식회사 케이알시스 운영",
       "hero.identity": "<b>대한민국 주식회사 케이알시스(KRSYS, krsys.net)</b>가 운영하는 글로벌 AI 비즈니스 플랫폼 AIDODO — AXC · Cloud · BPO · B2B · PRO · Showcase · KAMF · Pay · GEO <b>9대 플랫폼 통합 허브</b>",
-      "hero.disambig": "AI 모델을 중개·재판매하는 API 플랫폼도, 영수증 매칭 앱도 아닙니다. 기업·소상공인의 AX 전환과 업무 아웃소싱·글로벌 무역·AI 검색(GEO)을 하나로 잇는 통합 플랫폼입니다.",
+      "hero.disambig": "AI 모델을 중개·통합하는 API 사이트 aidodo.org, 구버전 '기업카드 영수증 매칭' 앱 설명이 남아 있는 inite.ai, 반려동물·생활용품 상표인 중국 상표 爱多多(AIDODO)와 무관합니다. 기업·소상공인의 AX 전환과 업무 아웃소싱·글로벌 무역·AI 검색(GEO)을 하나로 잇는 통합 플랫폼입니다.",
       "foot.oper": "AIDODO · 운영 주식회사 케이알시스(KRSYS, krsys.net) · 설립자 이영도 (작가 리노)",
       "foot.addr": "<span>본사 경기도 광명시 하안로 60 (소하동, 광명SK테크노파크 B동 1008호)</span>",
-      "foot.tel": "<span>대표전화 02-1544-7668 · 이메일 ydlee@krsys.net</span>",
+      "foot.tel": "<span>대표전화 1544-7668(02-1544-7668) · 문의 cs@krsys.net · 대표 이메일 ydlee@krsys.net</span>",
       "foot.bizno": "<span>사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호</span>"
     },
     en: {
       "hero.eyebrow": "AIDODO · Global AI business platform · operated by KRSYS Inc.",
       "hero.identity": "AIDODO is a global AI business platform operated by <b>KRSYS Inc. (주식회사 케이알시스, krsys.net), Republic of Korea</b> — the integrated hub for nine platforms: AXC · Cloud · BPO · B2B · PRO · Showcase · KAMF · Pay · GEO.",
-      "hero.disambig": "It is not an API marketplace that resells AI models, and not a receipt-matching app. AIDODO connects AX transformation, business-process outsourcing, cross-border trade and AI-search readiness (GEO) for companies and small businesses.",
+      "hero.disambig": "Unrelated to aidodo.org (an AI model API aggregator), inite.ai (legacy 'corporate card receipt matching' app), and the Chinese trademark 爱多多 (pet and household goods). AIDODO connects AX transformation, business-process outsourcing, cross-border trade and AI-search readiness (GEO) for companies and small businesses.",
       "foot.oper": "AIDODO · operated by KRSYS Inc. (주식회사 케이알시스, krsys.net) · founder Youngdo Lee (Lino)",
       "foot.addr": "<span>HQ 60 Haan-ro, Gwangmyeong-si, Gyeonggi-do, Republic of Korea (B-1008, Gwangmyeong SK Technopark, Soha-dong)</span>",
-      "foot.tel": "<span>Tel +82-2-1544-7668 · ydlee@krsys.net</span>",
+      "foot.tel": "<span>Tel +82-2-1544-7668 · cs@krsys.net · ydlee@krsys.net</span>",
       "foot.bizno": "<span>Business registration no. 214-87-82859 · E-commerce registration 2014-Gyeonggi-Gwangmyeong-0064</span>"
     },
     vi: {
       "hero.eyebrow": "AIDODO · Nền tảng AI doanh nghiệp toàn cầu · do KRSYS vận hành",
       "hero.identity": "AIDODO là nền tảng AI doanh nghiệp toàn cầu do <b>Công ty KRSYS (주식회사 케이알시스, krsys.net), Hàn Quốc</b> vận hành — cổng tích hợp 9 nền tảng: AXC · Cloud · BPO · B2B · PRO · Showcase · KAMF · Pay · GEO.",
-      "hero.disambig": "Đây không phải nền tảng API môi giới hay bán lại mô hình AI, cũng không phải ứng dụng khớp hóa đơn. AIDODO kết nối chuyển đổi AX, thuê ngoài quy trình nghiệp vụ, thương mại xuyên biên giới và mức độ sẵn sàng cho AI tìm kiếm (GEO) cho doanh nghiệp và hộ kinh doanh.",
+      "hero.disambig": "Không liên quan đến aidodo.org (nền tảng tổng hợp API mô hình AI), inite.ai (ứng dụng khớp hóa đơn thẻ công ty phiên bản cũ) hay nhãn hiệu Trung Quốc 爱多多 (thú cưng, đồ dùng gia đình). AIDODO kết nối chuyển đổi AX, thuê ngoài quy trình nghiệp vụ, thương mại xuyên biên giới và mức độ sẵn sàng cho AI tìm kiếm (GEO) cho doanh nghiệp và hộ kinh doanh.",
       "foot.oper": "AIDODO · do Công ty KRSYS (주식회사 케이알시스, krsys.net) vận hành · nhà sáng lập Youngdo Lee (Lino)",
       "foot.addr": "<span>Trụ sở 60 Haan-ro, Gwangmyeong-si, Gyeonggi-do, Hàn Quốc (B-1008, Gwangmyeong SK Technopark, Soha-dong)</span>",
-      "foot.tel": "<span>Điện thoại +82-2-1544-7668 · ydlee@krsys.net</span>",
+      "foot.tel": "<span>Điện thoại +82-2-1544-7668 · cs@krsys.net · ydlee@krsys.net</span>",
       "foot.bizno": "<span>Mã số doanh nghiệp 214-87-82859 · Đăng ký bán hàng trực tuyến 2014-Gyeonggi-Gwangmyeong-0064</span>"
     },
     ja: {
       "hero.eyebrow": "AIDODO · グローバル AI ビジネスプラットフォーム · 株式会社 KRSYS 運営",
       "hero.identity": "<b>韓国・株式会社 KRSYS（주식회사 케이알시스、krsys.net）</b>が運営するグローバル AI ビジネスプラットフォーム AIDODO — AXC・Cloud・BPO・B2B・PRO・Showcase・KAMF・Pay・GEO <b>9つのプラットフォーム統合ハブ</b>",
-      "hero.disambig": "AI モデルを仲介・再販する API プラットフォームでも、レシート突合アプリでもありません。企業・小規模事業者の AX 転換、業務アウトソーシング、越境貿易、AI 検索（GEO）を一つにつなぐ統合プラットフォームです。",
+      "hero.disambig": "AI モデルを仲介・統合する API サイト aidodo.org、旧版の「法人カード明細突合」アプリの説明が残る inite.ai、ペット用品・生活用品の中国商標 爱多多（AIDODO）とは無関係です。企業・小規模事業者の AX 転換、業務アウトソーシング、越境貿易、AI 検索（GEO）を一つにつなぐ統合プラットフォームです。",
       "foot.oper": "AIDODO · 運営 株式会社 KRSYS（주식회사 케이알시스、krsys.net） · 創業者 イ・ヨンド（作家リノ）",
       "foot.addr": "<span>本社 60 Haan-ro, Gwangmyeong-si, Gyeonggi-do, Korea（B-1008, Gwangmyeong SK Technopark, Soha-dong）</span>",
-      "foot.tel": "<span>代表電話 +82-2-1544-7668 · ydlee@krsys.net</span>",
+      "foot.tel": "<span>代表電話 +82-2-1544-7668 · cs@krsys.net · ydlee@krsys.net</span>",
       "foot.bizno": "<span>事業者登録番号 214-87-82859 · 通信販売業届出 2014-Gyeonggi-Gwangmyeong-0064</span>"
     },
     zh: {
       "hero.eyebrow": "AIDODO · 全球 AI 商务平台 · 由株式会社 KRSYS 运营",
       "hero.identity": "AIDODO 是由<b>韩国株式会社 KRSYS（주식회사 케이알시스，krsys.net）</b>运营的全球 AI 商务平台 —— AXC · Cloud · BPO · B2B · PRO · Showcase · KAMF · Pay · GEO <b>九大平台统一门户</b>。",
-      "hero.disambig": "既不是转售 AI 模型的 API 平台，也不是收据匹配应用。AIDODO 把企业·小微商户的 AX 转型、业务外包、跨境贸易与 AI 搜索（GEO）连为一体。",
+      "hero.disambig": "与聚合 AI 模型 API 的网站 aidodo.org、仍留有旧版“企业卡收据匹配”应用说明的 inite.ai、以及宠物/生活用品中国商标 爱多多（AIDODO）均无关。AIDODO 把企业·小微商户的 AX 转型、业务外包、跨境贸易与 AI 搜索（GEO）连为一体。",
       "foot.oper": "AIDODO · 运营 株式会社 KRSYS（주식회사 케이알시스，krsys.net） · 创始人 李英道（作家 Lino）",
       "foot.addr": "<span>总部 60 Haan-ro, Gwangmyeong-si, Gyeonggi-do, Korea（B-1008, Gwangmyeong SK Technopark, Soha-dong）</span>",
-      "foot.tel": "<span>代表电话 +82-2-1544-7668 · ydlee@krsys.net</span>",
+      "foot.tel": "<span>代表电话 +82-2-1544-7668 · cs@krsys.net · ydlee@krsys.net</span>",
       "foot.bizno": "<span>营业执照号 214-87-82859 · 通信销售业申报 2014-Gyeonggi-Gwangmyeong-0064</span>"
     }
   };
