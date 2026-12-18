@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "kr.aidodo/aidodo-mcp",
   "title": "도도(Dodo) — AIDODO AI 연결창구 (MCP · 외부 AI 공용)",
-  "description": "AIDODO by KRSYS Inc. — a single Streamable HTTP MCP server for the nine AIDODO platforms: services & prices, GEO audits and real AI citation tests, KAMF store search, B2B trade data and RFQ/pre-negotiation/documents, BPO tasks, KRSYS company CS and human-approved intake. Business-only store and company agents — not a general-purpose AI chatbot. 29 tools, 18 no-token (14 public + 2 guest + 2 case-key), 10 delegation-token tools, 1 admin tool. Anonymous responses mask personal email addresses and phone numbers. No payment, contract or outbound message.",
-  "version": "1.7.0",
+  "description": "AIDODO by KRSYS Inc. — a single Streamable HTTP MCP server for the nine AIDODO platforms: services & prices, GEO audits and real AI citation tests, KAMF store search, B2B trade data and RFQ/pre-negotiation/documents, BPO tasks, KRSYS company CS and human-approved intake. Business-only store and company agents — not a general-purpose AI chatbot. 34 tools, 23 no-token (19 public incl. 5 PANC + 2 guest + 2 case-key), 10 delegation-token tools, 1 admin tool. Anonymous responses mask personal email addresses and phone numbers. No payment, contract or outbound message.",
+  "version": "1.8.0",
   "protocolVersion": "2025-06-18",
   "supportedProtocolVersions": [
     "2025-06-18",
@@ -38,7 +38,7 @@
     }
   },
   "tools": {
-    "count": 29,
+    "count": 34,
     "countVerifiedAt": "2026-12-18",
     "categories": {
       "platform_catalog": 2,
@@ -51,10 +51,11 @@
       "pro": 3,
       "sales_admin": 4,
       "company_cs": 1,
-      "trade_procurement_db": 5
+      "trade_procurement_db": 5,
+      "panc": 5
     },
-    "readOnly": 17,
-    "write": 12,
+    "readOnly": 19,
+    "write": 15,
     "list": [
       "aidodo_list_services",
       "aidodo_get_requirements",
@@ -84,7 +85,12 @@
       "g2b_notices_search",
       "aidodo_db_overview",
       "b2b_upload_document",
-      "b2b_list_documents"
+      "b2b_list_documents",
+      "panc_card_lookup",
+      "panc_consult",
+      "panc_pre_negotiate",
+      "panc_meeting_request",
+      "panc_check_status"
     ],
     "details": "https://aidodo.kr/ai-catalog.json"
   },
@@ -108,11 +114,17 @@
       "trade_compliance_check",
       "trade_verify_entity",
       "g2b_notices_search",
-      "aidodo_db_overview"
+      "aidodo_db_overview",
+      "panc_card_lookup",
+      "panc_consult",
+      "panc_pre_negotiate",
+      "panc_meeting_request",
+      "panc_check_status"
     ],
     "guest_tools": [
       "b2b_request_quote",
-      "b2b_pre_negotiate"
+      "b2b_pre_negotiate",
+      "panc_pre_negotiate"
     ],
     "case_key_tools": [
       "b2b_upload_document",
@@ -151,7 +163,7 @@
     "url": "https://registry.modelcontextprotocol.io/?q=kr.aidodo",
     "latestPublishedVersion": "1.7.0",
     "latestPublishedAt": "2026-12-18",
-    "note": "Official MCP Registry latest is 1.7.0 (published 2026-12-18) — 29 tools, 18 no-token (14 public + 2 guest + 2 case-key), 10 delegation-token, 1 admin."
+    "note": "Official MCP Registry latest is 1.7.0 (published 2026-12-18); the live server is 1.8.0 with 34 tools (23 no-token = 19 public incl. 5 PANC + 2 guest + 2 case-key, 10 delegation-token, 1 admin). Registry re-publication of 1.8.0 is pending."
   },
-  "updatedAt": "2026-12-18T08:40:00Z"
+  "updatedAt": "2026-12-18"
 }
