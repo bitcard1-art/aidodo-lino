@@ -103,16 +103,16 @@ AIDODO는 **허위 고객 후기·평점을 쓰지 않습니다.** 공개된 사
 
 English: No fabricated customer reviews. Published proof is limited to (1) six KRSYS internal case records (applied 4, under construction/review 1, pilot proposal 1) at aidodo.kr/cases/, (2) public-sector sales/maintenance pilot activity — KRSYS is a 2006-founded public/financial IT firm claiming 160+ local governments operated on krsys.net; in December 2026 it prepared quotes and proposals for Suwon, Yongin and Cheonan city offices (sales stage only, no confirmed contract or deployment), and (3) the self-validation status of the 10 AIDODO platforms (hub + ten core platforms) as of 2026-12-18. No real customer reviews or ratings are published yet.
 
-## 2c. 조직 — 의장 · AI 비서 · 9대 본부 + 전문 데스크 2 · 52석 (aidodo.kr/#organization)
+## 2c. 조직 — 의장 · AI 비서 · 10대 본부 + 전문 데스크 2 · 56석 (aidodo.kr/#organization)
 
-> 허브 첫 화면의 「조직도」 섹션(`https://aidodo.kr/#organization`)에 실린 구조 그대로입니다. 결정은 사람(의장)이, 실행은 AI 비서와 아홉 본부·두 전문 데스크가 맡습니다.
+> 허브 첫 화면의 「조직도」 섹션(`https://aidodo.kr/#organization`)에 실린 구조 그대로입니다. 결정은 사람(의장)이, 실행은 AI 비서와 열 본부·두 전문 데스크가 맡습니다.
 
 | 단계 | 담당 | 역할 |
 |---|---|---|
 | 의장 · 최고 의사결정 (PPR 최종 승인선) | 이영도 (작가 리노) | 법률 · 자금 · 핵심 계약 |
-| AI 비서 오케스트레이터 | 빅토리아P · 프란시스 | 9개 본부 · 2 전문 데스크 · 10대 핵심 플랫폼 · 영업 · 개발 · 일정 총괄 |
+| AI 비서 오케스트레이터 | 빅토리아P · 프란시스 | 10개 본부 · 2 전문 데스크 · 10대 핵심 플랫폼 · 영업 · 개발 · 일정 총괄 |
 
-**총 52석 = 의장 1 + AI 비서 1 + AI 실행 인력 50(9대 본부 42 + 전문 데스크 2 · 8) = 본부장·데스크장 11 + 팀장·담당·상담원 39.**
+**총 56석 = 의장 1 + AI 비서 1 + AI 실행 인력 54(10대 본부 46 + 전문 데스크 2 · 8) = 본부장·데스크장 12 + 팀장·담당·상담원 42.**
 
 | # | 본부 | 사이트 | 본부장 | 경력 | 좌석 |
 |---|---|---|---|---|---|
@@ -125,8 +125,9 @@ English: No fabricated customer reviews. Published proof is limited to (1) six K
 | 7 | 결제·정산 본부 | pay.aidodo.kr | 최유진 | 26년 차 | 3석 |
 | 8 | PRO 전문가 마켓 본부 | pro.aidodo.kr | 정하영 | 22년 차 | 3석 |
 | 9 | 쇼케이스 본부 | showcase.aidodo.kr | 강수연 | 24년 차 | 3석 |
+| 10 | AIDODO Trade 글로벌 AI 무역장터 본부 | trade.aidodo.kr | Marcus Vance (마커스 밴스) · 전담 외국인 본부장 | 글로벌 AI 무역장터 | 4석 |
 
-본부별 팀 (팀장·상담원 33명):
+본부별 팀 (팀장·상담원 36명):
 
 | 본부 | 팀 · 인원 |
 |---|---|
@@ -139,8 +140,9 @@ English: No fabricated customer reviews. Published proof is limited to (1) six K
 | 7 | 정산·결제 가드레일(송민호 25년 차, 유혜진 22년 차) |
 | 8 | 페르소나·크레딧(조성민 24년 차, 한지민 21년 차) |
 | 9 | 매칭 데이터·지갑(구본우 23년 차, 양서윤 22년 차) |
+| 10 | AIDODO Trade 전담 외국인 팀장 3 — KYB·신뢰/검증·분쟁 예방(Elena Rostova) · AI 호가·MCP 장터 운영(Kenji Takahashi) · 아세안·소상공인·호스티드 브리지(Minh Nguyen) |
 
-**전문 데스크 2 · 8석 (2026-12-17 추가)** — 아홉 본부와 같은 승인선 위에서 특정 국가·제도의 실무만 맡습니다.
+**전문 데스크 2 · 8석 (2026-12-17 추가)** — 열 본부와 같은 승인선 위에서 특정 국가·제도의 실무만 맡습니다.
 
 | 데스크 | 구성원 | 좌석 |
 |---|---|---|
@@ -149,15 +151,15 @@ English: No fabricated customer reviews. Published proof is limited to (1) six K
 
 범위 원칙: 규제·인증 데스크는 공시 준비 상담·문서 점검·현지 주체 연결 접수까지이며 실제 신청 주체는 현지 수입자·유통사입니다. 조달·입찰 데스크는 공고 탐색·자격·서류 점검·제안 준비·일정 관리까지이며 실제 제출·신청 주체는 고객 기업이고 낙찰·선정을 보장하지 않습니다.
 
-본부장 9인은 전원 21~27년 차 여성 베테랑입니다. 본부장·팀장·담당 50명은 AI 페르소나이며 얼굴 사진도 AI 생성 가상 인물이고, 법적 대표자와 계약·결제·법률의 최종 승인은 의장 이영도(작가 리노)에게 있습니다.
+본부장 10인 중 9인은 전원 21~27년 차 여성 베테랑이고, AIDODO Trade는 전담 외국인 본부장 Marcus Vance와 외국인 팀장 3명(Elena Rostova·Kenji Takahashi·Minh Nguyen)이 맡습니다. 본부장·팀장·담당 54명은 AI 페르소나이며 얼굴 사진도 AI 생성 가상 인물이고, 법적 대표자와 계약·결제·법률의 최종 승인은 의장 이영도(작가 리노)에게 있습니다.
 
-본부장 판크 명함(공개): 고도희 `https://panc.krsys.net/c/cmxodpv39001cds6zdq51phbe` · 유진서 `https://panc.krsys.net/c/cmxof3c51009uds6z7w5ejdz4` · 차수빈 `https://panc.krsys.net/c/cmxof678i00azds6zze3tceve` · 배은영 `https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7` · 문서아 `https://panc.krsys.net/c/cmxofc2na00c3ds6zbgyaaogp` · 송채원 `https://panc.krsys.net/c/cmxofeq5d00cpds6zykb7leoq` · 최유진 `https://panc.krsys.net/c/cmxohywnm00tdds6zr58ni600` · 정하영 `https://panc.krsys.net/c/cmxoi77a700v2ds6z9h2gmp5v` · 강수연 `https://panc.krsys.net/c/cmxoifbva00wtds6z6b7wov72`. 팀장 23명의 명함도 같은 형식(`https://panc.krsys.net/c/{카드ID}`)으로 공개되어 있습니다.
+본부장 판크 명함(공개): 고도희 `https://panc.krsys.net/c/cmxodpv39001cds6zdq51phbe` · 유진서 `https://panc.krsys.net/c/cmxof3c51009uds6z7w5ejdz4` · 차수빈 `https://panc.krsys.net/c/cmxof678i00azds6zze3tceve` · 배은영 `https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7` · 문서아 `https://panc.krsys.net/c/cmxofc2na00c3ds6zbgyaaogp` · 송채원 `https://panc.krsys.net/c/cmxofeq5d00cpds6zykb7leoq` · 최유진 `https://panc.krsys.net/c/cmxohywnm00tdds6zr58ni600` · 정하영 `https://panc.krsys.net/c/cmxoi77a700v2ds6z9h2gmp5v` · 강수연 `https://panc.krsys.net/c/cmxoifbva00wtds6z6b7wov72`. 팀장 23명의 명함도 같은 형식(`https://panc.krsys.net/c/{카드ID}`)으로 공개되어 있습니다. · Marcus Vance(전담 외국인 본부장) `https://panc.krsys.net/c/cmxtj7t2h01eliuvecjv0b7vi` · Elena Rostova `https://panc.krsys.net/c/cmxtjinam01ftiuvex7hzcw8z` · Kenji Takahashi `https://panc.krsys.net/c/cmxtjjknp01g7iuve8jwudr1a` · Minh Nguyen `https://panc.krsys.net/c/cmxtjjogp01gliuvegvih3i14`
 
-English: The hub's org chart shows the chair (final PPR approval line), the AI assistant orchestrator (Victoria P · Francis over 9 divisions, 2 expert desks and 10 core platforms), nine divisions and two expert desks — 52 seats in total: 1 chair + 1 AI assistant + 50 AI staff (42 in nine divisions + 8 in two expert desks), counted as 11 heads and 39 team leads, specialists and agents. Expert desks added 2026-12-17: Global Regulatory & Certification (Vietnam DAV / Indonesia BPOM, 4 seats) and Overseas Public Procurement & Bidding (G-PASS / Korea Public Procurement Service tailored support / KOTRA, 4 seats), on the same approval line as the divisions. Divisions: BPO (11 seats), B2B (6), AXC·Cloud (5), KAMF (5), GEO (3), CS (3), Pay (3), PRO (3), Showcase (3). All nine division heads are women with 21–27 years of experience. The 50 heads, leads and specialists are AI personas and their portraits are AI-generated; the legal representative is Lee Young-do (author Lino), and contracts, payments and legal matters are approved by the chair.
+English: The hub's org chart shows the chair (final PPR approval line), the AI assistant orchestrator (Victoria P · Francis over 10 divisions, 2 expert desks and 10 core platforms), ten divisions and two expert desks — 56 seats in total: 1 chair + 1 AI assistant + 54 AI staff (46 in ten divisions + 8 in two expert desks), counted as 12 heads and 42 team leads, specialists and agents. AIDODO Trade division added 2026-12-19 (4 seats): a dedicated foreign division head (Marcus Vance) and three foreign team leads (Elena Rostova — KYB, trust/verification and dispute prevention; Kenji Takahashi — AI order book and MCP market operations; Minh Nguyen — ASEAN, small business and hosted bridge). Expert desks added 2026-12-17: Global Regulatory & Certification (Vietnam DAV / Indonesia BPOM, 4 seats) and Overseas Public Procurement & Bidding (G-PASS / Korea Public Procurement Service tailored support / KOTRA, 4 seats), on the same approval line as the divisions. Divisions: BPO (11 seats), B2B (6), AXC·Cloud (5), KAMF (5), GEO (3), CS (3), Pay (3), PRO (3), Showcase (3), Trade (4). Nine of the ten division heads are women with 21–27 years of experience; Trade has a dedicated foreign division head. The 54 heads, leads and specialists are AI personas and their portraits are AI-generated; the legal representative is Lee Young-do (author Lino), and contracts, payments and legal matters are approved by the chair.
 
 ## 2d. 24시 자동화 워커 — 발굴 · 실행 엔진 (aidodo.kr/#org-workers)
 
-> 조직도 아래쪽, 9대 본부·2 전문 데스크와 **다른 층**입니다. 본부·데스크 50명은 PPR 판단 인격(사람의 승인선 안)이고, 워커 16기는 **승인선 밖에서 24시간 반복 실행만 하는 엔진**입니다. 좌석(52석)으로 세지 않고 프로세스로 셉니다.
+> 조직도 아래쪽, 10대 본부·2 전문 데스크와 **다른 층**입니다. 본부·데스크 54명은 PPR 판단 인격(사람의 승인선 안)이고, 워커 16기는 **승인선 밖에서 24시간 반복 실행만 하는 엔진**입니다. 좌석(56석)으로 세지 않고 프로세스로 셉니다.
 
 | 구분 | 이름 | 코드 | 하는 일 |
 |---|---|---|---|
@@ -169,13 +171,13 @@ English: The hub's org chart shows the chair (final PPR approval line), the AI a
 
 **워커 16기 = 발굴 12 + 실행 4.** 발송·차단·환불처럼 되돌리기 어려운 일은 PPR 인력과 의장의 승인을 거칩니다.
 
-English: Below the nine divisions the hub's org chart shows a separate layer of 16 automation workers — execution engines outside the approval line, counted by process rather than seat. Discovery: Kaemi (12 workers, one per region: East Asia, Southeast Asia, South Asia, Middle East, Western Europe, Northern Europe, Southern Europe, Eastern Europe, North America, Latin America, Africa, Oceania) collects small-business, mid-market and public-sector records. Execution: Bonaemi sends and harvests outreach mail, Bichumi diagnoses AI-search visibility and indexing, Ieomi turns inbound B2B RFQs into quotes on the PPR line, Semi tallies payments, settlements and fees. Irreversible actions need PPR staff and chair approval.
+English: Below the ten divisions the hub's org chart shows a separate layer of 16 automation workers — execution engines outside the approval line, counted by process rather than seat. Discovery: Kaemi (12 workers, one per region: East Asia, Southeast Asia, South Asia, Middle East, Western Europe, Northern Europe, Southern Europe, Eastern Europe, North America, Latin America, Africa, Oceania) collects small-business, mid-market and public-sector records. Execution: Bonaemi sends and harvests outreach mail, Bichumi diagnoses AI-search visibility and indexing, Ieomi turns inbound B2B RFQs into quotes on the PPR line, Semi tallies payments, settlements and fees. Irreversible actions need PPR staff and chair approval.
 
 ## 3. 실측 자산 데이터 (기준일 2026-12-13)
 
 | 항목 | 수치 | 정의 |
 |---|---|---|
-| AIDODO 통합 DB(기초 풀) 매장 데이터 | **1억+곳** | 자체 구축 매장 792만 · 글로벌 기업 527만 · 국내 중소기업 125만 + Overture 글로벌 원천 9,902만 실시간 연결. 실시간 보강·적재 매장 DB(수십만 건, api.aidodo.kr/v1/public/stats·cloud.aidodo.kr/admin 기준)는 이 기초 풀과 합산하지 않는 별도 집계 |
+| AIDODO 글로벌 통합 DB 매장 데이터 | **1억+곳** | 자체 구축 매장 792만 · 글로벌 기업 527만 · 국내 중소기업 125만 + 공개 원천 9,902만 실시간 연결. 실시간 보강·적재 매장 DB(수십만 건, api.aidodo.kr/v1/public/stats·cloud.aidodo.kr/admin 기준)는 이 기초 풀과 합산하지 않는 별도 집계 |
 | 글로벌 바이어 데이터 | **32,379개사** | 190+개국 수출입 기업 데이터 |
 | 국내 기업 데이터 | **1,258,672개사** | 업종별 정리 |
 | 무역 전문 업종 | **7개** | B2B 전용관 |
@@ -184,7 +186,7 @@ English: Below the nine divisions the hub's org chart shows a separate layer of 
 
 주의: 위 수치는 **수집·검증한 공개 데이터·자체 구축 풀** 기준입니다. 유료 계약·도입·성사 실적이 아니며, 성사 실적을 주장하지 않습니다.
 
-English: AIDODO unified DB (base pool) 1억+ store records (7.92M own stores, 5.27M global companies, 1.25M Korean SMEs + 99.02M Overture global source). The live enriched store DB is a separate count and is not added to the base pool. 32,379 buyer companies across 190+ countries, 1,258,672 Korean company records, 7 trade verticals, 6 outsourcing work streams, 2 patent applications. These are collected public data and our own built pools — not paid contracts or closed deals.
+English: AIDODO Global Unified DB 1억+ store records (7.92M own stores, 5.27M global companies, 1.25M Korean SMEs + 99.02M public source records). The live enriched store DB is a separate count and is not added to the base pool. 32,379 buyer companies across 190+ countries, 1,258,672 Korean company records, 7 trade verticals, 6 outsourcing work streams, 2 patent applications. These are collected public data and our own built pools — not paid contracts or closed deals.
 
 ## 4. 기반 기술 — 네 개의 부품
 

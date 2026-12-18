@@ -1,5 +1,15 @@
 # 배포·검증 기록 — aidodo.kr (aidodo-lino)
 
+## 2026-12-19 (2) — 🌍 AIDODO Trade 외국인 본부 편성(제10본부·56석) + DB 출처 정합(첫 화면 중립·출처는 하단 고지)
+
+- **요청**: 핸드오프 `🌍 AIDODO Trade 외국인 본부장·직원 판크 마무리` — ① 판크(`panc.krsys.net`) Trade 외국인 4명(Marcus Vance·Elena Rostova·Kenji Takahashi·Minh Nguyen) 명함 마무리 ② `aidodo.kr/#organization`에 Trade 전담 외국인 본부장·팀원 반영, `1억+` DB·출처 권장안 정합 확인 후 커밋·푸시·라이브 검증.
+- **조직도 제10본부 신설 (`#org-d10`)**: `AIDODO Trade 글로벌 AI 무역장터 본부` — 본부장 **Marcus Vance**(`https://panc.krsys.net/c/cmxtj7t2h01eliuvecjv0b7vi` · 얼굴 `/assets/org/trade-marcus.webp` 400×400 · 판크 아바타에서 내려받음), 팀장 3명 **Elena Rostova**(KYB·신뢰/검증·분쟁 예방) · **Kenji Takahashi**(AI 호가·MCP 장터 운영) · **Minh Nguyen**(아세안·소상공인·호스티드 브리지) 각 판크 명함 링크. 도메인 `trade.aidodo.kr`.
+- **수치 정합**: 총 좌석 52→**56** · 본부+데스크 `9+2`→**`10+2`** · AI 실행 인력 50→**54**(10대 본부 46 + 데스크 8) · 팀장·담당·상담원 39→**42** · 본부장 11→**12**. `org.title/lead/vp.role/band/band.sub/desk.band.sub/wk.lead/wk.foot/note/rail.orgchart` 5개국어(ko·en·vi·ja·zh) 갱신. `AIDODO Trade`가 전담 외국인 본부장·팀원 4명임을 문구에 명시.
+- **DB 출처 권장안(2026-12-19 04:42 사용자 `권장안대로`) 정합**: 첫 화면·본문의 `글로벌 DB 풀` → **`AIDODO 글로벌 통합 DB`**, 404b577에서 다시 들어온 `Overture … 9,902만` 표기 → **`공개 원천 9,902만`**으로 중립화(히어로 KPI·meta description·og·JSON-LD·목적·생태계·조직 d4·자산·db.basis·live.*Sub·FAQ·llms). 구체 출처는 **하단 고지(`foot.source`, 5개국어)와 `terms.html` 제11조**에만 남김 — `Overture Maps(CDLA-Permissive-2.0) · Google Places · 공공데이터포털 등`. 첫 화면 문구는 `AIDODO 글로벌 통합 DB (공개 원천 + 자체 AI 검증·연락처 보강)`. i18n 캐시 `?v=20261219tr1`.
+- **llms.txt · llms-full.txt**: §2c 조직(10대 본부·56석 · Trade 4석 · 본부장/팀장 판크 URL)·§2d 워커 문단·DB 표기 동기화.
+- **로컬 검증(Playwright headless, 5개국어 × 1440·390 = 10회)**: 가로 넘침 0px · 콘솔/페이지 에러 0 · `#organization .org-div` 12(본부 10 + 데스크 2) · `#org-d10` 링크 4장 판크 정확 · 구 표기(`52석`·`9대 본부`·`9 divisions`) 0 · `Overture`는 하단 고지 1건만.
+- **커밋**: (아래 해시) → main push · 라이브 검증.
+
 ## 2026-12-19 — 🪪 의장 사진 + 🌌 세계지도 야경 시뮬레이션 + 🏷️ 10대 핵심 플랫폼(trade.aidodo.kr) · KPI 최신화
 
 - **요청**: ① 핸드오프 `🌌 aidodo.kr 세계지도 시뮬레이션·의장 사진 추가` — 사용자가 `aidodo.kr` 모바일 스크린샷과 함께 "이영도 의장 사진 추가" + "우주에서 밤에 본 세계지도 야경처럼 반짝반짝하고 선이 움직이는 시뮬레이션" 요청. ② 같은 날 추가 지시(노트북 화면 사진) — "Aidodo.kr 내용을 업데이트 해줘": `9대` → **`trade.aidodo.kr`(AI 무역장터) 포함 10대 핵심 플랫폼**(`AXC · Cloud · BPO · B2B · Trade · PRO · Showcase · KAMF · Pay · GEO`, 대표 허브·통합 고객센터 포함 도메인 12개), 상단 KPI를 `3,184,227` → **`1억+` 글로벌 DB 풀**(자체 구축 매장 792만·글로벌 기업 527만·국내 중소기업 125만 + Overture 원천 9,902만 실시간 연결)·**`190+개국`** 으로 최신화(유료 계약·도입 실적 아님 고지 유지).
