@@ -37,18 +37,20 @@
 
   /* ── 헤더 ── */
   header.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
-  .top-in{max-width:1180px;margin:0 auto;padding:11px 20px;display:flex;align-items:center;gap:12px}
-  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .top-in{max-width:1180px;margin:0 auto;padding:11px 20px;display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0;flex:0 0 auto;max-width:100%}
   .brand .mark{width:30px;height:30px;border-radius:9px;background:var(--navy);display:grid;place-items:center;flex:none}
   .brand .mark svg{width:17px;height:17px}
   .brand b{font-size:15.5px;letter-spacing:-.01em;white-space:nowrap}
-  .brand small{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);font-weight:600;margin-top:-1px}
+  .brand small{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);font-weight:600;margin-top:-1px;white-space:nowrap}
   .top-nav{display:flex;gap:2px;margin-left:14px;flex:1;min-width:0;overflow:hidden}
   .top-nav a{font-size:13.5px;color:var(--muted);padding:7px 10px;border-radius:9px;white-space:nowrap}
   .top-nav a:hover{background:var(--soft);color:var(--ink)}
-  .top-right{display:flex;align-items:center;gap:8px;margin-left:auto}
-  .pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.02em;padding:5px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:#fff;white-space:nowrap}
-  .pill .dot{width:6px;height:6px;border-radius:50%;background:var(--muted-2)}
+  .top-right{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-left:auto;flex:0 0 auto;min-width:0}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.02em;padding:5px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:#fff;white-space:nowrap;max-width:100%}
+  .pill .dot{width:6px;height:6px;border-radius:50%;background:var(--muted-2);flex:none}
+  .pill-full{display:inline}
+  .pill-mini{display:none}
   .pill.live{color:var(--ok);border-color:#CDE8E2;background:var(--ok-soft)}
   .pill.live .dot{background:var(--ok);box-shadow:0 0 0 3px rgba(15,118,110,.14)}
   .pill.demo{color:var(--warn);border-color:#F0DEC3;background:var(--warn-soft)}
@@ -56,11 +58,15 @@
   .btn:hover{border-color:#C9D3E1;background:var(--soft)}
   .btn-dark{background:var(--navy);border-color:var(--navy);color:#fff}
   .btn-dark:hover{background:var(--navy-2);border-color:var(--navy-2)}
-  .btn-gold{background:var(--gold);border-color:var(--gold);color:#fff}
-  .btn-gold:hover{filter:brightness(1.05)}
+  .btn-gold{background:#8A6A2F;border-color:#8A6A2F;color:#fff}
+  .btn-gold:hover{background:#7A5C27;border-color:#7A5C27;filter:none}
   .btn-sm{padding:6px 10px;font-size:12px;border-radius:9px}
   .btn-ghost{background:transparent}
   .btn[disabled]{opacity:.5;cursor:not-allowed}
+  /* 전송 중 — 문구가 흐려지지 않게 불투명 유지 + 스피너(진행 상태를 눈으로 확인) */
+  .btn.is-busy,.btn[disabled].is-busy{opacity:1;cursor:progress}
+  .btn.is-busy::before{content:"";width:12px;height:12px;flex:none;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:dodospin .7s linear infinite}
+  @keyframes dodospin{to{transform:rotate(360deg)}}
   .top-nav-toggle{display:none}
 
   /* ── 히어로 ── */
@@ -119,6 +125,10 @@
   .src-chips{display:flex;flex-wrap:wrap;gap:5px;padding:0 0 10px}
   .src-chips button{font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}
   .src-chips button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  .src-chips button .cnt{margin-left:5px;font-size:10.5px;font-weight:800;color:var(--muted-2);font-variant-numeric:tabular-nums}
+  .src-chips button.on .cnt{color:rgba(255,255,255,.82)}
+  .src-chips button.zero{opacity:.6}
+  .empty .btn{margin-top:10px}
   .timeline{padding:6px 0}
   .entry{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line-2);background:#fff;padding:13px 16px;cursor:pointer}
   .entry:last-child{border-bottom:0}
@@ -167,6 +177,10 @@
   .field input,.field textarea,.field select{width:100%;font-family:inherit;font-size:13.5px;border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:#fff;color:var(--ink)}
   .field textarea{min-height:84px;resize:vertical;line-height:1.55}
   .field input:focus,.field textarea:focus,.field select:focus{outline:2px solid #C9DBFA;border-color:#9FBEEF}
+  .key-wrap{position:relative;display:block}
+  .key-wrap input{padding-right:58px}
+  .key-eye{position:absolute;right:5px;top:50%;transform:translateY(-50%);font-size:11px;font-weight:800;padding:4px 8px;border-radius:7px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}
+  .key-eye:hover{background:var(--soft);color:var(--ink)}
   .field-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
   .form-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:2px}
   .form-note{font-size:11px;color:var(--muted-2);line-height:1.45}
@@ -260,7 +274,11 @@
     .field-row{grid-template-columns:1fr}
     .kv{grid-template-columns:76px minmax(0,1fr)}
     .wrap{padding:0 14px 56px}
-    .top-in{padding:10px 14px}
+    .top-in{padding:9px 12px;gap:8px}
+    .top-right{gap:6px}
+    .pill{font-size:11px;padding:4px 8px;gap:5px}
+    /* 헤더가 두 줄로 접혀도 섹션 제목이 헤더에 가리지 않게 */
+    section.block{scroll-margin-top:104px}
     /* 표는 좁은 폭에서 핵심 열만 남긴다 — 봇 설명·마지막 실행은 숨기고 이름 폭을 확보 */
     .tbl td,.tbl th{padding:8px 9px}
     .tbl .sub{display:none}
@@ -269,6 +287,18 @@
     .hr-tbl th:nth-child(3),.hr-tbl td:nth-child(3){width:34px;text-align:center}
     .hr-tbl th:nth-child(4),.hr-tbl td:nth-child(4){width:54px;text-align:center}
     .fin-tbl th:nth-child(2),.fin-tbl td:nth-child(2){font-size:11.5px}
+  }
+  /* 390px 대 — 배지는 짧은 표기(체험·운영자)로 줄이고, 넘치면 둘째 줄로 내려 절대 로고를 덮지 않는다 */
+  @media (max-width:430px){
+    .pill-full{display:none}
+    .pill-mini{display:inline}
+    .brand{gap:8px}
+    .brand b{font-size:14px}
+    .brand small{font-size:9px;letter-spacing:.06em}
+    .btn-sm{padding:6px 9px;font-size:11.5px}
+    .top-in{gap:7px 8px}
+    .form-foot{gap:7px}
+    .form-foot>.btn{flex:1 1 auto;min-width:0;white-space:normal;line-height:1.3;padding:9px 10px}
   }
 </style>
 </head>
@@ -652,7 +682,13 @@
     <p>체험(비로그인)에서는 <b>데모 기록</b>만 보입니다. 실제 CS·영업 기록과 결재함은 관리자 인증이 필요합니다.</p>
     <p style="margin-bottom:8px"><b>① 통합 로그인</b> — cloud.aidodo.kr 관리자 계정으로 로그인하면 이 화면이 자동으로 운영자 모드가 됩니다.</p>
     <p style="margin-bottom:14px"><b>② 관리자 키</b> — 키를 이 브라우저 탭에만 보관하고 요청에만 씁니다(저장하지 않음).</p>
-    <label class="field"><span>관리자 키 (PLATFORM_ADMIN_KEY)</span><input id="keyInput" type="password" autocomplete="off" placeholder="관리자 키"></label>
+    <label class="field"><span>관리자 키 (PLATFORM_ADMIN_KEY)</span>
+      <span class="key-wrap">
+        <input id="keyInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="관리자 키">
+        <button class="key-eye" id="keyEye" type="button" aria-pressed="false" aria-label="관리자 키 보기">보기</button>
+      </span>
+    </label>
+    <p class="form-note" style="margin:-4px 0 0">키는 기본으로 가립니다(••••). '보기'를 누를 때만 잠시 보입니다.</p>
     <div class="foot">
       <a class="btn btn-sm" href="https://cloud.aidodo.kr/account/" target="_blank" rel="noopener">통합 로그인 열기 ↗</a>
       <button class="btn btn-sm btn-ghost" id="authCancel" type="button">닫기</button>
@@ -743,14 +779,55 @@
   function paintMode() {
     const pill = $("#modePill");
     if (state.admin) {
+      const full = "운영자 모드" + (state.via === "sso" ? " · 통합 로그인" : state.via === "key" ? " · 관리자 키" : "");
       pill.className = "pill live";
-      pill.innerHTML = '<span class="dot"></span>운영자 모드' + (state.via === "sso" ? " · 통합 로그인" : state.via === "key" ? " · 관리자 키" : "");
+      pill.innerHTML = '<span class="dot"></span><span class="pill-full">' + esc(full) + '</span><span class="pill-mini">운영자</span>';
       $("#authBtn").textContent = "운영자 모드 해제";
     } else {
       pill.className = "pill demo";
-      pill.innerHTML = '<span class="dot"></span>체험 모드 · 데모 기록';
+      pill.innerHTML = '<span class="dot"></span><span class="pill-full">체험 모드 · 데모 기록</span><span class="pill-mini">체험</span>';
       $("#authBtn").textContent = "운영자 모드";
     }
+  }
+
+  // ── 관리자 키 입력 — 기본은 가림(••••), '보기'를 누를 때만 보임 ─────────
+  function resetKeyEye() {
+    const input = $("#keyInput");
+    const eye = $("#keyEye");
+    if (!input || !eye) return;
+    input.type = "password";
+    eye.textContent = "보기";
+    eye.setAttribute("aria-pressed", "false");
+    eye.setAttribute("aria-label", "관리자 키 보기");
+  }
+
+  // ── 출처 칩 (타임라인 배지와 1:1) ────────────────────────────
+  let lastByFilter = null;
+
+  function paintChips() {
+    const srcs = (state.config && state.config.sources) || [];
+    $("#srcChips").innerHTML =
+      '<button type="button" data-src="" data-label="출처 전체">출처 전체</button>' +
+      srcs.map((s) => '<button type="button" data-src="' + esc(s.code) + '" data-label="' + esc(s.label) + '">' + esc(s.label) + "</button>").join("");
+    markChipOn();
+    paintChipCounts(lastByFilter);
+  }
+
+  function markChipOn() {
+    $$("#srcChips button").forEach((b) => b.classList.toggle("on", (b.dataset.src || "") === (state.source || "")));
+  }
+
+  /** 칩마다 지금 화면(체험/운영자)에서 실제로 몇 건이 잡히는지 붙인다 — 0건이면 화면과 어긋난 것. */
+  function paintChipCounts(byFilter) {
+    lastByFilter = byFilter || null;
+    $$("#srcChips button").forEach((b) => {
+      const code = b.dataset.src || "";
+      const label = b.dataset.label || b.textContent || "";
+      if (!code) { b.innerHTML = esc(label); b.classList.remove("zero"); return; }
+      const n = byFilter && byFilter[code] != null ? Number(byFilter[code]) : null;
+      b.innerHTML = esc(label) + (n == null ? "" : '<span class="cnt">' + n + "</span>");
+      b.classList.toggle("zero", n === 0);
+    });
   }
 
   async function loadConfig() {
@@ -765,11 +842,8 @@
     $("#fSpace").innerHTML = '<option value="">전체 협업 공간</option>' + opts;
     $$("[data-space-select]").forEach((el) => { el.innerHTML = opts; });
 
-    // 출처 칩
-    const srcs = cfg.sources || [];
-    $("#srcChips").innerHTML =
-      '<button type="button" class="on" data-src="">출처 전체</button>' +
-      srcs.map((s) => '<button type="button" data-src="' + esc(s.code) + '">' + esc(s.label) + "</button>").join("");
+    // 출처 칩 — 타임라인 배지와 같은 코드(판크 경유·피클·결재 필요 포함)
+    paintChips();
 
     // 판크 명함 선택
     const cards = cfg.demo_cards || [];
@@ -804,6 +878,7 @@
         .join("");
       $("#pipeScope").textContent = p.scope === "all" ? "운영자 모드 · 실제 기록 전체 기준" : "체험 모드 · 데모 기록 기준";
       $("#pipeNote").textContent = p.note || "";
+      if (p.counts && p.counts.by_filter) paintChipCounts(p.counts.by_filter);
     } catch (err) {
       $("#pipeScope").textContent = "흐름을 불러오지 못했습니다 — " + err.message;
     }
@@ -816,11 +891,29 @@
     return badges.join("");
   }
 
+  function activeFilterLabel() {
+    if (!state.source) return "";
+    const b = $$("#srcChips button").find((x) => (x.dataset.src || "") === state.source);
+    return (b && (b.dataset.label || b.textContent)) || state.source;
+  }
+
   function renderTimeline() {
     const box = $("#timeline");
     const items = state.entries || [];
     if (!items.length) {
-      box.innerHTML = '<div class="empty">아직 기록이 없습니다. 아래 <b>경로 A</b>·<b>경로 B</b>를 실행하면 이 타임라인에 바로 나타납니다.</div>';
+      const filtering = Boolean(state.q || state.source || state.space || state.participant);
+      if (filtering) {
+        const bits = [];
+        if (state.source) bits.push("출처 <b>" + esc(activeFilterLabel()) + "</b>");
+        if (state.q) bits.push("검색어 <b>" + esc(state.q) + "</b>");
+        if (state.space) bits.push("공간 <b>" + esc(($("#fSpace").selectedOptions[0] || {}).textContent || state.space) + "</b>");
+        if (state.participant) bits.push("참여자 <b>" + esc(state.participant) + "</b>");
+        box.innerHTML =
+          '<div class="empty">이 조건에 해당하는 기록이 없습니다 — ' + bits.join(" · ") +
+          '.<br>새로 넣은 기록이 다른 출처·검색어에 가려졌을 수 있습니다.<br><button class="btn btn-sm" type="button" data-reset-filters="1">필터를 지우고 전체 보기</button></div>';
+      } else {
+        box.innerHTML = '<div class="empty">아직 기록이 없습니다. 아래 <b>경로 A</b>·<b>경로 B</b>를 실행하면 이 타임라인에 바로 나타납니다.</div>';
+      }
       $("#moreBtn").hidden = true;
       return;
     }
@@ -886,6 +979,7 @@
       "<dt>외부 일 원천</dt><dd>" + esc(item.external_ref || "—") + "</dd>" +
       "<dt>TRACE</dt><dd>" + (item.trace_id ? '<span class="mono" style="font-size:11.5px">' + esc(item.trace_id) + "</span>" : "—") + "</dd>" +
       "<dt>결재</dt><dd>" + esc(item.approval_ref || (gate.requires_human ? "결재 대기" : "불필요(자동 협업)")) + "</dd>" +
+      (item.meta && item.meta.panc_mode ? "<dt>판크 응답</dt><dd>" + esc(item.meta.panc_mode === "brief" ? "짧은 답변(1~3문장)" : "협업 정리") + "</dd>" : "") +
       "<dt>피클 전달</dt><dd>" + esc(item.delivery ? (item.delivery.target + " · " + item.delivery.status) : "—") + "</dd>" +
       "</dl>" +
       '<div class="reply" style="background:var(--soft);border-color:var(--line);color:var(--slate)"><span class="who">협업 내용</span>' + nl(item.content || "") + "</div>" +
@@ -916,6 +1010,60 @@
 
   const DECISION_KO = { AUTO_EXECUTE_BOUNDED: "자동 협업", REQUIRE_APPROVAL: "사람 승인", BATCH_APPROVAL: "묶음 승인", DENY: "차단", HOLD: "보류" };
   const PATH_LABEL = { cs: "CS 유입", sales: "영업 유입", panc_ai: "판크 경유", pickle: "피클", external_work: "직접 기록", mcp: "MCP 유입", owner: "대표 기록", director_lee: "이동수 이사" };
+
+  // ── 전송 중 상태 — 버튼 문구를 유지하며 스피너만 돌린다 ─────────────────
+  function setBusy(btn, label) {
+    if (!btn) return;
+    if (!btn.dataset.idle) btn.dataset.idle = btn.textContent;
+    btn.classList.add("is-busy");
+    btn.disabled = true;
+    btn.setAttribute("aria-busy", "true");
+    btn.textContent = label;
+  }
+
+  function clearBusy(btn) {
+    if (!btn) return;
+    btn.classList.remove("is-busy");
+    btn.disabled = false;
+    btn.removeAttribute("aria-busy");
+    btn.textContent = btn.dataset.idle || btn.textContent;
+    delete btn.dataset.idle;
+  }
+
+  // ── 저장 직후 — 검색어·출처 필터가 새 기록을 가리지 않게 맞춰 주고 수치까지 다시 읽는다 ──
+  async function refreshAfterWrite({ item = null, sourceCode = null } = {}) {
+    const hadFilter = Boolean(state.q || state.source || state.space || state.participant);
+    state.q = "";
+    const fq = $("#fQ");
+    if (fq) fq.value = "";
+    if (sourceCode !== null) state.source = sourceCode || "";
+    if (item && item.space_key && state.space && state.space !== item.space_key) {
+      state.space = "";
+      $("#fSpace").value = "";
+    }
+    state.limit = 30;
+    markChipOn();
+    await loadCollab();
+    if (item) {
+      showDetail(item);
+      renderTimeline();
+    }
+    await Promise.all([loadPipeline(), loadTrace()]);
+    if (hadFilter) toast("검색어·필터를 새 기록에 맞춰 다시 불러왔습니다.");
+  }
+
+  function resetCollabFilters() {
+    state.q = "";
+    state.source = "";
+    state.space = "";
+    state.participant = "";
+    state.limit = 30;
+    const fq = $("#fQ");
+    if (fq) fq.value = "";
+    $("#fSpace").value = "";
+    $("#fParticipant").value = "";
+    markChipOn();
+  }
 
   // ── HR · 인사 ───────────────────────────────────────────────
   function statCard(k, v, s, cls) {
@@ -1037,9 +1185,7 @@
     try {
       await api("/v1/admin/trace/dodo/callback", { method: "POST", body: { external_id: externalId, decision, approver: { id: "dodo-office", name: "도도 오피스 운영자" }, comment } });
       toast(decision === "APPROVE" ? "승인했습니다 — TRACE Feedback 단계에 기록되었습니다." : "반려했습니다 — TRACE Feedback 단계에 기록되었습니다.", "ok");
-      await loadApprovals();
-      await loadTrace();
-      await loadPipeline();
+      await Promise.all([loadApprovals(), loadTrace(), loadPipeline(), loadHr(), loadFinance(), loadCollab()]);
     } catch (err) {
       toast(err.message, "err");
     }
@@ -1104,9 +1250,19 @@
         return;
       }
       $("#authVeil").classList.add("show");
+      resetKeyEye();
       $("#keyInput").focus();
     });
-    $("#authCancel").addEventListener("click", () => $("#authVeil").classList.remove("show"));
+    $("#authCancel").addEventListener("click", () => { $("#authVeil").classList.remove("show"); resetKeyEye(); });
+    $("#keyEye").addEventListener("click", () => {
+      const input = $("#keyInput");
+      const shown = input.type === "text";
+      input.type = shown ? "password" : "text";
+      $("#keyEye").textContent = shown ? "보기" : "숨기기";
+      $("#keyEye").setAttribute("aria-pressed", shown ? "false" : "true");
+      $("#keyEye").setAttribute("aria-label", shown ? "관리자 키 보기" : "관리자 키 숨기기");
+      input.focus();
+    });
     $("#authGo").addEventListener("click", async () => {
       const key = $("#keyInput").value.trim();
       if (!key) return;
@@ -1114,6 +1270,7 @@
       sessionStorage.setItem("dodo_office_key", key);
       $("#authVeil").classList.remove("show");
       $("#keyInput").value = "";
+      resetKeyEye();
       try {
         const cfg = await loadConfig();
         if (!cfg.auth || !cfg.auth.admin) throw new Error("키가 확인되지 않았습니다.");
@@ -1135,10 +1292,15 @@
       const b = e.target.closest("[data-src]");
       if (!b) return;
       state.source = b.dataset.src || "";
-      $$("#srcChips button").forEach((x) => x.classList.toggle("on", x === b));
+      markChipOn();
       loadCollab();
     });
     $("#timeline").addEventListener("click", (e) => {
+      if (e.target.closest("[data-reset-filters]")) {
+        resetCollabFilters();
+        loadCollab();
+        return;
+      }
       const b = e.target.closest("[data-id]");
       if (b) openEntry(b.dataset.id);
     });
@@ -1157,8 +1319,7 @@
         request: form.request.value.trim(),
       };
       if (!body.request) return;
-      btn.disabled = true;
-      btn.textContent = "실행 중…";
+      setBusy(btn, "유입 기록 중…");
       try {
         const res = await api("/v1/dodo/collab/inflow", { method: "POST", body });
         paintResult(
@@ -1173,16 +1334,11 @@
           "저장 경로: " + esc(res.mode || "") + " · 같은 함수가 b2b.aidodo.kr·cs.aidodo.kr 실제 접수에서도 돕니다.",
         );
         form.request.value = "";
-        state.limit = 30;
-        await loadCollab();
-        await loadPipeline();
-        showDetail(res.item);
-        renderTimeline();
+        await refreshAfterWrite({ item: res.item, sourceCode: body.channel });
       } catch (err) {
         paintResult(box, "err", "경로 A 실패", [esc(err.message)]);
       } finally {
-        btn.disabled = false;
-        btn.textContent = "유입 실행 → 타임라인 확인";
+        clearBusy(btn);
       }
     });
 
@@ -1194,33 +1350,28 @@
       const box = $("#dispatchResult");
       const body = { card_id: form.card_id.value, channel: form.channel.value, work: form.work.value.trim() };
       if (!body.work) return;
-      btn.disabled = true;
-      btn.textContent = "판크 AI 응답 기다리는 중…";
+      setBusy(btn, "판크 AI에 전달 중…");
       try {
         const res = await api("/v1/dodo/collab/dispatch", { method: "POST", body });
         const reply = res.panc && res.panc.reply ? nl(res.panc.reply) : "응답 없음 (" + esc((res.panc && res.panc.error) || "") + ")";
+        const brief = Boolean(res.panc && res.panc.brief);
         paintResult(
           box,
           res.panc && res.panc.ok ? "ok" : "err",
-          res.panc && res.panc.ok ? "경로 B 완료 — 판크 AI 응답을 자동 적재했습니다" : "판크 응답을 받지 못했습니다(전달 내용만 기록)",
+          res.panc && res.panc.ok ? (brief ? "경로 B 완료 — 판크 AI 짧은 답변(1~3문장)을 적재했습니다" : "경로 B 완료 — 판크 AI 응답을 자동 적재했습니다") : "판크 응답을 받지 못했습니다(전달 내용만 기록)",
           [
-            "판크 명함: <b>" + esc((res.panc && res.panc.card && res.panc.card.displayName) || body.card_id) + "</b>",
+            "판크 명함: <b>" + esc((res.panc && res.panc.card && res.panc.card.displayName) || body.card_id) + "</b> · " + (brief ? "단순 질문 → 짧은 답변" : "일 요청 → 협업 정리"),
             "응답 요약: " + reply.slice(0, 900),
             "기록: " + esc(res.item.topic) + (res.delivery ? " · 피클 전달 <b>" + esc(res.delivery.status) + "</b>" : ""),
           ],
           "TRACE: " + (res.trace_id ? esc(res.trace_id) : "미연결") + (res.approval && res.approval.external_id ? " · 결재 대기 " + esc(res.approval.external_id) : ""),
         );
         form.work.value = "";
-        state.limit = 30;
-        await loadCollab();
-        await loadPipeline();
-        showDetail(res.item);
-        renderTimeline();
+        await refreshAfterWrite({ item: res.item, sourceCode: "panc_ai" });
       } catch (err) {
         paintResult(box, "err", "경로 B 실패", [esc(err.message)], err.status === 503 ? "판크 공개 명함이 응답하지 않았을 수 있습니다. 명함 주소를 확인하거나 잠시 뒤 다시 시도해 주세요." : "");
       } finally {
-        btn.disabled = false;
-        btn.textContent = "판크에 전달 → 자동 적재";
+        clearBusy(btn);
       }
     });
 
@@ -1237,22 +1388,17 @@
         participants: form.participants.value.split(",").map((s) => s.trim()).filter(Boolean),
       };
       if (!body.topic || !body.content) return;
-      btn.disabled = true;
-      btn.textContent = "저장 중…";
+      setBusy(btn, "저장 중…");
       try {
         const res = await api("/v1/dodo/collab/entry", { method: "POST", body });
         paintResult(box, "ok", "협업 내용을 저장했습니다", ["배지: <b>" + esc(res.item.source_label) + "</b> · " + esc(res.item.topic), res.trace_id ? "TRACE: " + esc(res.trace_id) : ""], res.item.visibility === "demo" ? "체험 모드 — 데모 기록으로 저장되었습니다." : "운영자 모드 — 내부 기록으로 저장되었습니다.");
         form.topic.value = "";
         form.content.value = "";
-        await loadCollab();
-        await loadPipeline();
-        showDetail(res.item);
-        renderTimeline();
+        await refreshAfterWrite({ item: res.item, sourceCode: res.item.source_type });
       } catch (err) {
         paintResult(box, "err", "저장 실패", [esc(err.message)]);
       } finally {
-        btn.disabled = false;
-        btn.textContent = "기록 저장";
+        clearBusy(btn);
       }
     });
 
@@ -1276,8 +1422,7 @@
       const box = $("#hrResult");
       const body = { bot: form.bot.value, employee: form.employee.value.trim(), days: form.days.value.trim() || null, detail: form.detail.value.trim() };
       if (!body.employee) { toast("대상 구성원을 적어 주세요.", "err"); return; }
-      btn.disabled = true;
-      btn.textContent = "실행 중…";
+      setBusy(btn, "봇 실행 중…");
       try {
         const res = await api("/v1/dodo/hr/bot-run", { method: "POST", body });
         paintResult(
@@ -1289,12 +1434,13 @@
         );
         form.detail.value = "";
         form.days.value = "";
-        await Promise.all([loadHr(), loadCollab(), loadApprovals(), loadPipeline()]);
+        state.space = "hr";
+        $("#fSpace").value = "hr";
+        await Promise.all([loadHr(), refreshAfterWrite({ item: res.item, sourceCode: "hr" }), loadApprovals()]);
       } catch (err) {
         paintResult(box, "err", "봇 실행 실패", [esc(err.message)]);
       } finally {
-        btn.disabled = false;
-        btn.textContent = "봇 실행 → 결재함으로";
+        clearBusy(btn);
       }
     });
 
@@ -1306,8 +1452,7 @@
       const box = $("#voucherResult");
       const body = { vendor: form.vendor.value.trim(), amount: form.amount.value.trim(), memo: form.memo.value.trim() };
       if (!body.vendor || !body.amount) { toast("거래처와 금액을 적어 주세요.", "err"); return; }
-      btn.disabled = true;
-      btn.textContent = "AI 분류 중…";
+      setBusy(btn, "AI 분류 중…");
       try {
         const res = await api("/v1/dodo/finance/voucher", { method: "POST", body });
         const g = res.classification || {};
@@ -1321,12 +1466,13 @@
         form.vendor.value = "";
         form.amount.value = "";
         form.memo.value = "";
-        await Promise.all([loadFinance(), loadCollab(), loadApprovals(), loadPipeline()]);
+        state.space = "finance";
+        $("#fSpace").value = "finance";
+        await Promise.all([loadFinance(), refreshAfterWrite({ item: res.item, sourceCode: "finance" }), loadApprovals()]);
       } catch (err) {
         paintResult(box, "err", "전표 등록 실패", [esc(err.message)]);
       } finally {
-        btn.disabled = false;
-        btn.textContent = "전표 등록 → AI 분류";
+        clearBusy(btn);
       }
     });
 
@@ -1338,17 +1484,19 @@
       const box = $("#learnResult");
       const body = { pattern: form.pattern.value.trim(), account: form.account.value.trim() };
       if (!body.pattern || !body.account) { toast("거래처 패턴과 계정과목을 적어 주세요.", "err"); return; }
-      btn.disabled = true;
+      setBusy(btn, "등록 중…");
       try {
         const res = await api("/v1/dodo/finance/learn", { method: "POST", body });
         paintResult(box, "ok", "학습 규칙을 등록했습니다", [esc(res.item.topic)], "다음 전표부터 이 규칙으로 분류합니다.");
         form.pattern.value = "";
         form.account.value = "";
-        await Promise.all([loadFinance(), loadCollab()]);
+        state.space = "finance";
+        $("#fSpace").value = "finance";
+        await Promise.all([loadFinance(), refreshAfterWrite({ item: res.item, sourceCode: "finance" })]);
       } catch (err) {
         paintResult(box, "err", "규칙 등록 실패", [esc(err.message)]);
       } finally {
-        btn.disabled = false;
+        clearBusy(btn);
       }
     });
   }
