@@ -887,6 +887,10 @@
   // ── 협업 저장공간 ───────────────────────────────────────────
   function entryBadges(item) {
     const badges = (item.badges || []).map((b) => '<span class="badge ' + esc(b.code) + '">' + esc(b.label) + "</span>");
+    // 🔗 영업 콘솔 AI 소통 채널에도 동시 기록된 협업 건(양방향 연결).
+    if (item.meta && (item.meta.sales_channel_log_id || (item.meta.sales_sync && item.meta.sales_sync.ok))) {
+      badges.push('<span class="badge sales">영업 콘솔 동시 기록</span>');
+    }
     if (item.visibility === "demo") badges.push('<span class="badge demo">데모</span>');
     return badges.join("");
   }
@@ -970,12 +974,24 @@
     const acts = (item.action_items || []).length
       ? '<ul class="acts">' + item.action_items.map((a) => "<li><span>" + esc(a.text) + (a.owner ? " · " + esc(a.owner) : "") + "</span></li>").join("") + "</ul>"
       : "";
+    const salesLogId = item.meta && item.meta.sales_channel_log_id ? String(item.meta.sales_channel_log_id) : null;
+    const salesUrl = (item.meta && item.meta.sales_console_url) || "https://cloud.aidodo.kr/sales/?tenant=krsys#/kr-office";
+    const approvalLabel = (item.meta && ((item.meta.approval_line && item.meta.approval_line.label) || item.meta.approval_line_label)) || null;
+    const salesRow = salesLogId || approvalLabel
+      ? "<dt>영업 콘솔</dt><dd>" +
+        (salesLogId
+          ? '<a href="' + esc(salesUrl) + '" target="_blank" rel="noreferrer">영업 콘솔에서 보기</a> <span class="mono" style="font-size:11px">' + esc(salesLogId.slice(0, 8)) + "</span>"
+          : "—") +
+        (approvalLabel ? "<br>결재선: <b>" + esc(approvalLabel) + "</b>" : "") +
+        "</dd>"
+      : "";
     body.innerHTML =
       "<h3>" + esc(item.topic) + "</h3>" +
       '<div class="meta">' + esc(whenText(item.created_at)) + " · " + esc(item.source_label || item.source_type) + (item.channel_site ? " · " + esc(item.channel_site) : "") + "</div>" +
       '<div class="r1" style="display:flex;gap:5px;flex-wrap:wrap">' + entryBadges(item) + "</div>" +
       '<dl class="kv">' +
       "<dt>참여자</dt><dd>" + esc((item.participants || []).join(" · ")) + "</dd>" +
+      salesRow +
       "<dt>외부 일 원천</dt><dd>" + esc(item.external_ref || "—") + "</dd>" +
       "<dt>TRACE</dt><dd>" + (item.trace_id ? '<span class="mono" style="font-size:11.5px">' + esc(item.trace_id) + "</span>" : "—") + "</dd>" +
       "<dt>결재</dt><dd>" + esc(item.approval_ref || (gate.requires_human ? "결재 대기" : "불필요(자동 협업)")) + "</dd>" +
@@ -1355,6 +1371,10 @@
         const res = await api("/v1/dodo/collab/dispatch", { method: "POST", body });
         const reply = res.panc && res.panc.reply ? nl(res.panc.reply) : "응답 없음 (" + esc((res.panc && res.panc.error) || "") + ")";
         const brief = Boolean(res.panc && res.panc.brief);
+        const sales = res.sales || null;
+        const salesLine = sales && sales.ok
+          ? "영업 콘솔에도 동시 기록됨" + (sales.approval_line_label || (sales.approvalLine && sales.approvalLine.label) ? " — 결재선: <b>" + esc(sales.approval_line_label || sales.approvalLine.label) + "</b>" : "") + " · <a href=\"" + esc(sales.console_url || sales.consoleUrl || "https://cloud.aidodo.kr/sales/?tenant=krsys#/kr-office") + "\" target=\"_blank\" rel=\"noreferrer\">영업 콘솔에서 보기</a>"
+          : (sales && sales.skipped ? "영업 콘솔 기록 없음 — 영업과 무관한 질문으로 판별됨" : "");
         paintResult(
           box,
           res.panc && res.panc.ok ? "ok" : "err",
@@ -1363,7 +1383,7 @@
             "판크 명함: <b>" + esc((res.panc && res.panc.card && res.panc.card.displayName) || body.card_id) + "</b> · " + (brief ? "단순 질문 → 짧은 답변" : "일 요청 → 협업 정리"),
             "응답 요약: " + reply.slice(0, 900),
             "기록: " + esc(res.item.topic) + (res.delivery ? " · 피클 전달 <b>" + esc(res.delivery.status) + "</b>" : ""),
-          ],
+          ].concat(salesLine ? [salesLine] : []),
           "TRACE: " + (res.trace_id ? esc(res.trace_id) : "미연결") + (res.approval && res.approval.external_id ? " · 결재 대기 " + esc(res.approval.external_id) : ""),
         );
         form.work.value = "";
@@ -1514,7 +1534,15 @@
   }
 
   bind();
-  reloadAll();
+  reloadAll().then(function () {
+    // 🔗 ?entry=<id> 직링크 — 영업 콘솔에서 넘어온 협업 건을 바로 연다.
+    var deepEntry = params.get("entry");
+    if (deepEntry) {
+      openEntry(deepEntry);
+      var detail = document.getElementById("detailCard");
+      if (detail && detail.scrollIntoView) detail.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
 })();
 </script>
 </body>
