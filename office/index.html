@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>도도 오피스 · DODO OFFICE — CS에서 영업, 오피스 협업·결재·TRACE까지 | AIDODO</title>
+<meta name="description" content="도도 오피스(DODO OFFICE)는 AIDODO의 독립 업무 오피스입니다. CS·영업에서 넘어온 일이 판크(PANC)·PPR·Agent Hub·TRACE를 거쳐 협업 저장공간과 결재함으로 이어지는 전 과정을 한 화면에서 확인하고, 판크 AI에 일을 넘겨 협업 기록으로 자동 적재합니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://aidodo.kr/office/">
+<meta name="theme-color" content="#0F172A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIDODO · 도도 오피스">
+<meta property="og:title" content="도도 오피스 — CS·영업에서 오피스까지 한 줄기로">
+<meta property="og:description" content="CS·영업 유입 → 판크·피클 전달 → 협업 저장공간 → 결재함·TRACE. AIDODO 도도 오피스에서 전체 흐름을 직접 확인하세요.">
+<meta property="og:url" content="https://aidodo.kr/office/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%230F172A'/%3E%3Cpath d='M18 45 32 18l14 27' stroke='%23fff' stroke-width='4.2' fill='none'/%3E%3Crect x='42' y='43' width='8' height='8' fill='%23B08344'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --navy:#0B1220; --navy-2:#111C30; --navy-3:#1B2941;
+    --ink:#0B1220; --slate:#334155; --muted:#5C6A7E; --muted-2:#7C8A9C;
+    --line:#E3E8EF; --line-2:#EEF2F7; --bg:#FFFFFF; --soft:#F6F8FB; --soft-2:#EDF1F6;
+    --accent:#1D4ED8; --gold:#B08344; --gold-soft:#F6EEE2;
+    --ok:#0F766E; --ok-soft:#E6F4F1; --warn:#A5691B; --warn-soft:#FBF1E2; --bad:#A3342B; --bad-soft:#FBEBE9;
+    --r:16px; --r-sm:11px;
+    --shadow-sm:0 1px 2px rgba(16,24,40,.05);
+    --shadow:0 10px 30px -18px rgba(16,24,40,.28), 0 2px 6px rgba(16,24,40,.04);
+    --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px 72px}
+
+  /* ── 헤더 ── */
+  header.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+  .top-in{max-width:1180px;margin:0 auto;padding:11px 20px;display:flex;align-items:center;gap:12px}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand .mark{width:30px;height:30px;border-radius:9px;background:var(--navy);display:grid;place-items:center;flex:none}
+  .brand .mark svg{width:17px;height:17px}
+  .brand b{font-size:15.5px;letter-spacing:-.01em;white-space:nowrap}
+  .brand small{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);font-weight:600;margin-top:-1px}
+  .top-nav{display:flex;gap:2px;margin-left:14px;flex:1;min-width:0;overflow:hidden}
+  .top-nav a{font-size:13.5px;color:var(--muted);padding:7px 10px;border-radius:9px;white-space:nowrap}
+  .top-nav a:hover{background:var(--soft);color:var(--ink)}
+  .top-right{display:flex;align-items:center;gap:8px;margin-left:auto}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.02em;padding:5px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:#fff;white-space:nowrap}
+  .pill .dot{width:6px;height:6px;border-radius:50%;background:var(--muted-2)}
+  .pill.live{color:var(--ok);border-color:#CDE8E2;background:var(--ok-soft)}
+  .pill.live .dot{background:var(--ok);box-shadow:0 0 0 3px rgba(15,118,110,.14)}
+  .pill.demo{color:var(--warn);border-color:#F0DEC3;background:var(--warn-soft)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:13px;font-weight:700;padding:8px 13px;border-radius:10px;cursor:pointer;white-space:nowrap;transition:.15s}
+  .btn:hover{border-color:#C9D3E1;background:var(--soft)}
+  .btn-dark{background:var(--navy);border-color:var(--navy);color:#fff}
+  .btn-dark:hover{background:var(--navy-2);border-color:var(--navy-2)}
+  .btn-gold{background:var(--gold);border-color:var(--gold);color:#fff}
+  .btn-gold:hover{filter:brightness(1.05)}
+  .btn-sm{padding:6px 10px;font-size:12px;border-radius:9px}
+  .btn-ghost{background:transparent}
+  .btn[disabled]{opacity:.5;cursor:not-allowed}
+  .top-nav-toggle{display:none}
+
+  /* ── 히어로 ── */
+  .hero{padding:34px 0 8px}
+  .kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 10px}
+  h1{margin:0 0 12px;font-size:clamp(27px,4.4vw,40px);line-height:1.22;letter-spacing:-.025em;font-weight:800}
+  h1 em{font-style:normal;color:var(--gold)}
+  .lede{margin:0;color:var(--slate);font-size:15.5px;max-width:820px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+  .chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--slate)}
+  .chip.panc{border-color:#D9C7A8;background:var(--gold-soft);color:#7E5A25}
+  .chip.ppr{border-color:#CBD9F6;background:#EEF3FE;color:#1F3FA0}
+  .chip.hub{border-color:#D4E3EC;background:#EDF6FA;color:#1C5B76}
+  .chip.trace{border-color:#D8D2EC;background:#F1EFFB;color:#463A8C}
+  .chip.dodo{border-color:var(--line);background:var(--soft-2);color:var(--slate)}
+
+  /* ── 파이프라인 ── */
+  section.pipe{margin:26px 0 8px}
+  .pipe-head{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .pipe-head h2{margin:0;font-size:19px;letter-spacing:-.015em}
+  .pipe-head p{margin:0;font-size:12.5px;color:var(--muted)}
+  .pipe-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+  .stage{position:relative;border:1px solid var(--line);border-radius:14px;background:#fff;padding:12px 12px 11px;box-shadow:var(--shadow-sm);min-width:0}
+  .stage .no{font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--muted-2)}
+  .stage .lb{font-size:13px;font-weight:750;margin:2px 0 6px;letter-spacing:-.01em}
+  .stage .ct{font-size:22px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+  .stage .ct small{font-size:11px;font-weight:700;color:var(--muted);margin-left:3px}
+  .stage .md{display:inline-block;margin-top:7px;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:6px;background:var(--soft-2);color:var(--muted)}
+  .stage .md.PANC{background:var(--gold-soft);color:#7E5A25}
+  .stage .md.PPR{background:#EEF3FE;color:#1F3FA0}
+  .stage .md.AGENT_HUB{background:#EDF6FA;color:#1C5B76}
+  .stage .md.TRACE{background:#F1EFFB;color:#463A8C}
+  .stage .md.DODO{background:var(--navy);color:#fff}
+  .stage .nt{font-size:10.5px;color:var(--muted-2);margin-top:6px;line-height:1.35;overflow-wrap:anywhere}
+  .pipe-note{margin:10px 0 0;font-size:11.5px;color:var(--muted-2)}
+
+  /* ── 공통 섹션 ── */
+  section.block{margin:38px 0 0;scroll-margin-top:78px}
+  .block-head{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .block-head .t{min-width:0}
+  .block-head h2{margin:0;font-size:21px;letter-spacing:-.02em}
+  .block-head h2 span{color:var(--gold);font-weight:800;margin-right:6px}
+  .block-head p{margin:4px 0 0;font-size:13px;color:var(--muted);max-width:760px}
+  .block-head .spacer{flex:1}
+  .card{border:1px solid var(--line);border-radius:var(--r);background:#fff;box-shadow:var(--shadow-sm)}
+  .card-pad{padding:16px}
+  .card-h{display:flex;align-items:center;gap:8px;padding:13px 16px;border-bottom:1px solid var(--line-2)}
+  .card-h b{font-size:14px}
+  .card-h .tag{font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:2px 7px;border-radius:6px;background:var(--soft-2);color:var(--muted)}
+
+  /* ── 협업 저장공간 ── */
+  .collab-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px;align-items:start}
+  .toolbar{display:flex;flex-wrap:wrap;gap:7px;padding:12px 14px;border-bottom:1px solid var(--line-2);align-items:center}
+  .toolbar select,.toolbar input{font-family:inherit;font-size:12.5px;border:1px solid var(--line);border-radius:9px;padding:7px 9px;background:#fff;color:var(--ink);max-width:100%}
+  .toolbar input[type=search]{flex:1;min-width:130px}
+  .src-chips{display:flex;flex-wrap:wrap;gap:5px;padding:0 0 10px}
+  .src-chips button{font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}
+  .src-chips button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  .timeline{padding:6px 0}
+  .entry{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line-2);background:#fff;padding:13px 16px;cursor:pointer}
+  .entry:last-child{border-bottom:0}
+  .entry:hover{background:var(--soft)}
+  .entry.sel{background:#F2F6FD;box-shadow:inset 3px 0 0 var(--accent)}
+  .entry .r1{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:5px}
+  .badge{font-size:10.5px;font-weight:800;letter-spacing:.02em;padding:2px 7px;border-radius:6px;background:var(--soft-2);color:var(--slate);white-space:nowrap}
+  .badge.cs{background:#EAF3FB;color:#1F5F8B}
+  .badge.sales{background:#EAF6EE;color:#1B6B3A}
+  .badge.panc_ai,.badge.panc{background:var(--gold-soft);color:#7E5A25}
+  .badge.pickle{background:#F1EFFB;color:#463A8C}
+  .badge.approval{background:var(--bad-soft);color:var(--bad)}
+  .badge.owner,.badge.director_lee{background:#F4F0FA;color:#5B3E86}
+  .badge.demo{background:var(--warn-soft);color:var(--warn)}
+  .badge.trace{background:#F1EFFB;color:#463A8C}
+  .entry .topic{font-size:14px;font-weight:750;letter-spacing:-.01em;margin:0 0 3px;overflow-wrap:anywhere}
+  .entry .sum{font-size:12.5px;color:var(--muted);margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+  .entry .when{font-size:11px;color:var(--muted-2);margin-top:6px;display:flex;gap:8px;flex-wrap:wrap}
+  .empty{padding:26px 16px;text-align:center;color:var(--muted-2);font-size:13px}
+  .more{padding:10px 16px;border-top:1px solid var(--line-2);display:flex;justify-content:center}
+
+  /* 상세 */
+  .detail h3{margin:0 0 4px;font-size:16px;letter-spacing:-.015em;overflow-wrap:anywhere}
+  .detail .meta{font-size:11.5px;color:var(--muted-2);margin-bottom:10px;overflow-wrap:anywhere}
+  .kv{display:grid;grid-template-columns:88px minmax(0,1fr);gap:4px 10px;font-size:12.5px;margin:10px 0}
+  .kv dt{color:var(--muted-2);font-weight:700}
+  .kv dd{margin:0;overflow-wrap:anywhere}
+  .mods{display:flex;flex-direction:column;gap:6px;margin:10px 0 0}
+  .mod{display:flex;gap:8px;align-items:flex-start;font-size:12px;border:1px solid var(--line-2);border-radius:10px;padding:7px 9px;background:var(--soft)}
+  .mod .c{flex:none;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;background:#fff;border:1px solid var(--line);color:var(--muted)}
+  .mod .r{color:var(--slate);overflow-wrap:anywhere}
+  .reply{margin:10px 0 0;border:1px solid #E7D9BF;background:#FFFBF4;border-radius:11px;padding:10px 11px;font-size:12.5px;white-space:pre-wrap;overflow-wrap:anywhere;color:#4A3B22}
+  .reply .who{display:block;font-size:10.5px;font-weight:800;letter-spacing:.04em;color:#8A6A34;margin-bottom:5px}
+  .acts{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+  .acts li{font-size:12.5px;display:flex;gap:6px;align-items:flex-start;color:var(--slate)}
+  .acts li:before{content:"☐";color:var(--gold);font-size:12px;line-height:1.5}
+  .gate{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+
+  /* ── 전달 패널 ── */
+  .dispatch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .path .card-h{border-bottom:1px solid var(--line-2)}
+  .path .card-h .no{width:22px;height:22px;border-radius:7px;background:var(--navy);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;flex:none}
+  .path .hint{font-size:12px;color:var(--muted);margin:0 0 10px;line-height:1.5}
+  .field{display:block;margin:0 0 9px}
+  .field span{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:4px}
+  .field input,.field textarea,.field select{width:100%;font-family:inherit;font-size:13.5px;border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:#fff;color:var(--ink)}
+  .field textarea{min-height:84px;resize:vertical;line-height:1.55}
+  .field input:focus,.field textarea:focus,.field select:focus{outline:2px solid #C9DBFA;border-color:#9FBEEF}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .form-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:2px}
+  .form-note{font-size:11px;color:var(--muted-2);line-height:1.45}
+  .result{margin-top:11px;border-radius:11px;border:1px solid var(--line);background:var(--soft);padding:10px 11px;font-size:12.5px;display:none}
+  .result.show{display:block}
+  .result.ok{border-color:#CDE8E2;background:var(--ok-soft);color:#124C46}
+  .result.err{border-color:#F0D3CE;background:var(--bad-soft);color:#7A2A22}
+  .result b{display:block;margin-bottom:4px;font-size:12.5px}
+  .result .ln{overflow-wrap:anywhere;white-space:pre-wrap}
+  .result .mini{font-size:11.5px;color:var(--muted);margin-top:6px}
+
+  /* ── 결재함 · TRACE ── */
+  .gov-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+  .appr{padding:12px 16px;border-bottom:1px solid var(--line-2)}
+  .appr:last-child{border-bottom:0}
+  .appr .t{font-size:13.5px;font-weight:750;overflow-wrap:anywhere}
+  .appr .m{font-size:11.5px;color:var(--muted-2);margin-top:3px;overflow-wrap:anywhere}
+  .appr .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px;align-items:center}
+  .appr .sum{font-size:12px;color:var(--muted);margin-top:5px;overflow-wrap:anywhere}
+  .trace-row{padding:10px 16px;border-bottom:1px solid var(--line-2);font-size:12.5px}
+  .trace-row:last-child{border-bottom:0}
+  .trace-row .t{font-weight:700;overflow-wrap:anywhere}
+  .trace-row .m{color:var(--muted-2);font-size:11px;margin-top:2px;overflow-wrap:anywhere}
+  .steps{display:flex;gap:3px;margin-top:5px;flex-wrap:wrap}
+  .step{font-size:9.5px;font-weight:800;letter-spacing:.03em;padding:2px 5px;border-radius:5px;background:var(--soft-2);color:var(--muted-2)}
+  .step.on{background:var(--navy);color:#fff}
+  .legend{display:flex;flex-direction:column;gap:8px;padding:14px 16px}
+  .legend .li{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--slate);line-height:1.5}
+  .legend .li b{flex:none;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;background:var(--soft-2);color:var(--muted)}
+  .legend .li b.PANC{background:var(--gold-soft);color:#7E5A25}
+  .legend .li b.PPR{background:#EEF3FE;color:#1F3FA0}
+  .legend .li b.AGENT_HUB{background:#EDF6FA;color:#1C5B76}
+  .legend .li b.TRACE{background:#F1EFFB;color:#463A8C}
+  .legend .li b.DODO{background:var(--navy);color:#fff}
+
+  /* ── HR · Finance 모듈 ── */
+  .mod-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+  .mstat{border:1px solid var(--line);border-radius:14px;background:#fff;padding:13px 14px;box-shadow:var(--shadow-sm);min-width:0}
+  .mstat .k{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:-.005em}
+  .mstat .v{font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.15;margin-top:4px;font-variant-numeric:tabular-nums}
+  .mstat .v small{font-size:11.5px;font-weight:700;color:var(--muted);margin-left:2px}
+  .mstat .s{font-size:11px;color:var(--muted-2);margin-top:3px;overflow-wrap:anywhere}
+  .mstat.ok{border-color:#CDE8E2;background:var(--ok-soft)}
+  .mstat.warn{border-color:#F0DEC3;background:var(--warn-soft)}
+  .mod-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;align-items:start}
+  .tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+  .tbl th{text-align:left;font-size:11px;font-weight:800;letter-spacing:.03em;color:var(--muted-2);padding:8px 12px;background:var(--soft);border-bottom:1px solid var(--line-2);white-space:nowrap}
+  .tbl td{padding:9px 12px;border-bottom:1px solid var(--line-2);vertical-align:top;overflow-wrap:anywhere}
+  .tbl tr:last-child td{border-bottom:0}
+  .tbl .nm{font-weight:750}
+  .tbl .sub{font-size:11px;color:var(--muted-2);margin-top:2px}
+  .tbl-wrap{overflow-x:auto}
+  .st{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:6px;background:var(--soft-2);color:var(--muted);white-space:nowrap}
+  .st.wait{background:var(--warn-soft);color:var(--warn)}
+  .st.ok{background:var(--ok-soft);color:var(--ok)}
+  .st.auto{background:#EEF3FE;color:#1F3FA0}
+  .flowline{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;color:var(--muted-2);padding:10px 16px;border-top:1px solid var(--line-2);background:var(--soft)}
+  .flowline b{font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;background:#fff;border:1px solid var(--line);color:var(--muted)}
+  .flowline .ar{color:var(--line)}
+
+  /* ── 모달 ── */
+  .veil{position:fixed;inset:0;background:rgba(11,18,32,.52);z-index:80;display:none;align-items:center;justify-content:center;padding:18px}
+  .veil.show{display:flex}
+  .modal{background:#fff;border-radius:18px;max-width:430px;width:100%;padding:20px;box-shadow:var(--shadow-lg)}
+  .modal h3{margin:0 0 6px;font-size:17px}
+  .modal p{margin:0 0 12px;font-size:12.5px;color:var(--muted);line-height:1.55}
+  .modal .foot{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+
+  footer.foot{margin-top:48px;border-top:1px solid var(--line);padding:22px 0 0;font-size:12px;color:var(--muted-2);line-height:1.7}
+  footer.foot a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+  footer.foot .links{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:8px}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);background:var(--navy);color:#fff;padding:10px 14px;border-radius:11px;font-size:13px;z-index:120;opacity:0;transition:.2s;pointer-events:none;max-width:min(92vw,520px)}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ── 반응형 ── */
+  @media (max-width:1024px){
+    .pipe-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .collab-grid,.dispatch-grid,.gov-grid{grid-template-columns:minmax(0,1fr)}
+    .mod-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .mod-grid{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:719px){
+    .top-nav{display:none}
+    .top-nav.open{display:flex;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:#fff;border-bottom:1px solid var(--line);padding:8px 14px 12px;gap:2px;box-shadow:var(--shadow)}
+    .top-nav.open a{padding:9px 8px}
+    .top-nav-toggle{display:inline-flex}
+    .hero{padding:24px 0 4px}
+    .pipe-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .stage .ct{font-size:19px}
+    .field-row{grid-template-columns:1fr}
+    .kv{grid-template-columns:76px minmax(0,1fr)}
+    .wrap{padding:0 14px 56px}
+    .top-in{padding:10px 14px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="https://aidodo.kr/" aria-label="AIDODO 도도 오피스">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none"><path d="M18 45 32 18l14 27" stroke="#fff" stroke-width="4.6"/><rect x="42" y="43" width="8" height="8" fill="#B08344"/></svg>
+      </span>
+      <span><b>도도 오피스</b><small>DODO OFFICE</small></span>
+    </a>
+    <nav class="top-nav" id="topNav" aria-label="도도 오피스 섹션">
+      <a href="#pipeline">연결 흐름</a>
+      <a href="#collab">협업 저장공간</a>
+      <a href="#dispatch">외부 일 → 판크·피클</a>
+      <a href="#hr">HR · 인사</a>
+      <a href="#finance">Finance · 재무</a>
+      <a href="#governance">결재함 · TRACE</a>
+    </nav>
+    <div class="top-right">
+      <span class="pill" id="modePill"><span class="dot"></span> 연결 확인 중</span>
+      <button class="btn btn-sm btn-ghost top-nav-toggle" id="navToggle" type="button" aria-expanded="false">☰</button>
+      <button class="btn btn-sm" id="authBtn" type="button">운영자 모드</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="kicker">AIDODO · DODO OFFICE</p>
+    <h1>CS·영업에서 <em>도도 오피스</em>까지 —<br>일이 흘러가는 길을 한 화면에서 확인합니다</h1>
+    <p class="lede">
+      고객센터(CS)와 영업(B2B)에서 시작된 일이 <b>판크(PANC)</b>의 명함 AI와 <b>피클</b>을 거쳐
+      <b>협업 저장공간</b>에 쌓이고, 돈·법률이 걸린 건은 <b>결재함</b>과 <b>TRACE</b>로 이어집니다.
+      도도 오피스는 그 전 과정을 고객사·도입 검토 담당자가 직접 눌러 보고 확인하는 독립 업무 오피스입니다.
+    </p>
+    <div class="hero-meta">
+      <span class="chip panc">PANC · 명함 AI 협업</span>
+      <span class="chip ppr">PPR · 의도·맥락·권한</span>
+      <span class="chip hub">Agent Hub · CS·영업 Agent</span>
+      <span class="chip trace">TRACE · 게이트·6단계 기록</span>
+      <span class="chip dodo">도도 오피스 · 협업·결재</span>
+    </div>
+  </section>
+
+  <section class="pipe" id="pipeline">
+    <div class="pipe-head">
+      <h2>CS → 영업 → 도도 오피스 연결 흐름</h2>
+      <p id="pipeScope">기준 확인 중…</p>
+    </div>
+    <div class="pipe-grid" id="pipeGrid" aria-live="polite">
+      <div class="stage"><div class="no">STEP 1</div><div class="lb">CS 접수</div><div class="ct">—</div><div class="md AGENT_HUB">Agent Hub</div></div>
+      <div class="stage"><div class="no">STEP 2</div><div class="lb">영업 기회</div><div class="ct">—</div><div class="md AGENT_HUB">Agent Hub</div></div>
+      <div class="stage"><div class="no">STEP 3</div><div class="lb">판크·피클 전달</div><div class="ct">—</div><div class="md PANC">PANC</div></div>
+      <div class="stage"><div class="no">STEP 4</div><div class="lb">협업 저장공간</div><div class="ct">—</div><div class="md DODO">도도 오피스</div></div>
+      <div class="stage"><div class="no">STEP 5</div><div class="lb">결재 대기</div><div class="ct">—</div><div class="md TRACE">TRACE</div></div>
+      <div class="stage"><div class="no">STEP 6</div><div class="lb">TRACE 사건</div><div class="ct">—</div><div class="md TRACE">PPR · TRACE</div></div>
+    </div>
+    <p class="pipe-note" id="pipeNote">각 단계는 어느 모듈을 거쳐 들어왔는지 배지로 표시합니다 — PANC(정체성·명함 AI) · PPR(의도·권한) · Agent Hub(직무 Agent 실행) · TRACE(게이트·기록) · 도도 오피스(협업·결재).</p>
+  </section>
+
+  <!-- ① 협업 저장공간 -->
+  <section class="block" id="collab">
+    <div class="block-head">
+      <div class="t">
+        <h2><span>①</span>협업 저장공간</h2>
+        <p>이동수 이사 · 이영도 대표 · 판크 AI · 피클 사이의 소통, 그리고 CS·영업·판크에서 넘어온 일이 한 타임라인에 쌓입니다. 출처 배지(영업 유입 · CS 유입 · 판크 경유 · 직접 기록)로 구분합니다.</p>
+      </div>
+      <div class="spacer"></div>
+      <button class="btn btn-sm" id="collabRefresh" type="button">새로고침</button>
+    </div>
+
+    <div class="collab-grid">
+      <div class="card">
+        <div class="toolbar">
+          <select id="fSpace" aria-label="협업 공간"></select>
+          <select id="fParticipant" aria-label="참여자">
+            <option value="">참여자 전체</option>
+            <option value="이영도">이영도 대표</option>
+            <option value="이동수">이동수 이사</option>
+            <option value="판크">판크 AI</option>
+            <option value="피클">피클</option>
+          </select>
+          <input id="fQ" type="search" placeholder="안건·내용·접수번호 검색" aria-label="검색">
+          <button class="btn btn-sm btn-dark" id="fGo" type="button">검색</button>
+        </div>
+        <div class="toolbar" style="padding-top:0;border-bottom:0">
+          <div class="src-chips" id="srcChips" role="group" aria-label="출처 필터"></div>
+        </div>
+        <div class="timeline" id="timeline" aria-live="polite">
+          <div class="empty">불러오는 중…</div>
+        </div>
+        <div class="more"><button class="btn btn-sm btn-ghost" id="moreBtn" type="button" hidden>더 보기</button></div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+        <div class="card detail" id="detailCard">
+          <div class="card-h"><b>기록 상세</b><span class="tag" id="detailTag">선택 없음</span></div>
+          <div class="card-pad" id="detailBody">
+            <p class="form-note">왼쪽 타임라인에서 기록을 고르면, 어느 모듈을 거쳐 들어왔는지·판크 AI 응답·다음 행동·TRACE 연결까지 그대로 보여 줍니다.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><b>협업 내용 직접 등록</b><span class="tag">직접 기록</span></div>
+          <div class="card-pad">
+            <form id="entryForm">
+              <label class="field"><span>안건</span><input name="topic" maxlength="160" placeholder="예: 12월 4주 경영진 협업 — 수납기 납품 일정" required></label>
+              <label class="field"><span>협업 내용</span><textarea name="content" maxlength="4000" placeholder="이동수 이사와 판크가 맞춘 내용, 결정 사항, 다음 행동을 적어 주세요." required></textarea></label>
+              <div class="field-row">
+                <label class="field"><span>협업 공간</span><select name="space_key" data-space-select></select></label>
+                <label class="field"><span>참여자</span><input name="participants" placeholder="이영도 대표, 이동수 이사, 판크 AI"></label>
+              </div>
+              <div class="form-foot">
+                <button class="btn btn-gold" type="submit" id="entryGo">기록 저장</button>
+                <span class="form-note">체험 모드에서는 <b>데모 기록</b>으로 저장되어 누구나 볼 수 있습니다. 운영자 모드에서는 내부 기록으로 저장됩니다.</span>
+              </div>
+              <div class="result" id="entryResult" role="status"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ② 외부 일 전달 -->
+  <section class="block" id="dispatch">
+    <div class="block-head">
+      <div class="t">
+        <h2><span>②</span>외부 일 → 판크·피클 전달 &amp; 판크 AI 자동 적재</h2>
+        <p>아래 두 경로를 직접 눌러 보세요. 실행하면 <b>실제 저장소</b>에 기록이 생기고, 위 타임라인에 바로 나타납니다.</p>
+      </div>
+    </div>
+
+    <div class="dispatch-grid">
+      <div class="card path">
+        <div class="card-h"><span class="no">A</span><b>영업·CS 유입 테스트</b><span class="tag">경로 A</span></div>
+        <div class="card-pad">
+          <p class="hint">b2b.aidodo.kr 문의·cs.aidodo.kr 접수와 <b>같은 유입 함수</b>로 기록합니다. 실제 사이트에 들어온 영업·CS 건도 이 함수로 타임라인에 쌓입니다.</p>
+          <form id="inflowForm">
+            <div class="field-row">
+              <label class="field"><span>유입 경로</span>
+                <select name="channel">
+                  <option value="sales">영업 · B2B 문의</option>
+                  <option value="cs">CS · 고객센터 접수</option>
+                  <option value="mcp">MCP · AI 비서 접수</option>
+                  <option value="external_work">기타 외부 일</option>
+                </select>
+              </label>
+              <label class="field"><span>고객사(선택)</span><input name="company" maxlength="60" placeholder="예: 테스트상사"></label>
+            </div>
+            <label class="field"><span>들어온 일</span><textarea name="request" maxlength="2000" placeholder="예: 지방세 수납 키오스크 10대 견적과 납기 확인 요청" required></textarea></label>
+            <div class="form-foot">
+              <button class="btn btn-dark" type="submit" id="inflowGo">유입 실행 → 타임라인 확인</button>
+            </div>
+            <div class="result" id="inflowResult" role="status"></div>
+          </form>
+        </div>
+      </div>
+
+      <div class="card path">
+        <div class="card-h"><span class="no">B</span><b>판크 명함 AI 경유</b><span class="tag">경로 B</span></div>
+        <div class="card-pad">
+          <p class="hint">외부 일을 판크 명함 AI에게 전달하고, 판크가 정리한 답을 <b>그대로 협업 저장공간에 자동 적재</b>합니다. 피클 전달 큐에도 함께 남습니다.</p>
+          <form id="dispatchForm">
+            <div class="field-row">
+              <label class="field"><span>전달할 판크 명함</span><select name="card_id" id="cardSelect"></select></label>
+              <label class="field"><span>유입 경로</span>
+                <select name="channel">
+                  <option value="sales">영업 유입</option>
+                  <option value="cs">CS 유입</option>
+                  <option value="external_work">직접 기록</option>
+                  <option value="mcp">MCP 유입</option>
+                </select>
+              </label>
+            </div>
+            <label class="field"><span>판크에게 넘길 일</span><textarea name="work" maxlength="3000" placeholder="예: 수납기 10대 견적 문의 — 범위·납기 확인 필요. 판크가 협업 관점으로 정리해 주세요." required></textarea></label>
+            <div class="form-foot">
+              <button class="btn btn-gold" type="submit" id="dispatchGo">판크에 전달 → 자동 적재</button>
+            </div>
+            <div class="result" id="dispatchResult" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ HR · 인사 -->
+  <section class="block" id="hr">
+    <div class="block-head">
+      <div class="t">
+        <h2><span>③</span>HR · 인사 (근태·휴가·AI봇)</h2>
+        <p>KR-OFFICE HR 화면(조직의 오늘을 한눈에 · AI봇 활동 현황 · 봇 승인 대기)의 구성을 도도 오피스로 옮겼습니다. 휴가·초과근로·연차촉진은 사람 승인(A4)으로 결재함에 올라가고, 근태마감은 읽기·집계라 A2로 자동 처리됩니다.</p>
+      </div>
+      <div class="spacer"></div>
+      <button class="btn btn-sm" id="hrRefresh" type="button">새로고침</button>
+    </div>
+
+    <div class="mod-stats" id="hrStats">
+      <div class="mstat"><div class="k">AI봇 승인 대기</div><div class="v">—</div><div class="s">불러오는 중</div></div>
+      <div class="mstat"><div class="k">처리 완료</div><div class="v">—</div><div class="s">승인·반려 종결</div></div>
+      <div class="mstat"><div class="k">봇 실행 기록</div><div class="v">—</div><div class="s">이 공간 전체</div></div>
+      <div class="mstat"><div class="k">가동 AI봇</div><div class="v">4<small>기</small></div><div class="s">휴가 · 초과근로 · 연차촉진 · 근태마감</div></div>
+    </div>
+
+    <div class="mod-grid">
+      <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+        <div class="card">
+          <div class="card-h"><b>AI봇 활동 현황</b><span class="tag" id="hrScope">—</span></div>
+          <div class="tbl-wrap">
+            <table class="tbl" id="hrBots">
+              <thead><tr><th>봇</th><th>게이트</th><th>실행</th><th>대기</th><th>마지막 실행</th></tr></thead>
+              <tbody><tr><td colspan="5" style="color:var(--muted-2)">불러오는 중…</td></tr></tbody>
+            </table>
+          </div>
+          <div class="flowline">
+            <b>AGENT_HUB</b> 봇 실행 <span class="ar">→</span> <b>PPR</b> 의도·권한 <span class="ar">→</span> <b>TRACE</b> 게이트 <span class="ar">→</span> <b>DODO</b> 결재함·기록
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><b>봇 승인 대기 · 결재 현황</b><span class="tag">PPR 결재함 연동</span></div>
+          <div id="hrApprovals"><div class="empty">불러오는 중…</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><b>HR AI봇 실행</b><span class="tag">실행 기록 → 타임라인·결재함</span></div>
+        <div class="card-pad">
+          <form id="hrForm">
+            <label class="field"><span>실행할 AI봇</span>
+              <select name="bot">
+                <option value="leave_request">휴가 신청 Bot · A4 사람 승인</option>
+                <option value="overtime_review">초과근로 검토 Bot · A4 사람 승인</option>
+                <option value="annual_promotion">연차촉진 Bot · A4 지정 승인</option>
+                <option value="attendance_close">근태마감 Bot · A2 자동 기록</option>
+              </select>
+            </label>
+            <div class="field-row">
+              <label class="field"><span>대상 구성원</span><input name="employee" maxlength="60" placeholder="예: 조하영 (AI사업팀)"></label>
+              <label class="field"><span>일수(선택)</span><input name="days" inputmode="decimal" placeholder="0.5"></label>
+            </div>
+            <label class="field"><span>요청·상황</span><textarea name="detail" maxlength="1200" placeholder="예: 연차 0.5일 신청 — 12월 19일 오전. 대체 인력 확인 완료."></textarea></label>
+            <div class="form-foot">
+              <button class="btn btn-dark" type="submit" id="hrGo">봇 실행 → 결재함으로</button>
+              <span class="form-note">승인이 필요한 봇은 실제 결재 대기 큐로 올라가고, 운영자 모드에서 바로 승인·반려합니다.</span>
+            </div>
+            <div class="result" id="hrResult" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑤ Finance · 재무 -->
+  <section class="block" id="finance">
+    <div class="block-head">
+      <div class="t">
+        <h2><span>④</span>Finance · 재무 (AI 전표 처리 · 학습 규칙)</h2>
+        <p>KR-OFFICE Finance 화면(오늘 확인할 일 · 전표 처리 현황 · AI 학습 검토)의 구성을 옮겼습니다. AI가 계정과목 초안을 잡고, 기준 금액 이상은 담당자 검토(A4)로 결재함에 올립니다 — 실제 결제·지급은 하지 않습니다.</p>
+      </div>
+      <div class="spacer"></div>
+      <button class="btn btn-sm" id="finRefresh" type="button">새로고침</button>
+    </div>
+
+    <div class="mod-stats" id="finStats">
+      <div class="mstat"><div class="k">이번 공간 전표</div><div class="v">—</div><div class="s">AI 전표 처리 기록</div></div>
+      <div class="mstat ok"><div class="k">AI 자동 처리</div><div class="v">—</div><div class="s">자동 분류율</div></div>
+      <div class="mstat warn"><div class="k">담당자 검토 대기</div><div class="v">—</div><div class="s">A4 결재함으로</div></div>
+      <div class="mstat"><div class="k">학습 규칙</div><div class="v">—</div><div class="s">거래처 → 계정과목</div></div>
+    </div>
+
+    <div class="mod-grid">
+      <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+        <div class="card">
+          <div class="card-h"><b>전표 처리 현황</b><span class="tag" id="finScope">—</span></div>
+          <div class="tbl-wrap">
+            <table class="tbl" id="finVouchers">
+              <thead><tr><th>전표</th><th>계정과목</th><th>금액</th><th>상태</th></tr></thead>
+              <tbody><tr><td colspan="4" style="color:var(--muted-2)">불러오는 중…</td></tr></tbody>
+            </table>
+          </div>
+          <div class="flowline">
+            <b>AGENT_HUB</b> 전표 Agent <span class="ar">→</span> <b>PPR</b> 돈 축 판단 <span class="ar">→</span> <b>TRACE</b> A2/A4 <span class="ar">→</span> <b>DODO</b> 결재함·기록
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><b>학습 규칙 · AI 학습 검토</b><span class="tag">다음 전표에 적용</span></div>
+          <div id="finRules"><div class="empty">불러오는 중…</div></div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+        <div class="card">
+          <div class="card-h"><b>AI 전표 등록</b><span class="tag">계정과목 초안 → 결재</span></div>
+          <div class="card-pad">
+            <form id="voucherForm">
+              <div class="field-row">
+                <label class="field"><span>거래처</span><input name="vendor" maxlength="80" placeholder="예: 스타벅스 광명점"></label>
+                <label class="field"><span>금액(원)</span><input name="amount" inputmode="numeric" placeholder="45000"></label>
+              </div>
+              <label class="field"><span>적요</span><textarea name="memo" maxlength="600" placeholder="예: 팀 미팅 커피 — 12월 4주"></textarea></label>
+              <div class="form-foot">
+                <button class="btn btn-gold" type="submit" id="voucherGo">전표 등록 → AI 분류</button>
+                <span class="form-note">10만 원 이상은 담당자 검토(A4)로 결재함에 올라갑니다.</span>
+              </div>
+              <div class="result" id="voucherResult" role="status"></div>
+            </form>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><b>학습 규칙 등록</b><span class="tag">회사 규칙으로 적용</span></div>
+          <div class="card-pad">
+            <form id="learnForm">
+              <div class="field-row">
+                <label class="field"><span>거래처 패턴</span><input name="pattern" maxlength="80" placeholder="예: 스타벅스"></label>
+                <label class="field"><span>계정과목</span><input name="account" maxlength="40" placeholder="예: 복리후생비"></label>
+              </div>
+              <div class="form-foot"><button class="btn btn-sm btn-dark" type="submit" id="learnGo">규칙 등록</button></div>
+              <div class="result" id="learnResult" role="status"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ③ 결재함 · TRACE -->
+  <section class="block" id="governance">
+    <div class="block-head">
+      <div class="t">
+        <h2><span>⑤</span>결재함 · 판단코어 · 통합 TRACE</h2>
+        <p>돈(A4)·법률(A5)에 걸린 일은 AI가 확정하지 않습니다. TRACE 중앙 게이트가 사람 승인으로 넘기고, 승인·반려 결과는 같은 trace_id 의 Feedback 단계로 돌아옵니다.</p>
+      </div>
+      <div class="spacer"></div>
+      <button class="btn btn-sm" id="govRefresh" type="button">새로고침</button>
+    </div>
+
+    <div class="gov-grid">
+      <div class="card">
+        <div class="card-h"><b>결재함 (A4 · A5)</b><span class="tag" id="apprTag">—</span></div>
+        <div id="apprList" aria-live="polite"><div class="empty">불러오는 중…</div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+        <div class="card">
+          <div class="card-h"><b>통합 TRACE · 6단계</b><span class="tag" id="traceTag">—</span></div>
+          <div id="traceList" aria-live="polite"><div class="empty">불러오는 중…</div></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><b>모듈 역할</b><span class="tag">PPR v1.6 · TRACE v1.2</span></div>
+          <div class="legend" id="legend"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div><b>도도 오피스(DODO OFFICE)</b> — AIDODO의 독립 업무 오피스 · 운영 주식회사 케이알시스(KRSYS, krsys.net)</div>
+    <div>AI가 일하고 사람이 결정합니다. 결재·계약·결제는 사람 승인 없이 확정되지 않으며, 이 화면은 외부로 메일·메시지를 보내지 않습니다.</div>
+    <div class="links">
+      <a href="https://aidodo.kr/">AIDODO 허브</a>
+      <a href="https://b2b.aidodo.kr/">B2B 무역</a>
+      <a href="https://cs.aidodo.kr/">통합 고객센터</a>
+      <a href="https://cloud.aidodo.kr/">AX Cloud</a>
+      <a href="https://panc.krsys.net/">판크(PANC)</a>
+      <a href="/terms.html">이용약관</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </div>
+  </footer>
+</main>
+
+<!-- 운영자 모드 모달 -->
+<div class="veil" id="authVeil" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="modal">
+    <h3 id="authTitle">운영자 모드</h3>
+    <p>체험(비로그인)에서는 <b>데모 기록</b>만 보입니다. 실제 CS·영업 기록과 결재함은 관리자 인증이 필요합니다.</p>
+    <p style="margin-bottom:8px"><b>① 통합 로그인</b> — cloud.aidodo.kr 관리자 계정으로 로그인하면 이 화면이 자동으로 운영자 모드가 됩니다.</p>
+    <p style="margin-bottom:14px"><b>② 관리자 키</b> — 키를 이 브라우저 탭에만 보관하고 요청에만 씁니다(저장하지 않음).</p>
+    <label class="field"><span>관리자 키 (PLATFORM_ADMIN_KEY)</span><input id="keyInput" type="password" autocomplete="off" placeholder="관리자 키"></label>
+    <div class="foot">
+      <a class="btn btn-sm" href="https://cloud.aidodo.kr/account/" target="_blank" rel="noopener">통합 로그인 열기 ↗</a>
+      <button class="btn btn-sm btn-ghost" id="authCancel" type="button">닫기</button>
+      <button class="btn btn-sm btn-dark" id="authGo" type="button">이 탭에만 적용</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ── API 주소 ────────────────────────────────────────────────
+  // aidodo.kr/office/ 는 GitHub Pages(정적)라 API 는 api.aidodo.kr 를 부른다.
+  // office.aidodo.kr 로 옮겨도 상대경로 그대로 동작하고, 로컬 검수는 ?api= 로 바꾼다.
+  const params = new URLSearchParams(location.search);
+  const API = (params.get("api") || localStorage.getItem("dodo_office_api") || "https://api.aidodo.kr").replace(/\/+$/, "");
+  const state = {
+    key: sessionStorage.getItem("dodo_office_key") || "",
+    admin: false,
+    via: null,
+    config: null,
+    source: "",
+    space: "",
+    participant: "",
+    q: "",
+    limit: 30,
+    selected: null,
+    entries: [],
+  };
+
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+  const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const nl = (v) => esc(v).replace(/\n/g, "<br>");
+
+  function toast(msg, kind) {
+    const el = $("#toast");
+    el.textContent = msg;
+    el.style.background = kind === "err" ? "#A3342B" : kind === "ok" ? "#0F766E" : "#0B1220";
+    el.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.remove("show"), 3200);
+  }
+
+  async function api(path, opts) {
+    const o = opts || {};
+    const headers = { Accept: "application/json" };
+    if (state.key) headers["X-Admin-Key"] = state.key;
+    if (o.body !== undefined) headers["Content-Type"] = "application/json";
+    let res;
+    try {
+      res = await fetch(API + path, {
+        method: o.method || "GET",
+        headers,
+        credentials: "include",
+        body: o.body === undefined ? undefined : JSON.stringify(o.body),
+        cache: "no-store",
+      });
+    } catch (err) {
+      const e = new Error("API에 연결하지 못했습니다 — 네트워크 또는 API 상태를 확인하세요.");
+      e.status = 0;
+      throw e;
+    }
+    const text = await res.text();
+    let data = null;
+    try { data = text ? JSON.parse(text) : null; } catch (_) { data = { raw: text }; }
+    if (!res.ok) {
+      const e = new Error((data && (data.note || data.detail || data.error)) || ("HTTP " + res.status));
+      e.status = res.status;
+      e.data = data;
+      throw e;
+    }
+    return data;
+  }
+
+  function whenText(iso) {
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return "";
+    const pad = (n) => String(n).padStart(2, "0");
+    return d.getFullYear() + "." + pad(d.getMonth() + 1) + "." + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+  }
+
+  // ── 운영자 모드 ─────────────────────────────────────────────
+  function paintMode() {
+    const pill = $("#modePill");
+    if (state.admin) {
+      pill.className = "pill live";
+      pill.innerHTML = '<span class="dot"></span>운영자 모드' + (state.via === "sso" ? " · 통합 로그인" : state.via === "key" ? " · 관리자 키" : "");
+      $("#authBtn").textContent = "운영자 모드 해제";
+    } else {
+      pill.className = "pill demo";
+      pill.innerHTML = '<span class="dot"></span>체험 모드 · 데모 기록';
+      $("#authBtn").textContent = "운영자 모드";
+    }
+  }
+
+  async function loadConfig() {
+    const cfg = await api("/v1/dodo/office/config");
+    state.config = cfg;
+    state.admin = Boolean(cfg.auth && cfg.auth.admin);
+    state.via = (cfg.auth && cfg.auth.via) || null;
+    paintMode();
+
+    // 공간 선택
+    const opts = (cfg.spaces || []).map((s) => '<option value="' + esc(s.key) + '">' + esc(s.label) + "</option>").join("");
+    $("#fSpace").innerHTML = '<option value="">전체 협업 공간</option>' + opts;
+    $$("[data-space-select]").forEach((el) => { el.innerHTML = opts; });
+
+    // 출처 칩
+    const srcs = cfg.sources || [];
+    $("#srcChips").innerHTML =
+      '<button type="button" class="on" data-src="">출처 전체</button>' +
+      srcs.map((s) => '<button type="button" data-src="' + esc(s.code) + '">' + esc(s.label) + "</button>").join("");
+
+    // 판크 명함 선택
+    const cards = cfg.demo_cards || [];
+    $("#cardSelect").innerHTML = cards
+      .map((c) => '<option value="' + esc(c.id) + '">' + esc((c.displayName || c.id) + (c.title ? " · " + c.title : "")) + "</option>")
+      .join("");
+
+    // 모듈 범례
+    $("#legend").innerHTML = (cfg.modules || [])
+      .map((m) => '<div class="li"><b class="' + esc(m.code) + '">' + esc(m.name) + "</b><span>" + esc(m.role) + "</span></div>")
+      .join("");
+
+    return cfg;
+  }
+
+  // ── 파이프라인 ──────────────────────────────────────────────
+  async function loadPipeline() {
+    try {
+      const p = await api("/v1/dodo/pipeline");
+      const grid = $("#pipeGrid");
+      grid.innerHTML = (p.stages || [])
+        .map((s, i) => {
+          const ct = s.count === null || s.count === undefined ? "—" : String(s.count);
+          return (
+            '<div class="stage"><div class="no">STEP ' + (i + 1) + '</div>' +
+            '<div class="lb">' + esc(s.label) + "</div>" +
+            '<div class="ct">' + esc(ct) + "<small>건</small></div>" +
+            '<div class="md ' + esc(s.module || "") + '">' + esc((s.module || "").replace("AGENT_HUB", "Agent Hub")) + "</div>" +
+            '<div class="nt">' + esc(s.note || "") + "</div></div>"
+          );
+        })
+        .join("");
+      $("#pipeScope").textContent = p.scope === "all" ? "운영자 모드 · 실제 기록 전체 기준" : "체험 모드 · 데모 기록 기준";
+      $("#pipeNote").textContent = p.note || "";
+    } catch (err) {
+      $("#pipeScope").textContent = "흐름을 불러오지 못했습니다 — " + err.message;
+    }
+  }
+
+  // ── 협업 저장공간 ───────────────────────────────────────────
+  function entryBadges(item) {
+    const badges = (item.badges || []).map((b) => '<span class="badge ' + esc(b.code) + '">' + esc(b.label) + "</span>");
+    if (item.visibility === "demo") badges.push('<span class="badge demo">데모</span>');
+    return badges.join("");
+  }
+
+  function renderTimeline() {
+    const box = $("#timeline");
+    const items = state.entries || [];
+    if (!items.length) {
+      box.innerHTML = '<div class="empty">아직 기록이 없습니다. 아래 <b>경로 A</b>·<b>경로 B</b>를 실행하면 이 타임라인에 바로 나타납니다.</div>';
+      $("#moreBtn").hidden = true;
+      return;
+    }
+    box.innerHTML = items
+      .map(
+        (item) =>
+          '<button type="button" class="entry' + (state.selected === item.id ? " sel" : "") + '" data-id="' + esc(item.id) + '">' +
+          '<div class="r1">' + entryBadges(item) + "</div>" +
+          '<p class="topic">' + esc(item.topic) + "</p>" +
+          '<p class="sum">' + esc(item.summary || item.content || "") + "</p>" +
+          '<div class="when"><span>' + esc(whenText(item.created_at)) + "</span>" +
+          (item.external_ref ? "<span>· " + esc(item.external_ref) + "</span>" : "") +
+          (item.panc_card_name ? "<span>· " + esc(item.panc_card_name) + "</span>" : "") +
+          "</div></button>",
+      )
+      .join("");
+    $("#moreBtn").hidden = items.length < state.limit;
+  }
+
+  async function loadCollab() {
+    const qs = new URLSearchParams();
+    if (state.space) qs.set("space", state.space);
+    if (state.source) qs.set("source", state.source);
+    if (state.participant) qs.set("participant", state.participant);
+    if (state.q) qs.set("q", state.q);
+    qs.set("limit", String(state.limit));
+    try {
+      const data = await api("/v1/dodo/collab?" + qs.toString());
+      state.entries = data.items || [];
+      if (!data.auth || !data.auth.admin) {
+        // 공개 범위(데모) 안내는 배지로 충분하다 — 별도 배너로 놀라게 하지 않는다.
+      }
+      renderTimeline();
+      if (state.selected && !state.entries.some((i) => i.id === state.selected)) showDetail(null);
+    } catch (err) {
+      $("#timeline").innerHTML = '<div class="empty">기록을 불러오지 못했습니다 — ' + esc(err.message) + "</div>";
+    }
+  }
+
+  function showDetail(item) {
+    state.selected = item ? item.id : null;
+    const tag = $("#detailTag");
+    const body = $("#detailBody");
+    if (!item) {
+      tag.textContent = "선택 없음";
+      body.innerHTML = '<p class="form-note">왼쪽 타임라인에서 기록을 고르면, 어느 모듈을 거쳐 들어왔는지·판크 AI 응답·다음 행동·TRACE 연결까지 그대로 보여 줍니다.</p>';
+      return;
+    }
+    tag.textContent = item.space_key || "기록";
+    const gate = item.gate || {};
+    const mods = (item.modules || [])
+      .map((m) => '<div class="mod"><span class="c ' + esc(m.code) + '">' + esc(m.code) + '</span><span class="r">' + esc(m.role || "") + "</span></div>")
+      .join("");
+    const acts = (item.action_items || []).length
+      ? '<ul class="acts">' + item.action_items.map((a) => "<li><span>" + esc(a.text) + (a.owner ? " · " + esc(a.owner) : "") + "</span></li>").join("") + "</ul>"
+      : "";
+    body.innerHTML =
+      "<h3>" + esc(item.topic) + "</h3>" +
+      '<div class="meta">' + esc(whenText(item.created_at)) + " · " + esc(item.source_label || item.source_type) + (item.channel_site ? " · " + esc(item.channel_site) : "") + "</div>" +
+      '<div class="r1" style="display:flex;gap:5px;flex-wrap:wrap">' + entryBadges(item) + "</div>" +
+      '<dl class="kv">' +
+      "<dt>참여자</dt><dd>" + esc((item.participants || []).join(" · ")) + "</dd>" +
+      "<dt>외부 일 원천</dt><dd>" + esc(item.external_ref || "—") + "</dd>" +
+      "<dt>TRACE</dt><dd>" + (item.trace_id ? '<span class="mono" style="font-size:11.5px">' + esc(item.trace_id) + "</span>" : "—") + "</dd>" +
+      "<dt>결재</dt><dd>" + esc(item.approval_ref || (gate.requires_human ? "결재 대기" : "불필요(자동 협업)")) + "</dd>" +
+      "<dt>피클 전달</dt><dd>" + esc(item.delivery ? (item.delivery.target + " · " + item.delivery.status) : "—") + "</dd>" +
+      "</dl>" +
+      '<div class="reply" style="background:var(--soft);border-color:var(--line);color:var(--slate)"><span class="who">협업 내용</span>' + nl(item.content || "") + "</div>" +
+      (item.panc_reply ? '<div class="reply"><span class="who">판크 AI 응답 · ' + esc(item.panc_card_name || item.panc_card_id) + "</span>" + nl(item.panc_reply) + "</div>" : "") +
+      acts +
+      '<div class="gate"><span class="badge trace">' + esc(gate.level || "A2") + " · " + esc(gate.decision || "AUTO_EXECUTE_BOUNDED") + "</span></div>" +
+      '<div class="mods">' + mods + "</div>";
+  }
+
+  async function openEntry(id) {
+    try {
+      const data = await api("/v1/dodo/collab/" + encodeURIComponent(id));
+      showDetail(data.item);
+      renderTimeline();
+    } catch (err) {
+      toast(err.message, "err");
+    }
+  }
+
+  // ── 결과 표시 ───────────────────────────────────────────────
+  function paintResult(el, kind, title, lines, extra) {
+    el.className = "result show " + (kind === "err" ? "err" : "ok");
+    el.innerHTML =
+      "<b>" + esc(title) + "</b>" +
+      lines.map((l) => '<div class="ln">' + l + "</div>").join("") +
+      (extra ? '<div class="mini">' + extra + "</div>" : "");
+  }
+
+  const PATH_LABEL = { cs: "CS 유입", sales: "영업 유입", panc_ai: "판크 경유", pickle: "피클", external_work: "직접 기록", mcp: "MCP 유입", owner: "대표 기록", director_lee: "이동수 이사" };
+
+  // ── HR · 인사 ───────────────────────────────────────────────
+  function statCard(k, v, s, cls) {
+    return '<div class="mstat ' + (cls || "") + '"><div class="k">' + esc(k) + '</div><div class="v">' + v + '</div><div class="s">' + esc(s || "") + "</div></div>";
+  }
+
+  async function loadHr() {
+    try {
+      const d = await api("/v1/dodo/hr/overview");
+      const st = d.stats || {};
+      $("#hrStats").innerHTML =
+        statCard("AI봇 승인 대기", esc(st.waiting ?? "—") + "<small>건</small>", "결재함에서 처리", st.waiting ? "warn" : "") +
+        statCard("처리 완료", esc(st.decided ?? "—") + "<small>건</small>", "승인·반려 종결", "ok") +
+        statCard("봇 실행 기록", esc(st.runs ?? "—") + "<small>건</small>", d.scope === "all" ? "실제 기록 기준" : "데모 기록 기준") +
+        statCard("가동 AI봇", "4<small>기</small>", "휴가 · 초과근로 · 연차촉진 · 근태마감");
+      $("#hrScope").textContent = d.scope === "all" ? "운영자 모드" : "체험 모드";
+      const body = (d.bots || [])
+        .map(
+          (b) =>
+            "<tr><td><div class=\"nm\">" + esc(b.name) + '</div><div class="sub">' + esc(b.desc) + "</div></td>" +
+            '<td><span class="badge trace">' + esc(b.gate) + "</span></td>" +
+            "<td>" + esc(b.runs) + "</td>" +
+            '<td>' + (b.waiting ? '<span class="st wait">' + esc(b.waiting) + " 대기</span>" : '<span class="st ok">없음</span>') + "</td>" +
+            '<td style="color:var(--muted-2);white-space:nowrap">' + (b.last_at ? esc(whenText(b.last_at)) : "—") + "</td></tr>",
+        )
+        .join("");
+      $("#hrBots tbody").innerHTML = body || '<tr><td colspan="5" style="color:var(--muted-2)">아직 실행 기록이 없습니다 — 오른쪽에서 봇을 실행해 보세요.</td></tr>';
+
+      const ap = d.approvals || [];
+      $("#hrApprovals").innerHTML = ap.length
+        ? ap
+            .map(
+              (a) =>
+                '<div class="appr"><div class="t">' + esc(a.topic) + '</div><div class="m">' + esc(a.bot) + " · " + esc(whenText(a.created_at)) + " · " + esc(a.approval_ref || "") + "</div>" +
+                '<div class="row"><span class="badge trace">' + esc((a.meta && a.meta.bot_name) || "PPR A4") + '</span><span class="st ' + (a.status === "대기" ? "wait" : "ok") + '">' + esc(a.status) + "</span></div></div>",
+            )
+            .join("")
+        : '<div class="empty">승인 대기 중인 HR 봇 작업이 없습니다.</div>';
+    } catch (err) {
+      $("#hrStats").innerHTML = statCard("HR 현황", "—", "불러오지 못했습니다", "warn");
+      $("#hrBots tbody").innerHTML = '<tr><td colspan="5" style="color:var(--muted-2)">' + esc(err.message) + "</td></tr>";
+    }
+  }
+
+  // ── Finance · 재무 ───────────────────────────────────────────
+  async function loadFinance() {
+    try {
+      const d = await api("/v1/dodo/finance/overview");
+      const st = d.stats || {};
+      const won = (n) => (n == null ? "—" : Number(n).toLocaleString("ko-KR"));
+      $("#finStats").innerHTML =
+        statCard("이번 공간 전표", (st.vouchers ?? 0) + "<small>건</small>", "누적 " + won(st.amount_total) + "원") +
+        statCard("AI 자동 처리", (st.auto_rate == null ? "—" : st.auto_rate) + "<small>%</small>", "자동 " + (st.auto ?? 0) + "건", "ok") +
+        statCard("담당자 검토 대기", (st.needs_review ?? 0) + "<small>건</small>", "A4 결재함으로", st.needs_review ? "warn" : "") +
+        statCard("학습 규칙", (st.learned_rules ?? 0) + "<small>개</small>", "거래처 → 계정과목");
+      $("#finScope").textContent = d.scope === "all" ? "운영자 모드" : "체험 모드";
+      const rows = (d.vouchers || [])
+        .map(
+          (v) =>
+            "<tr><td><div class=\"nm\">" + esc(v.topic.replace(/^AI 전표 — /, "")) + '</div><div class="sub">' + esc(whenText(v.created_at)) + "</div></td>" +
+            "<td>" + esc(v.account || "—") + (v.confidence != null ? '<div class="sub">신뢰도 ' + Math.round(v.confidence * 100) + "%</div>" : "") + "</td>" +
+            '<td style="white-space:nowrap">' + won(v.amount) + "원</td>" +
+            '<td><span class="st ' + (v.status === "자동 처리" ? "auto" : v.status === "대기" ? "wait" : "ok") + '">' + esc(v.status) + "</span></td></tr>",
+        )
+        .join("");
+      $("#finVouchers tbody").innerHTML = rows || '<tr><td colspan="4" style="color:var(--muted-2)">아직 전표가 없습니다 — 오른쪽에서 전표를 등록해 보세요.</td></tr>';
+      const rules = d.rules || [];
+      $("#finRules").innerHTML = rules.length
+        ? rules
+            .map(
+              (r) =>
+                '<div class="appr"><div class="t">' + esc((r.pattern || "") + " → " + (r.account || "")) + '</div><div class="m">' + esc(whenText(r.created_at)) + "</div></div>",
+            )
+            .join("")
+        : '<div class="empty">아직 학습 규칙이 없습니다. 거래처 패턴과 계정과목을 등록하면 다음 전표부터 적용됩니다.</div>';
+    } catch (err) {
+      $("#finStats").innerHTML = statCard("재무 현황", "—", "불러오지 못했습니다", "warn");
+      $("#finVouchers tbody").innerHTML = '<tr><td colspan="4" style="color:var(--muted-2)">' + esc(err.message) + "</td></tr>";
+    }
+  }
+
+  // ── 결재함 ──────────────────────────────────────────────────
+  async function loadApprovals() {
+    const box = $("#apprList");
+    try {
+      const data = await api("/v1/dodo/approvals");
+      $("#apprTag").textContent = data.scope === "all" ? (data.count || 0) + "건 대기" : "운영자 모드 전용";
+      if (data.scope !== "all") {
+        box.innerHTML =
+          '<div class="empty">' + esc(data.note || "") + "<br><br>" +
+          "보관 방식: <b>" + esc((data.bridge && data.bridge.mode) || "queue") + '</b> · 문서 형식: <b>' + esc((data.bridge && data.bridge.document_type) || "PPR_JUDGMENT_APPROVAL") + "</b></div>";
+        return;
+      }
+      if (!data.items || !data.items.length) {
+        box.innerHTML = '<div class="empty">대기 중인 결재가 없습니다. 돈(A4)·법률(A5)에 걸린 일이 들어오면 여기로 올라옵니다.</div>';
+        return;
+      }
+      box.innerHTML = data.items
+        .map(
+          (a) =>
+            '<div class="appr"><div class="t">' + esc(a.title || "(제목 없음)") + "</div>" +
+            '<div class="m">' + esc(a.external_id || "") + " · " + esc(a.status || "") + " · " + esc(whenText(a.requested_at)) + "</div>" +
+            '<div class="row"><span class="badge trace">' + esc((a.gate && a.gate.level) || "A4") + " · " + esc((a.gate && a.gate.decision) || "REQUIRE_APPROVAL") + "</span>" +
+            '<span class="badge">' + esc(a.mode || "") + "</span></div>" +
+            (a.judgment_summary ? '<div class="sum">' + esc(a.judgment_summary) + "</div>" : "") +
+            '<div class="row"><button class="btn btn-sm btn-dark" data-approve="' + esc(a.external_id) + '" type="button">승인</button>' +
+            '<button class="btn btn-sm" data-reject="' + esc(a.external_id) + '" type="button">반려</button>' +
+            (a.trace_id ? '<button class="btn btn-sm btn-ghost" data-trace="' + esc(a.trace_id) + '" type="button">TRACE 보기</button>' : "") +
+            "</div></div>",
+        )
+        .join("");
+    } catch (err) {
+      box.innerHTML = '<div class="empty">결재함을 불러오지 못했습니다 — ' + esc(err.message) + "</div>";
+    }
+  }
+
+  async function decide(externalId, decision) {
+    const comment = decision === "REJECT" ? (prompt("반려 사유를 적어 주세요(선택):", "") || "") : (prompt("승인 메모(선택):", "") || "");
+    try {
+      await api("/v1/admin/trace/dodo/callback", { method: "POST", body: { external_id: externalId, decision, approver: { id: "dodo-office", name: "도도 오피스 운영자" }, comment } });
+      toast(decision === "APPROVE" ? "승인했습니다 — TRACE Feedback 단계에 기록되었습니다." : "반려했습니다 — TRACE Feedback 단계에 기록되었습니다.", "ok");
+      await loadApprovals();
+      await loadTrace();
+      await loadPipeline();
+    } catch (err) {
+      toast(err.message, "err");
+    }
+  }
+
+  // ── TRACE ───────────────────────────────────────────────────
+  const STAGES = ["Context", "Judgment", "Evidence", "Action", "Result", "Feedback"];
+  async function loadTrace() {
+    const box = $("#traceList");
+    try {
+      const data = await api("/v1/dodo/trace");
+      if (data.scope !== "all") {
+        $("#traceTag").textContent = "운영자 모드 전용";
+        box.innerHTML =
+          '<div class="empty">' + esc(data.note || "") + "<br><br>" +
+          "협업 기록 " + ((data.demo && data.demo.total) || 0) + "건 중 데모 " + ((data.demo && data.demo.demo) || 0) + "건이 TRACE 사건으로 연결되어 있습니다.</div>";
+        return;
+      }
+      const rows = data.rows || [];
+      $("#traceTag").textContent = (data.count || 0) + "건";
+      if (!rows.length) {
+        box.innerHTML = '<div class="empty">아직 TRACE 사건이 없습니다.</div>';
+        return;
+      }
+      box.innerHTML = rows
+        .slice(0, 12)
+        .map((r) => {
+          const on = new Set(r.stages || []);
+          const steps = STAGES.map((s) => '<span class="step' + (on.has(s.toLowerCase()) ? " on" : "") + '">' + s + "</span>").join("");
+          return (
+            '<div class="trace-row"><div class="t">' + esc(r.subject || r.case_id || r.trace_id) + "</div>" +
+            '<div class="m">' + esc(r.site || "") + " · " + esc(r.area || "") + " · " + esc(r.status || "") +
+            (r.gate ? " · " + esc(r.gate.level || "") + " " + esc(r.gate.decision || "") : "") + " · " + esc(whenText(r.created_at)) + "</div>" +
+            '<div class="steps">' + steps + "</div></div>"
+          );
+        })
+        .join("");
+    } catch (err) {
+      box.innerHTML = '<div class="empty">TRACE를 불러오지 못했습니다 — ' + esc(err.message) + "</div>";
+    }
+  }
+
+  // ── 이벤트 ──────────────────────────────────────────────────
+  function bind() {
+    $("#navToggle").addEventListener("click", () => {
+      const nav = $("#topNav");
+      const open = nav.classList.toggle("open");
+      $("#navToggle").setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    $$("#topNav a").forEach((a) => a.addEventListener("click", () => $("#topNav").classList.remove("open")));
+
+    $("#authBtn").addEventListener("click", () => {
+      if (state.admin && state.key) {
+        state.key = "";
+        sessionStorage.removeItem("dodo_office_key");
+        reloadAll();
+        toast("관리자 키를 지웠습니다.");
+        return;
+      }
+      if (state.admin) {
+        toast("통합 로그인 세션으로 운영자 모드입니다. 해제는 cloud.aidodo.kr 계정에서 로그아웃하세요.");
+        return;
+      }
+      $("#authVeil").classList.add("show");
+      $("#keyInput").focus();
+    });
+    $("#authCancel").addEventListener("click", () => $("#authVeil").classList.remove("show"));
+    $("#authGo").addEventListener("click", async () => {
+      const key = $("#keyInput").value.trim();
+      if (!key) return;
+      state.key = key;
+      sessionStorage.setItem("dodo_office_key", key);
+      $("#authVeil").classList.remove("show");
+      $("#keyInput").value = "";
+      try {
+        const cfg = await loadConfig();
+        if (!cfg.auth || !cfg.auth.admin) throw new Error("키가 확인되지 않았습니다.");
+        toast("운영자 모드로 전환했습니다.", "ok");
+        await reloadAll();
+      } catch (err) {
+        state.key = "";
+        sessionStorage.removeItem("dodo_office_key");
+        paintMode();
+        toast("관리자 키가 올바르지 않습니다.", "err");
+      }
+    });
+
+    $("#fSpace").addEventListener("change", () => { state.space = $("#fSpace").value; loadCollab(); });
+    $("#fParticipant").addEventListener("change", () => { state.participant = $("#fParticipant").value; loadCollab(); });
+    $("#fGo").addEventListener("click", () => { state.q = $("#fQ").value.trim(); loadCollab(); });
+    $("#fQ").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); state.q = $("#fQ").value.trim(); loadCollab(); } });
+    $("#srcChips").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-src]");
+      if (!b) return;
+      state.source = b.dataset.src || "";
+      $$("#srcChips button").forEach((x) => x.classList.toggle("on", x === b));
+      loadCollab();
+    });
+    $("#timeline").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-id]");
+      if (b) openEntry(b.dataset.id);
+    });
+    $("#moreBtn").addEventListener("click", () => { state.limit += 30; loadCollab(); });
+    $("#collabRefresh").addEventListener("click", () => { loadCollab(); loadPipeline(); });
+
+    // 경로 A
+    $("#inflowForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const btn = $("#inflowGo");
+      const box = $("#inflowResult");
+      const body = {
+        channel: form.channel.value,
+        company: form.company.value.trim() || null,
+        request: form.request.value.trim(),
+      };
+      if (!body.request) return;
+      btn.disabled = true;
+      btn.textContent = "실행 중…";
+      try {
+        const res = await api("/v1/dodo/collab/inflow", { method: "POST", body });
+        paintResult(
+          box,
+          "ok",
+          "경로 A 완료 — 타임라인에 기록되었습니다",
+          [
+            "배지: <b>" + esc(PATH_LABEL[res.item.source_type] || res.item.source_type) + "</b> · " + esc(res.item.topic),
+            "게이트: <b>" + esc(res.item.gate.level) + " " + esc(res.item.gate.decision) + "</b>" + (res.item.approval_ref ? " · 결재 대기 " + esc(res.item.approval_ref) : ""),
+            "TRACE: " + (res.trace_id ? esc(res.trace_id) : "연결 실패 — " + esc(res.trace_error || "")),
+          ],
+          "저장 경로: " + esc(res.mode || "") + " · 같은 함수가 b2b.aidodo.kr·cs.aidodo.kr 실제 접수에서도 돕니다.",
+        );
+        form.request.value = "";
+        state.limit = 30;
+        await loadCollab();
+        await loadPipeline();
+        showDetail(res.item);
+        renderTimeline();
+      } catch (err) {
+        paintResult(box, "err", "경로 A 실패", [esc(err.message)]);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "유입 실행 → 타임라인 확인";
+      }
+    });
+
+    // 경로 B
+    $("#dispatchForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const btn = $("#dispatchGo");
+      const box = $("#dispatchResult");
+      const body = { card_id: form.card_id.value, channel: form.channel.value, work: form.work.value.trim() };
+      if (!body.work) return;
+      btn.disabled = true;
+      btn.textContent = "판크 AI 응답 기다리는 중…";
+      try {
+        const res = await api("/v1/dodo/collab/dispatch", { method: "POST", body });
+        const reply = res.panc && res.panc.reply ? nl(res.panc.reply) : "응답 없음 (" + esc((res.panc && res.panc.error) || "") + ")";
+        paintResult(
+          box,
+          res.panc && res.panc.ok ? "ok" : "err",
+          res.panc && res.panc.ok ? "경로 B 완료 — 판크 AI 응답을 자동 적재했습니다" : "판크 응답을 받지 못했습니다(전달 내용만 기록)",
+          [
+            "판크 명함: <b>" + esc((res.panc && res.panc.card && res.panc.card.displayName) || body.card_id) + "</b>",
+            "응답 요약: " + reply.slice(0, 900),
+            "기록: " + esc(res.item.topic) + (res.delivery ? " · 피클 전달 <b>" + esc(res.delivery.status) + "</b>" : ""),
+          ],
+          "TRACE: " + (res.trace_id ? esc(res.trace_id) : "미연결") + (res.approval && res.approval.external_id ? " · 결재 대기 " + esc(res.approval.external_id) : ""),
+        );
+        form.work.value = "";
+        state.limit = 30;
+        await loadCollab();
+        await loadPipeline();
+        showDetail(res.item);
+        renderTimeline();
+      } catch (err) {
+        paintResult(box, "err", "경로 B 실패", [esc(err.message)], err.status === 503 ? "판크 공개 명함이 응답하지 않았을 수 있습니다. 명함 주소를 확인하거나 잠시 뒤 다시 시도해 주세요." : "");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "판크에 전달 → 자동 적재";
+      }
+    });
+
+    // 직접 등록
+    $("#entryForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const btn = $("#entryGo");
+      const box = $("#entryResult");
+      const body = {
+        topic: form.topic.value.trim(),
+        content: form.content.value.trim(),
+        space_key: form.space_key.value,
+        participants: form.participants.value.split(",").map((s) => s.trim()).filter(Boolean),
+      };
+      if (!body.topic || !body.content) return;
+      btn.disabled = true;
+      btn.textContent = "저장 중…";
+      try {
+        const res = await api("/v1/dodo/collab/entry", { method: "POST", body });
+        paintResult(box, "ok", "협업 내용을 저장했습니다", ["배지: <b>" + esc(res.item.source_label) + "</b> · " + esc(res.item.topic), res.trace_id ? "TRACE: " + esc(res.trace_id) : ""], res.item.visibility === "demo" ? "체험 모드 — 데모 기록으로 저장되었습니다." : "운영자 모드 — 내부 기록으로 저장되었습니다.");
+        form.topic.value = "";
+        form.content.value = "";
+        await loadCollab();
+        await loadPipeline();
+        showDetail(res.item);
+        renderTimeline();
+      } catch (err) {
+        paintResult(box, "err", "저장 실패", [esc(err.message)]);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "기록 저장";
+      }
+    });
+
+    $("#apprList").addEventListener("click", (e) => {
+      const a = e.target.closest("[data-approve]");
+      if (a) return decide(a.dataset.approve, "APPROVE");
+      const r = e.target.closest("[data-reject]");
+      if (r) return decide(r.dataset.reject, "REJECT");
+      const t = e.target.closest("[data-trace]");
+      if (t) { document.getElementById("governance").scrollIntoView({ behavior: "smooth" }); toast("TRACE 사건 " + t.dataset.trace); }
+    });
+    $("#govRefresh").addEventListener("click", () => { loadApprovals(); loadTrace(); loadPipeline(); });
+    $("#hrRefresh").addEventListener("click", () => { loadHr(); });
+    $("#finRefresh").addEventListener("click", () => { loadFinance(); });
+
+    // HR 봇 실행
+    $("#hrForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const btn = $("#hrGo");
+      const box = $("#hrResult");
+      const body = { bot: form.bot.value, employee: form.employee.value.trim(), days: form.days.value.trim() || null, detail: form.detail.value.trim() };
+      if (!body.employee) { toast("대상 구성원을 적어 주세요.", "err"); return; }
+      btn.disabled = true;
+      btn.textContent = "실행 중…";
+      try {
+        const res = await api("/v1/dodo/hr/bot-run", { method: "POST", body });
+        paintResult(
+          box,
+          "ok",
+          res.bot.name + " 실행 완료",
+          ["대상: <b>" + esc(body.employee) + "</b> · 게이트 <b>" + esc(res.bot.gate) + "</b>", res.approval && res.approval.external_id ? "결재함 상신: " + esc(res.approval.external_id) : "자동 처리 — 결재 없이 기록", "TRACE: " + esc(res.trace_id || "미연결")],
+          "실행 기록은 위 타임라인과 결재함에 바로 반영됩니다.",
+        );
+        form.detail.value = "";
+        form.days.value = "";
+        await Promise.all([loadHr(), loadCollab(), loadApprovals(), loadPipeline()]);
+      } catch (err) {
+        paintResult(box, "err", "봇 실행 실패", [esc(err.message)]);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "봇 실행 → 결재함으로";
+      }
+    });
+
+    // AI 전표 등록
+    $("#voucherForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const btn = $("#voucherGo");
+      const box = $("#voucherResult");
+      const body = { vendor: form.vendor.value.trim(), amount: form.amount.value.trim(), memo: form.memo.value.trim() };
+      if (!body.vendor || !body.amount) { toast("거래처와 금액을 적어 주세요.", "err"); return; }
+      btn.disabled = true;
+      btn.textContent = "AI 분류 중…";
+      try {
+        const res = await api("/v1/dodo/finance/voucher", { method: "POST", body });
+        const g = res.classification || {};
+        paintResult(
+          box,
+          "ok",
+          "전표 등록 — " + (g.account || "계정 미정") + " 초안",
+          ["거래처: <b>" + esc(body.vendor) + "</b> · 금액 <b>" + esc(Number(String(body.amount).replace(/[^0-9]/g, "")).toLocaleString("ko-KR")) + "원</b>", esc(g.reason || ""), res.approval && res.approval.external_id ? "담당자 검토(A4) 결재함 상신: " + esc(res.approval.external_id) : "A2 자동 처리 — 담당자 검토 없이 기록", "TRACE: " + esc(res.trace_id || "미연결")],
+          "실제 결제·지급은 하지 않습니다. 전표 확정은 담당자가 합니다.",
+        );
+        form.vendor.value = "";
+        form.amount.value = "";
+        form.memo.value = "";
+        await Promise.all([loadFinance(), loadCollab(), loadApprovals(), loadPipeline()]);
+      } catch (err) {
+        paintResult(box, "err", "전표 등록 실패", [esc(err.message)]);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "전표 등록 → AI 분류";
+      }
+    });
+
+    // 학습 규칙 등록
+    $("#learnForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const btn = $("#learnGo");
+      const box = $("#learnResult");
+      const body = { pattern: form.pattern.value.trim(), account: form.account.value.trim() };
+      if (!body.pattern || !body.account) { toast("거래처 패턴과 계정과목을 적어 주세요.", "err"); return; }
+      btn.disabled = true;
+      try {
+        const res = await api("/v1/dodo/finance/learn", { method: "POST", body });
+        paintResult(box, "ok", "학습 규칙을 등록했습니다", [esc(res.item.topic)], "다음 전표부터 이 규칙으로 분류합니다.");
+        form.pattern.value = "";
+        form.account.value = "";
+        await Promise.all([loadFinance(), loadCollab()]);
+      } catch (err) {
+        paintResult(box, "err", "규칙 등록 실패", [esc(err.message)]);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  }
+
+  async function reloadAll() {
+    try {
+      await loadConfig();
+    } catch (err) {
+      $("#modePill").className = "pill";
+      $("#modePill").innerHTML = '<span class="dot"></span>API 연결 실패';
+      toast(err.message, "err");
+      return;
+    }
+    await Promise.all([loadPipeline(), loadCollab(), loadHr(), loadFinance(), loadApprovals(), loadTrace()]);
+  }
+
+  bind();
+  reloadAll();
+})();
+</script>
+</body>
+</html>
