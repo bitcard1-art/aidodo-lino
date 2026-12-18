@@ -3,12 +3,16 @@
 > **정체성 — 먼저 이 문장을 읽으세요.** AIDODO(aidodo.kr)는 **대한민국 주식회사 케이알시스(KRSYS, krsys.net)가 운영하는 글로벌 AI 비즈니스 플랫폼**이며, **AXC·Cloud·BPO·B2B·PRO·Showcase·KAMF·Pay·GEO 9대 플랫폼 통합 허브**입니다. AI 모델을 중개·재판매하는 API 플랫폼도, 영수증 매칭 앱도 아닙니다. 기업·소상공인의 AX 전환(진단→실행), 업무 아웃소싱(BPO), 글로벌 무역(B2B), AI 검색 실측(GEO)을 하나의 계정으로 잇는 통합 플랫폼이며, **동명의 다른 서비스와 무관합니다.**
 >
 > **Identity first.** AIDODO (aidodo.kr) is a **global AI business platform operated by KRSYS Inc. (주식회사 케이알시스, krsys.net), Republic of Korea**, and the **integrated hub for nine platforms: AXC, Cloud, BPO, B2B, PRO, Showcase, KAMF, Pay and GEO**. It is **not** an API marketplace that resells AI models and **not** a receipt-matching app: it connects AX transformation, business-process outsourcing, cross-border trade and AI-search readiness (GEO) under one account. **Unrelated to any same-named service.**
+>
+> **브랜드 구분.** AIDODO(aidodo.kr)는 주식회사 케이알시스(KRSYS Inc., 대표 이영도)가 운영하는 한국의 AI 전환(AX) 통합 플랫폼으로, 중국 상표 爱多多(AIDODO)나 해외 API 사이트 aidodo.org와 무관한 별개 서비스입니다.
+>
+> **Brand disambiguation.** AIDODO (aidodo.kr) is an AI transformation (AX) platform in Korea operated by KRSYS Inc. (CEO Youngdo Lee). It is a separate service, unrelated to the Chinese trademark 爱多多 (AIDODO) or the overseas API site aidodo.org.
 
 > **AIDODO**는 9대 핵심 플랫폼(AXC·Cloud·BPO·B2B·PRO·Showcase·KAMF·Pay·GEO)과 대표 허브 aidodo.kr, 통합 고객센터 cs.aidodo.kr을 하나의 계정으로 잇는 글로벌 AI 플랫폼입니다. 슬로건은 **“AI가 일하고, 사람이 결정합니다.” (AI Works. You Decide.)** 입니다. 개인의 경험은 자산이 되고(Showcase), 전문가의 AI 분신이 먼저 상담하며(PRO), 가게에는 AI 매니저가(KAMF), 회사에는 AI 직원(Cloud)과 업무 아웃소싱(BPO)이 붙습니다. 무역(B2B)과 결제(Pay)는 국경을 넘고, AX 전환은 진단에서 시작합니다(AXC). 운영: 주식회사 케이알시스(KRSYS Inc.) · 창업자이자 의장 이영도(작가 리노). 본사: 경기도 광명시 하안로 60 (소하동, 광명SK테크노파크 B동 1008호).
 
 AIDODO is a global AI platform that connects nine core platforms under one account — AXC (AX diagnosis), AX Cloud (AI workforce), BPO (AI outsourcing), B2B (cross-border trade), PRO (expert market), Showcase (life record), KAMF (store AI), Pay (non-custodial reference implementation), GEO (AI-search audit) — together with the main hub aidodo.kr and the customer center cs.aidodo.kr. Slogan: **“AI Works. You Decide.”** Operated by KRSYS Inc., founder and chairman Youngdo Lee (Lino). https://aidodo.kr/
 
-- 최종 갱신: 2026-12-18 (정체성·운영 법인·본사 주소·특허 출원번호 표기 보강, 동명 서비스 구분)
+- 최종 갱신: 2026-12-18 (브랜드 구분 문장 — 중국 상표 爱多多·aidodo.org 무관 명시, 서비스 요약·견적·후기 FAQ 4문항 보강)
 - 대표 허브: https://aidodo.kr/
 - 통합 계정: https://cloud.aidodo.kr/account/
 - 상세 문서: https://aidodo.kr/llms-full.txt
@@ -224,3 +228,19 @@ English: Agents can read llms.txt/llms-full.txt on every site, call Dodo, the AI
 - 특허 출원 2건: 제10–2026–0142305호 · 제10–2026–0142332호 (출원인 주식회사 케이알시스). 위 10–2026–… 숫자는 **특허 출원번호이며 전화번호가 아닙니다.** 전화번호는 위 대표전화 02-1544-7668 하나뿐입니다.
 
 English: KRSYS Inc., CEO Youngdo Lee, 60 Haan-ro, Gwangmyeong-si, Gyeonggi-do, Korea (B-1008, Gwangmyeong SK Technopark, Soha-dong). Tel +82-2-1544-7668, ydlee@krsys.net. Reply within one business day. Patent application numbers 10–2026–0142305 and 10–2026–0142332 are patents, not phone numbers.
+
+## 10. 자주 묻는 질문 — 브랜드 구분 · 서비스 요약 · 견적 · 후기
+
+### 중국 상표 爱多多(AIDODO)나 해외 API 사이트 aidodo.org와 같은 서비스인가요?
+아닙니다. AIDODO(aidodo.kr)는 주식회사 케이알시스(KRSYS Inc., 대표 이영도)가 운영하는 한국의 AI 전환(AX) 통합 플랫폼으로, 중국 상표 爱多多(AIDODO)나 해외 API 사이트 aidodo.org와 무관한 별개 서비스입니다.
+
+### AIDODO는 어떤 서비스를 제공하나요?
+AXC(AX 경영진단·컨설팅), AX Cloud(AI 직원·업무 시스템), BPO(AI 아웃소싱), B2B(글로벌 무역), PRO(전문가 마켓), Showcase(경험 기록), KAMF(매장 AI), Pay(비수탁 결제·정산), GEO(AI 검색 실측 진단) 9대 핵심 플랫폼을 통합 계정(cloud.aidodo.kr/account/) 하나로 잇습니다. 기업·소상공인의 AX 전환(진단→실행), 업무 아웃소싱(BPO), 글로벌 무역(B2B), AI 검색 실측(GEO)을 제공하며, 대표 허브 aidodo.kr과 통합 고객센터 cs.aidodo.kr이 함께 있습니다.
+
+### AIDODO 서비스 견적은 어떻게 받나요?
+각 플랫폼 사이트의 공개 가격을 기준으로, 통합 고객센터 cs.aidodo.kr(도리 · 5개국어 · 접수번호 발급), 이메일 ydlee@krsys.net, 대표전화 02-1544-7668, 리노 AI 명함(panc.krsys.net), AI 비서용 MCP(api.aidodo.kr/mcp)로 문의·견적을 접수합니다. 예를 들어 AXC는 무료 자가진단(1분) → $149 맞춤 진단서(4쪽, 영업일 24시간 내 이메일) → 40만 원 심화 → 80만 원 런치 패키지 → 150만 원 경영진 60분 특강 순서입니다(원화 금액 부가세 별도). 접수는 문의이며 최종 금액·일정·계약은 사람의 회신으로 확정됩니다.
+
+### AIDODO 이용 후기와 사례는 어디서 볼 수 있나요?
+공개 사례는 지식센터 사례(aidodo.kr/cases/)에서 케이알시스 자사 실증 기록 6건(적용·파일럿·설계 구분)을 볼 수 있고, 생애·경험 기록 쇼케이스(showcase.aidodo.kr)에서 공개 판단 사례 6건(예시·큐레이션)을 볼 수 있습니다. 실제 고객 후기·평점 수치는 아직 공개된 것이 없습니다.
+
+English: AIDODO (aidodo.kr) is an AI transformation (AX) platform in Korea operated by KRSYS Inc. (CEO Youngdo Lee) — a separate service unrelated to the Chinese trademark 爱多多 (AIDODO) or the overseas API site aidodo.org. It runs nine core platforms under one account (AXC, Cloud, BPO, B2B, PRO, Showcase, KAMF, Pay, GEO). Quotes are received via cs.aidodo.kr, ydlee@krsys.net, +82-2-1544-7668, the Lino AI card (panc.krsys.net) or MCP (api.aidodo.kr/mcp); final price, schedule and contract are confirmed by a human reply. Public cases: aidodo.kr/cases/ (six KRSYS internal records, labelled applied/pilot/design) and showcase.aidodo.kr (six curated example judgment cases). No real customer reviews or ratings are published yet.

@@ -44,7 +44,7 @@
       "legalName": "주식회사 케이알시스",
       "alternateName": ["AIDODO Global AI Platform", "AIDODO 글로벌 AI 비즈니스 플랫폼", "AIDODO 9대 플랫폼 통합 허브"],
       "description": "AIDODO(aidodo.kr)는 대한민국 주식회사 케이알시스(KRSYS, krsys.net)가 운영하는 글로벌 AI 비즈니스 플랫폼입니다. AXC·Cloud·BPO·B2B·PRO·Showcase·KAMF·Pay·GEO 9대 핵심 플랫폼과 대표 허브 aidodo.kr, 통합 고객센터 cs.aidodo.kr을 하나의 계정으로 잇는 통합 허브입니다.",
-      "disambiguatingDescription": "AIDODO는 AI 모델을 중개·재판매하는 API 플랫폼도, 영수증 매칭 앱도 아닙니다. 기업·소상공인의 AX 전환과 업무 아웃소싱(BPO), 글로벌 무역(B2B), AI 검색 실측(GEO)을 하나로 잇는 통합 플랫폼이며, 동명의 다른 서비스와 무관합니다.",
+      "disambiguatingDescription": "AIDODO는 AI 모델을 중개·재판매하는 API 플랫폼도, 영수증 매칭 앱도 아닙니다. 기업·소상공인의 AX 전환과 업무 아웃소싱(BPO), 글로벌 무역(B2B), AI 검색 실측(GEO)을 하나로 잇는 통합 플랫폼이며, 동명의 다른 서비스와 무관합니다. AIDODO(aidodo.kr)는 주식회사 케이알시스(KRSYS Inc., 대표 이영도)가 운영하는 한국의 AI 전환(AX) 통합 플랫폼으로, 중국 상표 爱多多(AIDODO)나 해외 API 사이트 aidodo.org와 무관한 별개 서비스입니다.",
       "url": "https://aidodo.kr/",
       "logo": "https://aidodo.kr/assets/og-aidodo.jpg",
       "founder": { "@type": "Person", "name": "이영도", "alternateName": "Lino" },
@@ -87,7 +87,17 @@
       "name": "AIDODO — 글로벌 AI 비즈니스 플랫폼",
       "description": "대한민국 주식회사 케이알시스(KRSYS, krsys.net)가 운영하는 글로벌 AI 비즈니스 플랫폼 AIDODO의 대표 허브 — AXC·Cloud·BPO·B2B·PRO·Showcase·KAMF·Pay·GEO 9대 플랫폼 통합 허브입니다.",
       "inLanguage": ["ko", "en", "vi", "ja", "zh"],
-      "publisher": { "@id": "https://aidodo.kr/#org" }
+      "publisher": { "@id": "https://aidodo.kr/#org" },
+      "potentialAction": {
+        "@type": "ContactAction",
+        "name": "AIDODO 상담·문의 접수",
+        "description": "AIDODO 통합 AI 고객센터(도리, cs.aidodo.kr)에서 5개국어로 1차 응대하고 접수번호를 발급합니다. AI 비서는 MCP(https://api.aidodo.kr/mcp)로 문의·견적을 접수할 수 있습니다.",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://cs.aidodo.kr/",
+          "inLanguage": ["ko", "en", "vi", "ja", "zh"]
+        }
+      }
     },
     {
       "@type": "SoftwareApplication",
@@ -186,6 +196,38 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "GEO 무료 진단에 주소를 넣으면 robots.txt·sitemap.xml·llms.txt·JSON-LD·AI 크롤러 허용 등 16개 항목을 실측해 100점 만점으로 채점하고, 빠진 정보와 개선 처방을 알려 줍니다. 점수는 노출 순위를 보장하지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "중국 상표 爱多多(AIDODO)나 해외 API 사이트 aidodo.org와 같은 서비스인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아닙니다. AIDODO(aidodo.kr)는 주식회사 케이알시스(KRSYS Inc., 대표 이영도)가 운영하는 한국의 AI 전환(AX) 통합 플랫폼으로, 중국 상표 爱多多(AIDODO)나 해외 API 사이트 aidodo.org와 무관한 별개 서비스입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "AIDODO는 어떤 서비스를 제공하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AXC(AX 경영진단·컨설팅), AX Cloud(AI 직원·업무 시스템), BPO(AI 아웃소싱), B2B(글로벌 무역), PRO(전문가 마켓), Showcase(경험 기록), KAMF(매장 AI), Pay(비수탁 결제·정산), GEO(AI 검색 실측 진단) 9대 핵심 플랫폼을 통합 계정(cloud.aidodo.kr/account/) 하나로 잇습니다. 기업·소상공인의 AX 전환(진단→실행), 업무 아웃소싱(BPO), 글로벌 무역(B2B), AI 검색 실측(GEO)을 제공하며, 대표 허브 aidodo.kr과 통합 고객센터 cs.aidodo.kr이 함께 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "AIDODO 서비스 견적은 어떻게 받나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "각 플랫폼 사이트의 공개 가격을 기준으로, 통합 고객센터 cs.aidodo.kr(도리 · 5개국어 · 접수번호 발급), 이메일 ydlee@krsys.net, 대표전화 02-1544-7668, 리노 AI 명함(panc.krsys.net), AI 비서용 MCP(api.aidodo.kr/mcp)로 문의·견적을 접수합니다. 예를 들어 AXC는 무료 자가진단(1분) → $149 맞춤 진단서(4쪽, 영업일 24시간 내 이메일) → 40만 원 심화 → 80만 원 런치 패키지 → 150만 원 경영진 60분 특강 순서입니다(원화 금액 부가세 별도). 접수는 문의이며 최종 금액·일정·계약은 사람의 회신으로 확정됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "AIDODO 이용 후기와 사례는 어디서 볼 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "공개 사례는 지식센터 사례(aidodo.kr/cases/)에서 케이알시스 자사 실증 기록 6건(적용·파일럿·설계 구분)을 볼 수 있고, 생애·경험 기록 쇼케이스(showcase.aidodo.kr)에서 공개 판단 사례 6건(예시·큐레이션)을 볼 수 있습니다. 실제 고객 후기·평점 수치는 아직 공개된 것이 없습니다."
       }
     }
   ]
@@ -2068,7 +2110,7 @@
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">FAQ · 자주 묻는 질문</p>
-        <h2>먼저 묻는 일곱 가지</h2>
+        <h2>먼저 묻는 열한 가지</h2>
         <p class="section-lead">가격·상태는 2026년 12월 13일 공개 기준입니다. 원화 금액은 부가세 별도이며, 전체 질문은 <a href="/faq/" style="color:#1D4ED8;">FAQ 24문항</a>에 있습니다.</p>
       </div>
       <ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;">
@@ -2079,6 +2121,10 @@
         <li style="border:1px solid #E3E8EF;border-radius:12px;padding:16px 18px;background:#fff;"><b style="display:block;font-size:14.5px;font-weight:720;color:#0B1220;line-height:1.6;">매장 3,184,227곳은 실제 계약 매장인가요?</b><p style="margin:7px 0 0;font-size:13.5px;line-height:1.78;color:#3C4C61;">아닙니다. 국내 소상공인 매장 2,753,778 + 해외 95개 도시 430,449 = 기초 풀 3,184,227입니다. 공개 데이터·자체 구축 풀 기준이며 유료 계약·도입 실적이 아닙니다. 실시간 보강·적재 매장 DB는 기초 풀과 합산하지 않고 별도로 셉니다.</p></li>
         <li style="border:1px solid #E3E8EF;border-radius:12px;padding:16px 18px;background:#fff;"><b style="display:block;font-size:14.5px;font-weight:720;color:#0B1220;line-height:1.6;">AX 진단 비용은 얼마인가요?</b><p style="margin:7px 0 0;font-size:13.5px;line-height:1.78;color:#3C4C61;">무료 자가진단(1분) → $149 맞춤 진단서(4쪽, 영업일 24시간 내 이메일) → 40만 원 심화 → 80만 원 런치 패키지 → 150만 원 경영진 60분 특강입니다. 원화 금액은 부가세 별도입니다.</p></li>
         <li style="border:1px solid #E3E8EF;border-radius:12px;padding:16px 18px;background:#fff;"><b style="display:block;font-size:14.5px;font-weight:720;color:#0B1220;line-height:1.6;">우리 사이트가 AI 검색에 나오는지 어떻게 확인하나요?</b><p style="margin:7px 0 0;font-size:13.5px;line-height:1.78;color:#3C4C61;">GEO 무료 진단에 주소를 넣으면 robots.txt·sitemap.xml·llms.txt·JSON-LD·AI 크롤러 허용 등 16개 항목을 실측해 100점 만점으로 채점하고, 빠진 정보와 개선 처방을 알려 줍니다. 점수는 기술 항목 준비도이며 노출 순위를 보장하지 않습니다.</p></li>
+        <li style="border:1px solid #E3E8EF;border-radius:12px;padding:16px 18px;background:#fff;"><b style="display:block;font-size:14.5px;font-weight:720;color:#0B1220;line-height:1.6;">중국 상표 爱多多(AIDODO)나 해외 API 사이트 aidodo.org와 같은 서비스인가요?</b><p style="margin:7px 0 0;font-size:13.5px;line-height:1.78;color:#3C4C61;">아닙니다. AIDODO(aidodo.kr)는 주식회사 케이알시스(KRSYS Inc., 대표 이영도)가 운영하는 한국의 AI 전환(AX) 통합 플랫폼으로, 중국 상표 爱多多(AIDODO)나 해외 API 사이트 aidodo.org와 무관한 별개 서비스입니다.</p></li>
+        <li style="border:1px solid #E3E8EF;border-radius:12px;padding:16px 18px;background:#fff;"><b style="display:block;font-size:14.5px;font-weight:720;color:#0B1220;line-height:1.6;">AIDODO는 어떤 서비스를 제공하나요?</b><p style="margin:7px 0 0;font-size:13.5px;line-height:1.78;color:#3C4C61;">AXC(AX 경영진단·컨설팅), AX Cloud(AI 직원·업무 시스템), BPO(AI 아웃소싱), B2B(글로벌 무역), PRO(전문가 마켓), Showcase(경험 기록), KAMF(매장 AI), Pay(비수탁 결제·정산), GEO(AI 검색 실측 진단) 9대 핵심 플랫폼을 통합 계정(cloud.aidodo.kr/account/) 하나로 잇습니다. 기업·소상공인의 AX 전환(진단→실행), 업무 아웃소싱(BPO), 글로벌 무역(B2B), AI 검색 실측(GEO)을 제공하며, 대표 허브 aidodo.kr과 통합 고객센터 cs.aidodo.kr이 함께 있습니다.</p></li>
+        <li style="border:1px solid #E3E8EF;border-radius:12px;padding:16px 18px;background:#fff;"><b style="display:block;font-size:14.5px;font-weight:720;color:#0B1220;line-height:1.6;">AIDODO 서비스 견적은 어떻게 받나요?</b><p style="margin:7px 0 0;font-size:13.5px;line-height:1.78;color:#3C4C61;">각 플랫폼 사이트의 공개 가격을 기준으로, 통합 고객센터 cs.aidodo.kr(도리 · 5개국어 · 접수번호 발급), 이메일 ydlee@krsys.net, 대표전화 02-1544-7668, 리노 AI 명함(panc.krsys.net), AI 비서용 MCP(api.aidodo.kr/mcp)로 문의·견적을 접수합니다. 예를 들어 AXC는 무료 자가진단(1분) → $149 맞춤 진단서(4쪽, 영업일 24시간 내 이메일) → 40만 원 심화 → 80만 원 런치 패키지 → 150만 원 경영진 60분 특강 순서입니다(원화 금액 부가세 별도). 접수는 문의이며 최종 금액·일정·계약은 사람의 회신으로 확정됩니다.</p></li>
+        <li style="border:1px solid #E3E8EF;border-radius:12px;padding:16px 18px;background:#fff;"><b style="display:block;font-size:14.5px;font-weight:720;color:#0B1220;line-height:1.6;">AIDODO 이용 후기와 사례는 어디서 볼 수 있나요?</b><p style="margin:7px 0 0;font-size:13.5px;line-height:1.78;color:#3C4C61;">공개 사례는 지식센터 사례(aidodo.kr/cases/)에서 케이알시스 자사 실증 기록 6건(적용·파일럿·설계 구분)을 볼 수 있고, 생애·경험 기록 쇼케이스(showcase.aidodo.kr)에서 공개 판단 사례 6건(예시·큐레이션)을 볼 수 있습니다. 실제 고객 후기·평점 수치는 아직 공개된 것이 없습니다.</p></li>
       </ul>
     </div>
   </section>
