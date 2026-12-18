@@ -1,5 +1,14 @@
 # 배포·검증 기록 — aidodo.kr (aidodo-lino)
 
+## 2026-12-18 (4) — 🧭 GEO 1단계 — 브랜드 구분(爱多多·aidodo.org 무관) · PotentialAction(ContactAction) · FAQ 4문항
+
+- **요청**: 핸드오프 `🚀 aidodo.kr 1단계 GEO 보강 실행`.
+- **브랜드 구분**: `llms.txt`·`llms-full.txt` 정체성 블록과 JSON-LD `Organization.disambiguatingDescription`에 「AIDODO(aidodo.kr)는 주식회사 케이알시스(KRSYS Inc., 대표 이영도)가 운영하는 한국의 AI 전환(AX) 통합 플랫폼으로, 중국 상표 爱多多(AIDODO)나 해외 API 사이트 aidodo.org와 무관한 별개 서비스입니다.」 + 영문 병기.
+- **PotentialAction**: `WebSite` JSON-LD에 `potentialAction` → `ContactAction`(AIDODO 상담·문의 접수 · target `https://cs.aidodo.kr/` · inLanguage 5개국어) 추가.
+- **FAQ 4문항**: ① 중국 상표 爱多多(AIDODO)나 해외 API 사이트 aidodo.org와 같은 서비스인가요? ② AIDODO는 어떤 서비스를 제공하나요? ③ AIDODO 서비스 견적은 어떻게 받나요? ④ AIDODO 이용 후기와 사례는 어디서 볼 수 있나요? — `FAQPage` JSON-LD(7→11문항) · 화면 `#hub-faq`(「먼저 묻는 열한 가지」 7→11장) · `llms.txt`(## 10 절) · `llms-full.txt`(§9 FAQ) 같은 문답.
+- **검증(라이브)**: `POST https://api.aidodo.kr/v1/geo/visibility-check` → AI 비서 준비도 **6/6**(`jsonld_action` ContactAction 통과 · 누락 0). `scripts/geo-monitor.mjs` 실측 **100/100 A**(`llms.txt` 32,738B·14절 · `llms-full.txt` 40,352B · `FAQPage` 11문항 · 제안 0).
+- **커밋**: `a73e7be feat(geo): …` → main push · Pages built.
+
 ## 2026-12-18 (3) — 🔧 도도 오피스 P1·P2 6건 + 판크 짧은 답변 분기 — "직접 눌러 보니 걸리는 곳" 정리
 
 - **요청**: 의장이 `https://aidodo.kr/office/` 를 직접 테스트해 준 P1·P2 보완점 6건 + 백엔드 판크 응답 분기 1건(핸드오프 `🔧 도도 오피스 P1·P2 6건 및 판크 짧은 답변 분기 수정`).
