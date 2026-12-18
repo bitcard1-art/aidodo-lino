@@ -1,5 +1,20 @@
 # 배포·검증 기록 — aidodo.kr (aidodo-lino)
 
+## 2026-12-19 — 🪪 의장 사진 + 🌌 세계지도 야경 시뮬레이션 + 🏷️ 10대 핵심 플랫폼(trade.aidodo.kr) · KPI 최신화
+
+- **요청**: ① 핸드오프 `🌌 aidodo.kr 세계지도 시뮬레이션·의장 사진 추가` — 사용자가 `aidodo.kr` 모바일 스크린샷과 함께 "이영도 의장 사진 추가" + "우주에서 밤에 본 세계지도 야경처럼 반짝반짝하고 선이 움직이는 시뮬레이션" 요청. ② 같은 날 추가 지시(노트북 화면 사진) — "Aidodo.kr 내용을 업데이트 해줘": `9대` → **`trade.aidodo.kr`(AI 무역장터) 포함 10대 핵심 플랫폼**(`AXC · Cloud · BPO · B2B · Trade · PRO · Showcase · KAMF · Pay · GEO`, 대표 허브·통합 고객센터 포함 도메인 12개), 상단 KPI를 `3,184,227` → **`1억+` 글로벌 DB 풀**(자체 구축 매장 792만·글로벌 기업 527만·국내 중소기업 125만 + Overture 원천 9,902만 실시간 연결)·**`190+개국`** 으로 최신화(유료 계약·도입 실적 아님 고지 유지).
+- **의장 사진**: `downloads/panc_profile_youngdo.jpg`(512×512) 얼굴 중심 크롭 → `assets/org/youngdo.webp`(400×400 · 11.6KB). ① `#organization` 의장 카드 `.org-chair-face`(원형 104px·모바일 86px, 골드 링) ② `card/` `.vcard-photo`(원형 64px·≤360px 56px, 기존 YL 봉인 대체, `card.css?v=20261219a`).
+- **세계지도 야경 시뮬레이션**: 정적 원형 플라이휠 SVG를 `#ecoWorld` Canvas 2D(`assets/eco-world.js`, 75KB · 외부 라이브러리 0)로 교체.
+  - **지도**: Natural Earth 110m 육지 폴리곤(간소화 117개·2,510점, Web Mercator 80N~56S), 깊은 우주 배경·성운·별·경위선, 대륙 야간 톤+시안 림. 밤하늘 불빛 **521점**(도시 221 + 육지 스파클 300)·도시 밀집 글로우 30곳이 위상차로 **반짝반짝(twinkling/pulse)**.
+  - **거점 9곳**: 광명·서울(본사·통합 허브, 골드 펄스) · 나트랑 · 도쿄 · 싱가포르 · 두바이 · 프랑크푸르트 · 런던 · 뉴욕 · 실리콘밸리. 허브에 마우스 올리면 해당 지역 설명 툴팁(모바일은 탭).
+  - **연결선 21개** — 4유형 `무역(골드) · 데이터(하늘) · 결제(민트) · 상담(보라)` 곡선 아크 + 흐르는 빛 입자 패킷(꼬리 포함) 실시간 애니메이션. 가짜 실시간 거래 건수 등 수치 없음.
+  - **플랫폼 선순환 칩 10개**(Showcase → KAMF → PRO → AXC → AX Cloud → BPO → B2B → Trade → Pay → GEO): 호버/포커스 시 해당 유형 연결선만 밝아지고 나머지는 흐려지며, 캡션에 `STEP 0N · 플랫폼 — 흐름 · 태그` 표시, 클릭 시 각 사이트 이동.
+  - **성능·접근성**: 데스크톱·모바일 60fps 실측, DPR 상한 2(모바일 1.75), 화면 밖(IntersectionObserver)·탭 숨김 시 정지, `prefers-reduced-motion`이면 정적 1프레임. 캔버스 `aria-hidden`, 조작은 실제 링크(칩)로 제공.
+- **10대 플랫폼 · KPI 최신화**: 히어로 KPI `10 · 190+개국 · 1억+` + 분해 문장(`hero.dbbreak`), `hero.lead/identity/structure`. 목적별 카드 10장(5번 Trade 신설, 6~10번 재번호 · `purpose.c10.*`), 생태계 카드 10장(STEP 08 Trade 신설 · Pay `eco.s9.*`·GEO `eco.s10.*`로 키 이전), 좌측 레일 플랫폼 10개(`rail.p10`), 푸터 생태계 카드 12개(대표 허브·Trade·CS 포함)·바로가기 링크, `#i-trade` 심볼, 목적 검색 `PLATFORMS`에 Trade·GEO 추가. JSON-LD `ItemList` 12항목(position 1~12) · `FAQPage`(플랫폼 10대/도메인 12개 · 1억+ DB 풀 문답) · 메타·OG·`Organization` 설명, `llms.txt`·`llms-full.txt` 일괄 갱신.
+- **수치 정합**: `#assets` 첫 카드 `1억+ 글로벌 DB 풀`(자체 구축 매장 792만·글로벌 기업 527만·국내 중소기업 125만 + Overture 글로벌 원천 9,902만 실시간 연결) — JS 실시간 덮어쓰기 제외(`paintLive`), 실시간 상황판은 종전대로 `/v1/public/stats` 30초 갱신. KAMF 목적·생태계 카드·조직 4본부·`db.basis`·`live.*Sub` 문구도 새 풀 기준으로 통일. "공개 데이터·자체 구축 풀 기준이며 유료 계약·도입 실적이 아닙니다" 고지 유지.
+- **다국어(ko·en·vi·ja·zh)**: `assets/i18n.js` 말미에 10대·1억+·Trade 키 49종 × 5개 언어 오버라이드 블록 추가, `eco.s8→s9·s9→s10` 키 이전. 캐시 `i18n.js?v=20261219ew1` · `eco-world.js?v=20261219ew1`.
+- **로컬 검증(Playwright, 5개국어 × 1440·390 = 10회)**: 가로 넘침 **0px** · 콘솔 에러 0 · 페이지 에러 0 · 목적 카드 10 · 생태계 카드 STEP 01~10 · 칩 10 · 레일 10 · 푸터 카드 12 · 구 표기(`9대 핵심 플랫폼`·`3,184,227`) 노출 0. 상호작용: Trade 칩 호버 → `STEP 08 · Trade — AI 비서끼리 24시간 협상하는 무역장터 …`, GEO 칩 → `STEP 10`, 허브 툴팁(광명·서울/나트랑), 검색 "무역장터" → AIDODO Trade, 화면 밖 정지·복귀 재생, reduced-motion 정적, 60fps(1440·390 DPR3→1.75 상한). JSON-LD 2블록 파싱 ok(ItemList 12항목 · FAQ 13문항).
+- **커밋**: (아래 해시).
 ## 2026-12-18 (4) — 🧭 GEO 1단계 — 브랜드 구분(爱多多·aidodo.org 무관) · PotentialAction(ContactAction) · FAQ 4문항
 
 - **요청**: 핸드오프 `🚀 aidodo.kr 1단계 GEO 보강 실행`.
