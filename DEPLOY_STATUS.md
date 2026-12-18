@@ -1,5 +1,19 @@
 # 배포·검증 기록 — aidodo.kr (aidodo-lino)
 
+## 2026-12-18 (3) — 🔧 도도 오피스 P1·P2 6건 + 판크 짧은 답변 분기 — "직접 눌러 보니 걸리는 곳" 정리
+
+- **요청**: 의장이 `https://aidodo.kr/office/` 를 직접 테스트해 준 P1·P2 보완점 6건 + 백엔드 판크 응답 분기 1건(핸드오프 `🔧 도도 오피스 P1·P2 6건 및 판크 짧은 답변 분기 수정`).
+- **[P1] 390 헤더 겹침**: `.top-in` 을 `flex-wrap` 으로 바꿔 넘치면 둘째 줄로 내리고(절대 로고를 덮지 않음), 430px 이하에서 배지를 짧은 표기(`체험`/`운영자`)로 줄였다. 실측(390): brand 104px · pill 49px · ☰ · 운영자 모드 — **겹침 0쌍**, doc/header scrollWidth 390 = 뷰포트.
+- **[P1] `판크 경유` 필터 0건 문제**: 원인은 칩이 `source_type` 으로만 비교한 것. 타임라인 배지는 판크 명함을 거친 기록에 `판크 경유` 를 붙이는데, 그 기록의 `source_type` 은 `sales` 라 필터에서 빠졌다. 백엔드 `SOURCE_FILTERS`·`filterCodesOf` 로 **배지 기준 필터**(`panc_ai`·`pickle`·`approval`)를 정의하고 표(PostgREST) 경로도 같은 규칙으로 거르게 했다. 라이브 실측: 판크 경유 칩 2건 = 타임라인 2건, **13개 칩 전수 검사에서 배지 불일치 0**.
+- **[P1] 경로 B 전송 버튼 문구**: 골드 버튼 대비를 3.4:1 → **5.0:1**(#8A6A2F)로 올리고, 전송 중 `disabled` 반투명(0.5)으로 흐려지던 것을 **불투명 유지 + 스피너 + `판크 AI에 전달 중…`** 으로 바꿨다. 라이브 실측 opacity=1 · 대비 5.02.
+- **[P2] 전송 후 검색어가 남아 새 기록이 가려짐**: 저장 성공 시 `refreshAfterWrite()` 가 검색어를 비우고 **새 기록의 출처 칩으로 이동**해 목록을 다시 읽는다(공간 필터가 다르면 함께 해제). 필터 때문에 0건일 때는 "필터를 지우고 전체 보기" 버튼을 보여 준다.
+- **[P2] TRACE 수치가 새로고침 전까지 옛 숫자**: 경로 A·B·직접 등록·HR·Finance·결재 승인/반려 직후 `pipeline`·`trace`(필요 시 `approvals`·HR·Finance)를 함께 재조회.
+- **[P2] 관리자 키 마스킹**: 배포본은 이미 `type="password"` 였고, 요청대로 **보기/숨기기 토글**만 더했다(기본 가림, 모달을 열 때마다 가림 상태로 초기화).
+- **판크 짧은 답변 분기(API)**: `classifyPancAsk()` — 단순 질문·인사·한 줄 확인은 `brief`(1~3문장만), 견적·검토·제안은 `work`(핵심 쟁점·판단 지점·다음 행동)로 지시문을 갈랐다. 결과는 `panc.mode`·`item.meta.panc_mode` 에 남는다. 실측 — "도도 오피스는 어떤 일을 도와 주나요?" → 3문장 171자(이전엔 ①②③ 장문), 견적 요청 → 3단 정리 유지.
+- **검증(라이브 · Playwright)**: 1440×900 · 390×844 — 콘솔·페이지 오류 0, 가로 넘침 0, 칩 13개 전수 일치, 경로 B 실제 전송(짧은 답변 3문장 139자 저장 확인), 관리자 키 마스킹·토글, TRACE 즉시 갱신. 로컬(실API+실판크)에서는 운영자 모드 승인까지 포함 **24개 검사 전부 통과**.
+- **스크린샷**: `downloads/office-fix-390.png`(390 헤더) · `office-fix-390-dispatch.png` · `office-fix-390-collab.png` · `office-fix-1440.png` · `office-fix-panc-filter.png`(판크 경유 2건) · `office-fix-busy-1440.png`(전송 중 스피너) · `office-fix-key-1440.png`(키 마스킹). 검사 스크립트 `work/_office_fix_e2e.py`·`work/_office_live_check.py`.
+- **커밋**: `987d891 fix(office): …`(+문서 커밋) → main push · Pages 반영 확인(`keyEye`·`pill-mini`). API `a2c7157 fix(dodo-office): …` → Render 자동 배포(`office/config` sources 에 `basis` 필드·`counts.by_filter` 확인).
+
 ## 2026-12-18 (2) — 🏢 도도 오피스(DODO OFFICE) 별도 오피스 신설 — `aidodo.kr/office/`
 
 - **요청**: 핸드오프 `🏢 도도 오피스 협업 저장공간 & 판크·피클 연동 구축` + 방향 정정 4건(① 어드민 탭이 아니라 **별도 오피스** ② 우리 내부용이 아니라 **클라우드·CS·영업에서 오피스까지 진행 과정을 고객사·도입 검토자가 직접 확인** ③ `aidodo.kr/office/` 경로 ④ KR-OFFICE 캡처(HR·Finance) 참조해 **HR·Finance 모듈**까지).
