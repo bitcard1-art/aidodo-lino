@@ -8,7 +8,8 @@
 - **수치 정합**: 총 좌석 56→**60** · 본부+데스크 `10+2`→**`11+2`** · AI 실행 인력 54→**58**(11대 본부 50 + 데스크 8) · 팀장·담당·상담원 42→**45** · 본부장·데스크장 12→**13**. `org.title/lead/vp.role/band/band.sub/desk.band.sub/wk.lead/wk.foot/note/rail.orgchart` + `org.d11.*` 5개국어(ko·en·vi·ja·zh) 오버라이드 블록을 `assets/i18n.js` 말미에 추가, 캐시 `i18n.js?v=20261219d11`. `llms.txt`·`llms-full.txt` §2c 조직(11대 본부·60석·제11본부 4석·판크 URL)·§2d 워커 문단 동기화.
 - **판크(오태훈)**: COMPANY 명함 — title `AIDODO AI 플랫폼·개발·인프라 본부장 (24년 차)`, organization `AIDODO AI 플랫폼·개발·인프라 본부`, website `https://api.aidodo.kr`, region 경기, specialistTags `AI 플랫폼·MCP·인프라`, 아바타 512/128 업로드, AI 설정(역할 요약·공개사실 2항목), 학습자료 2건 READY(`오태훈 · AIDODO AI 플랫폼·개발·인프라 본부장 응대기준 (2026-12-19)` 5,969자 + `비회원 건의·수정요청 응대 필수 규칙 (2026-12-17)`), PUBLIC 발행. 공개 페이지 응답 테스트 1회 통과(MCP 주소 `https://api.aidodo.kr/mcp`·도구 34개·1억+ DB·PPR/TRACE 답변 확인). 스크린샷 `downloads/panc-otaehoon-card.png`.
 - **로컬 검증(Playwright headless, 5개국어 × 1440·390 = 10회)**: 가로 넘침 **0px** · 콘솔/페이지 에러 **0** · `#organization .org-div` 13(본부 11 + 데스크 2) · `#org-d11` 존재·오태훈 얼굴 400×400 로드·판크 링크 정확 · `60/11+2/58/45` 5개국어 반영 · 구 표기(`56석`·`10+2`·`54명`·`열 본부`·`10대 본부`) 0 · d5 제목 `GEO AI검색 본부` 확인. 스크린샷 `downloads/local-orgd11-ko-1440.png`·`-390.png`.
-- **커밋**: feat(hub): AI 플랫폼·개발·인프라 제11본부(60석) 신설·오태훈 판크 + GEO AI검색 본부 정리 → main push.
+- **커밋**: `56c34e4 feat(hub): AI 플랫폼·개발·인프라 제11본부(60석) 신설·오태훈 판크 + GEO AI검색 본부 정리` → main push · Pages 반영 확인(`i18n.js?v=20261219d11`·`#org-d11` 라이브 200).
+- **라이브 검증(`https://aidodo.kr/`, Playwright headless · 5개국어 × 1440·390 = 10회)**: 가로 넘침 0px · 콘솔/페이지 에러 0 · 실패 요청 0 · `.org-div` 13 · `#org-d11`·오태훈 얼굴 400×400·판크 링크 정확 · `60석/11+2/58/45` 5개국어 반영 · 구 표기 0 · `i18n.js?v=20261219d11` 확인. 스크린샷 `downloads/live-aidodo-390-orgd11.png` · `downloads/live-aidodo-1440-orgd11.png` · `downloads/live-aidodo-390-orgtop.png`.
 
 ## 2026-12-19 (2) — 🌍 AIDODO Trade 외국인 본부 편성(제10본부·56석) + DB 출처 정합(첫 화면 중립·출처는 하단 고지)
 
