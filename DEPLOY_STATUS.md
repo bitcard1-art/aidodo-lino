@@ -1,5 +1,15 @@
 # 배포·검증 기록 — aidodo.kr (aidodo-lino)
 
+## 2026-12-19 (3) — 👨‍💻 AI 플랫폼·개발·인프라 제11본부(60석) 신설 + 오태훈 판크 개설 + GEO AI검색 본부 명칭 정리
+
+- **요청**: 핸드오프 `👨‍💻 aidodo.kr 개발·기술 본부(제11본부) 신설 및 판크 개설` — ① `#org-d11` AI 플랫폼·개발·인프라 본부 신설(본부장 오태훈 24년 차, `api.aidodo.kr` / MCP·통합 DB·보안·클라우드 인프라 담당) ② 오태훈 프로필 사진 생성·판크 명함 개설·응답 테스트 ③ 제5본부 명칭을 `GEO AI검색 본부`로 정리 ④ 수치·5개국어 i18n·llms 동기화 후 커밋·푸시·라이브 검증.
+- **제11본부 신설 (`#org-d11`)**: `AI 플랫폼·개발·인프라 본부` — 본부장 **오태훈**(24년 차 · 판크 명함 `https://panc.krsys.net/c/cmxtnpjr001siiuvemgsn7ne8` · 얼굴 `/assets/org/otaehoon.webp` 400×400 · AI 생성 프로필 사진) + 팀장 3명 **임도현**(백엔드·MCP 아키텍처, 25년 차) · **최시우**(통합 DB·데이터 파이프라인, 24년 차) · **한예진**(AI 보안·인프라·QA, 22년 차). 도메인 `api.aidodo.kr`. 4석 · 본부장 1 + 팀장 3.
+- **명칭 정리**: 제5본부 `GEO AI검색·플랫폼 기술 본부` → **`GEO AI검색 본부`** (5개국어: GEO AI Search / Bộ phận GEO AI Search / GEO AI検索本部 / GEO AI 搜索本部).
+- **수치 정합**: 총 좌석 56→**60** · 본부+데스크 `10+2`→**`11+2`** · AI 실행 인력 54→**58**(11대 본부 50 + 데스크 8) · 팀장·담당·상담원 42→**45** · 본부장·데스크장 12→**13**. `org.title/lead/vp.role/band/band.sub/desk.band.sub/wk.lead/wk.foot/note/rail.orgchart` + `org.d11.*` 5개국어(ko·en·vi·ja·zh) 오버라이드 블록을 `assets/i18n.js` 말미에 추가, 캐시 `i18n.js?v=20261219d11`. `llms.txt`·`llms-full.txt` §2c 조직(11대 본부·60석·제11본부 4석·판크 URL)·§2d 워커 문단 동기화.
+- **판크(오태훈)**: COMPANY 명함 — title `AIDODO AI 플랫폼·개발·인프라 본부장 (24년 차)`, organization `AIDODO AI 플랫폼·개발·인프라 본부`, website `https://api.aidodo.kr`, region 경기, specialistTags `AI 플랫폼·MCP·인프라`, 아바타 512/128 업로드, AI 설정(역할 요약·공개사실 2항목), 학습자료 2건 READY(`오태훈 · AIDODO AI 플랫폼·개발·인프라 본부장 응대기준 (2026-12-19)` 5,969자 + `비회원 건의·수정요청 응대 필수 규칙 (2026-12-17)`), PUBLIC 발행. 공개 페이지 응답 테스트 1회 통과(MCP 주소 `https://api.aidodo.kr/mcp`·도구 34개·1억+ DB·PPR/TRACE 답변 확인). 스크린샷 `downloads/panc-otaehoon-card.png`.
+- **로컬 검증(Playwright headless, 5개국어 × 1440·390 = 10회)**: 가로 넘침 **0px** · 콘솔/페이지 에러 **0** · `#organization .org-div` 13(본부 11 + 데스크 2) · `#org-d11` 존재·오태훈 얼굴 400×400 로드·판크 링크 정확 · `60/11+2/58/45` 5개국어 반영 · 구 표기(`56석`·`10+2`·`54명`·`열 본부`·`10대 본부`) 0 · d5 제목 `GEO AI검색 본부` 확인. 스크린샷 `downloads/local-orgd11-ko-1440.png`·`-390.png`.
+- **커밋**: feat(hub): AI 플랫폼·개발·인프라 제11본부(60석) 신설·오태훈 판크 + GEO AI검색 본부 정리 → main push.
+
 ## 2026-12-19 (2) — 🌍 AIDODO Trade 외국인 본부 편성(제10본부·56석) + DB 출처 정합(첫 화면 중립·출처는 하단 고지)
 
 - **요청**: 핸드오프 `🌍 AIDODO Trade 외국인 본부장·직원 판크 마무리` — ① 판크(`panc.krsys.net`) Trade 외국인 4명(Marcus Vance·Elena Rostova·Kenji Takahashi·Minh Nguyen) 명함 마무리 ② `aidodo.kr/#organization`에 Trade 전담 외국인 본부장·팀원 반영, `1억+` DB·출처 권장안 정합 확인 후 커밋·푸시·라이브 검증.

@@ -3168,3 +3168,108 @@ window.AIDODO_I18N = {
     Object.assign(window.AIDODO_I18N[lang], add[lang]);
   });
 })();
+
+/* 2026-12-19 — AI 플랫폼·개발·인프라 제11본부(60석) 신설 + 제5본부 명칭 정리(GEO AI검색 본부) */
+(function(){
+  var add = {
+    ko: {
+      "org.title": "일하는 조직 — 하나의 승인선,<br>열한 본부와 두 전문 데스크",
+      "org.lead": "의장이 승인하고 AI 비서가 지휘하며, 열한 본부와 두 전문 데스크 58명이 자기 사이트와 국가·제도별 실무의 고객과 성과를 맡습니다. 본부장 11인 중 10인은 21~27년 차 베테랑이고, AIDODO Trade는 글로벌 AI 무역장터 전담 외국인 본부장·팀원 4명이 맡으며, 제11본부는 24년 차 오태훈 본부장이 AI 플랫폼·개발·인프라를 맡습니다.",
+      "org.vp.role": "11개 본부 · 2 전문 데스크 · 10대 핵심 플랫폼 · 영업 · 개발 · 일정 총괄",
+      "org.band": "열한 본부 + 두 전문 데스크 · 60석",
+      "org.band.sub": "의장 1 + AI 비서 1 + 본부장 13 + 팀장·담당·상담원 45",
+      "org.desk.band.sub": "열한 본부와 같은 승인선 위에서 특정 국가·제도의 실무만 맡는 조직 — 글로벌 규제·인증 / 해외 공공조달·입찰",
+      "org.wk.lead": "위 11대 본부·2 전문 데스크 58명은 PPR 판단 인격입니다. 이 다섯 무리 16기는 승인선 밖에서 데이터 수집·발송·진단·매칭·집계를 반복하는 실행 엔진으로, 좌석이 아니라 프로세스로 셉니다. 되돌릴 수 없는 결정은 사람에게 올라옵니다.",
+      "org.wk.foot": "워커 16기 = 발굴 12 + 실행 4. 좌석 60석과 따로 세며, 발송·차단·환불처럼 되돌리기 어려운 일은 PPR 인력과 의장의 승인을 거칩니다.",
+      "org.note": "여기 실린 본부장·팀장·담당 58명은 AI 페르소나이며, 얼굴 사진도 AI로 생성한 가상 인물입니다. 법적 대표자는 의장 이영도(작가 리노)이며, 계약·결제·법률의 최종 승인은 의장에게 있습니다.",
+      "rail.orgchart": "조직도 · 60석",
+      "org.d5.t": "GEO AI검색 본부",
+      "org.d11.t": "AI 플랫폼·개발·인프라 본부",
+      "org.d11.d": "api.aidodo.kr API·MCP 서버와 AIDODO 글로벌 통합 DB 데이터 파이프라인, PPR·TRACE 보안 아키텍처, 비수탁 결제 가드레일, 클라우드 인프라와 QA를 맡습니다. 본부에서 이관된 개발·수정 요청을 접수해 설계합니다.",
+      "org.d11.seats": "4석 · 본부장 1 + 팀장 3",
+      "org.d11.g1": "백엔드 · MCP 아키텍처",
+      "org.d11.g2": "통합 DB · 데이터 파이프라인",
+      "org.d11.g3": "AI 보안 · 인프라 · QA"
+    },
+    en: {
+      "org.title": "One approval line —<br>eleven divisions and two expert desks",
+      "org.lead": "The chair approves and the AI assistant orchestrates; 58 people across eleven divisions and two expert desks own the customers and results of their own sites and of country- and regime-specific work. Ten of the eleven division heads are veterans with 21–27 years of experience; AIDODO Trade is run by a dedicated foreign division head and three team leads, and Division 11 is led by 24-year veteran Oh Tae-hoon for AI platform, development and infrastructure.",
+      "org.vp.role": "11 divisions · 2 expert desks · 10 core platforms · sales · development · schedule",
+      "org.band": "11 divisions + 2 expert desks · 60 seats",
+      "org.band.sub": "1 chair + 1 AI assistant + 13 division and desk heads + 45 team leads, specialists and agents",
+      "org.desk.band.sub": "On the same approval line as the eleven divisions, handling only one country's or regime's procedures — global regulatory & certification / overseas public procurement & bidding",
+      "org.wk.lead": "The 58 people in the eleven divisions and two expert desks above are PPR judgment personas. These 16 workers in five crews are execution engines outside the approval line: they collect, send, diagnose, match and tally on repeat, and are counted by process rather than by seat. Anything that cannot be undone goes up to a person.",
+      "org.wk.foot": "16 workers = 12 discovery + 4 execution, counted apart from the 60 seats. Sending, blocking or refunding — anything hard to undo — is approved by the PPR people and the chair.",
+      "org.note": "The 58 heads, team leads and specialists listed here are AI personas, and their portraits are AI-generated images of people who do not exist. The legal representative is chair Lee Young-do (author Lino); contracts, payments and legal matters are approved by the chair.",
+      "rail.orgchart": "Org chart · 60 seats",
+      "org.d5.t": "GEO AI Search",
+      "org.d11.t": "AI Platform, Development & Infrastructure Division",
+      "org.d11.d": "Runs the api.aidodo.kr API and MCP servers, the AIDODO Global Unified DB data pipeline, the PPR·TRACE security architecture, the non-custodial payment guardrail, cloud infrastructure and QA. Receives and designs development requests handed over by the divisions.",
+      "org.d11.seats": "4 seats · 1 division head + 3 team leads",
+      "org.d11.g1": "Backend · MCP architecture",
+      "org.d11.g2": "Unified DB · data pipeline",
+      "org.d11.g3": "AI security · infrastructure · QA"
+    },
+    vi: {
+      "org.title": "Một tuyến phê duyệt —<br>mười một bộ phận và hai desk chuyên môn",
+      "org.lead": "Chủ tịch phê duyệt, trợ lý AI điều phối, 58 người ở mười một bộ phận và hai desk chuyên môn phụ trách khách hàng và kết quả của từng website cùng công việc theo từng quốc gia, từng chế độ. 10 trong 11 trưởng bộ phận là chuyên gia 21–27 năm kinh nghiệm; AIDODO Trade do một trưởng bộ phận người nước ngoài và 3 tổ trưởng chuyên trách phụ trách, còn Bộ phận 11 do trưởng bộ phận Oh Tae-hoon (24 năm kinh nghiệm) phụ trách nền tảng AI, phát triển và hạ tầng.",
+      "org.vp.role": "11 bộ phận · 2 desk chuyên môn · 10 nền tảng cốt lõi · kinh doanh · phát triển · lịch trình",
+      "org.band": "11 bộ phận + 2 desk chuyên môn · 60 ghế",
+      "org.band.sub": "1 chủ tịch + 1 trợ lý AI + 13 trưởng bộ phận và trưởng desk + 45 tổ trưởng, chuyên viên và tư vấn viên",
+      "org.desk.band.sub": "Cùng tuyến phê duyệt với mười một bộ phận, chỉ phụ trách nghiệp vụ của một quốc gia, một chế độ cụ thể — quy định và chứng nhận toàn cầu / mua sắm công và đấu thầu nước ngoài",
+      "org.wk.lead": "58 người ở mười một bộ phận và hai desk chuyên môn phía trên là persona phán đoán PPR. 16 worker trong năm nhóm này là bộ máy thực thi nằm ngoài đường phê duyệt — thu thập, gửi, chẩn đoán, ghép nối và tổng hợp lặp lại; tính theo quy trình chứ không theo ghế. Việc khó đảo ngược được đưa lên người.",
+      "org.wk.foot": "16 worker = 12 khai thác + 4 thực thi, tính riêng với 60 ghế. Gửi, chặn, hoàn tiền — việc khó đảo ngược — do nhân sự PPR và chủ tịch phê duyệt.",
+      "org.note": "58 trưởng bộ phận, tổ trưởng và chuyên viên trong sơ đồ này là các AI persona; ảnh chân dung do AI tạo và không phải người thật. Người đại diện pháp luật là Chủ tịch Lee Young-do (tác giả Lino); hợp đồng, thanh toán và pháp lý do chủ tịch phê duyệt.",
+      "rail.orgchart": "Sơ đồ tổ chức · 60 chỗ",
+      "org.d5.t": "Bộ phận GEO AI Search",
+      "org.d11.t": "Bộ phận Nền tảng AI · Phát triển · Hạ tầng",
+      "org.d11.d": "Vận hành máy chủ API·MCP của api.aidodo.kr, đường ống dữ liệu AIDODO Global Unified DB, kiến trúc bảo mật PPR·TRACE, hàng rào thanh toán không giữ tiền, hạ tầng đám mây và QA. Tiếp nhận và thiết kế các yêu cầu phát triển do các bộ phận chuyển giao.",
+      "org.d11.seats": "4 ghế · 1 trưởng bộ phận + 3 tổ trưởng",
+      "org.d11.g1": "Backend · kiến trúc MCP",
+      "org.d11.g2": "DB hợp nhất · đường ống dữ liệu",
+      "org.d11.g3": "Bảo mật AI · hạ tầng · QA"
+    },
+    ja: {
+      "org.title": "ひとつの承認ライン —<br>十一の本部と二つの専門デスク",
+      "org.lead": "会長が承認し、AIアシスタントが指揮し、十一の本部と二つの専門デスクの58名が各サイトおよび国・制度ごとの実務の顧客と成果を担います。本部長11名のうち10名は21〜27年目のベテランで、AIDODO Tradeは専任の外国人本部長と3名のチーム長が担い、第11本部は24年目のオ・テフン本部長がAIプラットフォーム・開発・インフラを担います。",
+      "org.vp.role": "11本部 · 2専門デスク · 10のコアプラットフォーム · 営業 · 開発 · 日程統括",
+      "org.band": "11本部＋2専門デスク · 60席",
+      "org.band.sub": "会長1＋AIアシスタント1＋本部長・デスク長13＋チーム長・担当・相談員45",
+      "org.desk.band.sub": "十一の本部と同じ承認ライン上で、特定の国・制度の実務だけを担う組織 — グローバル規制・認証 / 海外公共調達・入札",
+      "org.wk.lead": "上の11本部・2専門デスクの58名はPPRの判断ペルソナです。この5組16基は承認線の外で、収集・送信・診断・照合・集計を反復する実行エンジンで、席ではなくプロセスで数えます。戻せない判断は人に上がります。",
+      "org.wk.foot": "ワーカー16基 = 発掘12 + 実行4。60席とは別に数え、送信・遮断・返金のような戻せない判断はPPR人材と会長の承認を経ます。",
+      "org.note": "ここに掲載した本部長・チーム長・担当58名はAIペルソナで、顔写真もAI生成の仮想人物です。法的な代表者は会長イ・ヨンド（作家リノ）で、契約・決済・法務の最終承認は会長にあります。",
+      "rail.orgchart": "組織図 · 60席",
+      "org.d5.t": "GEO AI検索本部",
+      "org.d11.t": "AIプラットフォーム・開発・インフラ本部",
+      "org.d11.d": "api.aidodo.kr のAPI・MCPサーバー、AIDODO グローバル統合DBのデータパイプライン、PPR・TRACEのセキュリティアーキテクチャ、非預託決済ガードレール、クラウドインフラとQAを担います。各本部から引き継がれた開発・修正依頼を受け付け、設計します。",
+      "org.d11.seats": "4席 · 本部長1＋チーム長3",
+      "org.d11.g1": "バックエンド · MCPアーキテクチャ",
+      "org.d11.g2": "統合DB · データパイプライン",
+      "org.d11.g3": "AIセキュリティ · インフラ · QA"
+    },
+    zh: {
+      "org.title": "一条审批线 —<br>十一个本部与两个专业组",
+      "org.lead": "会长批准，AI 助手指挥，十一个本部与两个专业组的 58 名成员各自负责所在站点以及特定国家、制度实务的客户与成果。11 位本部长中有 10 位为从业 21–27 年的资深人士，AIDODO Trade 由专职外籍本部长与 3 名组长负责，第 11 本部由 24 年资历的吴泰勋本部长负责 AI 平台、开发与基础设施。",
+      "org.vp.role": "11 个本部 · 2 个专业组 · 10 大核心平台 · 销售 · 开发 · 日程",
+      "org.band": "11 个本部 + 2 个专业组 · 60 席",
+      "org.band.sub": "会长 1 + AI 助手 1 + 本部长与专业组负责人 13 + 组长、专员与顾问 45",
+      "org.desk.band.sub": "与十一个本部同处一条审批线，只负责特定国家、制度实务的组织 — 全球法规与认证 / 海外公共采购与投标",
+      "org.wk.lead": "上方 11 个本部与 2 个专业组的 58 位是 PPR 判断人格。这 5 组 16 个 Worker 是审批线之外的执行引擎，重复进行采集、发送、诊断、匹配与汇总，按流程计数而非席位。无法撤销的决定上交给人。",
+      "org.wk.foot": "16 个 Worker = 12 挖掘 + 4 执行，与 60 席分开计数。发送、拦截、退款等难以撤销的事务须经 PPR 人员与会长批准。",
+      "org.note": "此处列出的 58 位本部长、组长与专员均为 AI 人格，照片亦为 AI 生成的虚拟人物。法定代表人为会长李英道（作家 Lino），合同、付款与法务的最终批准权在会长。",
+      "rail.orgchart": "组织图 · 60 席",
+      "org.d5.t": "GEO AI 搜索本部",
+      "org.d11.t": "AI 平台·开发·基础设施本部",
+      "org.d11.d": "负责 api.aidodo.kr 的 API·MCP 服务器、AIDODO 全球统一 DB 数据管道、PPR·TRACE 安全架构、非托管支付护栏、云基础设施与 QA。接收并设计各本部移交的开发与修改需求。",
+      "org.d11.seats": "4 席 · 本部长 1 + 组长 3",
+      "org.d11.g1": "后端 · MCP 架构",
+      "org.d11.g2": "统一 DB · 数据管道",
+      "org.d11.g3": "AI 安全 · 基础设施 · QA"
+    }
+  };
+  Object.keys(add).forEach(function(lang){
+    if (!window.AIDODO_I18N[lang]) window.AIDODO_I18N[lang] = {};
+    Object.assign(window.AIDODO_I18N[lang], add[lang]);
+  });
+})();
