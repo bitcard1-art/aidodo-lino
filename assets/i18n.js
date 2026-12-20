@@ -3548,3 +3548,19 @@ window.AIDODO_I18N = {
     Object.assign(window.AIDODO_I18N[lang], add[lang]);
   });
 })();
+
+
+/* 2026-12-20 — Pay Hub 링크 (12개 플랫폼 정산 연결 현황) */
+(function () {
+  var payHub = {
+    ko: '<a href="https://pay.aidodo.kr/#payhub"><b>AIDODO Pay Hub</b></a> — 12개 플랫폼 정산 연결 현황 · 지출 버킷 · 가드레일',
+    en: '<a href="https://pay.aidodo.kr/#payhub"><b>AIDODO Pay Hub</b></a> — settlement links across 12 platforms · spending buckets · guardrails',
+    vi: '<a href="https://pay.aidodo.kr/#payhub"><b>AIDODO Pay Hub</b></a> — tình trạng kết nối thanh toán 12 nền tảng · hạn mức chi · hàng rào',
+    ja: '<a href="https://pay.aidodo.kr/#payhub"><b>AIDODO Pay Hub</b></a> — 12プラットフォームの精算連携・支出バケット・ガードレール',
+    zh: '<a href="https://pay.aidodo.kr/#payhub"><b>AIDODO Pay Hub</b></a> — 12个平台结算连接现状 · 支出桶 · 防护机制'
+  };
+  Object.keys(payHub).forEach(function (l) {
+    if (!window.AIDODO_I18N[l]) window.AIDODO_I18N[l] = {};
+    window.AIDODO_I18N[l]["hsec.payHub"] = payHub[l];
+  });
+})();
