@@ -1,6 +1,6 @@
 # aidodo.kr — AIDODO 글로벌 AI 비즈니스 플랫폼 (통합 허브)
 
-`aidodo.kr` 대표 허브 정적 사이트(GitHub Pages). 9대 핵심 플랫폼(AXC·Cloud·BPO·B2B·PRO·Showcase·KAMF·Pay·GEO)과 대표 허브 aidodo.kr, 통합 고객센터 cs.aidodo.kr을 하나의 계정으로 잇는 글로벌 AI 비즈니스 플랫폼입니다.
+`aidodo.kr` 대표 허브 정적 사이트(GitHub Pages). 11대 핵심 플랫폼(AXC·Cloud·BPO·B2B·Trade·PRO·Showcase·KAMF·Pay·GEO·Job)과 대표 허브 aidodo.kr, 통합 고객센터 cs.aidodo.kr을 하나의 계정으로 잇는 글로벌 AI 비즈니스 플랫폼입니다.
 
 - 라이브: https://aidodo.kr/
 - 저장소: `bitcard1-art/aidodo-lino` (public · GitHub Pages, `main` 루트)
@@ -14,7 +14,7 @@
 - **본사**: 경기도 광명시 하안로 60 (소하동, 광명SK테크노파크 B동 1008호, 우편번호 14322)
 - **대표전화**: 1544-7668 · 02-1544-7668 · **문의**: cs@krsys.net · ydlee@krsys.net
 - **통합 허브**: https://aidodo.kr/ · **통합 고객센터**: https://cs.aidodo.kr/ · **통합 계정**: https://cloud.aidodo.kr/account/
-- **플랫폼**: AXC(axc.aidodo.kr) · AX Cloud(cloud.aidodo.kr) · BPO(bpo.aidodo.kr) · B2B(b2b.aidodo.kr) · PRO(pro.aidodo.kr) · Showcase(showcase.aidodo.kr) · KAMF(kamf.aidodo.kr) · Pay(pay.aidodo.kr) · GEO(geo.aidodo.kr) — 9대 핵심 플랫폼 + 대표 허브 + 통합 고객센터
+- **플랫폼**: AXC(axc.aidodo.kr) · AX Cloud(cloud.aidodo.kr) · BPO(bpo.aidodo.kr) · B2B(b2b.aidodo.kr) · Trade(trade.aidodo.kr) · PRO(pro.aidodo.kr) · Showcase(showcase.aidodo.kr) · KAMF(kamf.aidodo.kr) · Pay(pay.aidodo.kr) · GEO(geo.aidodo.kr) · Job(job.aidodo.kr) — 11대 핵심 플랫폼 + 대표 허브 + 통합 고객센터 = 13개 도메인
 - **공식 요금·무료 정책** (2026-12-18 공개 기준, 원화 금액은 부가세 별도)
   - **KAMF**: 매장 기본 등록 무료(등록비 0원) · 지도 목록 무료 · 입점·기본 AI 응대 첫 3개월 무료 파일럿 → 이후 월 29,000원부터(매장 1곳 기준, VAT 별도)
   - **AIDODO GEO**: 기본 실측 진단·AI 6종 인용 시험성적표 무료 → AI 인용 추적·자동 처방 구독 월 99,000원 / AIDODO 회원 상시 월 79,000원 / 첫 달 69,000원 (VAT 별도)

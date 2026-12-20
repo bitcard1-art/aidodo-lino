@@ -74,9 +74,9 @@
     ['ny', 'ld', 'consult', 1.35, 1, 0.065]
   ];
 
-  /* 9대 핵심 플랫폼 — 흐름 강조용 연결 유형 */
-  var STEP_NAMES = ['Showcase', 'KAMF', 'PRO', 'AXC', 'AX Cloud', 'BPO', 'B2B', 'Trade', 'Pay', 'GEO'];
-  var STEP_TYPES = ['consult', 'data', 'consult', 'consult', 'data', 'data', 'trade', 'trade', 'pay', 'data'];
+  /* 11대 핵심 플랫폼 — 흐름 강조용 연결 유형 */
+  var STEP_NAMES = ['Showcase', 'KAMF', 'PRO', 'AXC', 'AX Cloud', 'BPO', 'B2B', 'Trade', 'Pay', 'GEO', 'Job'];
+  var STEP_TYPES = ['consult', 'data', 'consult', 'consult', 'data', 'data', 'trade', 'trade', 'pay', 'data', 'consult'];
 
   /* 도시 불빛 밀집(밤하늘 야경 글로우): [lon, lat, weight, phase] */
   var CLUSTERS = [
