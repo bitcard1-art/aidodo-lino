@@ -1,5 +1,16 @@
 # 배포·검증 기록 — aidodo.kr (aidodo-lino)
 
+## 2026-12-21 — 🎬 aidodo.kr 5개국어 홍보 영상 섹션(#promo-video) 신설·배포
+
+- **요청**: `aidodo.kr`에 5분 투자자 설명 영상(`work/media-aidodo-investor/`)을 **5개국어(ko · en · vi · ja · zh) 더빙·자막 버전**으로 제작해 올려 달라.
+- **영상 산출물 (`work/aidodo-deploy/video/`)**:
+  - `aidodo-promo-ko.mp4` — 4:35.23 · 1280×720 · 30fps · H.264 High(yuv420p) · AAC 48kHz stereo 128k · 39.99MB (기존 `downloads/aidodo-investor-5min-720p.mp4` 활용)
+  - `aidodo-promo-en.mp4` — 4:44.40 · 35.68MB · `aidodo-promo-vi.mp4` — 4:21.93 · 34.75MB · `aidodo-promo-ja.mp4` — 5:15.50 · 39.58MB · `aidodo-promo-zh.mp4` — 4:19.10 · 33.61MB (모두 1280×720 · 30fps · crf 26 · AAC 128k · `+faststart`)
+  - 포스터 `assets/aidodo-promo-poster-{ko,en,vi,ja,zh}.jpg` (+ `aidodo-promo-poster.jpg`) 1280×720.
+- **제작 방식 (`work/media-aidodo-investor/`)**: `i18n_slides_map.json`(슬라이드 296개 문구 × 4개 언어) · `i18n_scenes_text.json`(장면 25개 내레이션·자막 × 4개 언어) · `build_loc.py`(build_slides.py 재사용, 언어별 폰트·문구 치환) · `gen_tts.py`(speech `Charon` 음성, en/vi/ja/zh 각 25컷) · `build_video_loc.py`(720p 장면 렌더 → 4장면 청크 xfade → loudnorm -16 + AAC 128k → 최종 MP4). 폰트: Noto Sans(라틴·베트남어)+Noto Sans CJK JP/SC(일본어·중국어). 홍콩 법인/HKD/Stripe HK 문구·화면 없음.
+- **허브 반영 (`index.html` · `assets/i18n.js?v=20261221promo`)**: 히어로 바로 아래·`#purpose` 위에 `#promo-video`(`section section--dark`) 신설 — 제목·리드·언어 라벨·캡션 5개국어(`promo.eyebrow/title/lead/langlabel/cap`, `rail.promo`), `<video id="promoVideo">` + `<source id="promoSource">`, 언어 전환 칩 5개(`[data-promo-lang]`). `applyLang(lang)` 호출 시 `applyPromoLang(lang)`이 `video/aidodo-promo-{lang}.mp4`·포스터·활성 칩을 자동 전환하고, 칩 클릭은 영상 언어만 바꾼다. 좌측 레일(`☰`)에 「홍보 영상 (5분)」 추가. 390px 일본어·중국어 `#cases-proof` 가로 넘침(13px/8px, 기존) `word-break:normal` 보정.
+- **검증**: 로컬 `verify_promo_video.py` 1440·390 × 5개국어 + 칩 전환 = **124/124 PASS** (섹션 위치·소스·포스터·활성 칩·html lang·가로 넘침 0·콘솔/페이지 에러 0·실패 요청 0·MP4 HTTP 200/206 video/mp4·재생 1280×720 확인) → push 후 라이브 동일 스크립트로 재검증.
+
 ## 2026-12-20 (2) — 🧹 aidodo.kr 첫 화면 KRSYS 제거 · 11대 KPI 정합 · 중복 문구 압축
 
 - **요청**: 대표님 사진 지시 "Krsys 얘기가. 빼자" + "중복된 글이 너무 많아" — ① 히어로의 케이알시스/KRSYS 언급(아이브로우·설명 박스·운영법인 줄) 제거 ② 히어로 KPI `10` → `11`(5개국어) ③ 히어로·본문의 중복 문구 압축.

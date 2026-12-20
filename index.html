@@ -1059,13 +1059,52 @@
   .faq-item summary::-webkit-details-marker{display:none;}
   .faq-item summary::marker{content:"";}
   .faq-item summary:focus-visible{outline:2px solid #1D4ED8;outline-offset:-2px;border-radius:12px;}
-  .faq-q{flex:1;}
+  .faq-q{flex:1;min-width:0;}
+  html[lang="ja"] .faq-item summary,html[lang="zh"] .faq-item summary{word-break:normal;overflow-wrap:anywhere;}
+  html[lang="ja"] .faq-q,html[lang="zh"] .faq-q{word-break:normal;overflow-wrap:anywhere;}
+  html[lang="ja"] #cases-proof p,html[lang="zh"] #cases-proof p,html[lang="ja"] #cases-proof li,html[lang="zh"] #cases-proof li,html[lang="ja"] #cases-proof .p,html[lang="zh"] #cases-proof .p{word-break:normal;overflow-wrap:anywhere;}
   .faq-chev{flex:none;width:22px;height:22px;border-radius:999px;border:1px solid #CBD5E1;display:inline-flex;align-items:center;justify-content:center;transition:transform .18s ease,background .18s ease;}
   .faq-chev::before{content:"";width:7px;height:7px;border-right:2px solid #475569;border-bottom:2px solid #475569;transform:translateY(-2px) rotate(45deg);}
   .faq-item details[open] .faq-chev{transform:rotate(180deg);background:#EEF2F7;}
   .faq-item details[open] summary{border-bottom:1px solid #EEF2F7;}
   .faq-a{padding:12px 18px 16px;}
   .faq-a p{margin:0;font-size:13.5px;line-height:1.78;color:#3C4C61;word-break:keep-all;}
+  /* ---------- promo video (5개국어) ---------- */
+  #promo-video{scroll-margin-top:96px;background:linear-gradient(180deg,#0A1322 0%, #0E1A2F 100%);border-bottom:1px solid rgba(255,255,255,.08);}
+  #promo-video .promo-wrap{max-width:1080px;margin:36px auto 0;}
+  #promo-video .video-lang{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px;}
+  #promo-video .video-lang .lang-k{flex:0 0 100%;margin:0 0 2px;font-size:11px;font-weight:800;letter-spacing:.14em;color:#8FA2B8;text-transform:uppercase;}
+  #promo-video .lang-btn{
+    font:inherit;font-size:12.5px;font-weight:750;letter-spacing:.01em;line-height:1;
+    color:#C7D3E3;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);
+    padding:9px 14px;border-radius:999px;cursor:pointer;
+    transition:color .16s ease,background .16s ease,border-color .16s ease;
+  }
+  #promo-video .lang-btn em{font-style:normal;font-size:10px;letter-spacing:.1em;opacity:.65;margin-left:5px;}
+  #promo-video .lang-btn:hover{color:#fff;border-color:rgba(240,217,188,.5);background:rgba(255,255,255,.12);}
+  #promo-video .lang-btn.is-active{color:#0B1220;background:#F0D9BC;border-color:#F0D9BC;}
+  #promo-video .lang-btn.is-active em{opacity:.6;}
+  #promo-video .lang-btn:focus-visible{outline:2px solid #F0D9BC;outline-offset:2px;}
+  #promo-video .video-shell{
+    position:relative;border-radius:16px;overflow:hidden;
+    border:1px solid rgba(255,255,255,.14);
+    box-shadow:0 40px 80px -34px rgba(0,0,0,.85), 0 0 0 1px rgba(0,0,0,.2);
+    background:#0b1220;
+  }
+  #promo-video .video-shell video{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#0b1220;display:block;}
+  #promo-video .video-badge{
+    position:absolute;top:14px;right:14px;z-index:2;
+    font-size:11px;font-weight:800;letter-spacing:.1em;
+    background:rgba(15,23,42,.72);color:#F0D9BC;border:1px solid rgba(240,217,188,.32);
+    padding:5px 9px;border-radius:5px;backdrop-filter:blur(6px);
+  }
+  #promo-video .video-cap{margin:14px 0 0;font-size:13px;color:#93A2B6;line-height:1.65;}
+  #promo-video .video-cap b{color:#E8EDF5;font-weight:650;}
+  @media (max-width:720px){
+    #promo-video .video-lang{gap:6px;}
+    #promo-video .lang-btn{padding:7px 11px;font-size:11.5px;}
+    #promo-video .video-badge{top:8px;right:8px;font-size:10px;padding:4px 7px;}
+  }
 </style>
 </head>
 <body class="has-rail">
@@ -1097,6 +1136,7 @@
     <div class="rail-grp">
       <p class="rail-h" data-i18n="railh.hub">허브 안내</p>
       <a class="rail-a" href="#top" data-rail-spy><span data-i18n="rail.top">소개 · 첫 화면</span></a>
+      <a class="rail-a" href="#promo-video" data-rail-spy><span data-i18n="rail.promo">홍보 영상 (5분)</span></a>
       <a class="rail-a" href="#purpose" data-rail-spy><span data-i18n="rail.purpose">목적별 바로가기</span></a>
       <a class="rail-a" href="#ecosystem" data-rail-spy><span data-i18n="rail.ecosystem">생태계 · 플랫폼 지도</span></a>
       <a class="rail-a" href="#axc" data-rail-spy><span data-i18n="rail.axc">AX 진단 · 가격</span></a>
@@ -1219,6 +1259,35 @@
         <li><b data-i18n="hero.fact3.v">1.16억+</b><span data-i18n="hero.fact3.l">AIDODO 글로벌 통합 DB · 공개 원천 + 자체 보강</span></li>
       </ul>
       <p class="hero-structure" data-i18n="hero.structure">11대 핵심 플랫폼 + 대표 허브 aidodo.kr + 통합 고객센터 cs.aidodo.kr (도메인 13개 · 플랫폼은 11개)</p>
+    </div>
+  </section>
+
+  <!-- PROMO VIDEO (5개국어 더빙·자막) -->
+  <section class="section section--dark hero-video" id="promo-video" aria-labelledby="promoTitle">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="promo.eyebrow">AIDODO INVESTOR BRIEF · 5분 홍보 영상</p>
+        <h2 id="promoTitle" data-i18n="promo.title">5분으로 보는 AIDODO</h2>
+        <p class="section-lead" data-i18n="promo.lead">AI가 스스로 일하고 사람은 최종 승인만 하는 회사 — 무인 회사 AIDODO의 데이터·플라이휠·비수탁 안전장치를 5분 투자자 설명 영상으로 정리했습니다. 한국어·영어·베트남어·일본어·중국어 더빙·자막을 지원합니다.</p>
+      </div>
+      <div class="promo-wrap">
+        <div class="video-lang" role="group" aria-label="영상 언어 · Video language">
+          <span class="lang-k" data-i18n="promo.langlabel">영상 언어</span>
+          <button type="button" class="lang-btn is-active" data-promo-lang="ko" aria-pressed="true">한국어<em>KO</em></button>
+          <button type="button" class="lang-btn" data-promo-lang="en" aria-pressed="false">English<em>EN</em></button>
+          <button type="button" class="lang-btn" data-promo-lang="vi" aria-pressed="false">Tiếng Việt<em>VI</em></button>
+          <button type="button" class="lang-btn" data-promo-lang="ja" aria-pressed="false">日本語<em>JA</em></button>
+          <button type="button" class="lang-btn" data-promo-lang="zh" aria-pressed="false">中文<em>ZH</em></button>
+        </div>
+        <figure style="margin:0;">
+          <div class="video-shell">
+            <video id="promoVideo" controls preload="metadata" playsinline poster="/assets/aidodo-promo-poster-ko.jpg" data-lang="ko" aria-label="AIDODO 5분 투자자 설명 영상">
+              <source id="promoSource" src="/video/aidodo-promo-ko.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption class="video-cap" data-i18n="promo.cap">5분 투자자 설명 영상 · 5개국어 더빙·자막 — 사이트 언어를 바꾸면 영상도 함께 바뀝니다. 영상 언어는 위 버튼으로도 고를 수 있습니다.</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -2454,7 +2523,7 @@
   </div>
 </footer>
 
-<script src="/assets/i18n.js?v=20261220nokrsys"></script>
+<script src="/assets/i18n.js?v=20261221promo"></script>
 <script src="/assets/eco-world.js?v=20261220job13"></script>
 <script>
 (function(){
@@ -2528,7 +2597,44 @@
     if (window.__paintLive) window.__paintLive();
     /* 허브 → 다른 AIDODO 플랫폼 링크에 현재 언어(?lang=)를 승계한다 (2026-12-20) */
     propagateLang(lang);
+    /* 홍보 영상(#promo-video)도 현재 언어의 더빙·자막 버전으로 바꾼다 (2026-12-21) */
+    applyPromoLang(lang, {reset:true});
   }
+  /* ---------- 홍보 영상 5개국어 전환 ---------- */
+  var PROMO_LANGS = ['ko','en','vi','ja','zh'];
+  var promoEl = document.getElementById('promoVideo');
+  var promoSourceEl = document.getElementById('promoSource');
+  var promoCur = null;
+  function applyPromoLang(lang, opts){
+    if (!promoEl || !promoSourceEl) return;
+    if (PROMO_LANGS.indexOf(lang) === -1) lang = 'ko';
+    if (promoCur === lang) return;
+    var reset = !!(opts && opts.reset);
+    var wasPlaying = !promoEl.paused && !promoEl.ended;
+    promoCur = lang;
+    promoSourceEl.src = '/video/aidodo-promo-' + lang + '.mp4';
+    promoEl.poster = '/assets/aidodo-promo-poster-' + lang + '.jpg';
+    promoEl.setAttribute('data-lang', lang);
+    try { promoEl.load(); } catch(e){}
+    if (!reset) { try { promoEl.currentTime = 0; } catch(e){} }
+    if (wasPlaying) { var pp = promoEl.play(); if (pp && pp.catch) pp.catch(function(){}); }
+    var btns = document.querySelectorAll('[data-promo-lang]');
+    for (var i = 0; i < btns.length; i++){
+      var on = btns[i].getAttribute('data-promo-lang') === lang;
+      btns[i].classList.toggle('is-active', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+  (function(){
+    var btns = document.querySelectorAll('[data-promo-lang]');
+    for (var i = 0; i < btns.length; i++){
+      btns[i].addEventListener('click', function(){
+        var lg = this.getAttribute('data-promo-lang');
+        if (promoCur === lg) return;
+        applyPromoLang(lg, {reset:false});
+      });
+    }
+  })();
   function propagateLang(lang){
     var as = document.querySelectorAll('a[href]');
     for (var i = 0; i < as.length; i++) {
