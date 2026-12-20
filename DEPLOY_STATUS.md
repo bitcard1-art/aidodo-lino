@@ -1,5 +1,14 @@
 # 배포·검증 기록 — aidodo.kr (aidodo-lino)
 
+## 2026-12-20 (2) — 🧹 aidodo.kr 첫 화면 KRSYS 제거 · 11대 KPI 정합 · 중복 문구 압축
+
+- **요청**: 대표님 사진 지시 "Krsys 얘기가. 빼자" + "중복된 글이 너무 많아" — ① 히어로의 케이알시스/KRSYS 언급(아이브로우·설명 박스·운영법인 줄) 제거 ② 히어로 KPI `10` → `11`(5개국어) ③ 히어로·본문의 중복 문구 압축.
+- **히어로 (`index.html`)**: `hero-eyebrow` "AIDODO · 글로벌 AI 비즈니스 플랫폼"으로 정리 · `.hero-id`(KRSYS 설명 박스 + 구분 문구)와 `.hero-id-legal`(운영법인 줄) 삭제 · 중복 `hero.dbbreak` 줄 삭제 · KPI `11` / `190+개국` / `1.16억+` · `hero-structure` 1줄 유지 · `hero-datacaveat` 유지.
+- **구분 고지**: aidodo.org / inite.ai / 爱多多 무관 각주는 푸터 `.biz`의 `foot.disambig` 1줄로 이동(케이알시스 언급 없음). 법정 사업자 정보는 푸터에만 유지.
+- **중복 압축**: 생태계 `fly-grid-note` 삭제 · 자산 카드 `assets.a1s`·`db.basis.3` 삭제, `assets.note`는 기준일·특허만 · `asset-mini` 10→11 · 사례 ③의 12개 상태 목록 → `hsec.105` 1문단으로 압축(상태 배지는 위 생태계 카드와 동일) · FAQ 중복 문항(爱多多 = 동명 서비스 문항과 중복) 삭제로 13→12문항(`hsec.68`) + FAQPage JSON-LD 12문항 동기화 · FAQ 가격·사례 답변(`hsec.74`·`hsec.94`)을 섹션 요약으로 축약 · `hsec.2` 리드 축약 · `hsec.28` 5개국어 빈 값 통일(중복 고지 제거).
+- **5개국어 (`assets/i18n.js`)**: 말미에 오버라이드 블록 추가 — `hero.eyebrow`·`hero.fact1.v`(11)·`hero.fact3.v`(zh 1.16亿+)·`nav.platforms`(ko 플랫폼 11)·`hero.identity`(KRSYS 제거, Job 포함)·`hero.legal`("")·`foot.disambig`·`assets.note`·`hsec.2`·`hsec.28`·`hsec.68`·`hsec.74`·`hsec.94`·`hsec.105` · 캐시 `i18n.js?v=20261220nokrsys`.
+- **배포·검증**: 커밋 `e6363a8` → origin/main push · Pages 반영 확인 · 라이브 `https://aidodo.kr` Playwright(1440·390) **24/24 PASS** (콘솔·페이지 에러 0, 가로 넘침 0, 히어로 KRSYS/구분문구 0, KPI 11·5개국어, FAQ 12문항) · 스크린샷 `downloads/aidodo-hero-nokrsys-1440.png` · `downloads/aidodo-hero-nokrsys-390.png` · 도도 광장 기록 `TRACE-439`.
+
 ## 2026-12-20 — ♻️ 도도 광장 → RSI 자기개선 루프 (aidodo.kr/office/#rsi)
 
 - **요청**: 사용자 "도도광장에 모인 의견이나 합리적인 판단으로 rsi가 되어야함" — `aidodo.kr/office/` 도도 광장 안건·의견·합의를 RSI(재귀적 자기 개선 1~9단계)로 자동 연결.
