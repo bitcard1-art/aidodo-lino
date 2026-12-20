@@ -560,7 +560,7 @@
     <div class="block-head">
       <div class="t">
         <h2><span>①</span>🏛️ 도도 광장 · 실시간 협업 타임라인 <span class="wl-trace-tag">판크·피클·CS·영업</span></h2>
-        <p>이영도 대표 · 판크 AI · 피클 · AIDODO 본부 사이의 소통, 그리고 CS·영업·판크에서 넘어온 일이 한 타임라인에 쌓입니다. 출처 배지(영업 유입 · CS 유입 · 판크 경유 · 직접 기록)로 구분합니다.</p>
+        <p>이영도 의장 · 판크 AI · 피클 · AIDODO 본부 사이의 소통, 그리고 CS·영업·판크에서 넘어온 일이 한 타임라인에 쌓입니다. 출처 배지(영업 유입 · CS 유입 · 판크 경유 · 직접 기록)로 구분합니다.</p>
       </div>
       <div class="spacer"></div>
       <button class="btn btn-sm" id="collabRefresh" type="button">새로고침</button>
@@ -572,7 +572,7 @@
           <select id="fSpace" aria-label="도도 광장 영역"></select>
           <select id="fParticipant" aria-label="참여자">
             <option value="">참여자 전체</option>
-            <option value="이영도">이영도 대표</option>
+            <option value="이영도">이영도 의장</option>
             <option value="판크">판크 AI</option>
             <option value="피클">피클</option>
             <option value="운영 관리자">운영 관리자</option>
@@ -605,7 +605,7 @@
               <label class="field"><span>협업 내용</span><textarea name="content" maxlength="4000" placeholder="판크 AI·본부와 맞춘 내용, 결정 사항, 다음 행동을 적어 주세요." required></textarea></label>
               <div class="field-row">
                 <label class="field"><span>도도 광장 영역</span><select name="space_key" data-space-select></select></label>
-                <label class="field"><span>참여자</span><input name="participants" placeholder="이영도 대표, 판크 AI, 피클"></label>
+                <label class="field"><span>참여자</span><input name="participants" placeholder="이영도 의장, 판크 AI, 피클"></label>
               </div>
               <div class="form-foot">
                 <button class="btn btn-gold" type="submit" id="entryGo">기록 저장</button>
@@ -1235,15 +1235,19 @@
     try {
       const p = await api("/v1/dodo/pipeline");
       const grid = $("#pipeGrid");
+      // 5개국어 note — /v1/dodo/pipeline 의 stage.note_i18n (없으면 note)
+      const langParam = (new URLSearchParams(location.search).get("lang") || "ko").toLowerCase();
+      const langKey = ["ko", "en", "ja", "vi", "zh"].includes(langParam) ? langParam : "ko";
       grid.innerHTML = (p.stages || [])
         .map((s, i) => {
           const ct = s.count === null || s.count === undefined ? "—" : String(s.count);
+          const noteText = (s.note_i18n && (s.note_i18n[langKey] || s.note_i18n.ko)) || s.note || "";
           return (
             '<div class="stage"><div class="no">STEP ' + (i + 1) + '</div>' +
             '<div class="lb">' + esc(s.label) + "</div>" +
             '<div class="ct">' + esc(ct) + "<small>건</small></div>" +
             '<div class="md ' + esc(s.module || "") + '">' + esc((s.module || "").replace("AGENT_HUB", "Agent Hub")) + "</div>" +
-            '<div class="nt">' + esc(s.note || "") + "</div></div>"
+            '<div class="nt">' + esc(noteText) + "</div></div>"
           );
         })
         .join("");
