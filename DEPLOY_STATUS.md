@@ -308,3 +308,10 @@
 - `index.html` 끝에 한 줄: `<script src="https://cs.aidodo.kr/widget.js" data-site="aidodo" defer></script>` — 우측 하단 「AI 상담」 → 도리(Dori) 창구 · 고도리(01, AIDODO 영업대표) 인사 → 상담 접수·전체 화면(`https://cs.aidodo.kr/?site=aidodo`).
 - 라이브 검증(Playwright 1440×900 · 390×844): 위젯 노출·전담 에이전트 인사말·콘솔 에러 0·페이지 오류 0·가로 넘침 0px(`scrollWidth == innerWidth`).
 - 스크린샷: `work/cs-aidodo/.qa/embed8/aidodo-*.png`
+
+## 2026-12-20 — 제12본부 Job · 제13본부 HR · 제11본부 QA 워커 신설 (65석 · 13+2 · 63명)
+
+- **조직도(`#organization`)**: 제12본부 글로벌 고용·체류(Job) 본부(윤지호 본부장 · 이다은 국가별 비자·체류 사례 큐레이션 매니저 · 정민재 1단계 안전·컴플라이언스·리뷰 운영 매니저, 3석 · job.aidodo.kr), 제13본부 인사·조직관리(HR) 본부(한지원 인사담당 임원·CHRO, 1석) 신설. 제11본부 AI 플랫폼·개발·인프라에 상시 QA·로그인 검수 워커 검수미(21년 차) 추가(4석→5석).
+- **수치 동기화(5개국어)**: 총 좌석 60→**65** · 본부+데스크 11+2→**13+2** · AI 실행 인력 58→**63** · 팀장·담당·상담원 45→**48** · 본부장·데스크장 13→**15**. `assets/i18n.js` 말미 오버라이드(`?v=20261220d13`), `llms.txt`·`llms-full.txt` §2c·§2d 동기화.
+- **고도희 총괄(d1) 직무**: 「AIDODO 전체 AI 도구 체계 통합 설명 및 안내」를 `org.d1.d`에 반영(5개국어).
+- **신규 인물**: 프로필 사진 `assets/org/{yoonjiho,leedaeun,jungminjae,hanjiwon,geomsumi}.webp`(400×400), 판크 명함(윤지호 `cmxvsve8q0gahiuvestz28ykp` · 이다은 `cmxvsvl8x0gbdiuve1wcwgnma` · 정민재 `cmxvsvss10gc6iuvejktgg9vo` · 한지원 `cmxvsvzsh0gd0iuvemfa2ynna` · 검수미 `cmxvsw74c0gduiuvewat2k8i7`).
