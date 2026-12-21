@@ -1,5 +1,21 @@
 # 배포·검증 기록 — aidodo.kr (aidodo-lino)
 
+## 2026-12-21 (3) — 🎬 AIDODO 홍보 영상 새 로고·내용 반영 업데이트 (5개국어) + 12/30 → 2027년 1월
+
+- **요청(의장 2026-12-21 14:26 +07)**: "로고를 비롯해서 Aidodo 수정된 내용 적용하고 영상을 업데이트 해줘 그리고 12월 30일 대신 2027년 1월부터 변경해"
+- **영상 (`video/aidodo-promo-{ko,en,vi,ja,zh}.mp4` · 1280×720 · 30fps · H.264 · AAC)**:
+  - **새 두 톤 오렌지 DO 로고**(`assets/aidodo-logo-mark.png`)를 모든 슬라이드 상단 바(`media_lib.top_bar` + `paste_logo`)·클립 오버레이(`_top_brand_rgba`)·엔딩(`ov_end`)에 적용.
+  - **브랜드 스토리 장면 신설 — 「로고에 담은 세 가지 약속」** (`inv_brand`, 25→26장면): 새 로고 + 슬로건 「당신과 함께 갑니다. / With You, Every Step.」 + 의미 3(① 이름과 무한대 DO × ∞ ② 두 색이 맞잡은 곡선 ③ 따뜻한 오렌지 다리) + 13개 플랫폼 패밀리·1.16억+ DB·2027년 1월부터 런칭 기념 3개월 무료 오픈(1~3월) 띠.
+  - **「11대 플랫폼」 → 「13개 플랫폼 패밀리」** (허브 aidodo.kr + 12개 플랫폼 · 통합 고객센터 cs.aidodo.kr) — mission · flywheel · platforms(칩 13개) · thesis · roadmap.
+  - **`12/30 한국 법인 설립` → `2027년 1월 런칭` · `1~3월 런칭 기념 3개월 무료 오픈(1~3월)`** — thesis 05 · roadmap.
+  - 내레이션·자막 5개국어 재생성(ko `ko-kr-assistant-5` / en·vi·ja·zh `Charon`), 포스터 5개국어 + 기본 재생성(`assets/aidodo-promo-poster*.jpg`), mission 라이브 화면은 새 로고 반영 재캡처(`work/media-aidodo-brief/shots/aidodo-hero-brand-1440.png`).
+  - 길이: ko 5:09.5 (38.2MB) · en 5:14.8 (38.9MB) · vi 4:49.8 (38.0MB) · ja 5:59.9 (43.8MB) · zh 4:55.4 (37.2MB). 제작 소스 `work/media-aidodo-investor/` (`build_slides.py` inv_brand·paste_logo, `build_loc.py`, `i18n_slides_map.json` +28키, `i18n_scenes_text.json`, `scenes.json`, `tmp/tts_lines.json`, `scenes_ko.json`, `slides/ko`, `audio/ko`; 720p 통합 렌더 `build_video_loc.py <lang>`).
+- **허브 반영 (`index.html` · `assets/i18n.js?v=20261221promo2`)**: `promo.lead` 5개국어를 새 로고·슬로건·13개 플랫폼 패밀리·1.16억+ 통합 DB·2027년 1월부터 런칭 기념 3개월 무료 오픈(1~3월)으로 갱신.
+- **12월 30일 전수 조사 (13개 저장소 + 라이브 13도메인)**: 고객향 오픈일 `12월 30일` 표기는 저장소·라이브에 없었음 — 남아 있던 것은 pay.aidodo.kr 의 "12월 30일 세무사 미팅 예정" 내부 일정 1건뿐(변경 대상 아님). `12/30` 표기는 홍보 영상(roadmap·thesis)에만 있었고 위에서 `2027년 1월부터`로 변경 완료.
+- **배포**: `8da5a84`(포스터·문구) + `fc5766e`(ko) · `7eeaf99`(en) · `27f08dc`(vi) · `af52490`(ja) · `ea0af5c`(zh) → main push → Pages 반영 확인(content-length 38,245,783 · index `i18n.js?v=20261221promo2`).
+- **라이브 검증 (`https://aidodo.kr/`, Playwright, 1440·390 × 5개국어 + 칩 전환)**: **124/124 PASS** — `/workspace/work/.q_admin/verify_promo_video_livebrand.json` · 스크린샷 `downloads/aidodo-promo-livebrand-*.png` (새 MP4·포스터 HTTP 200, 재생 1280×720, 넘침 0, 콘솔·페이지 에러 0).
+- **파일 보관(채팅 발송용)**: `downloads/aidodo-promo-{ko,en,vi,ja,zh}.mp4` · `downloads/aidodo-investor-5min-720p.mp4` (구 1080p 원본은 `downloads/_archive_20261220/aidodo-investor-5min-20261220-old.mp4`).
+
 ## 2026-12-21 (2) — 🟠☰ aidodo.kr 좌측 ☰ 서랍에 브랜드 정본 배치 (두 톤 오렌지 DO 로고·슬로건 배지 + 브랜드·회사 그룹)
 
 - **요청(의장 2026-12-21 11:00 +07)**: "aidodo.kr에는 좌측 메뉴를 만들어 로고 설명, 슬로건 등 우리가 만든 것들을 집어넣어 줘야지."
