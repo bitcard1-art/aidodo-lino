@@ -1,5 +1,19 @@
 # 배포·검증 기록 — aidodo.kr (aidodo-lino)
 
+## 2026-12-21 (4) — 🚀 MCP 1.9.1 정합 — /mcp/ 슬림 엔드포인트 3종 + /support · 512×512 아이콘 · GEO 문서 1.9.1
+
+- **요청(의장 지시 — MCP 전략 보완 실행)**: 공식 Registry 1.9.1 게시에 맞춰 ① `/mcp/` 문서 페이지에 슬림 엔드포인트 3종(`/mcp/public` 10 · `/mcp/playmcp/desk` 7 · `/mcp/playmcp/kamf` 1) 안내와 `/support` 링크 ② 512×512 정사각 PNG 아이콘 `assets/aidodo-icon-512.png` ③ GEO(`llms.txt` · `.well-known/mcp.json`) 1.9.1 · slim · /support 정합.
+- **커밋 `d189704`** → origin/main push → GitHub Pages 반영.
+  - **`mcp/index.html`** (26,591 → 30,039 bytes): 히어로 아래 「슬림 엔드포인트 3종 (무토큰)」 표 신설 — `https://api.aidodo.kr/mcp/public` 10도구(Claude Connectors · ChatGPT 디렉토리 공개 제출용) · `https://api.aidodo.kr/mcp/playmcp/desk` 7도구(PlayMCP 상담·B2B 데스크) · `https://api.aidodo.kr/mcp/playmcp/kamf` 1도구(PlayMCP KAMF 매장, `kamf_book` 제외 사유 명시). 연결 방법 코드블록에 슬림 3종 주석 추가 · hero 에 「고객지원·문의는 aidodo.kr/support」 링크 · 「사이트 안내·정책」 카드에 `/support` 링크 · 「도구 44개」 표에 `id="tools"` · 서버·Registry 표기 1.9.0 → **1.9.1** (meta description·og 포함) · Registry 카드에 슬림 3종 병기.
+  - **`assets/aidodo-icon-512.png`** 신규 — 512×512 PNG · 15,034 bytes · 투명 배경 · 팔레트 64색(FASTOCTREE) · 오렌지 DO 로고 정본 `aidodo-logo-mark.png`(256×134)를 폭 460px 로 키워 중앙 배치(생성 스크립트 `work/mcp-registry/make-icon-512.py`).
+  - **`.well-known/mcp.json`**: `version 1.9.1` · `registry.latestPublishedVersion 1.9.1` · `slimEndpoints` 3종 · `supportUrl` + `policies.support` https://aidodo.kr/support · `iconUrl` → 512 PNG · `icons` [512 PNG, og jpg] · `authentication.public_endpoint(_tools)` · `playmcp_desk_*` · `playmcp_kamf_*`.
+  - **`.well-known/mcp/server-card.json`**: `version 1.9.1` · `icons` 512 PNG 우선 · `iconUrl` 512 PNG · `policies.support` · `supportUrl`.
+  - **`ai-catalog.json` · `.well-known/ai-catalog.json` · `.well-known/ard.json`**: `mcp.serverVersion`/`serverInfo.version`/`registry.latestPublishedVersion` 1.9.1 · `mcp.slimEndpoints` · `mcp.supportUrl` · `policies.support` · `contact.support` · `extensions.org.aidodo.discovery.support`/`slim_endpoints`.
+  - **`llms.txt` · `llms-full.txt`**: 서버·Registry 1.9.1 · 「슬림 무토큰 엔드포인트 3종」 불릿/표 행 추가 · 정책 줄에 고객지원 https://aidodo.kr/support · English 문단에 slim 3종·support 추가.
+  - **`index.html`** JSON-LD `SoftwareApplication #mcp`: `softwareVersion 1.9.1` · description 에 13개 도메인·44도구·슬림 3종·support 반영.
+- **라이브 검증(2026-12-21)**: `https://aidodo.kr/assets/aidodo-icon-512.png` **200 image/png 15,034 bytes (512×512)** · `/mcp/` 200 (30,039 bytes, `mcp/public` 5회 매치) · `/support` → `/support/` 200 · `/.well-known/mcp.json` 200 (`version 1.9.1` · slim 3종 · iconUrl 512 PNG · supportUrl) · `.well-known/mcp/server-card.json` 200 (1.9.1 · icons[0] 512 PNG) · `ai-catalog.json`·`.well-known/ai-catalog.json`·`.well-known/ard.json` 200 (serverVersion 1.9.1 · slim · 1.9.0 잔존 0) · `llms.txt`·`llms-full.txt` 200 (1.9.1 ×4 · `/mcp/public` ×2 · 1.9.0 0).
+- **연동**: 공식 MCP Registry `kr.aidodo/aidodo-mcp` 1.9.1 · `kr.aidodo/aidodo-trade-market-mcp` 1.9.1 게시 완료(2026-12-21T10:45:37Z·10:45:39Z) — 기록 `work/mcp-registry/README.md`·`submissions-2026-12-21.md` §0-6.
+
 ## 2026-12-21 (3) — 🎬 AIDODO 홍보 영상 새 로고·내용 반영 업데이트 (5개국어) + 12/30 → 2027년 1월
 
 - **요청(의장 2026-12-21 14:26 +07)**: "로고를 비롯해서 Aidodo 수정된 내용 적용하고 영상을 업데이트 해줘 그리고 12월 30일 대신 2027년 1월부터 변경해"
