@@ -3737,7 +3737,7 @@ window.AIDODO_I18N = {
     "rail.promo": "홍보 영상 (5분)",
     "promo.eyebrow": "AIDODO INVESTOR BRIEF · 5분 홍보 영상",
     "promo.title": "5분으로 보는 AIDODO",
-    "promo.lead": "AI가 스스로 일하고 사람은 최종 승인만 하는 회사 — 무인 회사 AIDODO의 데이터·플라이휠·비수탁 안전장치를 5분 투자자 설명 영상으로 정리했습니다. 한국어·영어·베트남어·일본어·중국어 더빙·자막을 지원합니다.",
+    "promo.lead": "새 로고·슬로건 「당신과 함께 갑니다.」와 13개 플랫폼 패밀리, 1.16억+ 통합 DB, 2027년 1월부터 런칭 기념 3개월 무료 오픈(1~3월)까지 — 업데이트된 AIDODO를 5분 투자자 설명 영상으로 정리했습니다. 한국어·영어·베트남어·일본어·중국어 더빙·자막을 지원합니다.",
     "promo.langlabel": "영상 언어",
     "promo.cap": "5분 투자자 설명 영상 · 5개국어 더빙·자막 — 사이트 언어를 바꾸면 영상도 함께 바뀝니다. 영상 언어는 위 버튼으로도 고를 수 있습니다."
   },
@@ -3745,7 +3745,7 @@ window.AIDODO_I18N = {
     "rail.promo": "Promo film (5 min)",
     "promo.eyebrow": "AIDODO INVESTOR BRIEF · 5-MINUTE FILM",
     "promo.title": "AIDODO in 5 minutes",
-    "promo.lead": "A company where AI works on its own and people only give final approval — the data engine, flywheel, and non-custodial safeguards of the unattended company AIDODO, in a 5-minute investor film. Dubbed and subtitled in Korean, English, Vietnamese, Japanese, and Chinese.",
+    "promo.lead": "The new logo and slogan 「With You, Every Step.」, a family of 13 platforms, 116M+ unified DB, and a launch in January 2027 with 3 months free (Jan–Mar) — the updated AIDODO in a 5-minute investor film. Dubbed and subtitled in Korean, English, Vietnamese, Japanese, and Chinese.",
     "promo.langlabel": "Video language",
     "promo.cap": "5-minute investor film · dubbed & subtitled in 5 languages — switching the site language switches the video too. You can also pick a video language with the buttons above."
   },
@@ -3753,7 +3753,7 @@ window.AIDODO_I18N = {
     "rail.promo": "Phim giới thiệu (5 phút)",
     "promo.eyebrow": "AIDODO INVESTOR BRIEF · PHIM 5 PHÚT",
     "promo.title": "AIDODO trong 5 phút",
-    "promo.lead": "Một công ty nơi AI tự làm việc và người chỉ phê duyệt cuối cùng — dữ liệu, bánh đà tăng trưởng và an toàn phi lưu ký của công ty không người AIDODO, tóm gọn trong phim nhà đầu tư 5 phút. Lồng tiếng và phụ đề Hàn · Anh · Việt · Nhật · Trung.",
+    "promo.lead": "Logo và khẩu hiệu mới 「Đồng hành cùng bạn trên mọi chặng đường.」, gia đình 13 nền tảng, DB hợp nhất 116 triệu+, và ra mắt từ tháng 1/2027 với 3 tháng miễn phí (1–3) — AIDODO cập nhật trong phim nhà đầu tư 5 phút. Lồng tiếng và phụ đề Hàn · Anh · Việt · Nhật · Trung.",
     "promo.langlabel": "Ngôn ngữ video",
     "promo.cap": "Phim nhà đầu tư 5 phút · lồng tiếng & phụ đề 5 thứ tiếng — đổi ngôn ngữ trang thì video cũng đổi theo. Có thể chọn ngôn ngữ video bằng các nút phía trên."
   },
@@ -3761,7 +3761,7 @@ window.AIDODO_I18N = {
     "rail.promo": "紹介映像（5分）",
     "promo.eyebrow": "AIDODO INVESTOR BRIEF · 5分ムービー",
     "promo.title": "5分でわかるAIDODO",
-    "promo.lead": "AIが自ら働き、人は最終承認だけを行う会社——無人会AIDODOのデータ・フライホイール・非預託の安全装置を5分の投資家向け映像にまとめました。韓国語・英語・ベトナム語・日本語・中国語の吹き替えと字幕に対応しています。",
+    "promo.lead": "新しいロゴとスローガン「あなたと共に歩みます。」、13プラットフォームファミリー、1.16億+統合DB、そして2027年1月からローンチ記念3か月無料（1〜3月）まで——更新されたAIDODOを5分の投資家向け映像にまとめました。韓国語・英語・ベトナム語・日本語・中国語の吹き替えと字幕に対応しています。",
     "promo.langlabel": "映像の言語",
     "promo.cap": "5分の投資家向け映像 · 5言語の吹き替え・字幕 — サイトの言語を変えると映像も切り替わります。映像の言語は上のボタンからも選べます。"
   },
@@ -3769,7 +3769,7 @@ window.AIDODO_I18N = {
     "rail.promo": "宣传影片（5 分钟）",
     "promo.eyebrow": "AIDODO INVESTOR BRIEF · 5 分钟影片",
     "promo.title": "5 分钟看懂 AIDODO",
-    "promo.lead": "AI 自行工作、人只做最终批准的公司——无人公司 AIDODO 的数据、飞轮与非托管安全装置，浓缩为 5 分钟投资说明影片。支持韩语·英语·越南语·日语·中文配音与字幕。",
+    "promo.lead": "新标志与口号「与您同行每一步。」、13 大平台家族、1.16 亿+ 统一 DB，以及 2027 年 1 月起上线纪念 3 个月免费（1–3 月）——更新后的 AIDODO 浓缩为 5 分钟投资说明影片。支持韩语·英语·越南语·日语·中文配音与字幕。",
     "promo.langlabel": "影片语言",
     "promo.cap": "5 分钟投资说明影片 · 5 种语言配音·字幕 — 切换网站语言时影片同步切换。也可以用上方按钮单独选择影片语言。"
   }
