@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "kr.aidodo/aidodo-mcp",
   "title": "도도(Dodo) — AIDODO AI 연결창구 (MCP · 외부 AI 공용)",
-  "description": "AIDODO by KRSYS Inc. — a single Streamable HTTP MCP server for the 13 AIDODO domains (11 core platforms + hub + CS): services & prices, GEO audits and real AI citation tests, KAMF store search, B2B trade data and RFQ/pre-negotiation/documents, BPO tasks, KRSYS company CS and human-approved intake. Business-only store and company agents — not a general-purpose AI chatbot. 44 tools: 29 public read-only (incl. 5 PANC + 3 Job + 3 Pay + AXC/Cloud/BPO/CS 4), 2 guest, 2 case-key, 10 delegation-token, 1 admin. Anonymous responses mask personal email addresses and phone numbers. No payment, contract or outbound message.",
-  "version": "1.9.1",
+  "description": "AIDODO by KRSYS Inc. — a single Streamable HTTP MCP server for the 13 AIDODO domains (11 core platforms + hub + CS): services & prices, GEO audits and real AI citation tests, KAMF store search, B2B trade data and RFQ/pre-negotiation/documents, BPO tasks, KRSYS company CS and human-approved intake. Business-only store and company agents — not a general-purpose AI chatbot. 46 tools: 30 read-only (incl. 5 PANC + 3 Job + 3 Pay + AXC/Cloud/BPO/CS 4 + dodo_worklog_read), 2 guest, 2 case-key, 12 delegation-token (incl. dodo_worklog_write and dodo_worklog_read, staff/admin scopes only, never on token-free endpoints), 1 admin. Anonymous responses mask personal email addresses and phone numbers. No payment, contract or outbound message.",
+  "version": "1.9.3",
   "protocolVersion": "2026-07-28",
   "supportedProtocolVersions": [
     "2026-07-28",
@@ -77,8 +77,8 @@
     }
   },
   "tools": {
-    "count": 44,
-    "countVerifiedAt": "2026-12-21",
+    "count": 46,
+    "countVerifiedAt": "2026-12-22",
     "categories": {
       "platform_catalog": 2,
       "intake_status": 2,
@@ -96,10 +96,11 @@
       "pay": 3,
       "axc": 1,
       "cloud": 1,
-      "cs": 1
+      "cs": 1,
+      "dodo_office": 2
     },
-    "readOnly": 29,
-    "write": 15,
+    "readOnly": 30,
+    "write": 16,
     "list": [
       "aidodo_list_services",
       "aidodo_get_requirements",
@@ -144,7 +145,9 @@
       "axc_get_packages",
       "cloud_get_plans",
       "bpo_list_services",
-      "cs_list_agents"
+      "cs_list_agents",
+      "dodo_worklog_write",
+      "dodo_worklog_read"
     ],
     "details": "https://aidodo.kr/ai-catalog.json"
   },
@@ -204,7 +207,9 @@
       "kamf_store_upsert",
       "sales_pipeline_summary",
       "sales_draft_opportunity",
-      "company_sales_talk"
+      "company_sales_talk",
+      "dodo_worklog_write",
+      "dodo_worklog_read"
     ],
     "admin_token_tools": [
       "admin_overview"
@@ -255,9 +260,9 @@
     "url": "https://registry.modelcontextprotocol.io/?q=kr.aidodo",
     "latestPublishedVersion": "1.9.1",
     "latestPublishedAt": "2026-12-21",
-    "note": "Official MCP Registry latest is 1.9.1 (published 2026-12-21); the live server is 1.9.1 with 44 tools (29 public read-only incl. 5 PANC + 3 Job + 3 Pay + AXC/Cloud/BPO/CS 4, 2 guest, 2 case-key, 10 delegation-token, 1 admin).",
+    "note": "Official MCP Registry latest is 1.9.1 (published 2026-12-21); the live server is 1.9.3 with 46 tools (29 public read-only incl. 5 PANC + 3 Job + 3 Pay + AXC/Cloud/BPO/CS 4, 2 guest, 2 case-key, 12 delegation-token incl. dodo_worklog_write and dodo_worklog_read, 1 admin).",
     "status": "active",
-    "description": "AIDODO by KRSYS: 11 core platforms, 13 domains, 44 tools - GEO, trade, KAMF, PANC, Job, Pay."
+    "description": "AIDODO by KRSYS: 11 core platforms, 13 domains, 46 tools - GEO, trade, KAMF, PANC, Job, Pay."
   },
-  "updatedAt": "2026-12-21"
+  "updatedAt": "2026-12-22"
 }
