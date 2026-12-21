@@ -1,5 +1,17 @@
 # 배포·검증 기록 — aidodo.kr (aidodo-lino)
 
+## 2026-12-21 (5) — 🏢 aidodo.kr 조직도 100명 체제 — 전문 영업 AI 39명 본부별 배치 · 판크 명함 100장(의장 포함 100명 / AI 직원 99명)
+
+- **요청(핸드오프 — `aidodo.kr/#organization` 정적 조직도 100명 반영)**: 61명/65석 체제 표기를 **100명 체제(의장 포함 100명 · AI 직원 99명 = 기존 60 + 신규 전문 영업 AI 39명)** 로 최신화. 참고: `work/_panc-39-sales/state.json` · `work/b2b-aidodo-api/src/mcp-server/data/panc-directory.js`(org_card_count=99 · directory_size=100) · `work/pmm-worker/org/2026-12-21-panc-39-sales-cards.md`.
+- **커밋 `4809f3b`** → origin/main push → GitHub Pages 반영.
+  - **`index.html` `#organization`**: 제목 `열세 본부 · 두 전문 데스크 · 전문 영업 39명` · 리드(99명/100명·39명 구성·B2B 21/KAMF 7/Job 5/AX·Cloud 2/BPO 1/PRO 1/Pay 1/MCP 1 배치·승인선) · 통계 카드 `100 총 인원 · 의장 포함` / `13+2` / `99 AI 직원 · 판크 명함` / `39 전문 영업 AI (신규)` · 띠 `열세 본부 + 두 전문 데스크 + 전문 영업 39명 · 100명` / `의장 1 + AI 직원 99 (기존 60 + 전문 영업 39) = 본부장·데스크장 15 + 팀장·담당 84 · 판크 명함 100장` · 좌측 ☰ 서랍 `조직도 · 100명`.
+  - **신규 전문 영업 39명(판크 공개 명함 링크 39장, 이름+전담 품목/국가/업종 태그) 본부별 배치**: d2 B2B +21(품목별 영업 9 · 국가별 영업 12 → 27석) · d4 KAMF +7(업종별 영업 → 12석) · d12 Job +5(Job 제휴 영업 → 8석) · d3 AX·Cloud +2(기업 솔루션 영업 → 7석) · d1 BPO +1(신유라 → 12석) · d8 PRO +1(임건우 → 4석) · d7 Pay +1(강예린 → 4석) · d11 MCP 제휴 +1(조은찬 → 6석). 각 본부 설명·좌석 문구 동시 갱신, `.org-team--sales` 칩 스타일 추가.
+  - **`assets/i18n.js` 말미 5개국어 override(ko·en·vi·ja·zh 37키)** + 캐시 `?v=20261221org100` · 워커 절(`org.wk.lead/foot`)·각주(`org.note`, AI 비서 1과 판크 없는 제11본부 개발·보안 3석 명시)도 99명·100명 정합.
+  - **`llms.txt` · `llms-full.txt`**: §2c 조직(100명·99명·39명, 본부별 좌석표, 39명 명단, English 문단)·§2d 워커 문단·PANC 절 `61명 AI 명함` → `100명 AI 명함` 동기화. **`office/index.html`** 「판크 61명 패밀리」 → 「판크 100명 패밀리」(2곳).
+  - **보존 확인**: 오렌지 DO 로고(이미지 256px 로드)·슬로건·`2027년 1월` 런칭·1~3월 무료 문구 변경 없음.
+- **로컬 검증(Playwright headless, 5개국어 × 1440·390 = 10회)**: 가로 넘침 0 · 페이지 에러 0 · `.org-div` 15(본부 13 + 데스크 2) · `.org-team--sales` 9 · 판크 링크 39(고유 39) · `100/13+2/99/39` 5개국어 반영 · 구 표기(`65석`·`63명`·`61명`) 0.
+- **라이브 검증(`https://aidodo.kr/?lang=…#organization`, Playwright headless, 5개국어 × 1440·390 = 10회)**: 콘솔 에러 **0** · 페이지 에러 **0** · 실패 요청 **0** · 가로 넘침 **0px** · 구 표기(`65석`·`63명`·`61명`) **0** · `.org-div` 15 · `.org-team--sales` 9 · 판크 링크 39(고유 39) · 로고 정상 · `i18n.js?v=20261221org100`. 모바일 스크린샷 `downloads/aidodo-org-100-390.png`.
+
 ## 2026-12-21 (4) — 🚀 MCP 1.9.1 정합 — /mcp/ 슬림 엔드포인트 3종 + /support · 512×512 아이콘 · GEO 문서 1.9.1
 
 - **요청(의장 지시 — MCP 전략 보완 실행)**: 공식 Registry 1.9.1 게시에 맞춰 ① `/mcp/` 문서 페이지에 슬림 엔드포인트 3종(`/mcp/public` 10 · `/mcp/playmcp/desk` 7 · `/mcp/playmcp/kamf` 1) 안내와 `/support` 링크 ② 512×512 정사각 PNG 아이콘 `assets/aidodo-icon-512.png` ③ GEO(`llms.txt` · `.well-known/mcp.json`) 1.9.1 · slim · /support 정합.
