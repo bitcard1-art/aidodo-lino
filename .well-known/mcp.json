@@ -2,10 +2,12 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "kr.aidodo/aidodo-mcp",
   "title": "도도(Dodo) — AIDODO AI 연결창구 (MCP · 외부 AI 공용)",
-  "description": "AIDODO by KRSYS Inc. — a single Streamable HTTP MCP server for the nine AIDODO platforms: services & prices, GEO audits and real AI citation tests, KAMF store search, B2B trade data and RFQ/pre-negotiation/documents, BPO tasks, KRSYS company CS and human-approved intake. Business-only store and company agents — not a general-purpose AI chatbot. 34 tools, 23 no-token (19 public incl. 5 PANC + 2 guest + 2 case-key), 10 delegation-token tools, 1 admin tool. Anonymous responses mask personal email addresses and phone numbers. No payment, contract or outbound message.",
-  "version": "1.8.0",
-  "protocolVersion": "2025-06-18",
+  "description": "AIDODO by KRSYS Inc. — a single Streamable HTTP MCP server for the 13 AIDODO domains (11 core platforms + hub + CS): services & prices, GEO audits and real AI citation tests, KAMF store search, B2B trade data and RFQ/pre-negotiation/documents, BPO tasks, KRSYS company CS and human-approved intake. Business-only store and company agents — not a general-purpose AI chatbot. 44 tools: 29 public read-only (incl. 5 PANC + 3 Job + 3 Pay + AXC/Cloud/BPO/CS 4), 2 guest, 2 case-key, 10 delegation-token, 1 admin. Anonymous responses mask personal email addresses and phone numbers. No payment, contract or outbound message.",
+  "version": "1.9.0",
+  "protocolVersion": "2026-07-28",
   "supportedProtocolVersions": [
+    "2026-07-28",
+    "2025-11-25",
     "2025-06-18",
     "2025-03-26",
     "2024-11-05"
@@ -38,23 +40,28 @@
     }
   },
   "tools": {
-    "count": 34,
-    "countVerifiedAt": "2026-12-18",
+    "count": 44,
+    "countVerifiedAt": "2026-12-21",
     "categories": {
       "platform_catalog": 2,
       "intake_status": 2,
       "geo": 2,
       "kamf": 3,
       "b2b": 4,
-      "bpo": 1,
+      "bpo": 2,
       "showcase": 2,
       "pro": 3,
       "sales_admin": 4,
       "company_cs": 1,
       "trade_procurement_db": 5,
-      "panc": 5
+      "panc": 5,
+      "job": 3,
+      "pay": 3,
+      "axc": 1,
+      "cloud": 1,
+      "cs": 1
     },
-    "readOnly": 19,
+    "readOnly": 29,
     "write": 15,
     "list": [
       "aidodo_list_services",
@@ -90,7 +97,17 @@
       "panc_consult",
       "panc_pre_negotiate",
       "panc_meeting_request",
-      "panc_check_status"
+      "panc_check_status",
+      "job_search_cases",
+      "job_get_country_guide",
+      "job_list_reviews",
+      "pay_get_guardrails",
+      "pay_x402_catalog",
+      "pay_x402_quote",
+      "axc_get_packages",
+      "cloud_get_plans",
+      "bpo_list_services",
+      "cs_list_agents"
     ],
     "details": "https://aidodo.kr/ai-catalog.json"
   },
@@ -119,7 +136,17 @@
       "panc_consult",
       "panc_pre_negotiate",
       "panc_meeting_request",
-      "panc_check_status"
+      "panc_check_status",
+      "job_search_cases",
+      "job_get_country_guide",
+      "job_list_reviews",
+      "pay_get_guardrails",
+      "pay_x402_catalog",
+      "pay_x402_quote",
+      "axc_get_packages",
+      "cloud_get_plans",
+      "bpo_list_services",
+      "cs_list_agents"
     ],
     "guest_tools": [
       "b2b_request_quote",
@@ -161,9 +188,10 @@
   "registry": {
     "id": "kr.aidodo/aidodo-mcp",
     "url": "https://registry.modelcontextprotocol.io/?q=kr.aidodo",
-    "latestPublishedVersion": "1.7.0",
-    "latestPublishedAt": "2026-12-18",
-    "note": "Official MCP Registry latest is 1.7.0 (published 2026-12-18); the live server is 1.8.0 with 34 tools (23 no-token = 19 public incl. 5 PANC + 2 guest + 2 case-key, 10 delegation-token, 1 admin). Registry re-publication of 1.8.0 is pending."
+    "latestPublishedVersion": "1.9.0",
+    "latestPublishedAt": "2026-12-21",
+    "note": "Official MCP Registry latest is 1.9.0 (published 2026-12-21); the live server is 1.9.0 with 44 tools (29 public read-only incl. 5 PANC + 3 Job + 3 Pay + AXC/Cloud/BPO/CS 4, 2 guest, 2 case-key, 10 delegation-token, 1 admin).",
+    "status": "active"
   },
-  "updatedAt": "2026-12-18"
+  "updatedAt": "2026-12-21"
 }
