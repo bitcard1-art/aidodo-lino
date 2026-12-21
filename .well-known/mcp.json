@@ -3,7 +3,7 @@
   "name": "kr.aidodo/aidodo-mcp",
   "title": "도도(Dodo) — AIDODO AI 연결창구 (MCP · 외부 AI 공용)",
   "description": "AIDODO by KRSYS Inc. — a single Streamable HTTP MCP server for the 13 AIDODO domains (11 core platforms + hub + CS): services & prices, GEO audits and real AI citation tests, KAMF store search, B2B trade data and RFQ/pre-negotiation/documents, BPO tasks, KRSYS company CS and human-approved intake. Business-only store and company agents — not a general-purpose AI chatbot. 44 tools: 29 public read-only (incl. 5 PANC + 3 Job + 3 Pay + AXC/Cloud/BPO/CS 4), 2 guest, 2 case-key, 10 delegation-token, 1 admin. Anonymous responses mask personal email addresses and phone numbers. No payment, contract or outbound message.",
-  "version": "1.9.0",
+  "version": "1.9.1",
   "protocolVersion": "2026-07-28",
   "supportedProtocolVersions": [
     "2026-07-28",
@@ -25,9 +25,46 @@
       "url": "https://api.aidodo.kr/mcp"
     }
   ],
+  "slimEndpoints": {
+    "public": {
+      "url": "https://api.aidodo.kr/mcp/public",
+      "tools": 10,
+      "tokenFree": true,
+      "purpose": "Claude Connectors · ChatGPT Plugin Directory public submission"
+    },
+    "playmcp_desk": {
+      "url": "https://api.aidodo.kr/mcp/playmcp/desk",
+      "tools": 7,
+      "tokenFree": true,
+      "purpose": "PlayMCP 상담·B2B 데스크"
+    },
+    "playmcp_kamf": {
+      "url": "https://api.aidodo.kr/mcp/playmcp/kamf",
+      "tools": 1,
+      "tokenFree": true,
+      "purpose": "PlayMCP KAMF 매장"
+    }
+  },
   "websiteUrl": "https://aidodo.kr/mcp/",
   "documentationUrl": "https://aidodo.kr/mcp/",
-  "iconUrl": "https://aidodo.kr/assets/og-aidodo.jpg",
+  "iconUrl": "https://aidodo.kr/assets/aidodo-icon-512.png",
+  "icons": [
+    {
+      "src": "https://aidodo.kr/assets/aidodo-icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    },
+    {
+      "src": "https://aidodo.kr/assets/og-aidodo.jpg",
+      "mimeType": "image/jpeg",
+      "sizes": [
+        "1200x630"
+      ]
+    }
+  ],
+  "supportUrl": "https://aidodo.kr/support",
   "serverCard": "https://aidodo.kr/.well-known/mcp/server-card.json",
   "aiCatalog": "https://aidodo.kr/ai-catalog.json",
   "wellKnownAiCatalog": "https://aidodo.kr/.well-known/ai-catalog.json",
@@ -174,11 +211,39 @@
     ],
     "contact_privacy": "Anonymous responses mask personal email addresses and phone numbers and expose only has_contact / contact_channel (aidodo_cs_or_panc); raw contacts require an authorised delegation-token scope or an admin token.",
     "forbidden_execution": "Arguments requesting direct payment, approval, signing, sending or publishing are refused with forbidden_action; money, legal and contract matters need human PPR approval.",
-    "abuse_guard": "Per-IP and per-session rate limits plus an abuse guard for unknown-tool probes, oversized batches and malformed payloads; blocks are recorded in TRACE (mcp_tool_calls)."
+    "abuse_guard": "Per-IP and per-session rate limits plus an abuse guard for unknown-tool probes, oversized batches and malformed payloads; blocks are recorded in TRACE (mcp_tool_calls).",
+    "public_endpoint": "https://api.aidodo.kr/mcp/public",
+    "public_endpoint_tools": [
+      "aidodo_list_services",
+      "aidodo_get_requirements",
+      "aidodo_submit_request",
+      "aidodo_check_status",
+      "kamf_search_stores",
+      "geo_audit_site",
+      "geo_visibility_check",
+      "trade_demand_search",
+      "trade_compliance_check",
+      "b2b_request_quote"
+    ],
+    "playmcp_desk_endpoint": "https://api.aidodo.kr/mcp/playmcp/desk",
+    "playmcp_desk_tools": [
+      "aidodo_list_services",
+      "aidodo_get_requirements",
+      "aidodo_submit_request",
+      "aidodo_check_status",
+      "company_cs_inquire",
+      "b2b_request_quote",
+      "b2b_pre_negotiate"
+    ],
+    "playmcp_kamf_endpoint": "https://api.aidodo.kr/mcp/playmcp/kamf",
+    "playmcp_kamf_tools": [
+      "kamf_search_stores"
+    ]
   },
   "policies": {
     "privacy": "https://aidodo.kr/privacy.html",
-    "terms": "https://aidodo.kr/terms.html"
+    "terms": "https://aidodo.kr/terms.html",
+    "support": "https://aidodo.kr/support"
   },
   "positioning": {
     "ko": "AIDODO는 범용 AI 챗봇이 아니라 매장·기업 전용 예약·CS·B2B 에이전트(agentic commerce)입니다. 고객의 AI 비서와 매장·기업의 AI 에이전트가 사람의 확인 전에 조건을 맞추도록 잇는 비즈니스 전용 계층이며, 소비자용 범용 AI 어시스턴트가 아닙니다.",
@@ -188,9 +253,9 @@
   "registry": {
     "id": "kr.aidodo/aidodo-mcp",
     "url": "https://registry.modelcontextprotocol.io/?q=kr.aidodo",
-    "latestPublishedVersion": "1.9.0",
+    "latestPublishedVersion": "1.9.1",
     "latestPublishedAt": "2026-12-21",
-    "note": "Official MCP Registry latest is 1.9.0 (published 2026-12-21); the live server is 1.9.0 with 44 tools (29 public read-only incl. 5 PANC + 3 Job + 3 Pay + AXC/Cloud/BPO/CS 4, 2 guest, 2 case-key, 10 delegation-token, 1 admin).",
+    "note": "Official MCP Registry latest is 1.9.1 (published 2026-12-21); the live server is 1.9.1 with 44 tools (29 public read-only incl. 5 PANC + 3 Job + 3 Pay + AXC/Cloud/BPO/CS 4, 2 guest, 2 case-key, 10 delegation-token, 1 admin).",
     "status": "active"
   },
   "updatedAt": "2026-12-21"
