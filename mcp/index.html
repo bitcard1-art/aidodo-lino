@@ -126,7 +126,7 @@
       <tr><td><code>geo_audit_site</code></td><td>진단</td><td>사이트·매장이 AI 검색에 읽히는지 실측 진단(robots·llms.txt·구조화 데이터·HTTP) 후 점수·등급·처방. 점수는 실측값으로만 계산하고 순위를 약속하지 않습니다</td></tr>
       <tr><td><code>geo_visibility_check</code></td><td>진단</td><td>Gemini·ChatGPT·Perplexity·Claude·Grok·네이버 실제 API로 인용 여부·순서·발훌·경쟁사 최대 3곳을 실측하고, 피클·메타 뮤즈 AI 비서 준비도(llms.txt·JSON-LD·예약·MCP)와 미인용 엔진 처방 패치를 반환. 키 없는 엔진은 '미측정'(더미 수치 없음), 노출·순위 보장 없음</td></tr>
       <tr><td><code>kamf_search_stores</code></td><td>검색</td><td>KAMF 전국 매장 디렉토리(시·군·구 256 · 해외 95개 도시)와 구글 Places를 합쳐 지역·업종·이름 검색(다국어 동의어). 메뉴·영업시간·예약은 사장님 연결 전 <code>미등록</code>입니다</td></tr>
-      <tr><td><code>kamf_book</code></td><td>요청 · <code>kamf:book</code></td><td>매장 예약·문의를 <b>요청</b>(pending_owner)으로 접수. 확정은 매장 사장님(사람)만 하며, 사장님 미동의 매장은 waiting_consent. 결제·외부 발송 없음</td></tr>
+      <tr><td><code>kamf_book</code></td><td>요청 · <code>kamf:book</code></td><td>매장 예약·문의를 <b>요청</b>(pending_owner)으로 접수. 확정은 매장 사장님(사람)만 하며, 아직 시작 전인 매장은 waiting_consent. 결제·외부 발송 없음</td></tr>
       <tr><td><code>b2b_request_quote</code></td><td>접수 · 게스트 / <code>b2b:rfq</code></td><td>구조화된 B2B 견적(RFQ) 접수. 토큰 없으면 게스트 접수로 접수번호 반환, b2b:rfq 토큰이면 회원 승인 대기 큐로. 가격·납기·계약 합의·결제 없음(사람 회신), 제재국·태그뿐 본문은 blocked</td></tr>
       <tr><td><code>b2b_pre_negotiate</code></td><td>사전 조율 · 게스트 / <code>b2b:rfq</code></td><td>판크 데스크·PPR 기준으로 단가·수량·납기·인증서류·독점·여신을 AI가 항목별 사전 조율(agreed/adjusted/held/refused)하고 합의안 1장 반환. commit:true면 문의+영업기회(OPP)+가견적 초안(QT)+TRACE 등록. 내부 하한가 비노출, 가격·납기 확정·계약·결제 없음</td></tr>
       <tr><td><code>bpo_submit_task</code></td><td>접수 · <code>bpo:submit</code></td><td>AI 아웃소싱(콜센터·24h CS·해외영업·수출서류·재정산·리서치·규제인증·해외 공공조달) 업무를 사람 승인 대기 큐로 접수. 계약·착수·외부 발신 없음</td></tr>
