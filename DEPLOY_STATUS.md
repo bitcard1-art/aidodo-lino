@@ -1,5 +1,16 @@
 # 배포·검증 기록 — aidodo.kr (aidodo-lino)
 
+## 2026-12-21 (2) — 🟠☰ aidodo.kr 좌측 ☰ 서랍에 브랜드 정본 배치 (두 톤 오렌지 DO 로고·슬로건 배지 + 브랜드·회사 그룹)
+
+- **요청(의장 2026-12-21 11:00 +07)**: "aidodo.kr에는 좌측 메뉴를 만들어 로고 설명, 슬로건 등 우리가 만든 것들을 집어넣어 줘야지."
+- **좌측 ☰ 서랍 첫 그룹 「브랜드 · 회사」 신설 (`index.html`)**
+  - **브랜드 배지** `.rail-brandcard` — 새 두 톤 오렌지 DO 로고(`/assets/aidodo-logo-full.png`, 720×509) + 공식 슬로건 「당신과 함께 갑니다.」 + 영문 태그라인 「With You, Every Step.」 + 「로고의 의미 3가지 보기 →」. 배지·「브랜드 & 로고의 의미」 클릭 → 서랍이 닫히고 `aidodo-brand.js`의 로고 의미 모달(`#aidodo-brand-modal`)이 바로 열림(`[data-rail-brand-open]` → `window.AIDODO_BRAND.open()`, 없으면 `#brand-story`).
+  - **메뉴 항목**: 「브랜드 & 로고의 의미」(모달) · 「공식 슬로건 & 철학」(`#brand-story`) · 「AIDODO 홍보 영상 (5개국어)」(`#promo-video`, 허브 안내에서 이동) · 「11대 핵심 플랫폼 · 통합 고객센터」(`#ecosystem`, 허브 안내의 생태계 항목 이동) · 「도도 광장 · DODO OFFICE」(`/office/`, 조직·연동 그룹에서 이동) · 「AI 자아 교육 · AIDODO EDU」(`/edu/`, 허브 첫 링크) · 「회사 소개」(`#brand-story`) — 부제 「주식회사 에이아이도도 · 경기도 용인시 기흥구 한보라2로 47-70」.
+  - **기존 `aidodo-brand.js`와 조화**: 헤더 로고(img.aidodo-brand-img)·헤더 슬로건 칩·푸터 브랜드 스트립·본문 `#brand-story` 섹션·모달은 그대로 두고, 서랍 상단에 배지와 그룹만 추가. 서랍 헤더 로고(레일 상단)의 새 로고 교체도 유지.
+- **5개국어 (`assets/i18n.js` 말미 오버라이드 + `?v=20261221rail`)**: `railh.brand` · `rail.slogan` · `rail.bc.hint/aria/alt` · `rail.logo(.aria)` · `rail.sloganphi` · `rail.video` · `rail.pf11` · `rail.plaza` · `rail.edu` · `rail.company(.sub)` × ko·en·vi·ja·zh. `applyLang`에 `[data-i18n-aria]`·`[data-i18n-alt]` 처리 추가(배지 aria-label·로고 alt도 언어 전환).
+- **배포**: 커밋 `c6fb181` → origin/main push → GitHub Pages `built c6fb181`.
+- **라이브 검증 (Playwright, `https://aidodo.kr/`, 1440×900 · 390×844)**: 기본 닫힘(레일 left −320, ☰ 노출) → ☰ 클릭 시 레일 left 0 · 베일 · aria-expanded · 5개국어(ko/en/vi/ja/zh) 문구 일치 · 빈 번역 0 · 넘침/잘림 0(`navScrollW 299 = clientW 299`, doc `scrollWidth == innerWidth`) · 배지/메뉴 클릭 → 모달 표시(제목 「AIDODO 로고의 의미」·의미 3개 · 1440 720×816 / 390 370×793 뷰포트 안) · 닫기 후 `html overflow` 복원 · 앵커 4개(`#brand-story` ×2 · `#promo-video` · `#ecosystem`) 모두 해시 일치·섹션 상단 84~96px 안착 · 콘솔 에러 0 · 실패 요청 0. 결과 `/workspace/work/aidodo-rail-qa/report-live.json` · 스크린샷 `downloads/aidodo-hub-left-menu-1440.png` · `downloads/aidodo-hub-left-menu-390.png`.
+
 ## 2026-12-21 — 🎬 aidodo.kr 5개국어 홍보 영상 섹션(#promo-video) 신설·배포
 
 - **요청**: `aidodo.kr`에 5분 투자자 설명 영상(`work/media-aidodo-investor/`)을 **5개국어(ko · en · vi · ja · zh) 더빙·자막 버전**으로 제작해 올려 달라.
