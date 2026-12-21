@@ -913,6 +913,11 @@
     .org-member .org-face{flex:0 0 46px;width:46px;height:46px;}
   }
 
+  /* ---------- organization v4 · 전문 영업 조직 39명 (2026-12-21) ---------- */
+  .org-team--sales li{white-space:normal;line-height:1.5;flex-wrap:wrap;}
+  .org-team--sales li .sp{font-size:11px;font-weight:650;color:var(--muted);}
+  .org-team--sales li .sp::before{content:"· ";}
+
   /* ---------- 24h automation workers · discovery & execution engines ---------- */
   .org-workers{margin-top:22px;padding:24px 24px 20px;border-radius:20px;color:#E8EEF7;
     background:linear-gradient(160deg,#0B1220 0%,#111C30 62%,#16233A 100%);
@@ -1209,7 +1214,7 @@
     </div>
     <div class="rail-grp">
       <p class="rail-h" data-i18n="railh.org">조직 · 연동 · 문의</p>
-      <a class="rail-a" href="#organization" data-rail-spy><span data-i18n="rail.orgchart">조직도 · 65석</span></a>
+      <a class="rail-a" href="#organization" data-rail-spy><span data-i18n="rail.orgchart">조직도 · 100명</span></a>
       <a class="rail-a" href="#ai" data-rail-spy><span data-i18n="rail.ai">AI 비서용 · 피클 MCP</span></a>
       <a class="rail-a" href="#hub-faq" data-rail-spy><span data-i18n="rail.faq">자주 묻는 질문</span></a>
       <a class="rail-a" id="railAccount" href="https://cloud.aidodo.kr/account/?site=aidodo&next=https%3A%2F%2Faidodo.kr%2F&lang=ko"><span data-i18n="rail.sso">통합 회원 (SSO)</span></a>
@@ -1756,15 +1761,15 @@
     <div class="container">
       <div class="section-head">
         <p class="eyebrow" data-i18n="org.eyebrow">ORGANIZATION · 조직도</p>
-        <h2 data-i18n="org.title">일하는 조직 — 하나의 승인선,<br>열세 본부와 두 전문 데스크</h2>
-        <p class="section-lead" data-i18n="org.lead">의장이 승인하고 AI 비서가 지휘하며, 열세 본부와 두 전문 데스크 63명이 자기 사이트와 국가·제도별 실무의 고객과 성과를 맡습니다. 본부장 13인 중 12인은 21~27년 차 베테랑이고, AIDODO Trade는 글로벌 AI 무역장터 전담 외국인 본부장·팀원 4명이 맡으며, 제11본부는 24년 차 오태훈 본부장이 AI 플랫폼·개발·인프라를(상시 QA·로그인 검수 워커 검수미 포함), 제12본부는 23년 차 윤지호 본부장이 글로벌 고용·체류(Job)를, 제13본부는 26년 차 한지원 인사담당 임원(CHRO)이 인사·조직관리를 맡습니다.</p>
+        <h2 data-i18n="org.title">일하는 조직 — 하나의 승인선,<br>열세 본부 · 두 전문 데스크 · 전문 영업 39명</h2>
+        <p class="section-lead" data-i18n="org.lead">의장이 승인하고 AI 비서가 지휘하며, 열세 본부와 두 전문 데스크, 2026-12-21 신설한 전문 영업 39명까지 AI 직원 99명(의장 포함 100명)이 자기 사이트와 국가·제도·품목·업종별 실무의 고객과 성과를 맡습니다. 전문 영업 39명은 품목별 9 · 국가별 12 · KAMF 업종별 7 · Job 제휴 5 · 기업 솔루션 6으로 나뉘어 B2B 21 · KAMF 7 · Job 5 · AX·Cloud 2 · BPO 1 · PRO 1 · Pay 1 · MCP 1 본부에 배치되며, 바이어·고객 발굴과 첫 제안·미팅 연결까지만 맡고 가격·수수료·계약 확정과 외부 대량 발송은 본부장 → 고도희 총괄 → 의장 승인선(PPR)을 거칩니다. 본부장 13인 중 12인은 21~27년 차 베테랑이고, AIDODO Trade는 전담 외국인 본부장·팀원 4명이, 제11본부는 24년 차 오태훈 본부장이 AI 플랫폼·개발·인프라를(상시 QA·검수 워커 검수미 포함), 제12본부는 23년 차 윤지호 본부장이 글로벌 고용·체류(Job)를, 제13본부는 26년 차 한지원 인사담당 임원(CHRO)이 인사·조직관리를 맡습니다.</p>
       </div>
 
       <div class="org-stats" role="list">
-        <div class="org-stat" role="listitem"><b>65</b><span data-i18n="org.st1.l">총 좌석</span></div>
+        <div class="org-stat" role="listitem"><b>100</b><span data-i18n="org.st1.l">총 인원 · 의장 포함</span></div>
         <div class="org-stat" role="listitem"><b>13+2</b><span data-i18n="org.st2.l">본부 + 전문 데스크</span></div>
-        <div class="org-stat" role="listitem"><b>63</b><span data-i18n="org.st3.l">AI 실행 인력</span></div>
-        <div class="org-stat" role="listitem"><b>48</b><span data-i18n="org.st4.l">팀장 · 담당 · 상담원</span></div>
+        <div class="org-stat" role="listitem"><b>99</b><span data-i18n="org.st3.l">AI 직원 · 판크 명함</span></div>
+        <div class="org-stat" role="listitem"><b>39</b><span data-i18n="org.st4.l">전문 영업 AI (신규)</span></div>
       </div>
 
       <div class="org-tree">
@@ -1781,15 +1786,15 @@
           <div class="org-node org-node--vp">
             <span class="org-role-tag" data-i18n="org.vp.label">AI 비서 오케스트레이터</span>
             <p class="org-name" data-i18n="org.vp.name">빅토리아P · 프란시스</p>
-            <p class="org-desc" data-i18n="org.vp.role">13개 본부 · 2 전문 데스크 · 11대 핵심 플랫폼 · 영업 · 개발 · 일정 총괄</p>
+            <p class="org-desc" data-i18n="org.vp.role">13개 본부 · 2 전문 데스크 · 전문 영업 39명 · 11대 핵심 플랫폼 · 영업 · 개발 · 일정 총괄</p>
             <span class="org-seal" data-i18n="org.vp.tag">실행 · 보고</span>
           </div>
         </div>
 
         <div class="org-stem" aria-hidden="true"></div>
         <div class="org-band">
-          <b data-i18n="org.band">열세 본부 + 두 전문 데스크 · 65석</b>
-          <span data-i18n="org.band.sub">의장 1 + AI 비서 1 + 본부장 15 + 팀장·담당·상담원 48</span>
+          <b data-i18n="org.band">열세 본부 + 두 전문 데스크 + 전문 영업 39명 · 100명</b>
+          <span data-i18n="org.band.sub">의장 1 + AI 직원 99 (기존 60 + 전문 영업 39) = 본부장·데스크장 15 + 팀장·담당 84 · 판크 명함 100장</span>
         </div>
 
         <!-- 13대 본부 -->
@@ -1802,7 +1807,7 @@
               <p class="org-head"><b><a href="https://panc.krsys.net/c/cmxodpv39001cds6zdq51phbe" target="_blank" rel="noopener">고도희</a></b><span data-i18n="org.lead.bpo">본부장 · 총괄 대표</span><span class="org-yr" data-yr="25">25년 차</span><a class="org-panc" href="https://panc.krsys.net/c/cmxodpv39001cds6zdq51phbe" target="_blank" rel="noopener" data-i18n="org.panc">판크 명함 ↗</a></p>
             </div>
           </div>
-          <p class="d" data-i18n="org.d1.d">인바운드 CS·아웃바운드 B2B·EDC 특수 위탁까지 11명 체제. 6대 업무 위탁의 실행 접점이며, 고도희 총괄 대표가 AIDODO 전체 AI 도구 체계 통합 설명·안내를 맡습니다.</p>
+          <p class="d" data-i18n="org.d1.d">인바운드 CS·아웃바운드 B2B·EDC 특수 위탁까지 11명 체제에, 2026-12-21 전문 영업 1명(신유라 · 병원·프랜차이즈 24시 AI CS BPO 영업 대표)을 더했습니다. 6대 업무 위탁의 실행 접점이며, 고도희 총괄 대표가 AIDODO 전체 AI 도구 체계 통합 설명·안내를 맡습니다.</p>
           <div class="org-teams">
             <div class="org-team">
               <p class="t" data-i18n="org.d1.g1">EDC · 특수 위탁</p>
@@ -1816,8 +1821,12 @@
               <p class="t" data-i18n="org.d1.g3">아웃바운드 · B2B</p>
               <ul><li>이수진<span class="org-yr" data-yr="24">24년 차</span></li><li>정태우<span class="org-yr" data-yr="27">27년 차</span></li><li>윤미래<span class="org-yr" data-yr="23">23년 차</span></li><li>오성진<span class="org-yr" data-yr="30">30년 차</span></li></ul>
             </div>
+            <div class="org-team org-team--sales">
+              <p class="t" data-i18n="org.d1.g4">전문 영업 · BPO</p>
+              <ul><li><a href="https://panc.krsys.net/c/cmxx4vnyl00oqkewdu83au0fs" target="_blank" rel="noopener">신유라</a><span class="sp">병원·프랜차이즈 CS BPO</span></li></ul>
+            </div>
           </div>
-          <p class="org-seats"><span data-i18n="org.d1.seats">11석 · 본부장 1 + 팀장·상담원 10</span></p>
+          <p class="org-seats"><span data-i18n="org.d1.seats">12석 · 본부장 1 + 팀장·상담원 10 + 전문 영업 1</span></p>
         </article>
         <article class="org-div" id="org-d2">
           <div class="org-div-head">
@@ -1828,7 +1837,7 @@
               <p class="org-head"><b><a href="https://panc.krsys.net/c/cmxof3c51009uds6z7w5ejdz4" target="_blank" rel="noopener">유진서</a></b><span data-i18n="org.lead.head">본부장</span><span class="org-yr" data-yr="27">27년 차</span><a class="org-panc" href="https://panc.krsys.net/c/cmxof3c51009uds6z7w5ejdz4" target="_blank" rel="noopener" data-i18n="org.panc">판크 명함 ↗</a></p>
             </div>
           </div>
-          <p class="d" data-i18n="org.d2.d">7개 업종 전용관과 190+개국 바이어 32,379개사의 접수·검증·매칭. 소싱부터 통관·영문 오퍼까지.</p>
+          <p class="d" data-i18n="org.d2.d">7개 업종 전용관과 190+개국 바이어 32,379개사의 접수·검증·매칭. 소싱부터 통관·영문 오퍼까지. 2026-12-21 전문 영업 21명(품목별 9 · 국가별 12)이 해외 바이어 발굴·첫 제안·미팅 연결을 맡습니다.</p>
           <div class="org-teams">
             <div class="org-team">
               <p class="t" data-i18n="org.d2.g1">업종 소싱</p>
@@ -1838,8 +1847,16 @@
               <p class="t" data-i18n="org.d2.g2">물류 · 바이어</p>
               <ul><li><a href="https://panc.krsys.net/c/cmxogrkdl00kuds6zkow6iywu" target="_blank" rel="noopener">강태민</a><span class="org-yr" data-yr="23">23년 차</span></li><li><a href="https://panc.krsys.net/c/cmxogucfr00lids6zvlkhyqww" target="_blank" rel="noopener">윤하린</a><span class="org-yr" data-yr="25">25년 차</span></li></ul>
             </div>
+            <div class="org-team org-team--sales">
+              <p class="t" data-i18n="org.d2.g3">품목별 영업 · 9</p>
+              <ul><li><a href="https://panc.krsys.net/c/cmxx4tmk700dlkewdbe8soabf" target="_blank" rel="noopener">서하늘</a><span class="sp">K-뷰티·스킨케어</span></li><li><a href="https://panc.krsys.net/c/cmxx4uhz200g8kewdc7g4p5r2" target="_blank" rel="noopener">고윤재</a><span class="sp">K-푸드·농수산</span></li><li><a href="https://panc.krsys.net/c/cmxx4uj7900ghkewdls5dl1wn" target="_blank" rel="noopener">임다온</a><span class="sp">건기식·이너뷰티</span></li><li><a href="https://panc.krsys.net/c/cmxx4ukf200gqkewd00xh3roj" target="_blank" rel="noopener">한소미</a><span class="sp">미용·에스테틱 기기</span></li><li><a href="https://panc.krsys.net/c/cmxx4uloc00gzkewdavnm5sur" target="_blank" rel="noopener">문지후</a><span class="sp">의료기기·바이오</span></li><li><a href="https://panc.krsys.net/c/cmxx4umwl00h8kewdtzlubb3u" target="_blank" rel="noopener">정이안</a><span class="sp">반도체·정밀부품</span></li><li><a href="https://panc.krsys.net/c/cmxx4uo4k00hhkewd72okxwzf" target="_blank" rel="noopener">배도현</a><span class="sp">산업기계·자동화 설비</span></li><li><a href="https://panc.krsys.net/c/cmxx4upcs00hqkewdv7mufmnw" target="_blank" rel="noopener">윤서진</a><span class="sp">친환경 소재·패키징</span></li><li><a href="https://panc.krsys.net/c/cmxx4uqju00hzkewdrjzjylc8" target="_blank" rel="noopener">강민규</a><span class="sp">K-패션·프랜차이즈</span></li></ul>
+            </div>
+            <div class="org-team org-team--sales">
+              <p class="t" data-i18n="org.d2.g4">국가별 영업 · 12</p>
+              <ul><li><a href="https://panc.krsys.net/c/cmxx4urrc00i8kewdny2mzj5w" target="_blank" rel="noopener">Michael Carter</a><span class="sp">미국</span></li><li><a href="https://panc.krsys.net/c/cmxx4usyo00ihkewdxojdqtyt" target="_blank" rel="noopener">佐藤 健太</a><span class="sp">일본</span></li><li><a href="https://panc.krsys.net/c/cmxx4uu6e00iqkewdfjylw5il" target="_blank" rel="noopener">Oliver Bennett</a><span class="sp">영국</span></li><li><a href="https://panc.krsys.net/c/cmxx4uvdv00izkewd76ysh9g0" target="_blank" rel="noopener">Lukas Weber</a><span class="sp">독일</span></li><li><a href="https://panc.krsys.net/c/cmxx4uwm400j8kewdiivnxqar" target="_blank" rel="noopener">Sanne de Vries</a><span class="sp">네덜란드</span></li><li><a href="https://panc.krsys.net/c/cmxx4uxtk00jhkewd5odr8tig" target="_blank" rel="noopener">Jakub Nowak</a><span class="sp">폴란드</span></li><li><a href="https://panc.krsys.net/c/cmxx4uz1b00jqkewdf26op1v2" target="_blank" rel="noopener">Omar Al Rashid</a><span class="sp">UAE</span></li><li><a href="https://panc.krsys.net/c/cmxx4v09g00jzkewdql2kmf52" target="_blank" rel="noopener">Lê Thu Hà</a><span class="sp">베트남</span></li><li><a href="https://panc.krsys.net/c/cmxx4v1gp00k8kewdvrxasb05" target="_blank" rel="noopener">Somchai Rattanakul</a><span class="sp">태국</span></li><li><a href="https://panc.krsys.net/c/cmxx4v2nj00khkewdsloivdm0" target="_blank" rel="noopener">Dewi Lestari</a><span class="sp">인도네시아</span></li><li><a href="https://panc.krsys.net/c/cmxx4v3wc00kqkewdk64s7swx" target="_blank" rel="noopener">Emma Walker</a><span class="sp">호주</span></li><li><a href="https://panc.krsys.net/c/cmxx4v53t00kzkewd94cdo2d8" target="_blank" rel="noopener">Lim Wei Jie</a><span class="sp">싱가포르</span></li></ul>
+            </div>
           </div>
-          <p class="org-seats"><span data-i18n="org.d2.seats">6석 · 본부장 1 + 팀장 5</span></p>
+          <p class="org-seats"><span data-i18n="org.d2.seats">27석 · 본부장 1 + 팀장 5 + 전문 영업 21</span></p>
         </article>
         <article class="org-div" id="org-d3">
           <div class="org-div-head">
@@ -1850,7 +1867,7 @@
               <p class="org-head"><b><a href="https://panc.krsys.net/c/cmxof678i00azds6zze3tceve" target="_blank" rel="noopener">차수빈</a></b><span data-i18n="org.lead.head">본부장</span><span class="org-yr" data-yr="24">24년 차</span><a class="org-panc" href="https://panc.krsys.net/c/cmxof678i00azds6zze3tceve" target="_blank" rel="noopener" data-i18n="org.panc">판크 명함 ↗</a></p>
             </div>
           </div>
-          <p class="d" data-i18n="org.d3.d">무료 자가진단·$149 진단서·런치 패키지와 기업 전용 AI 직원 테넌트의 구축·운영.</p>
+          <p class="d" data-i18n="org.d3.d">무료 자가진단·$149 진단서·런치 패키지와 기업 전용 AI 직원 테넌트의 구축·운영. 2026-12-21 전문 영업 2명(제조·공장 AX, 유통·물류·이커머스 AX)이 산업별 기업 고객 발굴·첫 제안을 맡습니다.</p>
           <div class="org-teams">
             <div class="org-team">
               <p class="t" data-i18n="org.d3.g1">진단 · 아키텍처</p>
@@ -1860,8 +1877,12 @@
               <p class="t" data-i18n="org.d3.g2">온보딩 · 운영</p>
               <ul><li><a href="https://panc.krsys.net/c/cmxoh255d00n6ds6zj6iaglbp" target="_blank" rel="noopener">노지은</a><span class="org-yr" data-yr="21">21년 차</span></li><li><a href="https://panc.krsys.net/c/cmxoh4yrl00nqds6zk5jzo943" target="_blank" rel="noopener">권태윤</a><span class="org-yr" data-yr="25">25년 차</span></li></ul>
             </div>
+            <div class="org-team org-team--sales">
+              <p class="t" data-i18n="org.d3.g3">기업 솔루션 영업 · 2</p>
+              <ul><li><a href="https://panc.krsys.net/c/cmxx4vlh300o8kewd1o2yt8r4" target="_blank" rel="noopener">한도경</a><span class="sp">제조·공장 AX·클라우드</span></li><li><a href="https://panc.krsys.net/c/cmxx4vmpw00ohkewdh98vnsge" target="_blank" rel="noopener">유지훈</a><span class="sp">유통·물류·이커머스 AX</span></li></ul>
+            </div>
           </div>
-          <p class="org-seats"><span data-i18n="org.d3.seats">5석 · 본부장 1 + 팀장 4</span></p>
+          <p class="org-seats"><span data-i18n="org.d3.seats">7석 · 본부장 1 + 팀장 4 + 전문 영업 2</span></p>
         </article>
         <article class="org-div" id="org-d4">
           <div class="org-div-head">
@@ -1872,7 +1893,7 @@
               <p class="org-head"><b><a href="https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7" target="_blank" rel="noopener">배은영</a></b><span data-i18n="org.lead.head">본부장</span><span class="org-yr" data-yr="22">22년 차</span><a class="org-panc" href="https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7" target="_blank" rel="noopener" data-i18n="org.panc">판크 명함 ↗</a></p>
             </div>
           </div>
-          <p class="d" data-i18n="org.d4.d">AIDODO 글로벌 통합 DB 1.16억+(매장 792만·글로벌 기업 527만·국내 중소기업 382만 + 공개 원천 9,902만) 위에서 예약·안내를 응대하고 소상공인을 온보딩합니다.</p>
+          <p class="d" data-i18n="org.d4.d">AIDODO 글로벌 통합 DB 1.16억+(매장 792만·글로벌 기업 527만·국내 중소기업 382만 + 공개 원천 9,902만) 위에서 예약·안내를 응대하고 소상공인을 온보딩합니다. 2026-12-21 업종별 전문 영업 7명(요식·카페 / 뷰티·스파·네일 / 숙박·리조트 / 병원·치과·한의원 / 학원·교육 / 인테리어·생활서비스 / 피트니스·자동차정비)이 사장님·가맹본사 아웃바운드 영업을 맡습니다.</p>
           <div class="org-teams">
             <div class="org-team">
               <p class="t" data-i18n="org.d4.g1">국내 상권 · CRM</p>
@@ -1882,8 +1903,12 @@
               <p class="t" data-i18n="org.d4.g2">글로벌 매장 · 앱</p>
               <ul><li><a href="https://panc.krsys.net/c/cmxohb4w300p8ds6zavegmuyq" target="_blank" rel="noopener">오현석</a><span class="org-yr" data-yr="25">25년 차</span></li><li><a href="https://panc.krsys.net/c/cmxohhxxf00qeds6zs39is2pf" target="_blank" rel="noopener">홍준호</a><span class="org-yr" data-yr="24">24년 차</span></li></ul>
             </div>
+            <div class="org-team org-team--sales">
+              <p class="t" data-i18n="org.d4.g3">업종별 영업 · 7</p>
+              <ul><li><a href="https://panc.krsys.net/c/cmxx4v6d300l8kewdoe1pcwsi" target="_blank" rel="noopener">박세라</a><span class="sp">요식·카페</span></li><li><a href="https://panc.krsys.net/c/cmxx4v7n200lhkewddvyt3sn1" target="_blank" rel="noopener">이아름</a><span class="sp">뷰티·스파·네일</span></li><li><a href="https://panc.krsys.net/c/cmxx4v8un00lqkewd3m5ywq8u" target="_blank" rel="noopener">최하은</a><span class="sp">숙박·리조트</span></li><li><a href="https://panc.krsys.net/c/cmxx4va1x00lzkewdru5fdn0h" target="_blank" rel="noopener">장우석</a><span class="sp">병원·치과·한의원</span></li><li><a href="https://panc.krsys.net/c/cmxx4vba100m8kewdxynas7li" target="_blank" rel="noopener">신지우</a><span class="sp">학원·어학·교육</span></li><li><a href="https://panc.krsys.net/c/cmxx4vch100mhkewdj4w2famj" target="_blank" rel="noopener">권소라</a><span class="sp">인테리어·리모델링</span></li><li><a href="https://panc.krsys.net/c/cmxx4vdpn00mqkewd2ek3mqwj" target="_blank" rel="noopener">오재민</a><span class="sp">피트니스·자동차정비</span></li></ul>
+            </div>
           </div>
-          <p class="org-seats"><span data-i18n="org.d4.seats">5석 · 본부장 1 + 팀장 4</span></p>
+          <p class="org-seats"><span data-i18n="org.d4.seats">12석 · 본부장 1 + 팀장 4 + 업종별 영업 7</span></p>
         </article>
         <article class="org-div org-div--oneteam" id="org-d5">
           <div class="org-div-head">
@@ -1930,14 +1955,18 @@
               <p class="org-head"><b><a href="https://panc.krsys.net/c/cmxohywnm00tdds6zr58ni600" target="_blank" rel="noopener">최유진</a></b><span data-i18n="org.lead.head">본부장</span><span class="org-yr" data-yr="26">26년 차</span><a class="org-panc" href="https://panc.krsys.net/c/cmxohywnm00tdds6zr58ni600" target="_blank" rel="noopener" data-i18n="org.panc">판크 명함 ↗</a></p>
             </div>
           </div>
-          <p class="d" data-i18n="org.d7.d">비수탁 결제 오케스트레이션·x402 가드레일·KR/HK 정산과 세금계산서.</p>
+          <p class="d" data-i18n="org.d7.d">비수탁 결제 오케스트레이션·x402 가드레일·KR/HK 정산과 세금계산서. 2026-12-21 전문 영업 1명(강예린 · 해외송금·비수탁 결제(Pay)·x402 영업 대표)을 더했습니다.</p>
           <div class="org-teams">
             <div class="org-team">
               <p class="t" data-i18n="org.d7.g1">정산 · 결제 가드레일</p>
               <ul><li><a href="https://panc.krsys.net/c/cmxoi1jnt00u0ds6z7le2dux5" target="_blank" rel="noopener">송민호</a><span class="org-yr" data-yr="25">25년 차</span></li><li><a href="https://panc.krsys.net/c/cmxoi4lpm00ujds6zeiop5brb" target="_blank" rel="noopener">유혜진</a><span class="org-yr" data-yr="22">22년 차</span></li></ul>
             </div>
+            <div class="org-team org-team--sales">
+              <p class="t" data-i18n="org.d7.g2">기업 솔루션 영업 · 1</p>
+              <ul><li><a href="https://panc.krsys.net/c/cmxx4vqdh00p8kewd4ary16yt" target="_blank" rel="noopener">강예린</a><span class="sp">해외송금·Pay·x402</span></li></ul>
+            </div>
           </div>
-          <p class="org-seats"><span data-i18n="org.d7.seats">3석 · 본부장 1 + 팀장 2</span></p>
+          <p class="org-seats"><span data-i18n="org.d7.seats">4석 · 본부장 1 + 팀장 2 + 전문 영업 1</span></p>
         </article>
         <article class="org-div org-div--oneteam" id="org-d8">
           <div class="org-div-head">
@@ -1948,14 +1977,18 @@
               <p class="org-head"><b><a href="https://panc.krsys.net/c/cmxoi77a700v2ds6z9h2gmp5v" target="_blank" rel="noopener">정하영</a></b><span data-i18n="org.lead.head">본부장</span><span class="org-yr" data-yr="22">22년 차</span><a class="org-panc" href="https://panc.krsys.net/c/cmxoi77a700v2ds6z9h2gmp5v" target="_blank" rel="noopener" data-i18n="org.panc">판크 명함 ↗</a></p>
             </div>
           </div>
-          <p class="d" data-i18n="org.d8.d">전문가의 AI 분신이 24시간 1차 상담하는 마켓. 페르소나 등록과 크레딧 패키지.</p>
+          <p class="d" data-i18n="org.d8.d">전문가의 AI 분신이 24시간 1차 상담하는 마켓. 페르소나 등록과 크레딧 패키지. 2026-12-21 전문 영업 1명(임건우 · 세무·회계·노무·법무 BPO·Pro 영업 대표)을 더했습니다.</p>
           <div class="org-teams">
             <div class="org-team">
               <p class="t" data-i18n="org.d8.g1">페르소나 · 크레딧</p>
               <ul><li><a href="https://panc.krsys.net/c/cmxoi9s5e00vods6zueyjugwu" target="_blank" rel="noopener">조성민</a><span class="org-yr" data-yr="24">24년 차</span></li><li><a href="https://panc.krsys.net/c/cmxoickna00w7ds6zbbc1q06u" target="_blank" rel="noopener">한지민</a><span class="org-yr" data-yr="21">21년 차</span></li></ul>
             </div>
+            <div class="org-team org-team--sales">
+              <p class="t" data-i18n="org.d8.g2">기업 솔루션 영업 · 1</p>
+              <ul><li><a href="https://panc.krsys.net/c/cmxx4vp6700ozkewd0rie5daf" target="_blank" rel="noopener">임건우</a><span class="sp">세무·회계·노무·법무 BPO·Pro</span></li></ul>
+            </div>
           </div>
-          <p class="org-seats"><span data-i18n="org.d8.seats">3석 · 본부장 1 + 팀장 2</span></p>
+          <p class="org-seats"><span data-i18n="org.d8.seats">4석 · 본부장 1 + 팀장 2 + 전문 영업 1</span></p>
         </article>
         <article class="org-div org-div--oneteam" id="org-d9">
           <div class="org-div-head">
@@ -2014,7 +2047,7 @@
               <p class="org-head"><b><a href="https://panc.krsys.net/c/cmxtnpjr001siiuvemgsn7ne8" target="_blank" rel="noopener">오태훈</a></b><span data-i18n="org.lead.head">본부장</span><span class="org-yr" data-yr="24">24년 차</span><a class="org-panc" href="https://panc.krsys.net/c/cmxtnpjr001siiuvemgsn7ne8" target="_blank" rel="noopener" data-i18n="org.panc">판크 명함 ↗</a></p>
             </div>
           </div>
-          <p class="d" data-i18n="org.d11.d">api.aidodo.kr API·MCP 서버와 AIDODO 글로벌 통합 DB 데이터 파이프라인, PPR·TRACE 보안 아키텍처, 비수탁 결제 가드레일, 클라우드 인프라와 QA를 맡습니다. 본부에서 이관된 개발·수정 요청을 접수해 설계합니다.</p>
+          <p class="d" data-i18n="org.d11.d">api.aidodo.kr API·MCP 서버와 AIDODO 글로벌 통합 DB 데이터 파이프라인, PPR·TRACE 보안 아키텍처, 비수탁 결제 가드레일, 클라우드 인프라와 QA를 맡습니다. 본부에서 이관된 개발·수정 요청을 접수해 설계합니다. 2026-12-21 MCP 제휴 영업 1명(조은찬 · AI 비서(MCP) 제휴·개발사 영업 대표)을 더했습니다.</p>
           <div class="org-teams">
             <div class="org-team">
               <p class="t" data-i18n="org.d11.g1">백엔드 · MCP 아키텍처</p>
@@ -2032,8 +2065,12 @@
               <p class="t" data-i18n="org.d11.g4">상시 QA · 로그인 검수 워커</p>
               <ul><li class="has-face"><img class="org-mini" src="/assets/org/geomsumi.webp" alt="검수미 · 상시 QA·로그인 검수 워커" width="28" height="28" loading="lazy" decoding="async"><a href="https://panc.krsys.net/c/cmxvsw74c0gduiuvewat2k8i7" target="_blank" rel="noopener">검수미</a><span class="org-yr" data-yr="21">21년 차</span></li></ul>
             </div>
+            <div class="org-team org-team--sales">
+              <p class="t" data-i18n="org.d11.g5">MCP 제휴 영업 · 1</p>
+              <ul><li><a href="https://panc.krsys.net/c/cmxx4vrm100phkewdd7nldo4z" target="_blank" rel="noopener">조은찬</a><span class="sp">AI 비서(MCP) 제휴·개발사</span></li></ul>
+            </div>
           </div>
-          <p class="org-seats"><span data-i18n="org.d11.seats">5석 · 본부장 1 + 팀장 3 + QA 워커 1</span></p>
+          <p class="org-seats"><span data-i18n="org.d11.seats">6석 · 본부장 1 + 팀장 3 + QA 워커 1 + MCP 제휴 영업 1</span></p>
         </article>
 
         <!-- 제12본부 — 글로벌 고용·체류(Job) (2026-12-20) -->
@@ -2046,7 +2083,7 @@
               <p class="org-head"><b><a href="https://panc.krsys.net/c/cmxvsve8q0gahiuvestz28ykp" target="_blank" rel="noopener">윤지호</a></b><span data-i18n="org.lead.head">본부장</span><span class="org-yr" data-yr="23">23년 차</span><a class="org-panc" href="https://panc.krsys.net/c/cmxvsve8q0gahiuvestz28ykp" target="_blank" rel="noopener" data-i18n="org.panc">판크 명함 ↗</a></p>
             </div>
           </div>
-          <p class="d" data-i18n="org.d12.d">job.aidodo.kr 전담 본부 — 국가별·비자별 노동·체류·출입국 사례와 실시간 경험 리뷰를 맡습니다. 1단계 원칙: 직업알선 허가 변호사 확인 전 기업-구직자 직접 연결 금지, 한국 E-9 직접 지원 아님·브로커 경고, 법률 판정 회피·사례 중심 안내.</p>
+          <p class="d" data-i18n="org.d12.d">job.aidodo.kr 전담 본부 — 국가별·비자별 노동·체류·출입국 사례와 실시간 경험 리뷰를 맡습니다. 1단계 원칙: 직업알선 허가 변호사 확인 전 기업-구직자 직접 연결 금지, 한국 E-9 직접 지원 아님·브로커 경고, 법률 판정 회피·사례 중심 안내. 2026-12-21 Job 제휴 영업 5명(한국·일본 / 독일·EU / 미국·호주 / 싱가포르·UAE / 어학원·송금·정착)을 더해 8개국 기업·기관·어학원·송금·정착 스폰서 제휴를 맡깁니다. 한국 E-9 알선은 영구 제외, 2단계 기업-구직자 직접 연결은 잠금을 유지합니다.</p>
           <div class="org-teams">
             <div class="org-team">
               <p class="t" data-i18n="org.d12.g1">국가별 비자·체류 사례 큐레이션</p>
@@ -2056,8 +2093,12 @@
               <p class="t" data-i18n="org.d12.g2">1단계 안전·컴플라이언스·리뷰 운영</p>
               <ul><li class="has-face"><img class="org-mini" src="/assets/org/jungminjae.webp" alt="정민재 · 1단계 안전·컴플라이언스·리뷰 운영" width="28" height="28" loading="lazy" decoding="async"><a href="https://panc.krsys.net/c/cmxvsvss10gc6iuvejktgg9vo" target="_blank" rel="noopener">정민재</a><span class="org-yr" data-yr="21">21년 차</span></li></ul>
             </div>
+            <div class="org-team org-team--sales">
+              <p class="t" data-i18n="org.d12.g3">Job 제휴 영업 · 5</p>
+              <ul><li><a href="https://panc.krsys.net/c/cmxx4vexc00mzkewdmdisa3l0" target="_blank" rel="noopener">김나연</a><span class="sp">한국·일본</span></li><li><a href="https://panc.krsys.net/c/cmxx4vg5w00n8kewd2vqyuy3x" target="_blank" rel="noopener">박지수</a><span class="sp">독일·EU</span></li><li><a href="https://panc.krsys.net/c/cmxx4vhdn00nhkewdfvsxgfsh" target="_blank" rel="noopener">이태윤</a><span class="sp">미국·호주</span></li><li><a href="https://panc.krsys.net/c/cmxx4vilv00nqkewd5wrdu98f" target="_blank" rel="noopener">최서준</a><span class="sp">싱가포르·UAE</span></li><li><a href="https://panc.krsys.net/c/cmxx4vk2r00nzkewdznoe68r4" target="_blank" rel="noopener">정다현</a><span class="sp">어학원·송금·정착</span></li></ul>
+            </div>
           </div>
-          <p class="org-seats"><span data-i18n="org.d12.seats">3석 · 본부장 1 + 매니저 2</span></p>
+          <p class="org-seats"><span data-i18n="org.d12.seats">8석 · 본부장 1 + 매니저 2 + Job 제휴 영업 5</span></p>
         </article>
 
         <!-- 제13본부 — 인사·조직관리(HR) (2026-12-20) -->
@@ -2167,7 +2208,7 @@
           <div class="org-wk-head">
             <p class="org-wk-kicker"><span class="org-dot" aria-hidden="true"></span><span data-i18n="org.wk.kicker">24시 자동화 워커 · 발굴 · 실행 엔진</span><span class="org-wk-count" data-i18n="org.wk.count">16기 · 24시간</span></p>
             <h3 data-i18n="org.wk.title">판단은 본부가, 24시간 실행은 워커가 맡습니다</h3>
-            <p class="org-wk-lead" data-i18n="org.wk.lead">위 13대 본부·2 전문 데스크 63명은 PPR 판단 인격입니다. 이 다섯 무리 16기는 승인선 밖에서 데이터 수집·발송·진단·매칭·집계를 반복하는 실행 엔진으로, 좌석이 아니라 프로세스로 셉니다. 되돌릴 수 없는 결정은 사람에게 올라옵니다.</p>
+            <p class="org-wk-lead" data-i18n="org.wk.lead">위 13대 본부·2 전문 데스크·전문 영업 39명을 합친 AI 직원 99명은 PPR 판단 인격입니다. 이 다섯 무리 16기는 승인선 밖에서 데이터 수집·발송·진단·매칭·집계를 반복하는 실행 엔진으로, 좌석이 아니라 프로세스로 셉니다. 되돌릴 수 없는 결정은 사람에게 올라옵니다.</p>
           </div>
           <div class="org-wk-grid">
             <article class="org-wk org-wk--wide">
@@ -2199,10 +2240,10 @@
               <p class="org-wk-desc" data-i18n="org.wk.w5.d">결제·정산·수수료를 집계하고 숫자가 어긋난 건을 표시합니다. 직접 처리하지 않고 사람에게 올립니다.</p>
             </article>
           </div>
-          <p class="org-wk-foot" data-i18n="org.wk.foot">워커 16기 = 발굴 12 + 실행 4. 좌석 65석과 따로 세며, 발송·차단·환불처럼 되돌리기 어려운 일은 PPR 인력과 의장의 승인을 거칩니다.</p>
+          <p class="org-wk-foot" data-i18n="org.wk.foot">워커 16기 = 발굴 12 + 실행 4. 인원 100명(의장 포함)과 따로 세며, 발송·차단·환불처럼 되돌리기 어려운 일은 PPR 인력과 의장의 승인을 거칩니다.</p>
         </div>
 
-        <p class="org-note" data-i18n="org.note">여기 실린 본부장·팀장·담당 63명은 AI 페르소나이며, 얼굴 사진도 AI로 생성한 가상 인물입니다. 법적 대표자는 의장 이영도(작가 리노)이며, 계약·결제·법률의 최종 승인은 의장에게 있습니다.</p>
+        <p class="org-note" data-i18n="org.note">여기 실린 본부장·팀장·담당·전문 영업 99명(AI 직원, 기존 60 + 전문 영업 39)은 AI 페르소나이며, 얼굴 사진도 AI로 생성한 가상 인물입니다. 판크 명함은 의장 포함 100장(의장 1 + AI 직원 99)이고, AI 비서 1과 판크 명함이 없는 제11본부 개발·보안 3석(임도현·최시우·한예진)은 좌석으로만 둡니다. 법적 대표자는 의장 이영도(작가 리노)이며, 계약·결제·법률의 최종 승인은 의장에게 있습니다.</p>
       </div>
     </div>
   </section>
@@ -2573,7 +2614,7 @@
   </div>
 </footer>
 
-<script src="/assets/i18n.js?v=20261221promo2"></script>
+<script src="/assets/i18n.js?v=20261221org100"></script>
 <script src="/assets/eco-world.js?v=20261220job13"></script>
 <script>
 (function(){

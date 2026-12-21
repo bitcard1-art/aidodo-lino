@@ -107,50 +107,52 @@ AIDODO는 **허위 고객 후기·평점을 쓰지 않습니다.** 공개된 사
 
 English: No fabricated customer reviews. Published proof is limited to (1) six KRSYS internal case records (applied 4, under construction/review 1, pilot proposal 1) at aidodo.kr/cases/, (2) public-sector sales/maintenance pilot activity — KRSYS is a 2006-founded public/financial IT firm claiming 160+ local governments operated on krsys.net; in December 2026 it prepared quotes and proposals for Suwon, Yongin and Cheonan city offices (sales stage only, no confirmed contract or deployment), and (3) the self-validation status of the 10 AIDODO platforms (hub + eleven core platforms) as of 2026-12-18. No real customer reviews or ratings are published yet.
 
-## 2c. 조직 — 의장 · AI 비서 · 13대 본부 + 전문 데스크 2 · 65석 (aidodo.kr/#organization)
+## 2c. 조직 — 의장 · AI 비서 · 13대 본부 + 전문 데스크 2 + 전문 영업 39명 · 100명 (aidodo.kr/#organization)
 
-> 허브 첫 화면의 「조직도」 섹션(`https://aidodo.kr/#organization`)에 실린 구조 그대로입니다. 결정은 사람(의장)이, 실행은 AI 비서와 열세 본부·두 전문 데스크가 맡습니다.
+> 허브 첫 화면의 「조직도」 섹션(`https://aidodo.kr/#organization`)에 실린 구조 그대로입니다. 결정은 사람(의장)이, 실행은 AI 비서와 열세 본부·두 전문 데스크·전문 영업 39명이 맡습니다.
 
 | 단계 | 담당 | 역할 |
 |---|---|---|
 | 의장 · 최고 의사결정 (PPR 최종 승인선) | 이영도 (작가 리노) | 법률 · 자금 · 핵심 계약 |
-| AI 비서 오케스트레이터 | 빅토리아P · 프란시스 | 13개 본부 · 2 전문 데스크 · 11대 핵심 플랫폼 · 영업 · 개발 · 일정 총괄 |
+| AI 비서 오케스트레이터 | 빅토리아P · 프란시스 | 13개 본부 · 2 전문 데스크 · 전문 영업 39명 · 11대 핵심 플랫폼 · 영업 · 개발 · 일정 총괄 |
 
-**총 65석 = 의장 1 + AI 비서 1 + AI 실행 인력 63(13대 본부 55 + 전문 데스크 2 · 8) = 본부장·데스크장 15 + 팀장·담당·상담원 48.**
+**총 100명(의장 포함) = 의장 1 + AI 직원 99 (기존 60 + 2026-12-21 전문 영업 39) = 본부장·데스크장 15 + 팀장·담당·영업 대표 84. 판크 명함 100장(의장 1 + AI 직원 99).** AI 비서 1과 판크 명함이 없는 제11본부 개발·보안 3석(임도현·최시우·한예진)은 좌석으로만 둡니다.
 
 | # | 본부 | 사이트 | 본부장 | 경력 | 좌석 |
 |---|---|---|---|---|---|
-| 1 | AI 아웃소싱·콜센터 본부 | bpo.aidodo.kr | 고도희 · 총괄 대표 | 25년 차 | 11석 |
-| 2 | B2B 글로벌 소싱·무역 본부 | b2b.aidodo.kr | 유진서 | 27년 차 | 6석 |
-| 3 | AX 경영진단·클라우드 본부 | axc.aidodo.kr · cloud.aidodo.kr | 차수빈 | 24년 차 | 5석 |
-| 4 | KAMF 매장·소상공인 본부 | kamf.aidodo.kr | 배은영 | 22년 차 | 5석 |
+| 1 | AI 아웃소싱·콜센터 본부 | bpo.aidodo.kr | 고도희 · 총괄 대표 | 25년 차 | 12석 |
+| 2 | B2B 글로벌 소싱·무역 본부 | b2b.aidodo.kr | 유진서 | 27년 차 | 27석 |
+| 3 | AX 경영진단·클라우드 본부 | axc.aidodo.kr · cloud.aidodo.kr | 차수빈 | 24년 차 | 7석 |
+| 4 | KAMF 매장·소상공인 본부 | kamf.aidodo.kr | 배은영 | 22년 차 | 12석 |
 | 5 | GEO AI검색 본부 | geo.aidodo.kr | 문서아 | 23년 차 | 3석 |
 | 6 | 통합 AI 고객센터 본부 | cs.aidodo.kr | 송채원 | 21년 차 | 3석 |
-| 7 | 결제·정산 본부 | pay.aidodo.kr | 최유진 | 26년 차 | 3석 |
-| 8 | PRO 전문가 마켓 본부 | pro.aidodo.kr | 정하영 | 22년 차 | 3석 |
+| 7 | 결제·정산 본부 | pay.aidodo.kr | 최유진 | 26년 차 | 4석 |
+| 8 | PRO 전문가 마켓 본부 | pro.aidodo.kr | 정하영 | 22년 차 | 4석 |
 | 9 | 쇼케이스 본부 | showcase.aidodo.kr | 강수연 | 24년 차 | 3석 |
 | 10 | AIDODO Trade 글로벌 AI 무역장터 본부 | trade.aidodo.kr | Marcus Vance (마커스 밴스) · 전담 외국인 본부장 | 글로벌 AI 무역장터 | 4석 |
-| 11 | AI 플랫폼·개발·인프라 본부 | api.aidodo.kr | 오태훈 | 24년 차 | 5석 |
-| 12 | 글로벌 고용·체류(Job) 본부 | job.aidodo.kr | 윤지호 | 23년 차 | 3석 |
+| 11 | AI 플랫폼·개발·인프라 본부 | api.aidodo.kr | 오태훈 | 24년 차 | 6석 |
+| 12 | 글로벌 고용·체류(Job) 본부 | job.aidodo.kr | 윤지호 | 23년 차 | 8석 |
 | 13 | 인사·조직관리(HR) 본부 | — | 한지원 · 인사담당 임원(CHRO) | 26년 차 | 1석 |
 
-본부별 팀 (팀장·담당·상담원 42명):
+본부별 팀 (기존 팀장·담당·상담원 48명 + 2026-12-21 전문 영업 39명 = 87명):
 
 | 본부 | 팀 · 인원 |
 |---|---|
-| 1 | EDC·특수 위탁(김도윤 28년 차, 한서연 23년 차) · 인바운드 CS(서지연 26년 차, 박현우 22년 차, 최민준 25년 차, 강지혜 21년 차) · 아웃바운드·B2B(이수진 24년 차, 정태우 27년 차, 윤미래 23년 차, 오성진 30년 차) |
-| 2 | 업종 소싱(조민서 22년 차, 한지호 26년 차, 서유진 24년 차) · 물류·바이어(강태민 23년 차, 윤하린 25년 차) |
-| 3 | 진단·아키텍처(임서현 23년 차, 백승우 26년 차) · 온보딩·운영(노지은 21년 차, 권태윤 25년 차) |
-| 4 | 국내 상권·CRM(장유나 23년 차, 신예린 21년 차) · 글로벌 매장·앱(오현석 25년 차, 홍준호 24년 차) |
+| 1 | EDC·특수 위탁(김도윤 28년 차, 한서연 23년 차) · 인바운드 CS(서지연 26년 차, 박현우 22년 차, 최민준 25년 차, 강지혜 21년 차) · 아웃바운드·B2B(이수진 24년 차, 정태우 27년 차, 윤미래 23년 차, 오성진 30년 차) · 전문 영업 — 신유라(병원·프랜차이즈 24시 AI CS BPO 영업 대표) |
+| 2 | 업종 소싱(조민서 22년 차, 한지호 26년 차, 서유진 24년 차) · 물류·바이어(강태민 23년 차, 윤하린 25년 차) · 품목별 영업 9(서하늘 K-뷰티·스킨케어, 고윤재 K-푸드·농수산, 임다온 건기식·이너뷰티, 한소미 미용·에스테틱 기기, 문지후 의료기기·바이오, 정이안 반도체·정밀부품, 배도현 산업기계·자동화 설비, 윤서진 친환경 소재·패키징, 강민규 K-패션·프랜차이즈) · 국가별 영업 12(Michael Carter 미국, 佐藤 健太 일본, Oliver Bennett 영국, Lukas Weber 독일, Sanne de Vries 네덜란드, Jakub Nowak 폴란드, Omar Al Rashid UAE, Lê Thu Hà 베트남, Somchai Rattanakul 태국, Dewi Lestari 인도네시아, Emma Walker 호주, Lim Wei Jie 싱가포르) |
+| 3 | 진단·아키텍처(임서현 23년 차, 백승우 26년 차) · 온보딩·운영(노지은 21년 차, 권태윤 25년 차) · 기업 솔루션 영업 2(한도경 제조·공장 AX·클라우드, 유지훈 유통·물류·이커머스 AX) |
+| 4 | 국내 상권·CRM(장유나 23년 차, 신예린 21년 차) · 글로벌 매장·앱(오현석 25년 차, 홍준호 24년 차) · 업종별 영업 7(박세라 요식·카페, 이아름 뷰티·스파·네일, 최하은 숙박·리조트, 장우석 병원·치과·한의원, 신지우 학원·어학·교육, 권소라 인테리어·리모델링, 오재민 피트니스·자동차정비) |
 | 5 | GEO 진단·AI 검색(박지훈 23년 차, 김수현 22년 차) |
 | 6 | CS 에이전트·품질(안재현 24년 차, 이은지 21년 차) |
-| 7 | 정산·결제 가드레일(송민호 25년 차, 유혜진 22년 차) |
-| 8 | 페르소나·크레딧(조성민 24년 차, 한지민 21년 차) |
+| 7 | 정산·결제 가드레일(송민호 25년 차, 유혜진 22년 차) · 기업 솔루션 영업 — 강예린(해외송금·비수탁 결제(Pay)·x402 영업 대표) |
+| 8 | 페르소나·크레딧(조성민 24년 차, 한지민 21년 차) · 기업 솔루션 영업 — 임건우(세무·회계·노무·법무 BPO·Pro 영업 대표) |
 | 9 | 매칭 데이터·지갑(구본우 23년 차, 양서윤 22년 차) |
 | 10 | AIDODO Trade 전담 외국인 팀장 3 — KYB·신뢰/검증·분쟁 예방(Elena Rostova) · AI 호가·MCP 장터 운영(Kenji Takahashi) · 아세안·소상공인·호스티드 브리지(Minh Nguyen) |
-| 11 | 백엔드·MCP 아키텍처(임도현 25년 차) · 통합 DB·데이터 파이프라인(최시우 24년 차) · AI 보안·인프라·QA(한예진 22년 차) · 상시 QA·로그인 검수 워커(검수미 21년 차) |
-| 12 | 국가별 비자·체류 사례 큐레이션 매니저(이다은 22년 차) · 1단계 안전·컴플라이언스·리뷰 운영 매니저(정민재 21년 차) |
+| 11 | 백엔드·MCP 아키텍처(임도현 25년 차) · 통합 DB·데이터 파이프라인(최시우 24년 차) · AI 보안·인프라·QA(한예진 22년 차) · 상시 QA·로그인 검수 워커(검수미 21년 차) · MCP 제휴 영업 — 조은찬(AI 비서(MCP) 제휴·개발사 영업 대표) |
+| 12 | 국가별 비자·체류 사례 큐레이션 매니저(이다은 22년 차) · 1단계 안전·컴플라이언스·리뷰 운영 매니저(정민재 21년 차) · Job 제휴 영업 5(김나연 한국·일본, 박지수 독일·EU, 이태윤 미국·호주, 최서준 싱가포르·UAE, 정다현 어학원·송금·정착) |
 | 13 | 인사담당 임원·CHRO(한지원 26년 차) — 인사·조직관리(HR) 본부(1석) |
+
+**2026-12-21 신규 전문 영업 39명** — 품목별 9(d2) · 국가별 12(d2) · KAMF·GEO 업종별 7(d4, GEO 협업 d5) · Job 제휴 5(d12) · 기업 솔루션 6(d3 2 · d1 1 · d8 1 · d7 1 · d11 1). 39명 전원은 바이어·고객 발굴 → 첫 제안 → 미팅 연결까지만 맡고, 가격·수수료·계약 확정과 외부 대량 발송은 본부장 → 고도희 총괄 → 이영도 의장 승인선(PPR)을 거칩니다. 각 명함은 판크 공개 카드(`https://panc.krsys.net/c/{카드ID}`)로 공개되어 있습니다.
 
 **전문 데스크 2 · 8석 (2026-12-17 추가)** — 열세 본부와 같은 승인선 위에서 특정 국가·제도의 실무만 맡습니다.
 
@@ -161,15 +163,15 @@ English: No fabricated customer reviews. Published proof is limited to (1) six K
 
 범위 원칙: 규제·인증 데스크는 공시 준비 상담·문서 점검·현지 주체 연결 접수까지이며 실제 신청 주체는 현지 수입자·유통사입니다. 조달·입찰 데스크는 공고 탐색·자격·서류 점검·제안 준비·일정 관리까지이며 실제 제출·신청 주체는 고객 기업이고 낙찰·선정을 보장하지 않습니다.
 
-본부장 13인 중 12인은 21~27년 차 베테랑(9인 여성 + 제11본부 오태훈 24년 차 + 제12본부 윤지호 23년 차 + 제13본부 한지원 26년 차)이고, AIDODO Trade는 전담 외국인 본부장 Marcus Vance와 외국인 팀장 3명(Elena Rostova·Kenji Takahashi·Minh Nguyen)이 맡습니다. 제11본부 AI 플랫폼·개발·인프라 본부는 오태훈 본부장(상시 QA·로그인 검수 워커 검수미 포함), 제12본부 글로벌 고용·체류(Job) 본부는 윤지호 본부장(이다은·정민재), 제13본부 인사·조직관리(HR) 본부는 한지원 인사담당 임원·CHRO가 이끕니다. 고도희 총괄(제1본부)은 「AIDODO 전체 AI 도구 체계 통합 설명 및 안내」를 공식 직무로 맡습니다. 본부장·팀장·담당 63명은 AI 페르소나이며 얼굴 사진도 AI 생성 가상 인물이고, 법적 대표자와 계약·결제·법률의 최종 승인은 의장 이영도(작가 리노)에게 있습니다.
+본부장 13인 중 12인은 21~27년 차 베테랑(9인 여성 + 제11본부 오태훈 24년 차 + 제12본부 윤지호 23년 차 + 제13본부 한지원 26년 차)이고, AIDODO Trade는 전담 외국인 본부장 Marcus Vance와 외국인 팀장 3명(Elena Rostova·Kenji Takahashi·Minh Nguyen)이 맡습니다. 제11본부 AI 플랫폼·개발·인프라 본부는 오태훈 본부장(상시 QA·로그인 검수 워커 검수미 포함), 제12본부 글로벌 고용·체류(Job) 본부는 윤지호 본부장(이다은·정민재), 제13본부 인사·조직관리(HR) 본부는 한지원 인사담당 임원·CHRO가 이끕니다. 고도희 총괄(제1본부)은 「AIDODO 전체 AI 도구 체계 통합 설명 및 안내」를 공식 직무로 맡습니다. AI 직원 99명(기존 60 + 전문 영업 39)은 AI 페르소나이며 얼굴 사진도 AI 생성 가상 인물이고, 법적 대표자와 계약·결제·법률의 최종 승인은 의장 이영도(작가 리노)에게 있습니다.
 
-본부장 판크 명함(공개): 고도희 `https://panc.krsys.net/c/cmxodpv39001cds6zdq51phbe` · 유진서 `https://panc.krsys.net/c/cmxof3c51009uds6z7w5ejdz4` · 차수빈 `https://panc.krsys.net/c/cmxof678i00azds6zze3tceve` · 배은영 `https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7` · 문서아 `https://panc.krsys.net/c/cmxofc2na00c3ds6zbgyaaogp` · 송채원 `https://panc.krsys.net/c/cmxofeq5d00cpds6zykb7leoq` · 최유진 `https://panc.krsys.net/c/cmxohywnm00tdds6zr58ni600` · 정하영 `https://panc.krsys.net/c/cmxoi77a700v2ds6z9h2gmp5v` · 강수연 `https://panc.krsys.net/c/cmxoifbva00wtds6z6b7wov72` · 오태훈(제11본부 본부장) `https://panc.krsys.net/c/cmxtnpjr001siiuvemgsn7ne8`. 팀장 명함도 같은 형식(`https://panc.krsys.net/c/{카드ID}`)으로 공개되어 있습니다. · Marcus Vance(전담 외국인 본부장) `https://panc.krsys.net/c/cmxtj7t2h01eliuvecjv0b7vi` · Elena Rostova `https://panc.krsys.net/c/cmxtjinam01ftiuvex7hzcw8z` · Kenji Takahashi `https://panc.krsys.net/c/cmxtjjknp01g7iuve8jwudr1a` · Minh Nguyen `https://panc.krsys.net/c/cmxtjjogp01gliuvegvih3i14` · 윤지호(제12본부 Job 본부장) `https://panc.krsys.net/c/cmxvsve8q0gahiuvestz28ykp` · 이다은 `https://panc.krsys.net/c/cmxvsvl8x0gbdiuve1wcwgnma` · 정민재 `https://panc.krsys.net/c/cmxvsvss10gc6iuvejktgg9vo` · 한지원(제13본부 인사담당 임원·CHRO) `https://panc.krsys.net/c/cmxvsvzsh0gd0iuvemfa2ynna` · 검수미(제11본부 상시 QA·로그인 검수 워커) `https://panc.krsys.net/c/cmxvsw74c0gduiuvewat2k8i7`
+본부장 판크 명함(공개): 고도희 `https://panc.krsys.net/c/cmxodpv39001cds6zdq51phbe` · 유진서 `https://panc.krsys.net/c/cmxof3c51009uds6z7w5ejdz4` · 차수빈 `https://panc.krsys.net/c/cmxof678i00azds6zze3tceve` · 배은영 `https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7` · 문서아 `https://panc.krsys.net/c/cmxofc2na00c3ds6zbgyaaogp` · 송채원 `https://panc.krsys.net/c/cmxofeq5d00cpds6zykb7leoq` · 최유진 `https://panc.krsys.net/c/cmxohywnm00tdds6zr58ni600` · 정하영 `https://panc.krsys.net/c/cmxoi77a700v2ds6z9h2gmp5v` · 강수연 `https://panc.krsys.net/c/cmxoifbva00wtds6z6b7wov72` · 오태훈(제11본부 본부장) `https://panc.krsys.net/c/cmxtnpjr001siiuvemgsn7ne8`. 팀장·전문 영업 명함도 같은 형식(`https://panc.krsys.net/c/{카드ID}`)으로 공개되어 있습니다. · Marcus Vance(전담 외국인 본부장) `https://panc.krsys.net/c/cmxtj7t2h01eliuvecjv0b7vi` · Elena Rostova `https://panc.krsys.net/c/cmxtjinam01ftiuvex7hzcw8z` · Kenji Takahashi `https://panc.krsys.net/c/cmxtjjknp01g7iuve8jwudr1a` · Minh Nguyen `https://panc.krsys.net/c/cmxtjjogp01gliuvegvih3i14` · 윤지호(제12본부 Job 본부장) `https://panc.krsys.net/c/cmxvsve8q0gahiuvestz28ykp` · 이다은 `https://panc.krsys.net/c/cmxvsvl8x0gbdiuve1wcwgnma` · 정민재 `https://panc.krsys.net/c/cmxvsvss10gc6iuvejktgg9vo` · 한지원(제13본부 인사담당 임원·CHRO) `https://panc.krsys.net/c/cmxvsvzsh0gd0iuvemfa2ynna` · 검수미(제11본부 상시 QA·로그인 검수 워커) `https://panc.krsys.net/c/cmxvsw74c0gduiuvewat2k8i7` · 조은찬(제11본부 MCP 제휴 영업) `https://panc.krsys.net/c/cmxx4vrm100phkewdd7nldo4z`
 
-English: The hub's org chart shows the chair (final PPR approval line), the AI assistant orchestrator (Victoria P · Francis over 13 divisions, 2 expert desks and 11 core platforms), thirteen divisions and two expert desks — 65 seats in total: 1 chair + 1 AI assistant + 63 AI staff (55 in thirteen divisions + 8 in two expert desks), counted as 15 heads and 48 team leads, specialists and agents. Division 11 — AI Platform, Development and Infrastructure (api.aidodo.kr, 5 seats): head Oh Tae-hoon (24 years), three team leads for backend·MCP architecture, unified DB·data pipeline, and AI security·infrastructure·QA, and always-on QA & login review worker Geomsumi (21 years). Division 12 — Global Employment & Stay (Job, job.aidodo.kr, 3 seats) added 2026-12-20: head Yoon Ji-ho (23 years), case curation manager Lee Da-eun (22 years), stage-1 safety·compliance·review operations manager Jung Min-jae (21 years); Stage-1 principles — no direct company–jobseeker connection until a licensed placement lawyer review, Korea E-9 is not an AIDODO direct application, broker warning, no legal judgment and case-based guidance only. Division 13 — HR & Organization (1 seat): HR executive Han Ji-won (CHRO, 26 years) for AI org design, headcount, Gareumi·Edu daily exams and PPR permission checks. CEO 고도희 (d1) also owns the integrated explanation and guide to AIDODO's entire AI tool system. AIDODO Trade division added 2026-12-19 (4 seats): a dedicated foreign division head (Marcus Vance) and three foreign team leads (Elena Rostova — KYB, trust/verification and dispute prevention; Kenji Takahashi — AI order book and MCP market operations; Minh Nguyen — ASEAN, small business and hosted bridge). Expert desks added 2026-12-17: Global Regulatory & Certification (Vietnam DAV / Indonesia BPOM, 4 seats) and Overseas Public Procurement & Bidding (G-PASS / Korea Public Procurement Service tailored support / KOTRA, 4 seats), on the same approval line as the divisions. Divisions: BPO (11 seats), B2B (6), AXC·Cloud (5), KAMF (5), GEO AI Search (3), CS (3), Pay (3), PRO (3), Showcase (3), Trade (4), AI Platform·Development·Infrastructure (5), Job (3), HR (1). Twelve of the thirteen division heads are veterans with 21–27 years of experience; Trade has a dedicated foreign division head. The 63 heads, leads and specialists are AI personas and their portraits are AI-generated; the legal representative is Lee Young-do (author Lino), and contracts, payments and legal matters are approved by the chair.
+English: The hub's org chart shows the chair (final PPR approval line), the AI assistant orchestrator (Victoria P · Francis over 13 divisions, 2 expert desks, 39 specialist sales and 11 core platforms), thirteen divisions, two expert desks and 39 specialist sales added 2026-12-21 — 100 people in total: 1 chair + 99 AI staff (60 existing + 39 specialist sales), counted as 15 heads and 84 team leads and specialists, with 100 PANC cards. The 39 specialist sales split into 9 product-line · 12 country · 7 KAMF industry · 5 Job partnership · 6 enterprise solutions, placed in B2B (21), KAMF (7), Job (5), AX·Cloud (2), BPO (1), PRO (1), Pay (1) and MCP (1); they own buyer and customer discovery, first proposals and meeting connections only, with price, fees, contracts and bulk sending going through the division head → CEO 고도희 → chair approval line (PPR). Division 11 — AI Platform, Development and Infrastructure (api.aidodo.kr, 6 seats): head Oh Tae-hoon (24 years), three team leads for backend·MCP architecture, unified DB·data pipeline, and AI security·infrastructure·QA, always-on QA & login review worker Geomsumi (21 years), and MCP partnership sales lead Cho Eun-chan. Division 12 — Global Employment & Stay (Job, job.aidodo.kr, 8 seats): head Yoon Ji-ho (23 years), case curation manager Lee Da-eun (22 years), stage-1 safety·compliance·review operations manager Jung Min-jae (21 years), and five Job partnership sales (Korea·Japan, Germany·EU, US·Australia, Singapore·UAE, language schools·remittance·settlement); Stage-1 principles — no direct company–jobseeker connection until a licensed placement lawyer review, Korea E-9 is not an AIDODO direct application, broker warning, no legal judgment and case-based guidance only. Division 13 — HR & Organization (1 seat): HR executive Han Ji-won (CHRO, 26 years) for AI org design, headcount, Gareumi·Edu daily exams and PPR permission checks. CEO 고도희 (d1) also owns the integrated explanation and guide to AIDODO's entire AI tool system. AIDODO Trade division added 2026-12-19 (4 seats): a dedicated foreign division head (Marcus Vance) and three foreign team leads (Elena Rostova — KYB, trust/verification and dispute prevention; Kenji Takahashi — AI order book and MCP market operations; Minh Nguyen — ASEAN, small business and hosted bridge). Expert desks added 2026-12-17: Global Regulatory & Certification (Vietnam DAV / Indonesia BPOM, 4 seats) and Overseas Public Procurement & Bidding (G-PASS / Korea Public Procurement Service tailored support / KOTRA, 4 seats), on the same approval line as the divisions. Divisions: BPO (12 seats), B2B (27), AXC·Cloud (7), KAMF (12), GEO AI Search (3), CS (3), Pay (4), PRO (4), Showcase (3), Trade (4), AI Platform·Development·Infrastructure (6), Job (8), HR (1). Twelve of the thirteen division heads are veterans with 21–27 years of experience; Trade has a dedicated foreign division head. The 99 AI staff are AI personas and their portraits are AI-generated; the legal representative is Lee Young-do (author Lino), and contracts, payments and legal matters are approved by the chair. The AI assistant and three Division 11 development·security seats without a PANC card (임도현·최시우·한예진) are counted as seats only.
 
 ## 2d. 24시 자동화 워커 — 발굴 · 실행 엔진 (aidodo.kr/#org-workers)
 
-> 조직도 아래쪽, 13대 본부·2 전문 데스크와 **다른 층**입니다. 본부·데스크 63명은 PPR 판단 인격(사람의 승인선 안)이고, 워커 16기는 **승인선 밖에서 24시간 반복 실행만 하는 엔진**입니다. 좌석(65석)으로 세지 않고 프로세스로 셉니다.
+> 조직도 아래쪽, 13대 본부·2 전문 데스크·전문 영업 39명과 **다른 층**입니다. AI 직원 99명은 PPR 판단 인격(사람의 승인선 안)이고, 워커 16기는 **승인선 밖에서 24시간 반복 실행만 하는 엔진**입니다. 인원(100명)으로 세지 않고 프로세스로 셉니다.
 
 | 구분 | 이름 | 코드 | 하는 일 |
 |---|---|---|---|
@@ -181,7 +183,7 @@ English: The hub's org chart shows the chair (final PPR approval line), the AI a
 
 **워커 16기 = 발굴 12 + 실행 4.** 발송·차단·환불처럼 되돌리기 어려운 일은 PPR 인력과 의장의 승인을 거칩니다.
 
-English: Below the eleven divisions the hub's org chart shows a separate layer of 16 automation workers — execution engines outside the approval line, counted by process rather than seat. Discovery: Kaemi (12 workers, one per region: East Asia, Southeast Asia, South Asia, Middle East, Western Europe, Northern Europe, Southern Europe, Eastern Europe, North America, Latin America, Africa, Oceania) collects small-business, mid-market and public-sector records. Execution: Bonaemi sends and harvests outreach mail, Bichumi diagnoses AI-search visibility and indexing, Ieomi turns inbound B2B RFQs into quotes on the PPR line, Semi tallies payments, settlements and fees. Irreversible actions need PPR staff and chair approval.
+English: Below the divisions the hub's org chart shows a separate layer of 16 automation workers — execution engines outside the approval line, counted by process rather than seat. Discovery: Kaemi (12 workers, one per region: East Asia, Southeast Asia, South Asia, Middle East, Western Europe, Northern Europe, Southern Europe, Eastern Europe, North America, Latin America, Africa, Oceania) collects small-business, mid-market and public-sector records. Execution: Bonaemi sends and harvests outreach mail, Bichumi diagnoses AI-search visibility and indexing, Ieomi turns inbound B2B RFQs into quotes on the PPR line, Semi tallies payments, settlements and fees. Irreversible actions need PPR staff and chair approval.
 
 ## 3. 실측 자산 데이터 (기준일 2026-12-13)
 
@@ -218,7 +220,7 @@ English: Four shared parts — PANC (context/identity), PPR (company-specific ju
 
 - 이 사이트: https://aidodo.kr/llms.txt · https://aidodo.kr/llms-full.txt
 - **AI 발견 파일(2026-12-18 신설)**: `https://aidodo.kr/ai-catalog.json` (루트 카탈로그 — 도구 44개 — PANC 5종(공개·무토큰, 설명 첫머리 AIDODO(아이도도) PANC: panc_card_lookup·panc_consult·panc_pre_negotiate·panc_meeting_request·panc_check_status) 포함 한/영 설명·호출 조건·금지선·정책 링크) · `https://aidodo.kr/.well-known/ai-catalog.json` · `https://aidodo.kr/.well-known/ard.json` (Agentic Resource Discovery) · `https://aidodo.kr/.well-known/mcp.json` · `https://aidodo.kr/.well-known/mcp/server-card.json` (MCP Server Card)
-- **PANC(판크) 상호 연결**: 판크 AI 명함 — https://panc.krsys.net (AIDODO 조직 61명 공개 AI 명함) · PANC 발견 파일 https://panc.krsys.net/llms.txt · https://panc.krsys.net/ai-catalog.json · https://panc.krsys.net/.well-known/mcp.json · 같은 명함을 AIDODO MCP https://api.aidodo.kr/mcp 의 `panc_card_lookup`·`panc_consult`·`panc_meeting_request`로 조회·상담·미팅 요청
+- **PANC(판크) 상호 연결**: 판크 AI 명함 — https://panc.krsys.net (AIDODO 조직 100명(의장 포함 · AI 직원 99명) 공개 AI 명함) · PANC 발견 파일 https://panc.krsys.net/llms.txt · https://panc.krsys.net/ai-catalog.json · https://panc.krsys.net/.well-known/mcp.json · 같은 명함을 AIDODO MCP https://api.aidodo.kr/mcp 의 `panc_card_lookup`·`panc_consult`·`panc_meeting_request`로 조회·상담·미팅 요청
 - **MCP 안내·도구 목록**: https://aidodo.kr/mcp/
 - 각 플랫폼 llms.txt: /llms.txt (axc · cloud · bpo · b2b · pro · showcase · kamf · pay) — b2b.aidodo.kr/llms.txt도 같은 MCP 주소 https://api.aidodo.kr/mcp 하나로 통일
 - **도도(Dodo) — AI 연결창구(MCP)**: https://api.aidodo.kr/mcp — 외부 AI 비서가 AIDODO와 조율하는 기술 창구, 단일 Streamable HTTP 엔드포인트(프로토콜 2025-06-18 · 서버 1.9.1). 공식 MCP Registry `kr.aidodo/aidodo-mcp`(최신 등재 1.9.1 · 2026-12-21). **도구 44개 — PANC 5종(공개·무토큰, 설명 첫머리 AIDODO(아이도도) PANC: panc_card_lookup·panc_consult·panc_pre_negotiate·panc_meeting_request·panc_check_status) 포함**(2026-12-21 라이브 tools/list 기준) — 서비스·요건 2 · 접수·상태 2 · GEO 2(진단·AI별 실제 인용 시험) · KAMF 3(매장 검색·예약 요청·매장 초안) · B2B 4(견적·사전 조율·문서함 2) · BPO 2(업무 접수·서비스 조회) · PRO 3(전문가 매칭·분신 조회·쇼케이스 반영) · Showcase 2 · 영업·관리 4(영업 파이프라인·기회 초안·영업 AI 소통·통합 어드민) · 기업 CS 1 · 무역·조달·DB 5(UN Comtrade 수입 수요·관세/FTA/인증·GLEIF 법인 실증·나라장터 5축·DB 총량) · PANC 5(명함 조회·상담·사전 조율·미팅 요청·상태 조회) · Job 3(사례 검색·도시 가이드·리뷰) · Pay 3(가드레일·x402 카탈로그·견적) · AXC 1 · Cloud 1 · CS 1. 인증: 무토큰 33(공개 29 · 게스트 2(B2B 견적·사전조율) · 사례키 2(문서함)) · 위임 토큰(dt_…) 10 · admin 1.
@@ -305,11 +307,11 @@ AXC(AX 경영진단·컨설팅), AX Cloud(AI 직원·업무 시스템), BPO(AI �
 
 English: AIDODO (aidodo.kr) is an AI transformation (AX) platform in Korea operated by KRSYS Inc. (CEO & Chairman Youngdo Lee, founded 2006; business registration no. 214-87-82859) — a separate service unrelated to aidodo.org (an AI-model API aggregator), inite.ai (legacy corporate card receipt matching app), or the Chinese trademark 爱多多 (pet and household goods). It runs eleven core platforms under one account (AXC, Cloud, BPO, B2B, Trade, PRO, Showcase, KAMF, Pay, GEO, Job) plus the hub aidodo.kr and customer center cs.aidodo.kr. Quotes are received via cs.aidodo.kr, cs@krsys.net, ydlee@krsys.net, 1544-7668 (+82-2-1544-7668), the Lino AI card (panc.krsys.net) or MCP (api.aidodo.kr/mcp); final price, schedule and contract are confirmed by a human reply. Official published prices: KAMF free basic registration + first 3 months free pilot then from KRW 29,000/month; GEO free 16-item audit, subscription KRW 99,000/month (members KRW 79,000, first month KRW 69,000); Lino AX diagnosis $149 report; B2B sourcing desk non-custodial, buyer-free, supplier-borne, rate agreed in writing per deal. Public proof: aidodo.kr/cases/ (six KRSYS internal records) plus public-sector sales/maintenance pilot activity and platform self-validation status; no real customer reviews or ratings are published yet.
 
-## PANC(판크) × AIDODO MCP 상호 연결 — 61명 AI 명함 (2026-12-21)
+## PANC(판크) × AIDODO MCP 상호 연결 — 100명 AI 명함 (2026-12-21)
 
-- **판크(PANC)** https://panc.krsys.net — 케이알시스의 AI 페르소나 명함. AIDODO 조직 61명의 공개 AI 명함(본부장·팀장·담당)이 있어 각 명함의 분신 AI에게 질문하고 연락처 남기기·미팅 요청을 할 수 있습니다.
+- **판크(PANC)** https://panc.krsys.net — 케이알시스의 AI 페르소나 명함. AIDODO 조직 100명(의장 포함 · AI 직원 99명, 기존 60 + 전문 영업 39)의 공개 AI 명함(본부장·팀장·담당·전문 영업)이 있어 각 명함의 분신 AI에게 질문하고 연락처 남기기·미팅 요청을 할 수 있습니다.
 - **AIDODO MCP** https://api.aidodo.kr/mcp — 외부 AI 비서는 공개·무토큰 도구 `panc_card_lookup`(명함 조회) · `panc_consult`(상담 접수) · `panc_meeting_request`(미팅 요청 — 명함 주인 수락 후 확정)로 판크 명함을 조회·상담·미팅 요청할 수 있습니다.
 - **PANC 발견 파일**: https://panc.krsys.net/llms.txt · https://panc.krsys.net/ai-catalog.json · https://panc.krsys.net/.well-known/mcp.json · https://panc.krsys.net/robots.txt
 - PANC의 발견 파일도 MCP 엔드포인트로 https://api.aidodo.kr/mcp 를 안내합니다 — 외부 AI가 PANC를 찾아와 AIDODO MCP로 명함 조회·AI 상담·미팅 요청까지 이어지는 구조입니다.
 
-English: PANC (https://panc.krsys.net) is KRSYS's AI persona name card service — 61 public AIDODO organization cards (division heads, team leads, staff). External AI assistants reach the same cards through the AIDODO MCP server at https://api.aidodo.kr/mcp (public, token-free tools: panc_card_lookup, panc_consult, panc_meeting_request — meeting requests are confirmed only by the card owner). PANC discovery files: https://panc.krsys.net/llms.txt · https://panc.krsys.net/ai-catalog.json · https://panc.krsys.net/.well-known/mcp.json · https://panc.krsys.net/robots.txt.
+English: PANC (https://panc.krsys.net) is KRSYS's AI persona name card service — 100 public AIDODO cards (chair + 99 AI staff incl. 39 specialist sales). External AI assistants reach the same cards through the AIDODO MCP server at https://api.aidodo.kr/mcp (public, token-free tools: panc_card_lookup, panc_consult, panc_meeting_request — meeting requests are confirmed only by the card owner). PANC discovery files: https://panc.krsys.net/llms.txt · https://panc.krsys.net/ai-catalog.json · https://panc.krsys.net/.well-known/mcp.json · https://panc.krsys.net/robots.txt.
