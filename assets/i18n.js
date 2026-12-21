@@ -3779,3 +3779,93 @@ window.AIDODO_I18N = {
     Object.assign(window.AIDODO_I18N[lang], add[lang]);
   });
 })();
+
+/* 2026-12-21 — 좌측 ☰ 서랍 「브랜드 · 회사」 그룹: 두 톤 오렌지 DO 로고·공식 슬로건 배지, 로고 의미, 슬로건·철학, 홍보 영상(5개국어), 11대 플랫폼·통합 고객센터, 도도 광장, AI 자아 교육, 회사 소개(주식회사 에이아이도도). 5개국어. */
+(function(){
+  var add = {
+    ko: {
+      "railh.brand": "브랜드 · 회사",
+      "rail.slogan": "당신과 함께 갑니다.",
+      "rail.bc.hint": "로고의 의미 3가지 보기",
+      "rail.bc.aria": "AIDODO 브랜드 배지 — 로고의 의미 보기",
+      "rail.bc.alt": "AIDODO — 두 톤 오렌지 DO 무한대 로고",
+      "rail.logo": "브랜드 & 로고의 의미",
+      "rail.logo.aria": "AIDODO 로고의 의미 보기",
+      "rail.sloganphi": "공식 슬로건 & 철학",
+      "rail.video": "AIDODO 홍보 영상 (5개국어)",
+      "rail.pf11": "11대 핵심 플랫폼 · 통합 고객센터",
+      "rail.plaza": "도도 광장 · DODO OFFICE",
+      "rail.edu": "AI 자아 교육 · AIDODO EDU",
+      "rail.company": "회사 소개",
+      "rail.company.sub": "주식회사 에이아이도도 · 경기도 용인시 기흥구 한보라2로 <span class=\"nw\">47-70</span>"
+    },
+    en: {
+      "railh.brand": "Brand · Company",
+      "rail.slogan": "With You, Every Step.",
+      "rail.bc.hint": "See the 3 meanings of our logo",
+      "rail.bc.aria": "AIDODO brand badge — see the meaning behind the logo",
+      "rail.bc.alt": "AIDODO — two-tone orange DO infinity logo",
+      "rail.logo": "Brand & logo meaning",
+      "rail.logo.aria": "See the meaning behind the AIDODO logo",
+      "rail.sloganphi": "Official slogan & philosophy",
+      "rail.video": "AIDODO promo film (5 languages)",
+      "rail.pf11": "11 core platforms · Support center",
+      "rail.plaza": "Dodo Plaza · DODO OFFICE",
+      "rail.edu": "AI persona education · AIDODO EDU",
+      "rail.company": "Company",
+      "rail.company.sub": "AIDODO Inc. · <span class=\"nw\">47-70</span> Hanbora 2-ro, Giheung-gu, Yongin-si, Gyeonggi-do, Republic of Korea"
+    },
+    vi: {
+      "railh.brand": "Thương hiệu · Công ty",
+      "rail.slogan": "Đồng hành cùng bạn trên mọi chặng đường.",
+      "rail.bc.hint": "Xem 3 ý nghĩa của logo",
+      "rail.bc.aria": "Huy hiệu thương hiệu AIDODO — xem ý nghĩa logo",
+      "rail.bc.alt": "AIDODO — logo chữ DO vô cực màu cam hai tông",
+      "rail.logo": "Thương hiệu & ý nghĩa logo",
+      "rail.logo.aria": "Xem ý nghĩa logo AIDODO",
+      "rail.sloganphi": "Khẩu hiệu chính thức & triết lý",
+      "rail.video": "Phim giới thiệu AIDODO (5 ngôn ngữ)",
+      "rail.pf11": "11 nền tảng cốt lõi · Trung tâm hỗ trợ",
+      "rail.plaza": "Quảng trường Dodo · DODO OFFICE",
+      "rail.edu": "Giáo dục bản ngã AI · AIDODO EDU",
+      "rail.company": "Giới thiệu công ty",
+      "rail.company.sub": "AIDODO Inc. · <span class=\"nw\">47-70</span> Hanbora 2-ro, Giheung-gu, Yongin-si, Gyeonggi-do, Hàn Quốc"
+    },
+    ja: {
+      "railh.brand": "ブランド · 会社",
+      "rail.slogan": "あなたと共に歩みます。",
+      "rail.bc.hint": "ロゴの意味 3つを見る",
+      "rail.bc.aria": "AIDODO ブランドバッジ — ロゴの意味を見る",
+      "rail.bc.alt": "AIDODO — 2トーンオレンジのDO無限大ロゴ",
+      "rail.logo": "ブランドとロゴの意味",
+      "rail.logo.aria": "AIDODO ロゴの意味を見る",
+      "rail.sloganphi": "公式スローガンと哲学",
+      "rail.video": "AIDODO 紹介動画（5言語）",
+      "rail.pf11": "11大コアプラットフォーム · 統合サポート",
+      "rail.plaza": "ドド広場 · DODO OFFICE",
+      "rail.edu": "AI自己教育 · AIDODO EDU",
+      "rail.company": "会社紹介",
+      "rail.company.sub": "AIDODO Inc.（주식회사 에이아이도도） · 京畿道龍仁市器興区ハンボラ2路 <span class=\"nw\">47-70</span>"
+    },
+    zh: {
+      "railh.brand": "品牌 · 公司",
+      "rail.slogan": "与您同行每一步。",
+      "rail.bc.hint": "查看标志的 3 个含义",
+      "rail.bc.aria": "AIDODO 品牌徽章 — 查看标志含义",
+      "rail.bc.alt": "AIDODO — 双色橙色 DO 无限标志",
+      "rail.logo": "品牌与标志含义",
+      "rail.logo.aria": "查看 AIDODO 标志的含义",
+      "rail.sloganphi": "官方口号与理念",
+      "rail.video": "AIDODO 宣传影片（5 种语言）",
+      "rail.pf11": "11 大核心平台 · 统一客服",
+      "rail.plaza": "多多广场 · DODO OFFICE",
+      "rail.edu": "AI 自我教育 · AIDODO EDU",
+      "rail.company": "公司介绍",
+      "rail.company.sub": "AIDODO Inc.（주식회사 에이아이도도） · 韩国京畿道龙仁市器兴区韩宝拉2路 <span class=\"nw\">47-70</span>"
+    }
+  };
+  Object.keys(add).forEach(function(lang){
+    if (!window.AIDODO_I18N[lang]) window.AIDODO_I18N[lang] = {};
+    Object.assign(window.AIDODO_I18N[lang], add[lang]);
+  });
+})();
