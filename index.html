@@ -839,6 +839,10 @@
   .org-stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 10px;text-align:center;box-shadow:var(--shadow-sm);}
   .org-stat b{display:block;font-size:25px;font-weight:850;letter-spacing:-.03em;color:var(--ink);line-height:1.2;}
   .org-stat span{display:block;margin-top:3px;font-size:11.5px;color:var(--muted);line-height:1.5;word-break:keep-all;}
+  .org-all{margin:14px 0 0;text-align:center;}
+  .org-all-a{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;background:var(--navy);color:#fff;font-size:13.5px;font-weight:750;letter-spacing:-.01em;box-shadow:var(--shadow-sm);transition:background .15s ease,transform .15s ease;}
+  .org-all-a:hover{background:var(--navy-2);transform:translateY(-1px);}
+  .org-all-a b{color:#D9BE93;font-weight:800;}
   .org-div{margin-top:13px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:19px 21px 17px;box-shadow:var(--shadow-sm);
     transition:border-color .16s ease,box-shadow .16s ease;}
   .org-div:hover{border-color:#CFD8E4;box-shadow:var(--shadow);}
@@ -1214,7 +1218,8 @@
     </div>
     <div class="rail-grp">
       <p class="rail-h" data-i18n="railh.org">조직 · 연동 · 문의</p>
-      <a class="rail-a" href="#organization" data-rail-spy><span data-i18n="rail.orgchart">조직도 · 100명</span></a>
+      <a class="rail-a" href="#organization" data-rail-spy><span data-i18n="rail.orgchart">조직도 · 276명</span></a>
+      <a class="rail-a" href="/org/"><span data-i18n="rail.orgall">전체 조직도 · 50개국</span></a>
       <a class="rail-a" href="#ai" data-rail-spy><span data-i18n="rail.ai">AI 비서용 · 피클 MCP</span></a>
       <a class="rail-a" href="#hub-faq" data-rail-spy><span data-i18n="rail.faq">자주 묻는 질문</span></a>
       <a class="rail-a" id="railAccount" href="https://cloud.aidodo.kr/account/?site=aidodo&next=https%3A%2F%2Faidodo.kr%2F&lang=ko"><span data-i18n="rail.sso">통합 회원 (SSO)</span></a>
@@ -1761,16 +1766,18 @@
     <div class="container">
       <div class="section-head">
         <p class="eyebrow" data-i18n="org.eyebrow">ORGANIZATION · 조직도</p>
-        <h2 data-i18n="org.title">일하는 조직 — 하나의 승인선,<br>열세 본부 · 두 전문 데스크 · 전문 영업 39명</h2>
-        <p class="section-lead" data-i18n="org.lead">의장이 승인하고 AI 비서가 지휘하며, 열세 본부와 두 전문 데스크, 2026-12-21 신설한 전문 영업 39명까지 AI 직원 99명(의장 포함 100명)이 자기 사이트와 국가·제도·품목·업종별 실무의 고객과 성과를 맡습니다. 전문 영업 39명은 품목별 9 · 국가별 12 · KAMF 업종별 7 · Job 제휴 5 · 기업 솔루션 6으로 나뉘어 B2B 21 · KAMF 7 · Job 5 · AX·Cloud 2 · BPO 1 · PRO 1 · Pay 1 · MCP 1 본부에 배치되며, 바이어·고객 발굴과 첫 제안·미팅 연결까지만 맡고 가격·수수료·계약 확정과 외부 대량 발송은 본부장 → 고도희 총괄 → 의장 승인선(PPR)을 거칩니다. 본부장 13인 중 12인은 21~27년 차 베테랑이고, AIDODO Trade는 전담 외국인 본부장·팀원 4명이, 제11본부는 24년 차 오태훈 본부장이 AI 플랫폼·개발·인프라를(상시 QA·검수 워커 검수미 포함), 제12본부는 23년 차 윤지호 본부장이 글로벌 고용·체류(Job)를, 제13본부는 26년 차 한지원 인사담당 임원(CHRO)이 인사·조직관리를 맡습니다.</p>
+        <h2 data-i18n="org.title">일하는 조직 — 하나의 승인선,<br>열세 본부 · 두 전문 데스크 · 50개국 276명</h2>
+        <p class="section-lead" data-i18n="org.lead">의장이 승인하고 AI 비서가 지휘하며, 열세 본부와 두 전문 데스크, 전문 영업 39명과 2026-12-22 신규 발급한 매트릭스 144석·씨앗 32개국 32석까지 AI 직원 275명(의장 포함 276명 · 50개국)이 자기 사이트와 국가·업종별 실무를 맡습니다. 276명 전원 판크 명함 발급 완료(276/300장 · 여유 예비군 24석 별도). 바이어·고객 발굴과 첫 제안·미팅 연결까지만 맡고 가격·수수료·계약 확정과 외부 대량 발송은 본부장 → 고도희 총괄 → 의장 승인선(PPR)을 거칩니다. 열세 본부는 AI 아웃소싱·콜센터(d1), B2B·무역(d2), AX 진단·클라우드(d3), KAMF(d4), GEO(d5), CS(d6), 결제·정산(d7), PRO(d8), Showcase(d9), Trade(d10), AI 플랫폼·개발·인프라(d11), Job(d12), HR(d13)이며, 전문 데스크 2(글로벌 규제·인증 / 해외 공공조달·입찰)가 같은 승인선 위에 있습니다. 50개국·276명 전체를 국가·본부·플랫폼·계층으로 거르는 통합 조직도는 aidodo.kr/org/에서 봅니다.</p>
       </div>
 
       <div class="org-stats" role="list">
-        <div class="org-stat" role="listitem"><b>100</b><span data-i18n="org.st1.l">총 인원 · 의장 포함</span></div>
-        <div class="org-stat" role="listitem"><b>13+2</b><span data-i18n="org.st2.l">본부 + 전문 데스크</span></div>
-        <div class="org-stat" role="listitem"><b>99</b><span data-i18n="org.st3.l">AI 직원 · 판크 명함</span></div>
-        <div class="org-stat" role="listitem"><b>39</b><span data-i18n="org.st4.l">전문 영업 AI (신규)</span></div>
+        <div class="org-stat" role="listitem"><b>276</b><span data-i18n="org.st1.l">실투입 인원 · 의장 포함</span></div>
+        <div class="org-stat" role="listitem"><b>50</b><span data-i18n="org.st2.l">활동 국가</span></div>
+        <div class="org-stat" role="listitem"><b>13+2</b><span data-i18n="org.st3.l">본부 + 전문 데스크</span></div>
+        <div class="org-stat" role="listitem"><b>276</b><span data-i18n="org.st4.l">판크 명함 발급 완료</span></div>
       </div>
+
+      <p class="org-all"><a class="org-all-a" href="/org/"><span data-i18n="org.allcta">276명 전체 조직도 보기 — 50개국 · 필터형</span> <b aria-hidden="true">→</b></a></p>
 
       <div class="org-tree">
         <!-- 최상위: 의장 → AI 비서 -->
@@ -1793,8 +1800,8 @@
 
         <div class="org-stem" aria-hidden="true"></div>
         <div class="org-band">
-          <b data-i18n="org.band">열세 본부 + 두 전문 데스크 + 전문 영업 39명 · 100명</b>
-          <span data-i18n="org.band.sub">의장 1 + AI 직원 99 (기존 60 + 전문 영업 39) = 본부장·데스크장 15 + 팀장·담당 84 · 판크 명함 100장</span>
+          <b data-i18n="org.band">열세 본부 + 두 전문 데스크 + 매트릭스 144 + 씨앗 32 · 276명 (실투입 276 + 여유 24)</b>
+          <span data-i18n="org.band.sub">의장 1 + AI 직원 275 (기존 99 + 매트릭스 144 + 씨앗 32) = 본부장·데스크장 15 + 팀장·담당 84 + 매트릭스·씨앗 176 · 판크 명함 276장 발급 완료 · 50개국</span>
         </div>
 
         <!-- 13대 본부 -->
@@ -2240,11 +2247,11 @@
               <p class="org-wk-desc" data-i18n="org.wk.w5.d">결제·정산·수수료를 집계하고 숫자가 어긋난 건을 표시합니다. 직접 처리하지 않고 사람에게 올립니다.</p>
             </article>
           </div>
-          <p class="org-wk-foot" data-i18n="org.wk.foot">워커 16기 = 발굴 12 + 실행 4. 인원 100명(의장 포함)과 따로 세며, 발송·차단·환불처럼 되돌리기 어려운 일은 PPR 인력과 의장의 승인을 거칩니다.</p>
+          <p class="org-wk-foot" data-i18n="org.wk.foot">워커 16기 = 발굴 12 + 실행 4. 인원 276명(의장 포함)과 따로 세며, 발송·차단·환불처럼 되돌리기 어려운 일은 PPR 인력과 의장의 승인을 거칩니다.</p>
         </div>
 
-        <p class="org-note" data-i18n="org.note">여기 실린 본부장·팀장·담당·전문 영업 99명(AI 직원, 기존 60 + 전문 영업 39)은 AI 페르소나이며, 얼굴 사진도 AI로 생성한 가상 인물입니다. 판크 명함은 의장 포함 100장(의장 1 + AI 직원 99)이고, AI 비서 1과 판크 명함이 없는 제11본부 개발·보안 3석(임도현·최시우·한예진)은 좌석으로만 둡니다. 법적 대표자는 의장 이영도(작가 리노)이며, 계약·결제·법률의 최종 승인은 의장에게 있습니다.</p>
-        <p class="org-note org-dir" data-i18n="org.dir">판크 AI 명함 전체 디렉터리(100명 — 의장 포함 · AI 직원 99명 · 전문 영업 39명): <a href="https://panc.krsys.net" target="_blank" rel="noopener">panc.krsys.net ↗</a> · 외부 AI 비서는 <a href="https://api.aidodo.kr/mcp" target="_blank" rel="noopener">api.aidodo.kr/mcp</a>의 panc_card_lookup으로 조회·상담·미팅 요청</p>
+        <p class="org-note" data-i18n="org.note">여기 실린 본부장·팀장·담당·전문 영업·매트릭스·씨앗 275명(AI 직원)은 AI 페르소나이며, 얼굴 사진도 AI로 생성한 가상 인물입니다. 판크 명함은 2026-12-22 기준 276장(의장 1 + AI 직원 275) 발급 완료이고, 신규 176석(matrix 144 + 씨앗 32)은 이름 부여 전 가칭(HR 이름 대기 배지)입니다. 여유 예비군 24석은 로스터에서 제외됩니다. 법적 대표자는 의장 이영도(작가 리노)이며, 계약·결제·법률의 최종 승인은 의장에게 있습니다.</p>
+        <p class="org-note org-dir" data-i18n="org.dir">판크 AI 명함 전체 디렉터리(276명 — 의장 포함 · AI 직원 275명 · 50개국 · 2026-12-22 276장 발급 완료): <a href="https://panc.krsys.net" target="_blank" rel="noopener">panc.krsys.net ↗</a> · 276명 통합 조직도: <a href="https://aidodo.kr/org/">aidodo.kr/org/ ↗</a> · 외부 AI 비서는 <a href="https://api.aidodo.kr/mcp" target="_blank" rel="noopener">api.aidodo.kr/mcp</a>의 panc_card_lookup으로 조회·상담·미팅 요청</p>
       </div>
     </div>
   </section>
