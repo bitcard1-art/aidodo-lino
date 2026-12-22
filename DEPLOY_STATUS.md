@@ -390,3 +390,11 @@
 - **수치 동기화(5개국어)**: 총 좌석 60→**65** · 본부+데스크 11+2→**13+2** · AI 실행 인력 58→**63** · 팀장·담당·상담원 45→**48** · 본부장·데스크장 13→**15**. `assets/i18n.js` 말미 오버라이드(`?v=20261220d13`), `llms.txt`·`llms-full.txt` §2c·§2d 동기화.
 - **고도희 총괄(d1) 직무**: 「AIDODO 전체 AI 도구 체계 통합 설명 및 안내」를 `org.d1.d`에 반영(5개국어).
 - **신규 인물**: 프로필 사진 `assets/org/{yoonjiho,leedaeun,jungminjae,hanjiwon,geomsumi}.webp`(400×400), 판크 명함(윤지호 `cmxvsve8q0gahiuvestz28ykp` · 이다은 `cmxvsvl8x0gbdiuve1wcwgnma` · 정민재 `cmxvsvss10gc6iuvejktgg9vo` · 한지원 `cmxvsvzsh0gd0iuvemfa2ynna` · 검수미 `cmxvsw74c0gduiuvewat2k8i7`).
+
+## 2026-12-23 — 글로벌 파트너 모집 요강 신설 (aidodo.kr/partners/)
+
+- `partners/index.html` 신설 — 정본 `work/agents/shared/global-partner-blueprint-50-20261223.md` 기반. 50개국·1차 확정 5개국(KR·JP·VN·TW·ID) 모집 거점 도시, 3대 트랙(B2B+Trade · BPO+Cloud · KAMF 캡틴/상권 크루 2층 구조)과 트랙별 "가장 중요한 일", 성과 연동 수익 배분표(고정비 0원), 1년 계약·윈윈 보호 원칙, Level 1~3 성장 사다리, 합류 4단계(상세 접수 → ①1차 면접: PANC AI 명함 사전 인터뷰 → ②2차 화상 인터뷰 → 온라인 기본 교육·30일 파일럿 → 정식 1년 계약), 나라별 순회 현장 설명회(로드맵 순서만, 일정 미확정), 핵심 제품 7종 라이브 링크(완성 GEV·Pay 앞뒤 두 기둥 포함), 예상 수익 계산기, 수익 Q&A, 법률·계약 유의사항, 50개국 드롭다운 상세 접수 폼.
+- 다국어: `assets/partners-i18n.js`(5개국어 385키 + 50개국 이름), 비한국어 화면 한글 잔존 0자(Playwright 스캔 390/1440), `html[lang=ja/zh]`는 word-break:normal 보정.
+- 접수: `POST https://api.aidodo.kr/v1/cs/consultations`(site=aidodo, category=도입 의향, agent_id=manager) 실제 DB 저장 + 접수번호(CS-YYYYMMDD-XXXX). 실패 시 가짜 완료 없이 요약·복사·mailto(godori@aidodo.kr) fallback. 허니팟 필드 포함.
+- 메뉴 연결: 홈 상단 `#navLinks`·☰ 서랍 `#hubRail`·푸터, `/org/` 서랍에 `/partners/` 추가. `assets/i18n.js` 말미에 nav.partners·rail.partners·foot.link.partners(5개국어) 추가, `index.html` i18n.js 버전 `?v=20261223ptn`. sitemap.xml·llms.txt 반영. sw.js 없음.
+- 라이브 검증: https://aidodo.kr/partners/ HTTP 200 · 5개국어 390/1440 콘솔 오류 0 · 가로 넘침 0px · 계산기·폼 검증·서랍 동작 · 실서버 접수 201(접수번호 발급 확인).
