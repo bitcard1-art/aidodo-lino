@@ -2966,7 +2966,7 @@ window.AIDODO_I18N = {
     ko: {
       "eco.map.core": "글로벌 선순환 허브 · SSO · PANC · TRACE",
       "eco.map.statDb": "<b>1.16억+</b><span>글로벌 DB</span>",
-      "eco.map.statCountries": "<b>190</b><span>개국 네트워크</span>",
+      "eco.map.statCountries": "<b>50</b><span>개국 네트워크</span>",
       "eco.map.type.trade": "무역",
       "eco.map.type.data": "데이터",
       "eco.map.type.pay": "결제",
@@ -2976,7 +2976,7 @@ window.AIDODO_I18N = {
     en: {
       "eco.map.core": "Global virtuous hub · SSO · PANC · TRACE",
       "eco.map.statDb": "<b>116M+</b><span>global DB</span>",
-      "eco.map.statCountries": "<b>190</b><span>countries connected</span>",
+      "eco.map.statCountries": "<b>50</b><span>countries connected</span>",
       "eco.map.type.trade": "Trade",
       "eco.map.type.data": "Data",
       "eco.map.type.pay": "Payments",
@@ -2986,7 +2986,7 @@ window.AIDODO_I18N = {
     vi: {
       "eco.map.core": "Trung tâm tuần hoàn toàn cầu · SSO · PANC · TRACE",
       "eco.map.statDb": "<b>116 triệu+</b><span>DB toàn cầu</span>",
-      "eco.map.statCountries": "<b>190</b><span>quốc gia kết nối</span>",
+      "eco.map.statCountries": "<b>50</b><span>quốc gia kết nối</span>",
       "eco.map.type.trade": "Thương mại",
       "eco.map.type.data": "Dữ liệu",
       "eco.map.type.pay": "Thanh toán",
@@ -2996,7 +2996,7 @@ window.AIDODO_I18N = {
     ja: {
       "eco.map.core": "グローバル循環ハブ · SSO · PANC · TRACE",
       "eco.map.statDb": "<b>1.16億+</b><span>グローバルDB</span>",
-      "eco.map.statCountries": "<b>190</b><span>か国ネットワーク</span>",
+      "eco.map.statCountries": "<b>50</b><span>か国ネットワーク</span>",
       "eco.map.type.trade": "貿易",
       "eco.map.type.data": "データ",
       "eco.map.type.pay": "決済",
@@ -3006,7 +3006,7 @@ window.AIDODO_I18N = {
     zh: {
       "eco.map.core": "全球循环枢纽 · SSO · PANC · TRACE",
       "eco.map.statDb": "<b>1亿+</b><span>全球DB</span>",
-      "eco.map.statCountries": "<b>190</b><span>国网络</span>",
+      "eco.map.statCountries": "<b>50</b><span>国网络</span>",
       "eco.map.type.trade": "贸易",
       "eco.map.type.data": "数据",
       "eco.map.type.pay": "支付",

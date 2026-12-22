@@ -28,16 +28,58 @@
   }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
+  /* 50개국 네트워크 정본(assets/agent-routing-276.json · countries 50) — 국가별 대표 주요도시 1곳 = 실좌표 50핀 */
   var HUBS = [
-    { k: 'gm', n: '용인·서울', lon: 127.10, lat: 37.28, s: 1.00, lx: 0.0, ly: -1.55, primary: true },
-    { k: 'nt', n: '나트랑', lon: 109.19, lat: 12.24, s: 0.78, lx: 0.0, ly: -1.55, m: 'r' },
-    { k: 'tk', n: '도쿄', lon: 139.69, lat: 35.68, s: 0.82, lx: 0.0, ly: 1.75 },
-    { k: 'sg', n: '싱가포르', lon: 103.82, lat: 1.35, s: 0.82, lx: 0.0, ly: 1.8 },
-    { k: 'db', n: '두바이', lon: 55.27, lat: 25.20, s: 0.78, lx: 0.0, ly: -1.55 },
-    { k: 'fr', n: '프랑크푸르트', lon: 8.68, lat: 50.11, s: 0.78, lx: 0.0, ly: 1.8, m: 'r' },
-    { k: 'ld', n: '런던', lon: -0.13, lat: 51.51, s: 0.82, lx: 0.0, ly: -1.55 },
-    { k: 'ny', n: '뉴욕', lon: -74.01, lat: 40.71, s: 0.86, lx: -0.1, ly: -1.55 },
-    { k: 'sv', n: '실리콘밸리', lon: -122.42, lat: 37.77, s: 0.82, lx: 0.1, ly: 1.8 }
+    { k: 'kr', n: '용인·서울', cc: 'KR', rg: 'apac', lon: 127.1, lat: 37.28, s: 1.0, lx: 0.0, ly: -1.55, lbl: true, primary: true },
+    { k: 'jp', n: '도쿄', cc: 'JP', rg: 'apac', lon: 139.69, lat: 35.68, s: 0.82, lx: 0.0, ly: 1.75, lbl: true },
+    { k: 'vn', n: '나트랑', cc: 'VN', rg: 'apac', lon: 109.19, lat: 12.24, s: 0.78, lx: 0.0, ly: -1.55, lbl: true, m: 'r' },
+    { k: 'sg', n: '싱가포르', cc: 'SG', rg: 'apac', lon: 103.82, lat: 1.35, s: 0.82, lx: 0.0, ly: 1.8, lbl: true, m: 'r' },
+    { k: 'ae', n: '두바이', cc: 'AE', rg: 'mea', lon: 55.27, lat: 25.2, s: 0.78, lx: 0.0, ly: -1.55, lbl: true },
+    { k: 'de', n: '프랑크푸르트', cc: 'DE', rg: 'europe', lon: 8.68, lat: 50.11, s: 0.78, lx: 0.0, ly: 1.8, lbl: true, m: 'r' },
+    { k: 'gb', n: '런던', cc: 'GB', rg: 'europe', lon: -0.13, lat: 51.51, s: 0.82, lx: 0.0, ly: -1.55, lbl: true },
+    { k: 'us', n: '뉴욕', cc: 'US', rg: 'na', lon: -74.01, lat: 40.71, s: 0.86, lx: -0.1, ly: -1.55, lbl: true },
+    { k: 'br', n: '상파울루', cc: 'BR', rg: 'latam', lon: -46.63, lat: -23.55, s: 0.76, lx: 0.0, ly: -1.55, lbl: true },
+    { k: 'au', n: '시드니', cc: 'AU', rg: 'apac', lon: 151.21, lat: -33.87, s: 0.72, lx: 0.0, ly: -1.55, lbl: true },
+    { k: 'bd', n: '다카', cc: 'BD', rg: 'apac', lon: 90.41, lat: 23.81, s: 0.46 },
+    { k: 'hk', n: '홍콩', cc: 'HK', rg: 'apac', lon: 114.17, lat: 22.32, s: 0.52 },
+    { k: 'id', n: '자카르타', cc: 'ID', rg: 'apac', lon: 106.85, lat: -6.21, s: 0.52 },
+    { k: 'in', n: '뭄바이', cc: 'IN', rg: 'apac', lon: 72.88, lat: 19.08, s: 0.58 },
+    { k: 'kz', n: '알마티', cc: 'KZ', rg: 'apac', lon: 76.89, lat: 43.24, s: 0.44 },
+    { k: 'lk', n: '콜롬보', cc: 'LK', rg: 'apac', lon: 79.86, lat: 6.93, s: 0.44 },
+    { k: 'my', n: '쿠알라룸푸르', cc: 'MY', rg: 'apac', lon: 101.69, lat: 3.14, s: 0.48 },
+    { k: 'nz', n: '오클랜드', cc: 'NZ', rg: 'apac', lon: 174.76, lat: -36.85, s: 0.46 },
+    { k: 'ph', n: '마닐라', cc: 'PH', rg: 'apac', lon: 120.98, lat: 14.6, s: 0.5 },
+    { k: 'th', n: '방콕', cc: 'TH', rg: 'apac', lon: 100.5, lat: 13.76, s: 0.54 },
+    { k: 'tw', n: '타이베이', cc: 'TW', rg: 'apac', lon: 121.56, lat: 25.03, s: 0.52 },
+    { k: 'uz', n: '타슈켄트', cc: 'UZ', rg: 'apac', lon: 69.24, lat: 41.3, s: 0.44 },
+    { k: 'eg', n: '카이로', cc: 'EG', rg: 'mea', lon: 31.24, lat: 30.04, s: 0.52 },
+    { k: 'il', n: '텔아비브', cc: 'IL', rg: 'mea', lon: 34.78, lat: 32.08, s: 0.46 },
+    { k: 'ma', n: '카사블랑카', cc: 'MA', rg: 'mea', lon: -7.59, lat: 33.57, s: 0.44 },
+    { k: 'qa', n: '도하', cc: 'QA', rg: 'mea', lon: 51.53, lat: 25.29, s: 0.46 },
+    { k: 'sa', n: '리야드', cc: 'SA', rg: 'mea', lon: 46.72, lat: 24.71, s: 0.52 },
+    { k: 'tr', n: '이스탄불', cc: 'TR', rg: 'mea', lon: 28.98, lat: 41.01, s: 0.56 },
+    { k: 'za', n: '요하네스버그', cc: 'ZA', rg: 'mea', lon: 28.05, lat: -26.2, s: 0.48 },
+    { k: 'at', n: '빈', cc: 'AT', rg: 'europe', lon: 16.37, lat: 48.21, s: 0.46 },
+    { k: 'be', n: '브뤼셀', cc: 'BE', rg: 'europe', lon: 4.35, lat: 50.85, s: 0.46 },
+    { k: 'ch', n: '취리히', cc: 'CH', rg: 'europe', lon: 8.54, lat: 47.38, s: 0.48 },
+    { k: 'cz', n: '프라하', cc: 'CZ', rg: 'europe', lon: 14.42, lat: 50.08, s: 0.46 },
+    { k: 'dk', n: '코펜하겐', cc: 'DK', rg: 'europe', lon: 12.57, lat: 55.68, s: 0.44 },
+    { k: 'es', n: '마드리드', cc: 'ES', rg: 'europe', lon: -3.7, lat: 40.42, s: 0.54 },
+    { k: 'fi', n: '헬싱키', cc: 'FI', rg: 'europe', lon: 24.94, lat: 60.17, s: 0.44 },
+    { k: 'fr', n: '파리', cc: 'FR', rg: 'europe', lon: 2.35, lat: 48.86, s: 0.58 },
+    { k: 'gr', n: '아테네', cc: 'GR', rg: 'europe', lon: 23.73, lat: 37.98, s: 0.46 },
+    { k: 'it', n: '로마', cc: 'IT', rg: 'europe', lon: 12.5, lat: 41.9, s: 0.54 },
+    { k: 'nl', n: '암스테르담', cc: 'NL', rg: 'europe', lon: 4.9, lat: 52.37, s: 0.5 },
+    { k: 'no', n: '오슬로', cc: 'NO', rg: 'europe', lon: 10.75, lat: 59.91, s: 0.44 },
+    { k: 'pl', n: '바르샤바', cc: 'PL', rg: 'europe', lon: 21.01, lat: 52.23, s: 0.46 },
+    { k: 'pt', n: '리스본', cc: 'PT', rg: 'europe', lon: -9.14, lat: 38.72, s: 0.44 },
+    { k: 'se', n: '스톡홀름', cc: 'SE', rg: 'europe', lon: 18.07, lat: 59.33, s: 0.46 },
+    { k: 'ar', n: '부에노스아이레스', cc: 'AR', rg: 'latam', lon: -58.38, lat: -34.6, s: 0.5 },
+    { k: 'cl', n: '산티아고', cc: 'CL', rg: 'latam', lon: -70.67, lat: -33.45, s: 0.46 },
+    { k: 'co', n: '보고타', cc: 'CO', rg: 'latam', lon: -74.07, lat: 4.71, s: 0.46 },
+    { k: 'mx', n: '멕시코시티', cc: 'MX', rg: 'latam', lon: -99.13, lat: 19.43, s: 0.54 },
+    { k: 'pe', n: '리마', cc: 'PE', rg: 'latam', lon: -77.04, lat: -12.05, s: 0.44 },
+    { k: 'ca', n: '토론토', cc: 'CA', rg: 'na', lon: -79.38, lat: 43.65, s: 0.54 }
   ];
   var HUB_IDX = {};
   for (var hi = 0; hi < HUBS.length; hi++) HUB_IDX[HUBS[hi].k] = hi;
@@ -49,30 +91,76 @@
     consult: { rgb: '183,156,255', glow: '215,198,255' }
   };
 
-  /* routes: [from, to, type, bend(+up/-down), packets, speed] */
+  /* routes: [from, to, type, bend(+up/-down), packets, speed] — 거점 백본 + 40개국 도시 연결 */
   var ROUTES = [
-    ['gm', 'nt', 'data',    1.0, 2, 0.085],
-    ['gm', 'nt', 'consult', -1.25, 1, 0.070],
-    ['gm', 'tk', 'data',    1.0, 2, 0.080],
-    ['gm', 'tk', 'consult', -1.20, 1, 0.070],
-    ['gm', 'sg', 'trade',   1.0, 2, 0.072],
-    ['nt', 'sg', 'data',    1.0, 1, 0.090],
-    ['tk', 'sg', 'data',   -1.0, 1, 0.085],
-    ['gm', 'db', 'trade',   1.0, 2, 0.068],
-    ['sg', 'db', 'trade',  -1.0, 1, 0.072],
-    ['gm', 'fr', 'trade',   1.0, 2, 0.062],
-    ['gm', 'ld', 'pay',     1.0, 2, 0.062],
-    ['gm', 'ny', 'consult', 1.0, 2, 0.058],
-    ['gm', 'sv', 'data',    1.0, 2, 0.056],
-    ['ny', 'sv', 'data',    1.0, 1, 0.095],
-    ['fr', 'ld', 'pay',     1.0, 2, 0.130],
-    ['fr', 'db', 'trade',  -1.0, 1, 0.080],
-    ['ld', 'db', 'pay',     0.8, 1, 0.070],
-    ['ld', 'ny', 'pay',     1.0, 2, 0.085],
-    ['ld', 'sg', 'pay',    -1.0, 1, 0.055],
-    ['ny', 'fr', 'trade',  -1.0, 1, 0.055],
-    ['ny', 'ld', 'consult', 1.35, 1, 0.065]
+    ['kr', 'vn', 'data', 1.0, 2, 0.085],
+    ['kr', 'vn', 'consult', -1.25, 1, 0.07],
+    ['kr', 'jp', 'data', 1.0, 2, 0.08],
+    ['kr', 'jp', 'consult', -1.2, 1, 0.07],
+    ['kr', 'sg', 'trade', 1.0, 2, 0.072],
+    ['vn', 'sg', 'data', 1.0, 1, 0.09],
+    ['jp', 'sg', 'data', -1.0, 1, 0.085],
+    ['kr', 'ae', 'trade', 1.0, 2, 0.068],
+    ['sg', 'ae', 'trade', -1.0, 1, 0.072],
+    ['kr', 'de', 'trade', 1.0, 2, 0.062],
+    ['kr', 'gb', 'pay', 1.0, 2, 0.062],
+    ['kr', 'us', 'consult', 1.0, 2, 0.058],
+    ['gb', 'us', 'pay', 1.0, 2, 0.085],
+    ['gb', 'de', 'pay', 1.0, 2, 0.13],
+    ['de', 'ae', 'trade', -1.0, 1, 0.08],
+    ['gb', 'ae', 'pay', 0.8, 1, 0.07],
+    ['us', 'br', 'data', 1.0, 2, 0.062],
+    ['gb', 'br', 'trade', -1.0, 1, 0.052],
+    ['jp', 'au', 'data', 1.0, 1, 0.06],
+    ['de', 'us', 'trade', -1.0, 1, 0.055]
   ];
+  /* 40개 비(非)허브 국가 주요도시 → 권역 허브 연결 [from(허브), to(도시), type] */
+  var LEAF_ROUTES = [
+    ['sg', 'bd', 'data'],
+    ['kr', 'kz', 'consult'],
+    ['kr', 'hk', 'trade'],
+    ['sg', 'id', 'pay'],
+    ['sg', 'in', 'data'],
+    ['sg', 'lk', 'trade'],
+    ['sg', 'my', 'pay'],
+    ['au', 'nz', 'data'],
+    ['jp', 'ph', 'trade'],
+    ['sg', 'th', 'pay'],
+    ['jp', 'tw', 'data'],
+    ['kr', 'uz', 'trade'],
+    ['ae', 'eg', 'trade'],
+    ['ae', 'il', 'pay'],
+    ['gb', 'ma', 'trade'],
+    ['ae', 'qa', 'pay'],
+    ['ae', 'sa', 'trade'],
+    ['de', 'tr', 'consult'],
+    ['ae', 'za', 'trade'],
+    ['de', 'at', 'pay'],
+    ['de', 'be', 'trade'],
+    ['de', 'ch', 'pay'],
+    ['de', 'cz', 'trade'],
+    ['de', 'dk', 'pay'],
+    ['gb', 'es', 'trade'],
+    ['de', 'fi', 'data'],
+    ['gb', 'fr', 'pay'],
+    ['de', 'gr', 'trade'],
+    ['de', 'it', 'pay'],
+    ['de', 'nl', 'trade'],
+    ['de', 'no', 'data'],
+    ['de', 'pl', 'trade'],
+    ['gb', 'pt', 'pay'],
+    ['de', 'se', 'data'],
+    ['br', 'ar', 'trade'],
+    ['br', 'cl', 'data'],
+    ['us', 'co', 'pay'],
+    ['us', 'mx', 'trade'],
+    ['br', 'pe', 'data'],
+    ['us', 'ca', 'consult']
+  ];
+  for (var lr = 0; lr < LEAF_ROUTES.length; lr++) {
+    var LF = LEAF_ROUTES[lr];
+    ROUTES.push([LF[0], LF[1], LF[2], (lr % 2 ? -1 : 1) * 0.85, 1, 0.060 + (lr % 5) * 0.006]);
+  }
 
   /* 11대 핵심 플랫폼 — 흐름 강조용 연결 유형 */
   var STEP_NAMES = ['Showcase', 'KAMF', 'PRO', 'AXC', 'AX Cloud', 'BPO', 'B2B', 'Trade', 'Pay', 'GEO', 'Job'];
@@ -92,39 +180,74 @@
 
   var L10N = {
     ko: {
-      hubs: { gm: '용인·서울', nt: '나트랑', tk: '도쿄', sg: '싱가포르', db: '두바이', fr: '프랑크푸르트', ld: '런던', ny: '뉴욕', sv: '실리콘밸리' },
+      hubs: {
+        kr: '용인·서울', jp: '도쿄', vn: '나트랑', sg: '싱가포르', ae: '두바이', de: '프랑크푸르트', gb: '런던', us: '뉴욕', br: '상파울루', au: '시드니',
+        bd: '다카', hk: '홍콩', id: '자카르타', in: '뭄바이', kz: '알마티', lk: '콜롬보', my: '쿠알라룸푸르', nz: '오클랜드', ph: '마닐라', th: '방콕',
+        tw: '타이베이', uz: '타슈켄트', eg: '카이로', il: '텔아비브', ma: '카사블랑카', qa: '도하', sa: '리야드', tr: '이스탄불', za: '요하네스버그', at: '빈',
+        be: '브뤼셀', ch: '취리히', cz: '프라하', dk: '코펜하겐', es: '마드리드', fi: '헬싱키', fr: '파리', gr: '아테네', it: '로마', nl: '암스테르담',
+        no: '오슬로', pl: '바르샤바', pt: '리스본', se: '스톡홀름', ar: '부에노스아이레스', cl: '산티아고', co: '보고타', mx: '멕시코시티', pe: '리마', ca: '토론토'
+      },
       roles: {
-        gm: '본사 · 통합 허브 (용인)', nt: '베트남 권역 거점', tk: '일본 권역 거점', sg: '동남아 · 결제·정산 라우팅',
-        db: '중동 무역 거점', fr: '유럽 대륙 무역 거점', ld: '글로벌 정산 라우팅', ny: '북미 바이어 · 결제 거점', sv: 'AI · 데이터 기술 거점'
-      }
+        kr: '본사 · 통합 허브 (용인)', jp: '일본 권역 거점', vn: '베트남 권역 거점', sg: '동남아 · 결제·정산 라우팅', ae: '중동 무역 거점',
+        de: '유럽 대륙 무역 거점', gb: '글로벌 정산 라우팅', us: '북미 바이어 · 결제 거점', br: '남미 무역 거점', au: '오세아니아 거점'
+      },
+      regions: { apac: '아시아·태평양 거점', mea: '중동·아프리카 거점', europe: '유럽 거점', latam: '중남미 거점', na: '북미 거점' }
     },
     en: {
-      hubs: { gm: 'Yongin·Seoul', nt: 'Nha Trang', tk: 'Tokyo', sg: 'Singapore', db: 'Dubai', fr: 'Frankfurt', ld: 'London', ny: 'New York', sv: 'Silicon Valley' },
+      hubs: {
+        kr: 'Yongin·Seoul', jp: 'Tokyo', vn: 'Nha Trang', sg: 'Singapore', ae: 'Dubai', de: 'Frankfurt', gb: 'London', us: 'New York', br: 'São Paulo', au: 'Sydney',
+        bd: 'Dhaka', hk: 'Hong Kong', id: 'Jakarta', in: 'Mumbai', kz: 'Almaty', lk: 'Colombo', my: 'Kuala Lumpur', nz: 'Auckland', ph: 'Manila', th: 'Bangkok',
+        tw: 'Taipei', uz: 'Tashkent', eg: 'Cairo', il: 'Tel Aviv', ma: 'Casablanca', qa: 'Doha', sa: 'Riyadh', tr: 'Istanbul', za: 'Johannesburg', at: 'Vienna',
+        be: 'Brussels', ch: 'Zurich', cz: 'Prague', dk: 'Copenhagen', es: 'Madrid', fi: 'Helsinki', fr: 'Paris', gr: 'Athens', it: 'Rome', nl: 'Amsterdam',
+        no: 'Oslo', pl: 'Warsaw', pt: 'Lisbon', se: 'Stockholm', ar: 'Buenos Aires', cl: 'Santiago', co: 'Bogotá', mx: 'Mexico City', pe: 'Lima', ca: 'Toronto'
+      },
       roles: {
-        gm: 'HQ · integrated hub (Yongin)', nt: 'Vietnam region node', tk: 'Japan region node', sg: 'Southeast Asia · payment & settlement routing',
-        db: 'Middle East trade node', fr: 'Continental Europe trade node', ld: 'Global settlement routing', ny: 'North America buyers & payments node', sv: 'AI & data technology node'
-      }
+        kr: 'HQ · integrated hub (Yongin)', jp: 'Japan region node', vn: 'Vietnam region node', sg: 'Southeast Asia · payment & settlement routing', ae: 'Middle East trade node',
+        de: 'Continental Europe trade node', gb: 'Global settlement routing', us: 'North America buyers & payments node', br: 'Latin America trade node', au: 'Oceania node'
+      },
+      regions: { apac: 'Asia-Pacific node', mea: 'Middle East–Africa node', europe: 'Europe node', latam: 'Latin America node', na: 'North America node' }
     },
     vi: {
-      hubs: { gm: 'Yongin·Seoul', nt: 'Nha Trang', tk: 'Tokyo', sg: 'Singapore', db: 'Dubai', fr: 'Frankfurt', ld: 'London', ny: 'New York', sv: 'Thung lũng Silicon' },
+      hubs: {
+        kr: 'Yongin·Seoul', jp: 'Tokyo', vn: 'Nha Trang', sg: 'Singapore', ae: 'Dubai', de: 'Frankfurt', gb: 'London', us: 'New York', br: 'Sao Paulo', au: 'Sydney',
+        bd: 'Dhaka', hk: 'Hồng Kông', id: 'Jakarta', in: 'Mumbai', kz: 'Almaty', lk: 'Colombo', my: 'Kuala Lumpur', nz: 'Auckland', ph: 'Manila', th: 'Bangkok',
+        tw: 'Đài Bắc', uz: 'Tashkent', eg: 'Cairo', il: 'Tel Aviv', ma: 'Casablanca', qa: 'Doha', sa: 'Riyadh', tr: 'Istanbul', za: 'Johannesburg', at: 'Viên',
+        be: 'Brussels', ch: 'Zurich', cz: 'Praha', dk: 'Copenhagen', es: 'Madrid', fi: 'Helsinki', fr: 'Paris', gr: 'Athens', it: 'Rome', nl: 'Amsterdam',
+        no: 'Oslo', pl: 'Warsaw', pt: 'Lisbon', se: 'Stockholm', ar: 'Buenos Aires', cl: 'Santiago', co: 'Bogotá', mx: 'Mexico City', pe: 'Lima', ca: 'Toronto'
+      },
       roles: {
-        gm: 'Trụ sở · cổng tích hợp (Yongin)', nt: 'Nút khu vực Việt Nam', tk: 'Nút khu vực Nhật Bản', sg: 'Đông Nam Á · định tuyến thanh toán & quyết toán',
-        db: 'Nút thương mại Trung Đông', fr: 'Nút thương mại châu Âu lục địa', ld: 'Định tuyến quyết toán toàn cầu', ny: 'Nút người mua & thanh toán Bắc Mỹ', sv: 'Nút công nghệ AI & dữ liệu'
-      }
+        kr: 'Trụ sở · cổng tích hợp (Yongin)', jp: 'Nút khu vực Nhật Bản', vn: 'Nút khu vực Việt Nam', sg: 'Đông Nam Á · định tuyến thanh toán & quyết toán', ae: 'Nút thương mại Trung Đông',
+        de: 'Nút thương mại châu Âu lục địa', gb: 'Định tuyến quyết toán toàn cầu', us: 'Nút người mua & thanh toán Bắc Mỹ', br: 'Nút thương mại Mỹ Latinh', au: 'Nút châu Đại Dương'
+      },
+      regions: { apac: 'Nút châu Á–Thái Bình Dương', mea: 'Nút Trung Đông–Châu Phi', europe: 'Nút châu Âu', latam: 'Nút Mỹ Latinh', na: 'Nút Bắc Mỹ' }
     },
     ja: {
-      hubs: { gm: '龍仁・ソウル', nt: 'ニャチャン', tk: '東京', sg: 'シンガポール', db: 'ドバイ', fr: 'フランクフルト', ld: 'ロンドン', ny: 'ニューヨーク', sv: 'シリコンバレー' },
+      hubs: {
+        kr: '龍仁・ソウル', jp: '東京', vn: 'ニャチャン', sg: 'シンガポール', ae: 'ドバイ', de: 'フランクフルト', gb: 'ロンドン', us: 'ニューヨーク', br: 'サンパウロ', au: 'シドニー',
+        bd: 'ダッカ', hk: '香港', id: 'ジャカルタ', in: 'ムンバイ', kz: 'アルマトイ', lk: 'コロンボ', my: 'クアラルンプール', nz: 'オークランド', ph: 'マニラ', th: 'バンコク',
+        tw: '台北', uz: 'タシケント', eg: 'カイロ', il: 'テルアビブ', ma: 'カサブランカ', qa: 'ドーハ', sa: 'リヤド', tr: 'イスタンブール', za: 'ヨハネスブルグ', at: 'ウィーン',
+        be: 'ブリュッセル', ch: 'チューリッヒ', cz: 'プラハ', dk: 'コペンハーゲン', es: 'マドリード', fi: 'ヘルシンキ', fr: 'パリ', gr: 'アテネ', it: 'ローマ', nl: 'アムステルダム',
+        no: 'オスロ', pl: 'ワルシャワ', pt: 'リスボン', se: 'ストックホルム', ar: 'ブエノスアイレス', cl: 'サンティアゴ', co: 'ボゴタ', mx: 'メキシコシティ', pe: 'リマ', ca: 'トロント'
+      },
       roles: {
-        gm: '本社・統合ハブ（龍仁）', nt: 'ベトナム圏ノード', tk: '日本圏ノード', sg: '東南アジア・決済・精算ルーティング',
-        db: '中東貿易ノード', fr: '欧州大陸貿易ノード', ld: 'グローバル精算ルーティング', ny: '北米バイヤー・決済ノード', sv: 'AI・データ技術ノード'
-      }
+        kr: '本社・統合ハブ（龍仁）', jp: '日本圏ノード', vn: 'ベトナム圏ノード', sg: '東南アジア・決済・精算ルーティング', ae: '中東貿易ノード',
+        de: '欧州大陸貿易ノード', gb: 'グローバル精算ルーティング', us: '北米バイヤー・決済ノード', br: '中南米貿易ノード', au: 'オセアニアノード'
+      },
+      regions: { apac: 'アジア太平洋ノード', mea: '中東・アフリカノード', europe: '欧州ノード', latam: '中南米ノード', na: '北米ノード' }
     },
     zh: {
-      hubs: { gm: '龙仁·首尔', nt: '芽庄', tk: '东京', sg: '新加坡', db: '迪拜', fr: '法兰克福', ld: '伦敦', ny: '纽约', sv: '硅谷' },
+      hubs: {
+        kr: '龙仁·首尔', jp: '东京', vn: '芽庄', sg: '新加坡', ae: '迪拜', de: '法兰克福', gb: '伦敦', us: '纽约', br: '圣保罗', au: '悉尼',
+        bd: '达卡', hk: '香港', id: '雅加达', in: '孟买', kz: '阿拉木图', lk: '科伦坡', my: '吉隆坡', nz: '奥克兰', ph: '马尼拉', th: '曼谷',
+        tw: '台北', uz: '塔什干', eg: '开罗', il: '特拉维夫', ma: '卡萨布兰卡', qa: '多哈', sa: '利雅得', tr: '伊斯坦布尔', za: '约翰内斯堡', at: '维也纳',
+        be: '布鲁塞尔', ch: '苏黎世', cz: '布拉格', dk: '哥本哈根', es: '马德里', fi: '赫尔辛基', fr: '巴黎', gr: '雅典', it: '罗马', nl: '阿姆斯特丹',
+        no: '奥斯陆', pl: '华沙', pt: '里斯本', se: '斯德哥尔摩', ar: '布宜诺斯艾利斯', cl: '圣地亚哥', co: '波哥大', mx: '墨西哥城', pe: '利马', ca: '多伦多'
+      },
       roles: {
-        gm: '总部·统一枢纽（龍仁）', nt: '越南区域节点', tk: '日本区域节点', sg: '东南亚·支付结算路由',
-        db: '中东贸易节点', fr: '欧洲大陆贸易节点', ld: '全球结算路由', ny: '北美买家·支付节点', sv: 'AI·数据技术节点'
-      }
+        kr: '总部·统一枢纽（龙仁）', jp: '日本区域节点', vn: '越南区域节点', sg: '东南亚·支付结算路由', ae: '中东贸易节点',
+        de: '欧洲大陆贸易节点', gb: '全球结算路由', us: '北美买家·支付节点', br: '拉美贸易节点', au: '大洋洲节点'
+      },
+      regions: { apac: '亚太节点', mea: '中东·非洲节点', europe: '欧洲节点', latam: '拉美节点', na: '北美节点' }
     }
   };
 
@@ -411,23 +534,25 @@
       }
     }
 
-    /* 6) hub markers */
+    /* 6) hub markers — 50개국 대표도시 (주요 권역 허브는 큰 링, 일반 도시는 작은 점) */
     for (i = 0; i < g.hubs.length; i++) {
       var hb = HUBS[i], hp = g.hubs[i];
+      var major = !!hb.lbl || !!hb.primary;
       var col = hb.primary ? '255,214,150' : '150,215,255';
-      var baseR = hb.s * 3.4 * ks + 0.9;
-      var hph = (t * (hb.primary ? 0.42 : 0.33) + i * 0.19) % 1;
-      for (var k = 0; k < 2; k++) {
+      var baseR = hb.s * 3.4 * ks + (major ? 0.9 : 0.55);
+      var hph = (t * (hb.primary ? 0.42 : (major ? 0.33 : 0.26)) + i * 0.19) % 1;
+      var nRing = major ? 2 : 1;
+      for (var k = 0; k < nRing; k++) {
         var pu = (hph + k * 0.5) % 1;
-        var rr = baseR + 3 + pu * (hb.primary ? 24 : 16) * ks;
-        ctx.globalAlpha = (1 - pu) * (1 - pu) * (hb.primary ? 0.78 : 0.55) * (hoverHub === i ? 1.3 : 1);
+        var rr = baseR + 3 + pu * (hb.primary ? 24 : (major ? 16 : 10)) * ks;
+        ctx.globalAlpha = (1 - pu) * (1 - pu) * (hb.primary ? 0.78 : (major ? 0.55 : 0.42)) * (hoverHub === i ? 1.3 : 1);
         ctx.strokeStyle = 'rgba(' + col + ',1)';
-        ctx.lineWidth = hb.primary ? 1.5 : 1.1;
+        ctx.lineWidth = hb.primary ? 1.5 : (major ? 1.1 : 0.8);
         ctx.beginPath(); ctx.arc(hp.x, hp.y, rr, 0, 6.2832); ctx.stroke();
       }
-      sprite(hb.primary ? GLOW.gold : GLOW.cool, hp.x, hp.y, (hb.primary ? 44 : 30) * ks, hoverHub === i ? 0.95 : 0.68);
+      sprite(hb.primary ? GLOW.gold : GLOW.cool, hp.x, hp.y, (hb.primary ? 44 : (major ? 30 : 17)) * ks, hoverHub === i ? 0.95 : (major ? 0.68 : 0.52));
       ctx.globalAlpha = 1;
-      ctx.fillStyle = hb.primary ? '#FFF3D6' : '#EAF6FF';
+      ctx.fillStyle = hb.primary ? '#FFF3D6' : (major ? '#EAF6FF' : '#D9EDFF');
       ctx.beginPath(); ctx.arc(hp.x, hp.y, baseR, 0, 6.2832); ctx.fill();
       if (hoverHub === i) {
         ctx.globalAlpha = 0.85;
@@ -446,8 +571,10 @@
     ctx.textBaseline = 'middle';
     ctx.font = '700 ' + fs.toFixed(1) + 'px "Pretendard Variable", Pretendard, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif';
     ctx.lineJoin = 'round';
+    var labelBoxes = [];
     for (i = 0; i < g.hubs.length; i++) {
       var h2 = HUBS[i], p2 = g.hubs[i];
+      if (!h2.lbl) continue;   /* 라벨은 주요 권역 허브만 — 50개국 도시는 점·아크·호버 툴팁으로 표시 */
       var txt = (D.hubs && D.hubs[h2.k]) || h2.n;
       var tw2 = ctx.measureText(txt).width;
       var align = (narrow && h2.m) ? h2.m : 'c';
@@ -457,12 +584,14 @@
       else tx = p2.x + (h2.lx || 0) * fs - tw2 / 2;
       tx = clamp(tx, 4, W - tw2 - 4);
       var ty = clamp(p2.y + h2.ly * fs, fs * 0.9, H - fs * 0.8);
+      labelBoxes.push({ k: h2.k, t: txt, x: tx, y: ty - fs * 0.64, w: tw2, h: fs * 1.28 });
       ctx.lineWidth = Math.max(2.6, fs * 0.34);
       ctx.strokeStyle = 'rgba(3,8,18,0.86)';
       ctx.strokeText(txt, tx, ty);
       ctx.fillStyle = h2.primary ? '#FDE8C4' : (hoverHub === i ? '#FFFFFF' : '#D7E6F7');
       ctx.fillText(txt, tx, ty);
     }
+    g.labels = labelBoxes;
     ctx.globalAlpha = 1;
   }
 
@@ -537,7 +666,7 @@
     var lang = document.documentElement.lang || 'ko';
     var D = L10N[lang] || L10N.ko;
     var nm = (D.hubs && D.hubs[hb.k]) || hb.n;
-    var rl = (D.roles && D.roles[hb.k]) || '';
+    var rl = (D.roles && D.roles[hb.k]) || ((hb.cc ? hb.cc + ' · ' : '') + ((D.regions && D.regions[hb.rg]) || ''));
     tipEl.innerHTML = '<b>' + nm + '</b>' + (rl ? '<span>' + rl + '</span>' : '');
     tipEl.hidden = false;
     var tw = tipEl.offsetWidth || 150, th = tipEl.offsetHeight || 40;
@@ -655,8 +784,9 @@
   window.__ecoWorld = {
     start: start, stop: stop, layout: layout,
     isRunning: function () { return running; },
-    state: function () { return { W: W, H: H, DPR: DPR, hubs: geo ? geo.hubs.length : 0, routes: geo ? geo.routes.length : 0, lights: geo ? (geo.warm.length + geo.cool.length) : 0, activeStep: activeStep, hoverHub: hoverHub, elapsed: elapsed }; },
-    hubs: function () { return geo ? geo.hubs.map(function (h, i) { return { k: HUBS[i].k, x: h.x, y: h.y }; }) : []; }
+    state: function () { return { W: W, H: H, DPR: DPR, hubs: geo ? geo.hubs.length : 0, routes: geo ? geo.routes.length : 0, labeled: geo && geo.labels ? geo.labels.length : 0, lights: geo ? (geo.warm.length + geo.cool.length) : 0, activeStep: activeStep, hoverHub: hoverHub, elapsed: elapsed }; },
+    hubs: function () { return geo ? geo.hubs.map(function (h, i) { return { k: HUBS[i].k, n: HUBS[i].n, cc: HUBS[i].cc, rg: HUBS[i].rg, lbl: !!HUBS[i].lbl, x: h.x, y: h.y }; }) : []; },
+    labels: function () { return geo && geo.labels ? geo.labels : []; }
   };
 
   paintNow(-1);
