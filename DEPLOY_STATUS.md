@@ -416,3 +416,14 @@
   - **문구 보강**: `ptn.prod.geo.p`(현재 무료·유료화 시 파트너 배분 예정) · `ptn.prod.show.p`(PRO에 지인 전문가·작가 초대·자동 배분) · `ptn.tr.t2.p/m`(BPO에 AX Cloud·PRO·AXC 입구 상품 포함 · 단발 AX 진단 소개 30%(1회)).
   - **다국어**: `assets/partners-i18n.js`에 `ptn.edge.*` 16키 + `ptn.hq.*` 20키 × 5개국어(ko/en/vi/ja/zh) 추가(총 473키/언어), 캐시버스터 `partners-i18n.js?v=20261223c`.
 - **검증(로컬·라이브 Playwright, 5개국어 × 1440·390 = 10회)**: HTTP 200 · 가로 넘침 0px · 콘솔/페이지/요청 오류 0 · 비한국어 한글 잔존 0자 · `#edge`(카드 2 · geo/pro/axc 링크 · 15~20%/25%/30%/20~40%)·`#support`(4단계 · 지표 4) 렌더 · 미번역 키 0. 스크린샷 `downloads/partners-edge-live-{lang}-{1440,390}.png` · `downloads/partners-hq-live-{lang}-{1440,390}.png`.
+
+## 2026-12-23 — /partners/ 지역별 실측 데이터 클릭형 조회기 (1차 5개국 · 국가·도시 2단 선택기 · 5개국어)
+
+- **`partners/index.html` `#countries` 업그레이드**: 정적 거점 카드 5장을 클릭형 「지역별 실제 데이터 채굴 현황」 조회기로 교체.
+  - 상단 1줄 안내(5개국어): "전 세계 50개국 데이터 채굴 시스템이 24시간 순환 가동 중입니다. 아래에서 국가·도시를 눌러 현재까지의 실측 현황을 확인하세요. (기준일: 2026-12-23)".
+  - 1단 국가 탭 5개(KR·JP·VN·TW·ID) + 선택 국가 총계 카드(수집 매장 · 발굴 리드 · 매장 이메일 · 매장 SNS · 보강 완료 · 글로벌 SME · KOTRA 바이어), 2단 거점 도시 칩(1단계/2단계 구분) → 클릭 즉시 도시별 실측 상세 표시.
+  - 정직 표기: KR 별도 `kr_companies` 3,822,435 · KAMF 국내 매장 디렉토리 2,753,778(256개 시군구) + 도시별 로컬 매장(서울 552,422 · 부산 157,296 · 인천 136,379 등), KR 도시별 발굴 리드는 `집계 중`(timeout, 추정 금지), 매장 0 도시(하이퐁·껀터·빈즈엉·동나이·고베·센다이 등)는 `리드 보유 · 매장 추가 수집 예정`, 2단계 도시 이메일·SNS·보강은 `미측정`, 냐짱 외곽·나트랑 NT 각주.
+  - 데이터 정본: `.tmp/factsheet/{measure5,jp_contact,mined_city_fixed,t1_contact,db-stats}.json` + `primary4-db-measure-20261222.json` → `window.AIDODO_PTN_REGION_DATA`(90개 도시 5개국어 명칭)로 `assets/partners-i18n.js`에 수록. `ptn.ct.*` 36키 + `ptn.hq.s1.p/link` 5개국어 반영(언어별 473→511키), 캐시버스터 `partners-i18n.js?v=20261223d`.
+  - `#support` ①번 카드 문구 정돈 + `[지역별 실측 보기 ↓]` 버튼(`.hq-link` → `#countries`).
+- **커밋 `a409ff9`** → origin/main push → GitHub Pages 반영. 라이브 HTTP 200.
+- **검증(로컬·라이브 Playwright, 5개국어 × 390/1440 = 10회)**: 가로 넘침 0px · 콘솔/페이지/HTTP 오류 0 · 비한국어 한글 잔존 0자 · 클릭 동작(KR→서울 6,282/552,422/847,523 · VN→호치민 146,761/30,203/80,787/144,168/5,615 · VN→하이퐁 '리드 보유 · 매장 추가 수집 예정'+3,796 · JP→도쿄 55,524/40,122/52,567/54,586/6,794) 확인. 폭 320~1440 스윕에서 #countries 넘침 0. 스크린샷 `downloads/partners-city-data-390.png` · `downloads/partners-city-data-full-390.png` · `downloads/partners-city-data-1440.png` · `downloads/partners-city-data-vn-hcmc-390.png` · 라이브 QA JSON `downloads/partners-city-data-live-qa.json`.
