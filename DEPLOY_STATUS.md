@@ -393,7 +393,7 @@
 
 ## 2026-12-23 — 글로벌 파트너 모집 요강 신설 (aidodo.kr/partners/)
 
-- `partners/index.html` 신설 — 정본 `work/agents/shared/global-partner-blueprint-50-20261223.md` 기반. 50개국·1차 확정 5개국(KR·JP·VN·TW·ID) 모집 거점 도시, 3대 트랙(B2B+Trade · BPO+Cloud · KAMF 캡틴/상권 크루 2층 구조)과 트랙별 "가장 중요한 일", 성과 연동 수익 배분표(고정비 0원), 1년 계약·윈윈 보호 원칙, Level 1~3 성장 사다리, 합류 4단계(상세 접수 → ①1차 면접: PANC AI 명함 사전 인터뷰 → ②2차 화상 인터뷰 → 온라인 기본 교육·30일 파일럿 → 정식 1년 계약), 나라별 순회 현장 설명회(로드맵 순서만, 일정 미확정), 핵심 제품 7종 라이브 링크(완성 GEV·Pay 앞뒤 두 기둥 포함), 예상 수익 계산기, 수익 Q&A, 법률·계약 유의사항, 50개국 드롭다운 상세 접수 폼.
+- `partners/index.html` 신설 — 정본 `work/agents/shared/global-partner-blueprint-50-20261223.md` 기반. 50개국·1차 확정 5개국(KR·JP·VN·TW·ID) 모집 거점 도시, 3대 트랙(B2B+Trade · BPO+Cloud · KAMF 캡틴/상권 크루 2층 구조)과 트랙별 "가장 중요한 일", 성과 연동 수익 배분표(고정비 0원), 1년 계약·윈윈 보호 원칙, Level 1~3 성장 사다리, 합류 4단계(상세 접수 → ①1차 면접: PANC AI 명함 사전 인터뷰 → ②2차 화상 인터뷰 → 온라인 기본 교육·30일 파일럿 → 정식 1년 계약), 나라별 순회 현장 설명회(로드맵 순서만, 일정 미확정), 핵심 제품 7종 라이브 링크(GEO·Pay 앞뒤 두 기둥 포함), 예상 수익 계산기, 수익 Q&A, 법률·계약 유의사항, 50개국 드롭다운 상세 접수 폼.
 - 다국어: `assets/partners-i18n.js`(5개국어 385키 + 50개국 이름), 비한국어 화면 한글 잔존 0자(Playwright 스캔 390/1440), `html[lang=ja/zh]`는 word-break:normal 보정.
 - 접수: `POST https://api.aidodo.kr/v1/cs/consultations`(site=aidodo, category=도입 의향, agent_id=manager) 실제 DB 저장 + 접수번호(CS-YYYYMMDD-XXXX). 실패 시 가짜 완료 없이 요약·복사·mailto(godori@aidodo.kr) fallback. 허니팟 필드 포함.
 - 메뉴 연결: 홈 상단 `#navLinks`·☰ 서랍 `#hubRail`·푸터, `/org/` 서랍에 `/partners/` 추가. `assets/i18n.js` 말미에 nav.partners·rail.partners·foot.link.partners(5개국어) 추가, `index.html` i18n.js 버전 `?v=20261223ptn`. sitemap.xml·llms.txt 반영. sw.js 없음.
