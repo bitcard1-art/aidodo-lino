@@ -398,3 +398,11 @@
 - 접수: `POST https://api.aidodo.kr/v1/cs/consultations`(site=aidodo, category=도입 의향, agent_id=manager) 실제 DB 저장 + 접수번호(CS-YYYYMMDD-XXXX). 실패 시 가짜 완료 없이 요약·복사·mailto(godori@aidodo.kr) fallback. 허니팟 필드 포함.
 - 메뉴 연결: 홈 상단 `#navLinks`·☰ 서랍 `#hubRail`·푸터, `/org/` 서랍에 `/partners/` 추가. `assets/i18n.js` 말미에 nav.partners·rail.partners·foot.link.partners(5개국어) 추가, `index.html` i18n.js 버전 `?v=20261223ptn`. sitemap.xml·llms.txt 반영. sw.js 없음.
 - 라이브 검증: https://aidodo.kr/partners/ HTTP 200 · 5개국어 390/1440 콘솔 오류 0 · 가로 넘침 0px · 계산기·폼 검증·서랍 동작 · 실서버 접수 201(접수번호 발급 확인).
+
+## 2026-12-23 — /partners/ 1·2·3년 차 현실 수익 로드맵(소형 vs 중형) + 교차 소개 30%
+
+- `partners/index.html` 수익 계산기(`#calc`) 바로 아래 `#roadmap` 섹션 신설 — 복합 캡틴형 1팀 기준 1·2·3년 차 연 수익(월 평균)을 **보수형(소형)**·**중형 체급** 두 열로 비교하는 표(연차·KAMF 매장 / 보수형·소형 B2B $5만·BPO 월 200만 / 중형 체급 B2B $20만·BPO 월 500만), 계산 기준 각주, 「역할 분리 + 교차 소개 30%」 강조 카드(개인 크루 단독 월 29만→65만→109만 원 · 교차 소개 보수 30%), 차분한 붉은 포인트 유의 문구(legal-box 톤).
+  - 확정 수치(환율 1,350원, 예시 시뮬레이션): 1년 차 소형 연 2,463만(월 205만)·중형 연 5,973만(월 498만) / 2년 차 소형 연 6,158만(월 513만)·중형 연 1억 3,470만(월 1,122만) / 3년 차 소형 연 1억 1,258만(월 938만)·중형 연 2억 3,790만(월 1,982만). AIDODO 본사 몫 수치는 공개 표에서 제외.
+- 반응형: ≤640px에서는 표를 연차별 카드(소형·중형 2열)로 재배치, 641px 이상은 3열 표 유지.
+- 다국어: `assets/partners-i18n.js`에 `ptn.rm.*` 46키 × 5개국어(ko/en/vi/ja/zh) 추가(총 437키/언어), 캐시버스터 `partners-i18n.js?v=20261223b`.
+- 검증(로컬·라이브 Playwright): 5개국어 × 390/1440 가로 넘침 0px · 콘솔/페이지 오류 0 · 비한국어 한글 잔존 0자 · 폭 360/390/414/640/641/768/900/1024/1440 스윕 이상 없음 · 기존 계산기·드로어·폼 검증 회귀 없음. 라이브 https://aidodo.kr/partners/ HTTP 200 · 스크린샷 `downloads/aidodo-partners-roadmap-390.png`.
