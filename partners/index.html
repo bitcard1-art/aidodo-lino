@@ -288,6 +288,54 @@
   .ct-next b{color:var(--navy);}
   .ct-link{display:inline-block;margin-top:12px;font-size:13px;font-weight:800;color:var(--accent);border-bottom:1px solid rgba(29,78,216,.32);padding-bottom:2px;}
 
+  /* ---------- countries · 지역별 실측 데이터 조회기 ---------- */
+  .hq-link{display:inline-flex;align-items:center;gap:4px;margin-top:10px;padding:7px 12px;border-radius:999px;background:var(--navy);color:#fff;font-size:12.2px;font-weight:800;line-height:1.4;text-decoration:none;}
+  .hq-link:hover{background:var(--navy-3);}
+  .ct-topline{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#EEF3FB;border:1px solid #D6E2F8;font-size:13px;font-weight:750;line-height:1.65;color:var(--navy);word-break:keep-all;overflow-wrap:anywhere;}
+  .ct-live{margin-top:14px;}
+  .ct-tabs{display:flex;flex-wrap:wrap;gap:8px;}
+  .ct-tab{appearance:none;border:1px solid var(--line);background:#fff;color:var(--slate);border-radius:12px;padding:10px 13px;font:inherit;font-size:13.4px;font-weight:820;line-height:1.3;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-width:0;}
+  .ct-tab:hover{border-color:#C9D2DE;}
+  .ct-tab small{font-size:10px;font-weight:850;letter-spacing:.08em;opacity:.62;}
+  .ct-tab[aria-selected="true"],.ct-tab.is-on{background:var(--navy);border-color:var(--navy);color:#fff;}
+  .ct-panel{margin-top:12px;border:1px solid var(--line);border-radius:18px;background:#fff;padding:18px;box-shadow:var(--shadow-sm);}
+  .ct-tot-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;}
+  .ct-tot-name{margin:0;font-size:17px;font-weight:850;letter-spacing:-.02em;color:var(--navy);line-height:1.4;}
+  .ct-tot-note{font-size:11.8px;font-weight:700;color:var(--gold);line-height:1.5;}
+  .ct-tot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px;}
+  .ct-stat{min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:11px 12px;}
+  .ct-stat span{display:block;font-size:11px;font-weight:760;color:var(--muted);line-height:1.45;word-break:keep-all;}
+  .ct-stat b{display:block;margin-top:3px;font-size:clamp(19px,2.1vw,24px);font-weight:850;letter-spacing:-.02em;color:var(--navy);line-height:1.2;white-space:nowrap;}
+  .ct-stat i{display:block;margin-top:2px;font-style:normal;font-size:10.4px;font-weight:700;color:var(--muted-2);line-height:1.4;}
+  .ct-stat--gold{border-color:#EADFCB;background:#FCF9F2;}
+  .ct-stat--gold b{color:#8A5A1F;}
+  .ct-tot-kr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px;}
+  .ct-tot-foot{margin:10px 0 0;font-size:11.4px;font-weight:650;line-height:1.6;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere;}
+  .ct-city-wrap{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);}
+  .ct-city-lab{margin:0;font-size:11px;font-weight:850;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);line-height:1.5;}
+  .ct-chip-group{margin-top:9px;}
+  .ct-chip-lab{display:block;font-size:11.2px;font-weight:800;color:var(--muted);line-height:1.5;}
+  .ct-chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px;}
+  .ct-chip{appearance:none;border:1px solid var(--line);background:#fff;color:var(--slate);border-radius:999px;padding:7px 11px;font:inherit;font-size:12.4px;font-weight:740;line-height:1.35;cursor:pointer;max-width:100%;overflow-wrap:anywhere;text-align:left;}
+  .ct-chip:hover{border-color:#C9D2DE;}
+  .ct-chip.is-zero{border-style:dashed;color:var(--muted);}
+  .ct-chip.is-on{background:#EEF3FB;border-color:#9FB8EA;border-style:solid;color:var(--navy);font-weight:850;}
+  .ct-detail{margin-top:14px;border:1px solid #E6D8BC;border-radius:16px;background:#FCF9F2;padding:16px;}
+  .ct-d-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+  .ct-d-name{margin:0;font-size:18px;font-weight:850;letter-spacing:-.02em;color:var(--navy);line-height:1.35;}
+  .ct-d-tier{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:var(--navy);color:#fff;font-size:10.6px;font-weight:820;line-height:1.5;}
+  .ct-d-tier--2{background:#fff;color:var(--slate);border:1px solid var(--line);}
+  .ct-d-code{font-family:var(--mono);font-size:10.8px;font-weight:700;color:var(--muted);}
+  .ct-d-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px;}
+  .ct-dstat{min-width:0;border:1px solid #EADFCB;border-radius:11px;background:#fff;padding:10px 11px;}
+  .ct-dstat span{display:block;font-size:10.8px;font-weight:760;color:var(--muted);line-height:1.45;word-break:keep-all;}
+  .ct-dstat b{display:block;margin-top:3px;font-size:19px;font-weight:850;letter-spacing:-.02em;color:var(--navy);line-height:1.25;overflow-wrap:anywhere;}
+  .ct-dstat i{display:block;margin-top:2px;font-style:normal;font-size:10.2px;font-weight:700;color:var(--muted-2);line-height:1.4;}
+  .ct-dstat.is-honest{border-style:dashed;background:#FFF9EF;}
+  .ct-dstat.is-honest b{font-size:13px;color:#8A5A1F;line-height:1.45;white-space:normal;}
+  .ct-d-warn{margin:10px 0 0;padding:9px 11px;border-radius:10px;background:#fff;border:1px dashed #D9C39A;font-size:11.8px;font-weight:650;line-height:1.62;color:#4A3A20;word-break:keep-all;overflow-wrap:anywhere;}
+  .ct-foot{margin:10px 0 0;font-size:11.4px;font-weight:600;line-height:1.62;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere;}
+
   /* ---------- ladder ---------- */
   .ld-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px;}
   .ld-card{border:1px solid var(--line);border-radius:16px;background:#fff;padding:17px;box-shadow:var(--shadow-sm);}
@@ -461,6 +509,14 @@
     .ptn-sec{padding:40px 0;}
     .steps{grid-template-columns:1fr;}
     .ct-grid{grid-template-columns:1fr;}
+    .ct-tab{flex:1 1 calc(50% - 4px);justify-content:center;padding:9px 9px;font-size:12.8px;}
+    .ct-panel{padding:14px 12px;border-radius:16px;}
+    .ct-tot-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .ct-stat b{font-size:18px;}
+    .ct-tot-kr{grid-template-columns:1fr;}
+    .ct-d-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .ct-chip{font-size:12px;padding:6px 10px;}
+    .ct-detail{padding:13px 11px;}
     .fm-grid{grid-template-columns:1fr;}
     .chk-grid{grid-template-columns:1fr;}
     .fm-card{padding:16px;}
@@ -687,7 +743,8 @@
         <li class="hq-step">
           <span class="hq-no">1</span>
           <h3 data-i18n="ptn.hq.s1.h">데이터 채굴·확보 <em>이미 가동 중</em></h3>
-          <p data-i18n="ptn.hq.s1.p">1차 5개국 실측 데이터 — 매일 확장 중입니다.</p>
+          <p data-i18n="ptn.hq.s1.p">1차 5개국 실측 데이터 — 국가·도시별 수치는 아래 「지역별 실측 현황」에서 바로 확인할 수 있습니다.</p>
+          <a class="hq-link" href="#countries" data-i18n="ptn.hq.s1.link">지역별 실측 보기 ↓</a>
           <div class="hq-nums">
             <div class="hq-num"><b data-i18n="ptn.hq.s1.v1">192만+</b><span data-i18n="ptn.hq.s1.n1">수집 매장</span></div>
             <div class="hq-num"><b data-i18n="ptn.hq.s1.v2">104만+</b><span data-i18n="ptn.hq.s1.n2">리드</span></div>
@@ -948,41 +1005,29 @@
     <div class="container">
       <div class="ptn-head">
         <p class="ptn-eyebrow" data-i18n="ptn.ct.eyebrow">FIRST WAVE 5 COUNTRIES · 50-COUNTRY ROADMAP</p>
-        <h2 class="ptn-h2" data-i18n="ptn.ct.h2">1차 확정 5개국 — 모집 거점 도시</h2>
+        <h2 class="ptn-h2" data-i18n="ptn.ct.h2">1차 확정 5개국 — 지역별 실제 데이터 채굴 현황</h2>
         <p class="ptn-lead" data-i18n="ptn.ct.lead">1차(2027-01 파일럿 확정): 한국(KR) · 일본(JP) · 베트남(VN) · 대만(TW) · 인도네시아(ID). 2차는 미국(LA·뉴욕/뉴저지 한인 거점)·싱가포르 등, 3차는 나머지 38개국으로 50개국을 완성합니다.</p>
       </div>
-      <div class="ct-grid">
-        <article class="ct-card">
-          <h3 class="ct-n" data-i18n="ptn.ct.kr.n">한국 · KR</h3>
-          <p class="ct-b" data-i18n="ptn.ct.kr.b">특별시·광역시 거점</p>
-          <p class="ct-c" data-i18n="ptn.ct.kr.c">서울 · 경기/인천 · 부산 · 대구 · 광주 · 대전 · 울산</p>
-          <p class="ct-e" data-i18n="ptn.ct.kr.e">특별시·광역시 단위 기본 편제. 소도시·관광지(제주·경주 등)는 인근 광역 거점 산하의 특화 서브 거점으로 둡니다.</p>
-        </article>
-        <article class="ct-card">
-          <h3 class="ct-n" data-i18n="ptn.ct.vn.n">베트남 · VN</h3>
-          <p class="ct-b" data-i18n="ptn.ct.vn.b">인구 1억+ 거대 시장 · 6대 핵심 거점</p>
-          <p class="ct-c" data-i18n="ptn.ct.vn.c">호치민 · 빈즈엉/동나이(산업벨트) · 하노이 · 하이퐁 · 다낭 · 껀터</p>
-          <p class="ct-e" data-i18n="ptn.ct.vn.e">관광 특화: 나트랑 · 푸꾸옥 · 하롱 등(인근 직할시 캡틴 산하). 처음은 호치민·하노이 두 축부터 1기로 열고, 성과 확인 즉시 하이퐁·빈즈엉·다낭·껀터로 확장합니다.</p>
-        </article>
-        <article class="ct-card">
-          <h3 class="ct-n" data-i18n="ptn.ct.jp.n">일본 · JP</h3>
-          <p class="ct-b" data-i18n="ptn.ct.jp.b">4대 도시 거점</p>
-          <p class="ct-c" data-i18n="ptn.ct.jp.c">도쿄 · 오사카 · 나고야 · 후쿠오카</p>
-          <p class="ct-e" data-i18n="ptn.ct.jp.e">도쿄·오사카·나고야·후쿠오카 거점에서 시작합니다.</p>
-        </article>
-        <article class="ct-card">
-          <h3 class="ct-n" data-i18n="ptn.ct.tw.n">대만 · TW</h3>
-          <p class="ct-b" data-i18n="ptn.ct.tw.b">3대 도시 거점</p>
-          <p class="ct-c" data-i18n="ptn.ct.tw.c">타이베이 · 가오슝 · 타이중</p>
-          <p class="ct-e" data-i18n="ptn.ct.tw.e">타이베이·가오슝·타이중 거점에서 시작합니다.</p>
-        </article>
-        <article class="ct-card">
-          <h3 class="ct-n" data-i18n="ptn.ct.id.n">인도네시아 · ID</h3>
-          <p class="ct-b" data-i18n="ptn.ct.id.b">3대 거점 (관광 특화 포함)</p>
-          <p class="ct-c" data-i18n="ptn.ct.id.c">자카르타 · 수라바야 · 발리(관광 특화)</p>
-          <p class="ct-e" data-i18n="ptn.ct.id.e">자카르타·수라바야와 관광 특화 거점인 발리에서 시작합니다.</p>
-        </article>
+      <p class="ct-topline" data-i18n="ptn.ct.topline">전 세계 50개국 데이터 채굴 시스템이 24시간 순환 가동 중입니다. 아래에서 국가·도시를 눌러 현재까지의 실측 현황을 확인하세요. (기준일: 2026-12-23)</p>
+      <div class="ct-live" id="ctLive">
+        <div class="ct-tabs" id="ctTabs" role="tablist" aria-label="국가 선택" data-i18n-aria="ptn.ct.tabsaria"></div>
+        <div class="ct-panel" id="ctPanel">
+          <div class="ct-tot-head">
+            <h3 class="ct-tot-name" id="ctTotName"></h3>
+            <span class="ct-tot-note" id="ctTotNote"></span>
+          </div>
+          <div class="ct-tot-grid" id="ctTotGrid"></div>
+          <div class="ct-tot-kr" id="ctTotKr"></div>
+          <p class="ct-tot-foot" id="ctTotFoot"></p>
+          <div class="ct-city-wrap">
+            <p class="ct-city-lab" data-i18n="ptn.ct.citylab">거점 도시 선택</p>
+            <div class="ct-chips" id="ctChips"></div>
+          </div>
+          <div class="ct-detail" id="ctDetail" aria-live="polite"></div>
+        </div>
       </div>
+      <p class="ct-foot" data-i18n="ptn.ct.foot1">출처: Supabase 읽기 전용 실측(2026-12-22 22:44 UTC) · 로컬 SQLite(2026-12-22 04:28 UTC) · api.aidodo.kr 공개 스냅샷(2026-12-22 22:53 UTC). 0으로 표시된 도시는 0건이 아니라 해당 지역 적재 행이 없는 미수집 상태입니다.</p>
+      <p class="ct-foot" data-i18n="ptn.ct.foot2">수집 매장·발굴 리드·연락처는 행(row) 단위이며 서로 다른 원장이라 합산하지 않습니다. 도시별 mined_leads의 표기가 혼재하는 경우 후보 라벨의 최댓값을 채택해 사실상 하한입니다.</p>
       <p class="ct-next" data-i18n="ptn.ct.next"><b>2차</b>: 미국(US) LA·뉴욕/뉴저지 한인 거점 + 싱가포르(SG) 동남아 B2B 허브 + 태국·독일·호주 등 · <b>3차</b>: 나머지 38개국은 수도 1곳 거점(초기 B2B+KAMF 겸임, 본사 AI 전담 지원).</p>
       <a class="ct-link" href="/org/" data-i18n="ptn.ct.orglink">50개국 국가 본부장(👑) 포함 전체 조직도 보기 →</a>
     </div>
@@ -1453,7 +1498,7 @@
 </main>
 
 <script src="/assets/i18n.js?v=20261223ptn"></script>
-<script src="/assets/partners-i18n.js?v=20261223c"></script>
+<script src="/assets/partners-i18n.js?v=20261223d"></script>
 <script>
 (function(){
   "use strict";
@@ -1860,6 +1905,126 @@
     document.body.removeChild(ta);
   }
 
+  /* ---------- 지역별 실측 데이터 조회기 (#countries) ---------- */
+  var RD = window.AIDODO_PTN_REGION_DATA || null;
+  var ctState = { cc: "KR", city: null };
+  function fmtNum(n){
+    if (n == null) return null;
+    return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+  function regionCity(cc, id){
+    var cd = RD && RD.countries[cc]; if (!cd) return null;
+    for (var i = 0; i < cd.cities.length; i++){ if (cd.cities[i].id === id) return cd.cities[i]; }
+    return null;
+  }
+  function regionCountryName(cc){
+    var cd = RD && RD.countries[cc];
+    return (cd && cd.name && (cd.name[lang] || cd.name.en)) || cc;
+  }
+  function renderRegion(){
+    var live = $("ctLive");
+    if (!live || !RD) return;
+    var tabs = $("ctTabs"), grid = $("ctTotGrid"), krBox = $("ctTotKr"), chips = $("ctChips"), detail = $("ctDetail");
+    var nameEl = $("ctTotName"), noteEl = $("ctTotNote"), footEl = $("ctTotFoot");
+    var cc = ctState.cc;
+    var cd = RD.countries[cc];
+    if (!cd) { cc = ctState.cc = "KR"; cd = RD.countries.KR; }
+
+    /* 1단 — 국가 탭 */
+    var order = ["KR", "JP", "VN", "TW", "ID"], th = "";
+    order.forEach(function(code){
+      var c = RD.countries[code];
+      var on = code === cc;
+      th += '<button type="button" class="ct-tab' + (on ? " is-on" : "") + '" role="tab" data-cc="' + code + '" aria-selected="' + (on ? "true" : "false") + '">' +
+            esc(regionCountryName(code)) + '<small>' + code + '</small></button>';
+    });
+    tabs.innerHTML = th;
+
+    /* 선택 국가 총계 카드 */
+    nameEl.textContent = regionCountryName(cc) + " · " + cc;
+    var t = cd.totals;
+    noteEl.textContent = cc === "KR" ? T("ptn.ct.krnote") : (cc === "VN" ? T("ptn.ct.vnnote") : "");
+    var items = ["kamf", "mined", "email", "sns", "enriched", "gsme", "kotra"];
+    var gh = "";
+    items.forEach(function(k){
+      gh += '<div class="ct-stat"><span>' + esc(T("ptn.ct.m." + k)) + '</span><b>' + esc(fmtNum(t[k])) + '</b></div>';
+    });
+    grid.innerHTML = gh;
+    if (cc === "KR") {
+      krBox.innerHTML =
+        '<div class="ct-stat ct-stat--gold"><span>' + esc(T("ptn.ct.m.companies")) + '</span><b>' + esc(fmtNum(t.companies)) + '</b></div>' +
+        '<div class="ct-stat ct-stat--gold"><span>' + esc(T("ptn.ct.m.localdir")) + '</span><b>' + esc(fmtNum(t.local)) + '</b><i>' + esc(T("ptn.ct.m.districts")) + '</i></div>';
+    } else {
+      krBox.innerHTML = "";
+    }
+    footEl.textContent = T("ptn.ct.updated") + " · " + T("ptn.ct.m.inquiries") + " " + fmtNum(t.inquiries);
+
+    /* 2단 — 도시 칩 */
+    var c1 = [], c2 = [];
+    cd.cities.forEach(function(c){ (c.tier === 1 ? c1 : c2).push(c); });
+    if (!regionCity(cc, ctState.city)) {
+      ctState.city = (c1[0] || c2[0] || {}).id || null;
+    }
+    function chipHtml(c){
+      var on = c.id === ctState.city;
+      return '<button type="button" class="ct-chip' + (on ? " is-on" : "") + (c.kamf === 0 ? " is-zero" : "") + '" data-city="' + esc(c.id) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(c.name[lang] || c.name.en) + '</button>';
+    }
+    function groupHtml(list, key){
+      if (!list.length) return "";
+      return '<div class="ct-chip-group"><span class="ct-chip-lab">' + esc(T(key)) + '</span><div class="ct-chip-row">' + list.map(chipHtml).join("") + '</div></div>';
+    }
+    chips.innerHTML = groupHtml(c1, "ptn.ct.tier1") + groupHtml(c2, "ptn.ct.tier2");
+
+    /* 선택 도시 실측 상세 */
+    var c = regionCity(cc, ctState.city);
+    if (!c) { detail.innerHTML = ""; return; }
+    var hn = T("ptn.ct.unmeasured"), col = T("ptn.ct.collecting");
+    function tile(label, val, honest){
+      return '<div class="ct-dstat' + (honest ? " is-honest" : "") + '"><span>' + esc(label) + '</span><b>' + esc(val) + '</b></div>';
+    }
+    var dh = '<div class="ct-d-head"><h3 class="ct-d-name">' + esc(c.name[lang] || c.name.en) + '</h3>' +
+             '<span class="ct-d-tier' + (c.tier === 2 ? " ct-d-tier--2" : "") + '">' + esc(T(c.tier === 2 ? "ptn.ct.pill2" : "ptn.ct.pill1")) + '</span>' +
+             (c.code ? '<span class="ct-d-code">' + esc(T("ptn.ct.code")) + " · " + esc(c.code) + '</span>' : "") + '</div>';
+    var dg = "";
+    if (cc === "KR") {
+      dg += (c.kamf === 0) ? tile(T("ptn.ct.m.kamf"), T("ptn.ct.zerostore"), true) : tile(T("ptn.ct.m.kamf"), fmtNum(c.kamf));
+      dg += tile(T("ptn.ct.m.mined"), col, true);
+      dg += (c.email == null) ? tile(T("ptn.ct.m.email"), hn, true) : tile(T("ptn.ct.m.email"), fmtNum(c.email));
+      dg += (c.sns == null) ? tile(T("ptn.ct.m.sns"), hn, true) : tile(T("ptn.ct.m.sns"), fmtNum(c.sns));
+      dg += tile(T("ptn.ct.m.local"), fmtNum(c.local));
+      dg += tile(T("ptn.ct.m.companies"), fmtNum(c.companies));
+    } else {
+      if (c.kamf === 0) {
+        dg += tile(T("ptn.ct.m.kamf"), (c.mined && c.mined > 0) ? T("ptn.ct.zero") : T("ptn.ct.none"), true);
+      } else if (c.kamf == null) {
+        dg += tile(T("ptn.ct.m.kamf"), hn, true);
+      } else {
+        dg += tile(T("ptn.ct.m.kamf"), fmtNum(c.kamf));
+      }
+      dg += tile(T("ptn.ct.m.mined"), fmtNum(c.mined));
+      dg += (c.email == null) ? tile(T("ptn.ct.m.email"), hn, true) : tile(T("ptn.ct.m.email"), fmtNum(c.email));
+      dg += (c.sns == null) ? tile(T("ptn.ct.m.sns"), hn, true) : tile(T("ptn.ct.m.sns"), fmtNum(c.sns));
+      dg += (c.enriched == null) ? tile(T("ptn.ct.m.enriched"), hn, true) : tile(T("ptn.ct.m.enriched"), fmtNum(c.enriched));
+    }
+    dh += '<div class="ct-d-grid">' + dg + '</div>';
+    if (cc === "KR") dh += '<p class="ct-d-warn">' + esc(T("ptn.ct.d.collectnote")) + '</p>';
+    if (cc === "KR") dh += '<p class="ct-d-warn">' + esc(T("ptn.ct.d.krnote")) + '</p>';
+    if (cc === "VN" && c.code === "NT") dh += '<p class="ct-d-warn">' + esc(T("ptn.ct.d.ntnote")) + '</p>';
+    if (cc === "VN" && c.name.ko === "냐짱 외곽") dh += '<p class="ct-d-warn">' + esc(T("ptn.ct.d.outskirt")) + '</p>';
+    if (c.tier === 2 && cc !== "JP") dh += '<p class="ct-d-warn">' + esc(T("ptn.ct.d.t1only")) + '</p>';
+    detail.innerHTML = dh;
+  }
+  (function initRegion(){
+    var live = $("ctLive"); if (!live || !RD) return;
+    live.addEventListener("click", function(e){
+      var t = e.target;
+      var tb = t.closest ? t.closest("[data-cc]") : null;
+      if (tb) { ctState.cc = tb.getAttribute("data-cc"); ctState.city = null; renderRegion(); return; }
+      var cb = t.closest ? t.closest("[data-city]") : null;
+      if (cb) { ctState.city = cb.getAttribute("data-city"); renderRegion(); }
+    });
+  })();
+
   /* ---------- i18n ---------- */
   function applyLang(l){
     if (LANGS.indexOf(l) === -1) l = "ko";
@@ -1897,6 +2062,7 @@
     buildCountrySelect();
     compute();
     if (lastResult) renderResult();
+    renderRegion();
   }
   var langSel = document.querySelector("[data-lang-select]");
   if (langSel) langSel.addEventListener("change", function(){ applyLang(langSel.value); });
