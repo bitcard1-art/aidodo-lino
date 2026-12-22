@@ -223,6 +223,37 @@
   .sh-ul li{position:relative;padding-left:14px;font-size:12.6px;line-height:1.66;color:var(--slate);word-break:keep-all;overflow-wrap:anywhere;}
   .sh-ul li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--gold);}
 
+  /* ---------- edge products (GEO · PRO · AXC) ---------- */
+  .edge{margin:22px 0 0;border:1px solid var(--line);border-radius:18px;background:var(--soft);padding:18px 18px 16px;}
+  .edge-head{max-width:940px;}
+  .edge-tag{font-size:10.8px;font-weight:850;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);line-height:1.5;}
+  .edge-h{margin:7px 0 0;font-size:clamp(17px,2vw,21px);font-weight:830;letter-spacing:-.03em;line-height:1.38;color:var(--navy);word-break:keep-all;overflow-wrap:anywhere;}
+  .edge-lead{margin:8px 0 0;font-size:13px;line-height:1.72;color:var(--slate);word-break:keep-all;overflow-wrap:anywhere;}
+  .edge-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px;}
+  .edge-card{min-width:0;border:1px solid var(--line);border-radius:15px;background:#fff;padding:16px 17px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:8px;}
+  .edge-card--gold{border-color:#E6D8BC;background:#FCF9F2;}
+  .edge-top{display:flex;align-items:center;flex-wrap:wrap;gap:7px;}
+  .edge-name{font-size:16px;font-weight:840;color:var(--navy);letter-spacing:-.02em;line-height:1.35;}
+  .edge-badge{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;background:#EEF3FB;color:#1D4ED8;font-size:10.6px;font-weight:800;border:1px solid #D6E2F8;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;}
+  .edge-badge--gold{background:#FDF4DC;color:#7A5314;border-color:#E6C97E;}
+  .edge-p{font-size:12.8px;line-height:1.7;color:var(--slate);word-break:keep-all;overflow-wrap:anywhere;}
+  .edge-p b{color:var(--navy);font-weight:780;}
+  .edge-nums{display:flex;flex-wrap:wrap;gap:10px;}
+  .edge-num{flex:1 1 120px;min-width:0;border:1px solid var(--line-2);border-radius:12px;background:var(--soft);padding:10px 12px;}
+  .edge-num span{display:block;font-size:10.4px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-2);line-height:1.5;}
+  .edge-num b{display:block;font-size:21px;font-weight:850;letter-spacing:-.02em;color:var(--navy);line-height:1.25;}
+  .edge-num--gold{background:#FCF9F2;border-color:#EADFCB;}
+  .edge-num--gold b{color:var(--gold);}
+  .edge-ul{margin:2px 0 0;display:flex;flex-direction:column;gap:7px;}
+  .edge-ul li{position:relative;padding-left:14px;font-size:12.5px;line-height:1.68;color:var(--slate);word-break:keep-all;overflow-wrap:anywhere;}
+  .edge-ul li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--gold);}
+  .edge-ul li b{color:var(--navy);font-weight:780;}
+  .edge-line{margin:0;padding:9px 11px;border-radius:10px;background:#fff;border:1px dashed #D9C39A;font-size:12.2px;line-height:1.62;color:#4A3A20;word-break:keep-all;overflow-wrap:anywhere;}
+  .edge-line b{display:block;color:#7A5314;font-weight:840;}
+  .edge-note{margin:0;font-size:11.7px;font-weight:720;color:#8A5A1F;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere;}
+  .edge-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:auto;padding-top:4px;}
+  .edge .legal-box{margin-top:14px;background:#fff;}
+
   /* ---------- win-win ---------- */
   .ww-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px;}
   .ww-card{border:1px solid var(--line);border-radius:16px;background:#fff;padding:18px;box-shadow:var(--shadow-sm);}
@@ -399,7 +430,7 @@
   .ptn-foot p{margin:0 0 6px;word-break:keep-all;overflow-wrap:anywhere;}
 
   @media (max-width:980px){
-    .tr-grid,.sh-grid,.ww-grid,.cmp,.pd-grid{grid-template-columns:1fr;}
+    .tr-grid,.sh-grid,.ww-grid,.cmp,.pd-grid,.edge-grid{grid-template-columns:1fr;}
     .rm-cross-grid{grid-template-columns:1fr;}
     .ld-grid{grid-template-columns:1fr;}
     .steps{grid-template-columns:repeat(2,minmax(0,1fr));}
@@ -418,6 +449,8 @@
     .chk-grid{grid-template-columns:1fr;}
     .fm-card{padding:16px;}
     .calc-box{padding:14px;}
+    .edge{padding:14px 12px 12px;border-radius:16px;}
+    .edge-card{padding:14px 13px;}
     /* 모바일: 표를 연차별 카드(2열 소형·중형)로 재배치 */
     .rm-wrap{padding:6px;border-radius:16px;}
     .rm-tbl,.rm-tbl tbody,.rm-tbl tr,.rm-tbl th,.rm-tbl td{display:block;width:auto;}
@@ -789,6 +822,41 @@
         <li data-i18n="ptn.sh.li1">실제 입금 후 정산 — 고객 결제·입금 완료 시점 기준(미수금·환불 건 제외).</li>
         <li data-i18n="ptn.sh.li2">요율·조건은 정식 계약 시 서면으로 확정합니다.</li>
       </ul>
+
+      <div class="edge" id="edge">
+        <div class="edge-head">
+          <p class="edge-tag" data-i18n="ptn.edge.tag">GEO · PRO · AXC — 입구 상품 배분 원칙</p>
+          <h3 class="edge-h" data-i18n="ptn.edge.h">GEO는 유료화 시 배분 예정, PRO·AXC는 BPO + Cloud 트랙의 “입구 상품”</h3>
+          <p class="edge-lead" data-i18n="ptn.edge.lead">새 트랙을 따로 모집하는 것이 아니라, 이미 있는 트랙에 자연스럽게 얹히는 입구 상품입니다. 억지로 팔지 않아도 됩니다 — 올려놓고 자고 있을 때 팔리면 보너스입니다.</p>
+        </div>
+        <div class="edge-grid">
+          <article class="edge-card">
+            <div class="edge-top"><h4 class="edge-name">GEO</h4><span class="edge-badge" data-i18n="ptn.edge.geo.badge">현재 무료 입구 · 유료화 시 배분 예정</span></div>
+            <p class="edge-p" data-i18n="ptn.edge.geo.p"><b>geo.aidodo.kr</b> — 지금은 무료 발견 엔진(입구 역할)입니다. 추후 심층 진단·월간 AI 검색 관리 등으로 유료화하면, 데려온 파트너에게 아래 요율로 배분할 예정입니다.</p>
+            <div class="edge-nums">
+              <div class="edge-num"><span data-i18n="ptn.edge.geo.n1k">소개</span><b>15~20%</b></div>
+              <div class="edge-num edge-num--gold"><span data-i18n="ptn.edge.geo.n2k">직접 관리</span><b>25%</b></div>
+            </div>
+            <p class="edge-note" data-i18n="ptn.edge.geo.note">단가 확정 후 적용 · 현재는 무료(지급 0원)</p>
+            <div class="edge-links"><a class="pd-link" href="https://geo.aidodo.kr/" target="_blank" rel="noopener">geo.aidodo.kr ↗</a></div>
+          </article>
+          <article class="edge-card edge-card--gold">
+            <div class="edge-top"><h4 class="edge-name">PRO · AXC</h4><span class="edge-badge edge-badge--gold" data-i18n="ptn.edge.pro.badge">BPO + Cloud 트랙에 자동 포함</span></div>
+            <p class="edge-p" data-i18n="ptn.edge.pro.p">별도 파트너 모집 없이 <b>BPO + Cloud 트랙의 “입구 상품”</b>으로 자동 포함됩니다. <b>pro.aidodo.kr</b>는 억지로 파는 상품이 아니라 “올려놓고 자고 있을 때 팔리는 플랫폼”입니다. <b>axc.aidodo.kr</b>는 가벼운 AX 진단 입구입니다.</p>
+            <ul class="edge-ul">
+              <li data-i18n="ptn.edge.pro.i1"><b>전문가·작가 지인을 PRO에 초대해 두기</b> → 나중에 그분의 상품·진단 매출이 나오면 자동 배분(비율 추후 확정).</li>
+              <li data-i18n="ptn.edge.pro.i2"><b>기업 대표님께는 가벼운 AX 진단(PRO·AXC) 입구로만 가끔 던지기</b> → 단발 소개 30%(1회) + 이후 BPO·Cloud 본계약 전환 시 12개월 20~40% 반복 배분.</li>
+            </ul>
+            <p class="edge-line" data-i18n="ptn.edge.pro.line"><b>1단계 직접 추천 보너스 (다단계 아님 · 2단계 이상 없음)</b>지인(또는 그분의 AI 페르소나)의 수익을 깎지 않고, AIDODO 플랫폼 몫 안에서 감사 보너스를 지급합니다.</p>
+            <p class="edge-note" data-i18n="ptn.edge.pro.note">안 팔면 그만 — 올려놨다 터지면 보너스. 수익 보장은 아닙니다.</p>
+            <div class="edge-links"><a class="pd-link" href="https://pro.aidodo.kr/" target="_blank" rel="noopener">pro.aidodo.kr ↗</a><a class="pd-link" href="https://axc.aidodo.kr/" target="_blank" rel="noopener">axc.aidodo.kr ↗</a></div>
+          </article>
+        </div>
+        <div class="legal-box">
+          <h3 data-i18n="ptn.edge.warn.h">유의</h3>
+          <p data-i18n="ptn.edge.warn.p">GEO 요율(15~20% · 25%)과 PRO 추천 보너스 비율은 추후 단가·정산 기준 확정 후 적용하는 예정치이며, 수익을 보장하지 않습니다. 실제 지급은 고객 입금 확인 및 법률 검토 후 단계적으로 적용됩니다.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1327,7 +1395,7 @@
 </main>
 
 <script src="/assets/i18n.js?v=20261223ptn"></script>
-<script src="/assets/partners-i18n.js?v=20261223b"></script>
+<script src="/assets/partners-i18n.js?v=20261223c"></script>
 <script>
 (function(){
   "use strict";
