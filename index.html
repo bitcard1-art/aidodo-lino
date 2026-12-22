@@ -839,10 +839,62 @@
   .org-stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 10px;text-align:center;box-shadow:var(--shadow-sm);}
   .org-stat b{display:block;font-size:25px;font-weight:850;letter-spacing:-.03em;color:var(--ink);line-height:1.2;}
   .org-stat span{display:block;margin-top:3px;font-size:11.5px;color:var(--muted);line-height:1.5;word-break:keep-all;}
-  .org-all{margin:14px 0 0;text-align:center;}
-  .org-all-a{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;background:var(--navy);color:#fff;font-size:13.5px;font-weight:750;letter-spacing:-.01em;box-shadow:var(--shadow-sm);transition:background .15s ease,transform .15s ease;}
-  .org-all-a:hover{background:var(--navy-2);transform:translateY(-1px);}
-  .org-all-a b{color:#D9BE93;font-weight:800;}
+  .org-all{margin:16px 0 0;text-align:center;}
+  .org-all-a{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;background:linear-gradient(135deg,#F97316,#EA580C);color:#fff;font-size:14.5px;font-weight:820;letter-spacing:-.01em;text-decoration:none;box-shadow:0 12px 26px -12px rgba(234,88,12,.6),var(--shadow-sm);transition:filter .15s ease,transform .15s ease;}
+  .org-all-a:hover{filter:brightness(1.05);transform:translateY(-1px);color:#fff;}
+  .org-all-a b{color:#fff;font-weight:900;}
+  .org-globalsum{margin:12px auto 0;max-width:780px;font-size:12.8px;line-height:1.7;color:var(--slate);text-align:center;word-break:keep-all;overflow-wrap:anywhere;}
+  .org-globalsum a{margin-left:4px;color:#C2410C;font-weight:820;text-decoration:none;border-bottom:1px solid #FDBA74;white-space:nowrap;}
+  .org-globalsum a:hover{color:#9A3412;}
+  html[lang="ja"] .org-globalsum,html[lang="zh"] .org-globalsum{word-break:normal;}
+  /* ---------- organization v5 · 글로벌 276 명단 — 50개국 국가 본부장 49명 + 신규 176명 (2026-12-22) ---------- */
+  #orgGlobal276{margin-top:26px;padding:24px 24px 20px;border-radius:20px;background:linear-gradient(180deg,#FFF9F3,#fff 46%);border:1px solid #F2DAC2;box-shadow:var(--shadow-sm);scroll-margin-top:96px;}
+  .org-global-head h3{font-size:19px;line-height:1.42;letter-spacing:-.026em;color:var(--ink);font-weight:830;word-break:keep-all;overflow-wrap:anywhere;}
+  .org-global-lead{margin-top:7px;font-size:12.8px;line-height:1.72;color:var(--slate);word-break:keep-all;overflow-wrap:anywhere;}
+  .org-global-msg{margin:14px 0 0;font-size:13px;color:var(--muted);}
+  .org-ch-grid,.org-gnew-grid{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;align-items:stretch;}
+  .og-card{display:flex;flex-direction:column;gap:5px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 13px 11px;box-shadow:var(--shadow-sm);}
+  .og-card--ch{border-color:#EAD9C4;background:linear-gradient(180deg,#FFFDF9,#fff);}
+  .og-card:hover{border-color:#D8C2A5;}
+  .og-top{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;min-width:0;}
+  .og-flag{font-size:17px;line-height:1.2;}
+  .og-cc{font-size:11px;font-weight:850;letter-spacing:.04em;color:#8B6231;background:var(--gold-soft);border:1px solid #EADCC6;border-radius:999px;padding:1px 7px;line-height:1.7;white-space:nowrap;}
+  .og-badge{font-size:10.5px;font-weight:800;color:#1D4ED8;background:#E8EFFF;border-radius:999px;padding:1px 7px;line-height:1.7;white-space:nowrap;}
+  .og-badge--ch{color:#8B6231;background:#FDF1E3;}
+  .og-badge--sd{color:#0E5B52;background:#E6F4F1;}
+  .og-name{margin:2px 0 0;font-size:14.5px;font-weight:820;line-height:1.38;letter-spacing:-.02em;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;}
+  .og-name a{color:inherit;text-decoration:none;}
+  .og-name a:hover{color:#B45309;text-decoration:underline;}
+  .og-role{margin:0;font-size:11.6px;line-height:1.58;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere;}
+  html[lang="ja"] #orgGlobal276 .og-role,html[lang="zh"] #orgGlobal276 .og-role{word-break:normal;}
+  .og-foot{margin-top:auto;padding-top:7px;display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;min-width:0;}
+  .og-panc{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:800;color:#8B6231;background:var(--gold-soft);border:1px solid #EADCC6;border-radius:999px;padding:2px 8px;line-height:1.7;text-decoration:none;white-space:nowrap;}
+  .og-panc:hover{background:#F5E7D2;}
+  .og-pf{font-size:10.5px;font-weight:800;color:var(--slate);background:var(--soft);border:1px solid var(--line-2);border-radius:999px;padding:2px 7px;line-height:1.7;white-space:nowrap;}
+  .og-cn{font-size:11px;font-weight:700;color:var(--muted);line-height:1.5;overflow-wrap:anywhere;}
+  .org-global-new{margin-top:26px;padding-top:22px;border-top:1px dashed #E7CFB4;}
+  .org-global-new h3{font-size:17.5px;line-height:1.42;letter-spacing:-.026em;color:var(--ink);font-weight:830;word-break:keep-all;overflow-wrap:anywhere;}
+  .org-gchips{margin-top:12px;display:flex;gap:6px;overflow-x:auto;max-width:100%;padding:2px 2px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;}
+  .og-chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--slate);font:inherit;font-size:12px;font-weight:750;line-height:1.5;cursor:pointer;white-space:nowrap;}
+  .og-chip:hover{border-color:#F0B27A;}
+  .og-chip[aria-pressed="true"]{background:#EA580C;border-color:#EA580C;color:#fff;}
+  .og-chip b{font-weight:850;font-size:11px;opacity:.72;}
+  .og-chip[aria-pressed="true"] b{opacity:.95;}
+  .org-gcount{margin:8px 0 0;font-size:12px;font-weight:700;color:var(--muted);}
+  .org-gmore{margin:14px 0 0;text-align:center;}
+  .org-gmore-btn{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;border:1px solid #F0B27A;background:#FFF4E8;color:#C2410C;font:inherit;font-size:13px;font-weight:820;cursor:pointer;}
+  .org-gmore-btn:hover{background:#FFE9D2;}
+  .org-gmore-btn[hidden]{display:none;}
+  .org-gfoot{margin-top:14px;font-size:12px;color:var(--muted-2);line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;}
+  @media (max-width:720px){
+    .org-all-a{padding:12px 18px;font-size:13.5px;line-height:1.45;text-align:left;}
+    #orgGlobal276{padding:18px 15px 16px;border-radius:16px;}
+    .org-global-head h3{font-size:17px;}
+    .org-global-new h3{font-size:15.5px;}
+    .org-ch-grid,.org-gnew-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;}
+    .og-name{font-size:13.5px;}
+    .og-role{font-size:11px;}
+  }
   .org-div{margin-top:13px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:19px 21px 17px;box-shadow:var(--shadow-sm);
     transition:border-color .16s ease,box-shadow .16s ease;}
   .org-div:hover{border-color:#CFD8E4;box-shadow:var(--shadow);}
@@ -1777,7 +1829,8 @@
         <div class="org-stat" role="listitem"><b>276</b><span data-i18n="org.st4.l">판크 명함 발급 완료</span></div>
       </div>
 
-      <p class="org-all"><a class="org-all-a" href="/org/"><span data-i18n="org.allcta">276명 전체 조직도 보기 — 50개국 · 필터형</span> <b aria-hidden="true">→</b></a></p>
+      <p class="org-all"><a class="org-all-a" href="/org/"><span data-i18n="org.allcta">전체 276명 필터형 조직도 열기 (/org/)</span> <b aria-hidden="true">→</b></a></p>
+      <p class="org-globalsum"><span data-i18n="org.globalsum">👑 50개국 국가 본부장 49명 · 신규 글로벌 조직 176명(매트릭스 144 + 씨앗 32)이 이 섹션 맨 아래에 바로 있습니다.</span> <a href="#orgGlobal276" data-i18n="org.globalsum.a">맨 아래 명단으로 ↓</a></p>
 
       <div class="org-tree">
         <!-- 최상위: 의장 → AI 비서 -->
@@ -2251,6 +2304,27 @@
 
         <p class="org-note" data-i18n="org.note">여기 실린 본부장·팀장·담당·전문 영업·매트릭스·씨앗 275명(AI 직원)은 AI 페르소나이며, 얼굴 사진도 AI로 생성한 가상 인물입니다. 판크 명함은 2026-12-22 기준 276장(의장 1 + AI 직원 275) 발급 완료이고, 신규 176석(matrix 144 + 씨앗 32)은 현지 실명을 부여했으며 50개국 전 나라에 국가 본부장(👑)이 있습니다. 여유 예비군 24석은 로스터에서 제외됩니다. 법적 대표자는 의장 이영도(작가 리노)이며, 계약·결제·법률의 최종 승인은 의장에게 있습니다.</p>
         <p class="org-note org-dir" data-i18n="org.dir">판크 AI 명함 전체 디렉터리(276명 — 의장 포함 · AI 직원 275명 · 50개국 · 2026-12-22 276장 발급 완료): <a href="https://panc.krsys.net" target="_blank" rel="noopener">panc.krsys.net ↗</a> · 276명 통합 조직도: <a href="https://aidodo.kr/org/">aidodo.kr/org/ ↗</a> · 외부 AI 비서는 <a href="https://api.aidodo.kr/mcp" target="_blank" rel="noopener">api.aidodo.kr/mcp</a>의 panc_card_lookup으로 조회·상담·미팅 요청</p>
+
+        <!-- GLOBAL 276 · 50개국 국가 본부장 49명 + 신규 글로벌 조직 176명 (2026-12-22) — agent-routing-276.json 동적 렌더 -->
+        <div class="org-global" id="orgGlobal276" aria-labelledby="orgGlobalTitle">
+          <div class="org-global-head">
+            <p class="eyebrow" data-i18n="org.g.eyebrow">GLOBAL 276 · 50개국</p>
+            <h3 id="orgGlobalTitle" data-i18n="org.g.title">👑 50개국 국가 본부장 (49명)</h3>
+            <p class="org-global-lead" data-i18n="org.g.lead">50개국 전 나라에 국가 본부장(👑)이 있습니다. US·CA, SG·MY, SA·AE는 한 사람이 두 나라를 겸임하고, KR은 고도희 총괄이 겸임합니다. 카드를 누르면 판크(PANC) AI 명함이 열립니다.</p>
+          </div>
+          <div class="org-ch-grid" id="orgChGrid" aria-live="polite"><p class="org-global-msg" data-i18n="org.g.loading">명단을 불러오는 중…</p></div>
+
+          <div class="org-global-new">
+            <p class="eyebrow" data-i18n="org.g.new.eyebrow">NEW GLOBAL 176 · 매트릭스 144 + 씨앗 32</p>
+            <h3 data-i18n="org.g.new.title">신규 글로벌 조직 176명 (매트릭스 144 + 씨앗 32)</h3>
+            <p class="org-global-lead" data-i18n="org.g.new.lead">2026-12-22 신규 발급한 176석입니다. 국가 칩으로 걸러 볼 수 있고, 전체 펼치기로 176명 전원을 볼 수 있습니다. 모두 판크 명함이 있습니다.</p>
+            <div class="org-gchips" id="orgGChips" role="group" aria-label="국가 필터" data-i18n-aria="org.g.filter"></div>
+            <p class="org-gcount" id="orgGCount" aria-live="polite"></p>
+            <div class="org-gnew-grid" id="orgGNewGrid" aria-live="polite"></div>
+            <p class="org-gmore"><button type="button" class="org-gmore-btn" id="orgGMoreBtn" hidden></button></p>
+            <p class="org-gfoot" data-i18n="org.g.foot">모든 명함 링크는 panc.krsys.net 공개 명함입니다. 국가·본부·플랫폼·계층으로 거르는 전체 276명 조직도는 aidodo.kr/org/에서 볼 수 있습니다.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -2621,7 +2695,7 @@
   </div>
 </footer>
 
-<script src="/assets/i18n.js?v=20261222org276b"></script>
+<script src="/assets/i18n.js?v=20261222orgglobal"></script>
 <script src="/assets/eco-world.js?v=20261222countries50"></script>
 <script>
 (function(){
@@ -3151,5 +3225,6 @@
 <!-- AIDODO AI 고객센터 — 전 사이트 공통 임베드 챗봇 (cs.aidodo.kr) -->
 <script src="https://cs.aidodo.kr/widget.js" data-site="aidodo" defer></script>
 <script src="/assets/aidodo-brand.js?v=20261221b" data-brand-story="1" defer></script>
+<script src="/assets/org-global-276.js?v=20261222a" defer></script>
 </body>
 </html>
