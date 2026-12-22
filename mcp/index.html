@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>도도(Dodo) — AI 비서가 AIDODO와 조율하는 연결창구 | AIDODO</title>
-<meta name="description" content="도도(Dodo)는 AI 비서가 AIDODO와 조율하는 기술 창구입니다. Claude·Cursor·ChatGPT 같은 AI 비서가 표준 MCP(Streamable HTTP)로 11대 핵심 플랫폼(AXC·Cloud·BPO·B2B·Trade·PRO·Showcase·KAMF·Pay·GEO·Job)과 대표 허브·통합 고객센터의 서비스와 가격을 조회하고, 서류 요건을 확인하고, GEO 진단·AI별 인용 시험·매장 검색을 돌리고, 사람을 대신해 문의를 접수합니다. 공식 MCP Registry kr.aidodo/aidodo-mcp (등재 최신 1.9.1 · 라이브 서버 1.9.1 · 도구 44개). 슬림 무토큰 엔드포인트 3종(/mcp/public 10도구 · /mcp/playmcp/desk 7도구 · /mcp/playmcp/kamf 1도구)과 고객지원 /support 안내.">
+<meta name="description" content="도도(Dodo)는 AI 비서가 AIDODO와 조율하는 기술 창구입니다. Claude·Cursor·ChatGPT 같은 AI 비서가 표준 MCP(Streamable HTTP)로 11대 핵심 플랫폼(AXC·Cloud·BPO·B2B·Trade·PRO·Showcase·KAMF·Pay·GEO·Job)과 대표 허브·통합 고객센터의 서비스와 가격을 조회하고, 서류 요건을 확인하고, GEO 진단·AI별 인용 시험·매장 검색을 돌리고, 사람을 대신해 문의를 접수합니다. 공식 MCP Registry kr.aidodo/aidodo-mcp (등재 최신 1.9.1 · 라이브 서버 1.9.3 · 도구 46개). 슬림 무토큰 엔드포인트 3종(/mcp/public 10도구 · /mcp/playmcp/desk 7도구 · /mcp/playmcp/kamf 1도구)과 고객지원 /support 안내.">
 <meta name="author" content="이영도(Lino)">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://aidodo.kr/mcp/">
@@ -19,7 +19,7 @@
 <meta property="og:site_name" content="AIDODO · 실전 AX 컨설팅">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="도도(Dodo) — AI 비서가 AIDODO와 조율하는 연결창구">
-<meta property="og:description" content="도도(Dodo)는 AI 비서가 AIDODO와 조율하는 기술 창구입니다. Streamable HTTP MCP 엔드포인트 하나로 11대 핵심 플랫폼(AXC·Cloud·BPO·B2B·Trade·PRO·Showcase·KAMF·Pay·GEO·Job)의 서비스·가격 조회, 서류 요건 확인, GEO 진단·AI별 인용 시험·매장 검색, 문의 접수. 공식 MCP Registry kr.aidodo/aidodo-mcp (등재 최신 1.9.1 · 라이브 서버 1.9.1 · 도구 44개). 슬림 무토큰 엔드포인트 3종(/mcp/public 10도구 · /mcp/playmcp/desk 7도구 · /mcp/playmcp/kamf 1도구)과 고객지원 /support 안내.">
+<meta property="og:description" content="도도(Dodo)는 AI 비서가 AIDODO와 조율하는 기술 창구입니다. Streamable HTTP MCP 엔드포인트 하나로 11대 핵심 플랫폼(AXC·Cloud·BPO·B2B·Trade·PRO·Showcase·KAMF·Pay·GEO·Job)의 서비스·가격 조회, 서류 요건 확인, GEO 진단·AI별 인용 시험·매장 검색, 문의 접수. 공식 MCP Registry kr.aidodo/aidodo-mcp (등재 최신 1.9.1 · 라이브 서버 1.9.3 · 도구 46개). 슬림 무토큰 엔드포인트 3종(/mcp/public 10도구 · /mcp/playmcp/desk 7도구 · /mcp/playmcp/kamf 1도구)과 고객지원 /support 안내.">
 <meta property="og:url" content="https://aidodo.kr/mcp/">
 <meta property="og:image" content="https://aidodo.kr/assets/og-aidodo.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -115,7 +115,7 @@
 <div class="container mcp-body">
 
   <h2>슬림 엔드포인트 3종 (무토큰)</h2>
-  <p class="sub">전체 서버 <code>https://api.aidodo.kr/mcp</code>(44도구)는 그대로 두고, AI 디렉토리·심사 제출용으로 도구를 추린 <strong>무토큰 엔드포인트 3개</strong>를 함께 엽니다. 셋 다 로그인·토큰 없이 바로 동작하며, 응답 규격·가드레일(PPR 사람 승인·보장 표현 금지·<code>forbidden_action</code>)은 전체 서버와 같습니다. 도구별 자세한 설명은 아래 <a href="#tools">도구 44개</a> 표를 참고하세요.</p>
+  <p class="sub">전체 서버 <code>https://api.aidodo.kr/mcp</code>(46도구 · 1.9.3)는 그대로 두고, AI 디렉토리·심사 제출용으로 도구를 추린 <strong>무토큰 엔드포인트 3개</strong>를 함께 엽니다. 셋 다 로그인·토큰 없이 바로 동작하며, 응답 규격·가드레일(PPR 사람 승인·보장 표현 금지·<code>forbidden_action</code>)은 전체 서버와 같습니다. 도구별 자세한 설명은 아래 <a href="#tools">도구 46개</a> 표를 참고하세요.</p>
   <div class="table-scroll">
   <table class="t">
     <thead><tr><th>엔드포인트</th><th>도구</th><th>하는 일</th></tr></thead>
@@ -128,8 +128,8 @@
   </div>
   <p class="sub">그 밖의 엔드포인트: <code>/mcp/trade</code>(글로벌 AI 무역장터 10도구) · <code>/mcp/readonly</code>(읽기 전용 25도구) · <code>/mcp/kakao</code>(PlayMCP 10도구). 고객지원·제출 문의는 <a href="/support">/support</a> · <a href="https://cs.aidodo.kr/">cs.aidodo.kr</a>.</p>
 
-  <h2 id="tools">도구 44개 (PANC 5종 포함)</h2>
-  <p class="sub">2026-12-21 라이브 tools/list 기준(서버 1.9.1). 서비스·요건 2 · 접수·상태 2 · GEO 2 · KAMF 3 · B2B 4 · BPO 2(업무 접수·서비스 조회) · PRO 3 · Showcase 2 · 영업·관리 4 · 기업 CS 1 · 무역·조달·DB 5 · PANC 5(판크 명함 조회·상담·사전 조율·미팅 요청·상태 조회) · Job 3(사례 검색·도시 가이드·리뷰) · Pay 3(가드레일·x402 카탈로그·견적) · AXC 1 · Cloud 1 · CS 1. 인증: 무토큰 33(공개 29(PANC 5 포함) · 게스트 2(B2B 견적·사전조율) · 사례키 2(문서함)) · 위임 토큰(dt_…) 10 · admin 1. 무역·조달·DB 조회는 모두 읽기 전용이고, 접수는 '문의'이며, 가격·일정·계약·결제는 사람의 회신으로만 확정됩니다.</p>
+  <h2 id="tools">도구 46개 (PANC 5종 포함)</h2>
+  <p class="sub">2026-12-22 라이브 tools/list 기준(서버 1.9.3). 서비스·요건 2 · 접수·상태 2 · GEO 2 · KAMF 3 · B2B 4 · BPO 2(업무 접수·서비스 조회) · PRO 3 · Showcase 2 · 영업·관리 4 · 기업 CS 1 · 무역·조달·DB 5 · PANC 5(판크 명함 조회·상담·사전 조율·미팅 요청·상태 조회) · Job 3(사례 검색·도시 가이드·리뷰) · Pay 3(가드레일·x402 카탈로그·견적) · AXC 1 · Cloud 1 · CS 1. 인증: 무토큰 33(공개 29(PANC 5 포함) · 게스트 2(B2B 견적·사전조율) · 사례키 2(문서함)) · 위임 토큰(dt_…) 10 · admin 1. 무역·조달·DB 조회는 모두 읽기 전용이고, 접수는 '문의'이며, 가격·일정·계약·결제는 사람의 회신으로만 확정됩니다.</p>
   <div class="table-scroll">
   <table class="t">
     <thead><tr><th>도구</th><th>성격</th><th>하는 일</th></tr></thead>
@@ -193,8 +193,8 @@ curl -s -X POST https://api.aidodo.kr/mcp \
   <div class="lis">
     <div class="li">
       <p class="k">Official MCP Registry</p>
-      <b>kr.aidodo/aidodo-mcp</b> <span style="opacity:.7">최신 등재 1.9.1 · 라이브 서버 1.9.1</span>
-      <p>modelcontextprotocol 공식 레지스트리에 active 상태로 등재 — 최신 게시 1.9.1(2026-12-21) · 라이브 서버 1.9.1 · 도구 <b>44개</b>(무토큰 33개 = 공개 29 · 게스트 2 · 사례키 2, 위임 토큰 10 · admin 1 · PANC 5종 포함) · 엔드포인트 <code>https://api.aidodo.kr/mcp</code> · 슬림 무토큰 3종(<code>/mcp/public</code> 10 · <code>/mcp/playmcp/desk</code> 7 · <code>/mcp/playmcp/kamf</code> 1). <a href="https://registry.modelcontextprotocol.io/?q=kr.aidodo" target="_blank" rel="noopener">레지스트리에서 보기</a></p>
+      <b>kr.aidodo/aidodo-mcp</b> <span style="opacity:.7">최신 등재 1.9.1 · 라이브 서버 1.9.3</span>
+      <p>modelcontextprotocol 공식 레지스트리에 active 상태로 등재 — 최신 게시 1.9.1(2026-12-21) · 라이브 서버 1.9.3 · 도구 <b>46개</b>(무토큰 33개 = 공개 29 · 게스트 2 · 사례키 2, 위임 토큰 10 · admin 1 · PANC 5종 포함) · 엔드포인트 <code>https://api.aidodo.kr/mcp</code> · 슬림 무토큰 3종(<code>/mcp/public</code> 10 · <code>/mcp/playmcp/desk</code> 7 · <code>/mcp/playmcp/kamf</code> 1). <a href="https://registry.modelcontextprotocol.io/?q=kr.aidodo" target="_blank" rel="noopener">레지스트리에서 보기</a></p>
     </div>
     <div class="li">
       <p class="k">Glama</p>
