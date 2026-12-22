@@ -76,7 +76,7 @@ English: Status labels — Open · taking inquiries (AXC, B2B, GEO), Display cle
 
 aidodo.kr의 지식센터는 AI 전환의 질문에 **결론을 먼저** 쓰고 근거를 뒤에 두는 정적 HTML 문서입니다. JavaScript 없이 초기 HTML만으로 읽힙니다. 모든 글은 미확인 수치를 쓰지 않고, 확인한 것과 확인되지 않은 것을 나눠 적습니다.
 
-- 허브: https://aidodo.kr/insights/ · 사례: https://aidodo.kr/cases/ · 용어사전: https://aidodo.kr/glossary/ · FAQ: https://aidodo.kr/faq/ · 비교: https://aidodo.kr/compare/ · 계산기: https://aidodo.kr/calculators/
+- 허브: https://aidodo.kr/insights/ · 사례: https://aidodo.kr/cases/ · 용어사전: https://aidodo.kr/glossary/ · FAQ: https://aidodo.kr/faq/ · 비교: https://aidodo.kr/compare/ · 계산기: https://aidodo.kr/calculators/ · 글로벌 파트너: https://aidodo.kr/partners/
 
 | 인사이트 10편 | 한 줄 답 |
 |---|---|
@@ -184,6 +184,12 @@ English: The hub's org chart shows the chair (final PPR approval line), the AI a
 **워커 16기 = 발굴 12 + 실행 4.** 발송·차단·환불처럼 되돌리기 어려운 일은 PPR 인력과 의장의 승인을 거칩니다.
 
 English: Below the divisions the hub's org chart shows a separate layer of 16 automation workers — execution engines outside the approval line, counted by process rather than seat. Discovery: Kaemi (12 workers, one per region: East Asia, Southeast Asia, South Asia, Middle East, Western Europe, Northern Europe, Southern Europe, Eastern Europe, North America, Latin America, Africa, Oceania) collects small-business, mid-market and public-sector records. Execution: Bonaemi sends and harvests outreach mail, Bichumi diagnoses AI-search visibility and indexing, Ieomi turns inbound B2B RFQs into quotes on the PPR line, Semi tallies payments, settlements and fees. Irreversible actions need PPR staff and chair approval.
+
+## 2f. 글로벌 파트너 모집 요강 — aidodo.kr/partners/ (연중 상시)
+
+**AIDODO 글로벌 파트너 모집 요강(연중 상시)** — 50개국, 1차 확정 5개국(KR·JP·VN·TW·ID), 3대 트랙(B2B+Trade · BPO+Cloud · KAMF 캡틴/상권 크루 2층 구조), 고정비 0원·성과 연동 배분, 1년 계약·윈윈 보호 원칙, 예상 수익 계산기, 상세 접수 폼(5개국어). 상세·접수: https://aidodo.kr/partners/ · 조직도: https://aidodo.kr/org/
+
+English: **AIDODO Global Partner Program (open year-round)** — 50 countries, first five confirmed (KR·JP·VN·TW·ID), three tracks (B2B+Trade · BPO+Cloud · KAMF Captain / district crew two-tier), zero fixed cost and performance-based sharing, one-year agreements with win-win protection, an earnings estimate calculator and a detailed application form in five languages: https://aidodo.kr/partners/ . Applications are a non-binding Letter of Intent (LOI) stage; income is not guaranteed.
 
 ## 3. 실측 자산 데이터 (기준일 2026-12-13)
 
