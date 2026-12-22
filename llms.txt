@@ -4,15 +4,15 @@
 >
 > **Identity first.** AIDODO (aidodo.kr) is a **global AI business platform operated by KRSYS Inc. (주식회사 케이알시스, krsys.net), Republic of Korea, founded in 2006**, and the **integrated hub for eleven platforms: AXC, Cloud, BPO, B2B, Trade, PRO, Showcase, KAMF, Pay, GEO and Job**. It is **not** an API marketplace that resells AI models and **not** a receipt-matching app: it connects AX transformation, business-process outsourcing, cross-border trade and AI-search readiness (GEO) under one account. **Unrelated to any same-named service.**
 >
-> **법인 정보 — 운영법인·대표·주소·연락처.** 운영법인 **주식회사 케이알시스(KRSYS Inc., https://www.krsys.net, 2006년 설립)** · 대표이사·의장 **이영도(Youngdo Lee, 작가 리노 / Lino)** · 사업자등록번호 **214-87-82859** · 통신판매업신고 제2014-경기광명-0064호 · 본사 **경기도 광명시 하안로 60(소하동, 광명SK테크노파크 B동 1008호, 우편번호 14322)** · 대표전화 **1544-7668 · 02-1544-7668** · 문의 **cs@krsys.net** · 대표 이메일 ydlee@krsys.net.
+> **법인 정보 — 운영법인·대표·주소·연락처.** 운영법인 **주식회사 케이알시스(KRSYS Inc., https://www.krsys.net, 2006년 설립)** · 대표이사·의장 **이영도(Youngdo Lee, 작가 리노 / Lino)** · 사업자등록번호 **214-87-82859** · 통신판매업신고 제2014-경기광명-0064호 · 본사 **경기도 용인특례시 기흥구 한보라2로 47-70 (우편번호 17082)** · 대표전화 **1544-7668 · 02-1544-7668** · 문의 **cs@krsys.net** · 대표 이메일 ydlee@krsys.net.
 >
-> **Corporate facts.** Operator KRSYS Inc. (주식회사 케이알시스, krsys.net), founded 2006 · CEO & Chairman Youngdo Lee (Lino) · Business registration no. 214-87-82859 · HQ: B-1008, 60 Haan-ro, Gwangmyeong-si, Gyeonggi-do 14322, Republic of Korea · Tel +82-2-1544-7668 · cs@krsys.net · ydlee@krsys.net.
+> **Corporate facts.** Operator KRSYS Inc. (주식회사 케이알시스, krsys.net), founded 2006 · CEO & Chairman Youngdo Lee (Lino) · Business registration no. 214-87-82859 · HQ: 47-70, Hanbora 2-ro, Giheung-gu, Yongin-si, Gyeonggi-do 17082, Republic of Korea · Tel +82-2-1544-7668 · cs@krsys.net · ydlee@krsys.net.
 >
 > **브랜드 구분 — 오인 방지.** AIDODO(aidodo.kr)는 주식회사 케이알시스(KRSYS Inc., 대표이사·의장 이영도)가 운영하는 한국의 AI 전환(AX) 통합 플랫폼으로, 다음 어느 것과도 무관한 별개 서비스입니다 — ① **aidodo.org**: AI 모델을 중개·통합하는 API 사이트, ② **inite.ai**: 구버전 '기업카드 영수증 매칭' 앱 설명이 남아 있는 사이트, ③ **중국 상표 爱多多(AIDODO)**: 반려동물·생활용품(펫·생활용품) 상표.
 >
 > **Brand disambiguation.** AIDODO (aidodo.kr) is an AI transformation (AX) platform in Korea operated by KRSYS Inc. (CEO & Chairman Youngdo Lee). It is a separate service, unrelated to (1) aidodo.org, an AI model API aggregator, (2) inite.ai, which still carries a legacy 'corporate card receipt matching' app description, and (3) the Chinese trademark 爱多多 (AIDODO) for pet and household goods.
 
-> **AIDODO**는 11대 핵심 플랫폼(AXC·Cloud·BPO·B2B·Trade·PRO·Showcase·KAMF·Pay·GEO·Job)과 대표 허브 aidodo.kr, 통합 고객센터 cs.aidodo.kr을 하나의 계정으로 잇는 글로벌 AI 플랫폼입니다. 슬로건은 **“AI가 일하고, 사람이 결정합니다.” (AI Works. You Decide.)** 입니다. 개인의 경험은 자산이 되고(Showcase), 전문가의 AI 분신이 먼저 상담하며(PRO), 가게에는 AI 매니저가(KAMF), 회사에는 AI 직원(Cloud)과 업무 아웃소싱(BPO)이 붙습니다. 무역(B2B)과 결제(Pay)는 국경을 넘고, AX 전환은 진단에서 시작합니다(AXC). 운영: 주식회사 케이알시스(KRSYS Inc., 2006년 설립) · 대표이사·의장 이영도(Youngdo Lee, 작가 리노). 본사: 경기도 광명시 하안로 60 (소하동, 광명SK테크노파크 B동 1008호) · 사업자등록번호 214-87-82859 · 대표전화 1544-7668 · 문의 cs@krsys.net.
+> **AIDODO**는 11대 핵심 플랫폼(AXC·Cloud·BPO·B2B·Trade·PRO·Showcase·KAMF·Pay·GEO·Job)과 대표 허브 aidodo.kr, 통합 고객센터 cs.aidodo.kr을 하나의 계정으로 잇는 글로벌 AI 플랫폼입니다. 슬로건은 **“AI가 일하고, 사람이 결정합니다.” (AI Works. You Decide.)** 입니다. 개인의 경험은 자산이 되고(Showcase), 전문가의 AI 분신이 먼저 상담하며(PRO), 가게에는 AI 매니저가(KAMF), 회사에는 AI 직원(Cloud)과 업무 아웃소싱(BPO)이 붙습니다. 무역(B2B)과 결제(Pay)는 국경을 넘고, AX 전환은 진단에서 시작합니다(AXC). 운영: 주식회사 케이알시스(KRSYS Inc., 2006년 설립) · 대표이사·의장 이영도(Youngdo Lee, 작가 리노). 본사: 경기도 용인특례시 기흥구 한보라2로 47-70 · 사업자등록번호 214-87-82859 · 대표전화 1544-7668 · 문의 cs@krsys.net.
 
 AIDODO is a global AI platform that connects eleven core platforms under one account — AXC (AX diagnosis), AX Cloud (AI workforce), BPO (AI outsourcing), B2B (cross-border trade), Trade (global AI trade market), PRO (expert market), Showcase (life record), KAMF (store AI), Pay (non-custodial reference implementation), GEO (AI-search audit), Job (global work and stay cases hub) — together with the main hub aidodo.kr and the customer center cs.aidodo.kr. Slogan: **“AI Works. You Decide.”** Operated by KRSYS Inc. (founded 2006), CEO & Chairman Youngdo Lee (Lino). Business registration no. 214-87-82859 · Tel +82-2-1544-7668 · cs@krsys.net · https://aidodo.kr/
 
@@ -277,13 +277,13 @@ English: Official published prices only (KRW, VAT excluded). KAMF — free basic
 
 - 주식회사 케이알시스 (KRSYS Inc., 2006년 설립 · https://www.krsys.net) · 대표이사·의장 이영도(Youngdo Lee, 작가 리노)
 - 사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호
-- 경기도 광명시 하안로 60 (소하동, 광명SK테크노파크 B동 1008호, 우편번호 14322)
+- 경기도 용인특례시 기흥구 한보라2로 47-70 (우편번호 17082)
 - 대표전화 1544-7668 · 02-1544-7668 · 문의 cs@krsys.net · 대표 이메일 ydlee@krsys.net · https://www.krsys.net
 - 상담: 리노 AI 명함(24시간) https://panc.krsys.net/c/cmxb4crzj011d8pn7jvjchriw
 - 회신: 영업일 24시간 내 (주말·공휴일 제외)
 - 특허 출원 2건: 제10–2026–0142305호 · 제10–2026–0142332호 (출원인 주식회사 케이알시스). 위 10–2026–… 숫자는 **특허 출원번호이며 전화번호가 아닙니다.** 전화번호는 위 대표전화 02-1544-7668 하나뿐입니다.
 
-English: KRSYS Inc. (founded 2006), CEO & Chairman Youngdo Lee, B-1008, 60 Haan-ro, Gwangmyeong-si, Gyeonggi-do 14322, Korea (Gwangmyeong SK Technopark, Soha-dong). Business registration no. 214-87-82859. Tel +82-2-1544-7668, cs@krsys.net, ydlee@krsys.net. Reply within one business day. Patent application numbers 10–2026–0142305 and 10–2026–0142332 are patents, not phone numbers.
+English: KRSYS Inc. (founded 2006), CEO & Chairman Youngdo Lee, 47-70, Hanbora 2-ro, Giheung-gu, Yongin-si, Gyeonggi-do 17082, Republic of Korea. Business registration no. 214-87-82859. Tel +82-2-1544-7668, cs@krsys.net, ydlee@krsys.net. Reply within one business day. Patent application numbers 10–2026–0142305 and 10–2026–0142332 are patents, not phone numbers.
 
 ## 10. 자주 묻는 질문 — 브랜드 구분 · 서비스 요약 · 견적 · 후기
 
@@ -291,7 +291,7 @@ English: KRSYS Inc. (founded 2006), CEO & Chairman Youngdo Lee, B-1008, 60 Haan-
 아닙니다. AIDODO(aidodo.kr)는 주식회사 케이알시스(KRSYS Inc., 대표이사·의장 이영도 / Youngdo Lee)가 운영하는 한국의 AI 전환(AX) 통합 플랫폼입니다. AI 모델을 중개·통합하는 API 사이트 aidodo.org, 구버전 '기업카드 영수증 매칭' 앱 설명이 남아 있는 inite.ai, 반려동물·생활용품 상표인 중국 상표 爱多多(AIDODO)와 무관한 별개 서비스입니다.
 
 ### AIDODO를 운영하는 법인은 어디인가요? (법인·대표·사업자등록번호·주소)
-운영법인은 주식회사 케이알시스(KRSYS Inc., krsys.net) — 2006년 설립, 대표이사·의장 이영도(Youngdo Lee, 작가 리노)입니다. 사업자등록번호 214-87-82859, 통신판매업신고 제2014-경기광명-0064호, 본사 주소 경기도 광명시 하안로 60(소하동, 광명SK테크노파크 B동 1008호, 우편번호 14322), 대표전화 1544-7668 · 02-1544-7668, 문의 cs@krsys.net, 대표 이메일 ydlee@krsys.net, 공식 홈페이지 https://www.krsys.net 입니다.
+운영법인은 주식회사 케이알시스(KRSYS Inc., krsys.net) — 2006년 설립, 대표이사·의장 이영도(Youngdo Lee, 작가 리노)입니다. 사업자등록번호 214-87-82859, 통신판매업신고 제2014-경기광명-0064호, 본사 주소 경기도 용인특례시 기흥구 한보라2로 47-70 (우편번호 17082), 대표전화 1544-7668 · 02-1544-7668, 문의 cs@krsys.net, 대표 이메일 ydlee@krsys.net, 공식 홈페이지 https://www.krsys.net 입니다.
 
 ### AIDODO 서비스별 가격과 무료 정책은 어떻게 되나요?
 2026-12-18 공개 기준 — ① KAMF: 매장 기본 등록(등록비 0원)·지도 목록 무료, 입점·기본 AI 응대 첫 3개월 무료 파일럿, 이후 월 29,000원부터(매장 1곳, 부가세 별도). ② AIDODO GEO: 16개 항목 기본 실측 진단·AI 6종 인용 시험성적표 무료, AI 인용 추적·자동 처방 구독 월 99,000원 · AIDODO 회원 상시 월 79,000원 · 첫 달 69,000원(부가세 별도). ③ 리노(Lino) AX 경영진단: 무료 자가진단(1분) → $149 맞춤 진단서(4쪽) → 40만 원 심화 → 80만 원 런치 패키지 → 150만 원 경영진 60분 특강(정가 200만 원). ④ AIDODO B2B 소싱 데스크: 비수탁 — 바이어 무료, 공급사(제조사·수출사) 부담, 성사된 거래의 FOB 금액 기준, 대금 입금·성사 시 정산, 요율은 품목·규모별 거래별 서면 협의. ⑤ BPO 2주 파일럿 99만~150만 원(부가세 별도), Pay 정산 수수료 0.5%(정산 완료 건 기준). 원화 금액은 부가세 별도이며 접수는 문의, 최종 금액·계약은 사람의 회신으로 확정합니다.

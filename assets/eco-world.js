@@ -29,7 +29,7 @@
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
   var HUBS = [
-    { k: 'gm', n: '광명·서울', lon: 126.87, lat: 37.42, s: 1.00, lx: 0.0, ly: -1.55, primary: true },
+    { k: 'gm', n: '용인·서울', lon: 127.10, lat: 37.28, s: 1.00, lx: 0.0, ly: -1.55, primary: true },
     { k: 'nt', n: '나트랑', lon: 109.19, lat: 12.24, s: 0.78, lx: 0.0, ly: -1.55, m: 'r' },
     { k: 'tk', n: '도쿄', lon: 139.69, lat: 35.68, s: 0.82, lx: 0.0, ly: 1.75 },
     { k: 'sg', n: '싱가포르', lon: 103.82, lat: 1.35, s: 0.82, lx: 0.0, ly: 1.8 },
@@ -92,37 +92,37 @@
 
   var L10N = {
     ko: {
-      hubs: { gm: '광명·서울', nt: '나트랑', tk: '도쿄', sg: '싱가포르', db: '두바이', fr: '프랑크푸르트', ld: '런던', ny: '뉴욕', sv: '실리콘밸리' },
+      hubs: { gm: '용인·서울', nt: '나트랑', tk: '도쿄', sg: '싱가포르', db: '두바이', fr: '프랑크푸르트', ld: '런던', ny: '뉴욕', sv: '실리콘밸리' },
       roles: {
-        gm: '본사 · 통합 허브 (광명)', nt: '베트남 권역 거점', tk: '일본 권역 거점', sg: '동남아 · 결제·정산 라우팅',
+        gm: '본사 · 통합 허브 (용인)', nt: '베트남 권역 거점', tk: '일본 권역 거점', sg: '동남아 · 결제·정산 라우팅',
         db: '중동 무역 거점', fr: '유럽 대륙 무역 거점', ld: '글로벌 정산 라우팅', ny: '북미 바이어 · 결제 거점', sv: 'AI · 데이터 기술 거점'
       }
     },
     en: {
-      hubs: { gm: 'Gwangmyeong·Seoul', nt: 'Nha Trang', tk: 'Tokyo', sg: 'Singapore', db: 'Dubai', fr: 'Frankfurt', ld: 'London', ny: 'New York', sv: 'Silicon Valley' },
+      hubs: { gm: 'Yongin·Seoul', nt: 'Nha Trang', tk: 'Tokyo', sg: 'Singapore', db: 'Dubai', fr: 'Frankfurt', ld: 'London', ny: 'New York', sv: 'Silicon Valley' },
       roles: {
-        gm: 'HQ · integrated hub (Gwangmyeong)', nt: 'Vietnam region node', tk: 'Japan region node', sg: 'Southeast Asia · payment & settlement routing',
+        gm: 'HQ · integrated hub (Yongin)', nt: 'Vietnam region node', tk: 'Japan region node', sg: 'Southeast Asia · payment & settlement routing',
         db: 'Middle East trade node', fr: 'Continental Europe trade node', ld: 'Global settlement routing', ny: 'North America buyers & payments node', sv: 'AI & data technology node'
       }
     },
     vi: {
-      hubs: { gm: 'Gwangmyeong·Seoul', nt: 'Nha Trang', tk: 'Tokyo', sg: 'Singapore', db: 'Dubai', fr: 'Frankfurt', ld: 'London', ny: 'New York', sv: 'Thung lũng Silicon' },
+      hubs: { gm: 'Yongin·Seoul', nt: 'Nha Trang', tk: 'Tokyo', sg: 'Singapore', db: 'Dubai', fr: 'Frankfurt', ld: 'London', ny: 'New York', sv: 'Thung lũng Silicon' },
       roles: {
-        gm: 'Trụ sở · cổng tích hợp (Gwangmyeong)', nt: 'Nút khu vực Việt Nam', tk: 'Nút khu vực Nhật Bản', sg: 'Đông Nam Á · định tuyến thanh toán & quyết toán',
+        gm: 'Trụ sở · cổng tích hợp (Yongin)', nt: 'Nút khu vực Việt Nam', tk: 'Nút khu vực Nhật Bản', sg: 'Đông Nam Á · định tuyến thanh toán & quyết toán',
         db: 'Nút thương mại Trung Đông', fr: 'Nút thương mại châu Âu lục địa', ld: 'Định tuyến quyết toán toàn cầu', ny: 'Nút người mua & thanh toán Bắc Mỹ', sv: 'Nút công nghệ AI & dữ liệu'
       }
     },
     ja: {
-      hubs: { gm: '光明・ソウル', nt: 'ニャチャン', tk: '東京', sg: 'シンガポール', db: 'ドバイ', fr: 'フランクフルト', ld: 'ロンドン', ny: 'ニューヨーク', sv: 'シリコンバレー' },
+      hubs: { gm: '龍仁・ソウル', nt: 'ニャチャン', tk: '東京', sg: 'シンガポール', db: 'ドバイ', fr: 'フランクフルト', ld: 'ロンドン', ny: 'ニューヨーク', sv: 'シリコンバレー' },
       roles: {
-        gm: '本社・統合ハブ（光明）', nt: 'ベトナム圏ノード', tk: '日本圏ノード', sg: '東南アジア・決済・精算ルーティング',
+        gm: '本社・統合ハブ（龍仁）', nt: 'ベトナム圏ノード', tk: '日本圏ノード', sg: '東南アジア・決済・精算ルーティング',
         db: '中東貿易ノード', fr: '欧州大陸貿易ノード', ld: 'グローバル精算ルーティング', ny: '北米バイヤー・決済ノード', sv: 'AI・データ技術ノード'
       }
     },
     zh: {
-      hubs: { gm: '光明·首尔', nt: '芽庄', tk: '东京', sg: '新加坡', db: '迪拜', fr: '法兰克福', ld: '伦敦', ny: '纽约', sv: '硅谷' },
+      hubs: { gm: '龙仁·首尔', nt: '芽庄', tk: '东京', sg: '新加坡', db: '迪拜', fr: '法兰克福', ld: '伦敦', ny: '纽约', sv: '硅谷' },
       roles: {
-        gm: '总部·统一枢纽（光明）', nt: '越南区域节点', tk: '日本区域节点', sg: '东南亚·支付结算路由',
+        gm: '总部·统一枢纽（龍仁）', nt: '越南区域节点', tk: '日本区域节点', sg: '东南亚·支付结算路由',
         db: '中东贸易节点', fr: '欧洲大陆贸易节点', ld: '全球结算路由', ny: '北美买家·支付节点', sv: 'AI·数据技术节点'
       }
     }
