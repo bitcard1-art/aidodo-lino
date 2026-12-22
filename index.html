@@ -895,6 +895,31 @@
     .og-name{font-size:13.5px;}
     .og-role{font-size:11px;}
   }
+  /* ---------- organization v6 · 무인 자동 워커 조직 14종 (#orgWorkers, 2026-12-22 확정) ---------- */
+  #orgWorkers{margin-top:26px;padding:24px 24px 20px;border-radius:20px;background:linear-gradient(180deg,#F4F8FF,#fff 46%);border:1px solid #D5E0F2;box-shadow:var(--shadow-sm);scroll-margin-top:96px;}
+  .org-wk2-head h3{font-size:19px;line-height:1.42;letter-spacing:-.026em;color:var(--ink);font-weight:830;word-break:keep-all;overflow-wrap:anywhere;}
+  .org-wk2-split{margin-top:11px;padding:9px 12px;border-radius:10px;background:#FFF7EC;border:1px solid #F5DCBF;font-size:12.4px;line-height:1.65;color:#7A4A12;font-weight:650;word-break:keep-all;overflow-wrap:anywhere;}
+  .org-wk2-grid{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;align-items:stretch;}
+  .ow-card{display:flex;flex-direction:column;gap:5px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 13px 11px;box-shadow:var(--shadow-sm);}
+  .ow-card--new{border-color:#BFD1F5;background:linear-gradient(180deg,#F7FAFF,#fff);}
+  .ow-top{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;}
+  .ow-code{font-size:10.5px;font-weight:850;letter-spacing:.05em;color:var(--muted-2);}
+  .ow-badge{font-size:10px;font-weight:850;letter-spacing:.04em;color:#1D4ED8;background:#E8EFFF;border-radius:999px;padding:1px 7px;line-height:1.7;white-space:nowrap;}
+  .ow-badge--new{color:#fff;background:#1D4ED8;}
+  .ow-name{margin:1px 0 0;font-size:15px;font-weight:830;line-height:1.35;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;}
+  .ow-role{margin:0;font-size:11.8px;line-height:1.6;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere;}
+  html[lang="ja"] #orgWorkers .ow-role,html[lang="zh"] #orgWorkers .ow-role{word-break:normal;}
+  .ow-foot{margin-top:auto;padding-top:7px;display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;}
+  .ow-axis{font-size:10.5px;font-weight:800;color:#0E5B52;background:#E6F4F1;border-radius:999px;padding:2px 8px;line-height:1.7;white-space:nowrap;}
+  .ow-when{font-size:10.5px;font-weight:700;color:var(--slate);background:var(--soft);border:1px solid var(--line-2);border-radius:999px;padding:2px 7px;line-height:1.7;white-space:nowrap;}
+  .org-wk2-foot{margin-top:14px;font-size:12px;color:var(--muted-2);line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;}
+  @media (max-width:720px){
+    #orgWorkers{padding:18px 15px 16px;border-radius:16px;}
+    .org-wk2-head h3{font-size:17px;}
+    .org-wk2-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;}
+    .ow-name{font-size:13.5px;}
+    .ow-role{font-size:11px;}
+  }
   .org-div{margin-top:13px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:19px 21px 17px;box-shadow:var(--shadow-sm);
     transition:border-color .16s ease,box-shadow .16s ease;}
   .org-div:hover{border-color:#CFD8E4;box-shadow:var(--shadow);}
@@ -1830,7 +1855,7 @@
       </div>
 
       <p class="org-all"><a class="org-all-a" href="/org/"><span data-i18n="org.allcta">전체 276명 필터형 조직도 열기 (/org/)</span> <b aria-hidden="true">→</b></a></p>
-      <p class="org-globalsum"><span data-i18n="org.globalsum">👑 50개국 국가 본부장 49명 · 신규 글로벌 조직 176명(매트릭스 144 + 씨앗 32)이 이 섹션 맨 아래에 바로 있습니다.</span> <a href="#orgGlobal276" data-i18n="org.globalsum.a">맨 아래 명단으로 ↓</a></p>
+      <p class="org-globalsum"><span data-i18n="org.globalsum">👑 50개국 국가 본부장 49명 · 신규 글로벌 조직 176명(매트릭스 144 + 씨앗 32) · 무인 자동 워커 14종이 이 섹션 맨 아래에 바로 있습니다.</span> <a href="#orgGlobal276" data-i18n="org.globalsum.a">맨 아래 명단으로 ↓</a></p>
 
       <div class="org-tree">
         <!-- 최상위: 의장 → AI 비서 -->
@@ -2325,6 +2350,103 @@
             <p class="org-gfoot" data-i18n="org.g.foot">모든 명함 링크는 panc.krsys.net 공개 명함입니다. 국가·본부·플랫폼·계층으로 거르는 전체 276명 조직도는 aidodo.kr/org/에서 볼 수 있습니다.</p>
           </div>
         </div>
+
+        <!-- 무인 자동 워커 조직 14종 (2026-12-22 확정 · work/agents/shared/workers-roster-20261222.md) -->
+        <div class="org-wk2" id="orgWorkers" aria-labelledby="orgWorkersTitle">
+          <div class="org-wk2-head">
+            <p class="eyebrow" data-i18n="org.wk2.eyebrow">AUTONOMOUS WORKERS · 2026-12-22 확정</p>
+            <h3 id="orgWorkersTitle" data-i18n="org.wk2.title">무인 자동 워커 조직 — 14종 (신설·확정 6종 + 기존 8종)</h3>
+            <p class="org-global-lead" data-i18n="org.wk2.lead">기존 8종 + 2026-12-22 신설·명명 확정 6종 = 14종. 모두 판크 명함 없이 백그라운드에서 자동 가동하는 실행 워커입니다.</p>
+            <p class="org-wk2-split" data-i18n="org.wk2.split">채굴 2호기 분리 — 버지니아 채굴 2호기(us-east-1 · aidodo-miner-us-east): 미주·유럽·중동·아프리카 33개국 / 기존 캐리(서울 1호기): 아시아·오세아니아 17개국 — IP·지역 분리, 합계 50개국.</p>
+          </div>
+          <div class="org-wk2-grid">
+            <article class="ow-card">
+              <div class="ow-top"><span class="ow-code">W01</span></div>
+              <h4 class="ow-name" data-i18n="org.wk2.n1">캐미</h4>
+              <p class="ow-role" data-i18n="org.wk2.r1">해외 매장·리드 순환 수집</p>
+              <div class="ow-foot"><span class="ow-axis" data-i18n="org.wk2.a1">발굴</span><span class="ow-when" data-i18n="org.wk2.t1">매일 02:05</span></div>
+            </article>
+            <article class="ow-card">
+              <div class="ow-top"><span class="ow-code">W02</span></div>
+              <h4 class="ow-name" data-i18n="org.wk2.n2">캐리</h4>
+              <p class="ow-role" data-i18n="org.wk2.r2">무료 공개 홈페이지 이메일·SNS 추출·분류</p>
+              <div class="ow-foot"><span class="ow-axis" data-i18n="org.wk2.a2">수집 · 분류</span><span class="ow-when" data-i18n="org.wk2.t2">30분</span></div>
+            </article>
+            <article class="ow-card">
+              <div class="ow-top"><span class="ow-code">W03</span></div>
+              <h4 class="ow-name" data-i18n="org.wk2.n3">영실이</h4>
+              <p class="ow-role" data-i18n="org.wk2.r3">영업 실행·배정·쉬운 말 초안 생성</p>
+              <div class="ow-foot"><span class="ow-axis" data-i18n="org.wk2.a3">영업 실행</span><span class="ow-when" data-i18n="org.wk2.t3">정기</span></div>
+            </article>
+            <article class="ow-card">
+              <div class="ow-top"><span class="ow-code">W04</span></div>
+              <h4 class="ow-name" data-i18n="org.wk2.n4">보내미</h4>
+              <p class="ow-role" data-i18n="org.wk2.r4">외부 발송 (의장 승인 전 0건 잠금)</p>
+              <div class="ow-foot"><span class="ow-axis" data-i18n="org.wk2.a4">발송</span><span class="ow-when" data-i18n="org.wk2.t4">승인 시</span></div>
+            </article>
+            <article class="ow-card">
+              <div class="ow-top"><span class="ow-code">W05</span></div>
+              <h4 class="ow-name" data-i18n="org.wk2.n5">가르미</h4>
+              <p class="ow-role" data-i18n="org.wk2.r5">에듀 전직원 교육·일일 시험 (100/100 통과 + 신규 150명 750문항 준비)</p>
+              <div class="ow-foot"><span class="ow-axis" data-i18n="org.wk2.a5">교육</span><span class="ow-when" data-i18n="org.wk2.t5">매일 06:00</span></div>
+            </article>
+            <article class="ow-card">
+              <div class="ow-top"><span class="ow-code">W06</span></div>
+              <h4 class="ow-name" data-i18n="org.wk2.n6">조사미</h4>
+              <p class="ow-role" data-i18n="org.wk2.r6">시장·기술·고객 고충 리서치</p>
+              <div class="ow-foot"><span class="ow-axis" data-i18n="org.wk2.a6">리서치</span><span class="ow-when" data-i18n="org.wk2.t6">매일 08:00</span></div>
+            </article>
+            <article class="ow-card">
+              <div class="ow-top"><span class="ow-code">W07</span></div>
+              <h4 class="ow-name" data-i18n="org.wk2.n7">기획미</h4>
+              <p class="ow-role" data-i18n="org.wk2.r7">PMM — 배틀카드·PRD·GTM·사례 업데이트</p>
+              <div class="ow-foot"><span class="ow-axis" data-i18n="org.wk2.a7">기획 · PMM</span><span class="ow-when" data-i18n="org.wk2.t7">매일 08:30</span></div>
+            </article>
+            <article class="ow-card">
+              <div class="ow-top"><span class="ow-code">W08</span></div>
+              <h4 class="ow-name" data-i18n="org.wk2.n8">검수미</h4>
+              <p class="ow-role" data-i18n="org.wk2.r8">상시 로그인·비로그인 QA v2.0 — 1,697체크</p>
+              <div class="ow-foot"><span class="ow-axis" data-i18n="org.wk2.a8">QA</span><span class="ow-when" data-i18n="org.wk2.t8">하루 4회</span></div>
+            </article>
+            <article class="ow-card ow-card--new">
+              <div class="ow-top"><span class="ow-code">W09</span> <span class="ow-badge ow-badge--new">NEW</span></div>
+              <h4 class="ow-name" data-i18n="org.wk2.n9">답장이</h4>
+              <p class="ow-role" data-i18n="org.wk2.r9">189명 영업단(기존 39 + 신규 150) 한·영·일·베 답장 4종 감지·라우팅·승인함 1클릭 대기</p>
+              <div class="ow-foot"><span class="ow-axis" data-i18n="org.wk2.a9">답장 감지 · 승인함</span><span class="ow-when" data-i18n="org.wk2.t9">상시</span></div>
+            </article>
+            <article class="ow-card ow-card--new">
+              <div class="ow-top"><span class="ow-code">W10</span> <span class="ow-badge ow-badge--new">NEW</span></div>
+              <h4 class="ow-name" data-i18n="org.wk2.n10">지킴이</h4>
+              <p class="ow-role" data-i18n="org.wk2.r10">동일 리드·법인 도메인 중복 영업 차단 (CONFLICT_ALREADY_OWNED)</p>
+              <div class="ow-foot"><span class="ow-axis" data-i18n="org.wk2.a10">단일 소유권 원장</span><span class="ow-when" data-i18n="org.wk2.t10">상시</span></div>
+            </article>
+            <article class="ow-card ow-card--new">
+              <div class="ow-top"><span class="ow-code">W11</span> <span class="ow-badge ow-badge--new">NEW</span></div>
+              <h4 class="ow-name" data-i18n="org.wk2.n11">막음이</h4>
+              <p class="ow-role" data-i18n="org.wk2.r11">수신 거부 주소를 189명 전원에게 영구 발송 차단 (BLOCKED_BY_GLOBAL_OPTOUT)</p>
+              <div class="ow-foot"><span class="ow-axis" data-i18n="org.wk2.a11">전역 Opt-Out 원장</span><span class="ow-when" data-i18n="org.wk2.t11">상시</span></div>
+            </article>
+            <article class="ow-card ow-card--new">
+              <div class="ow-top"><span class="ow-code">W12</span> <span class="ow-badge ow-badge--new">NEW</span></div>
+              <h4 class="ow-name" data-i18n="org.wk2.n12">바름이</h4>
+              <p class="ow-role" data-i18n="org.wk2.r12">근거·지어내기·노이즈·승인선 돌파 차단 (내부 agent-ask 가드레일)</p>
+              <div class="ow-foot"><span class="ow-axis" data-i18n="org.wk2.a12">가드레일 · 승인선</span><span class="ow-when" data-i18n="org.wk2.t12">상시</span></div>
+            </article>
+            <article class="ow-card ow-card--new">
+              <div class="ow-top"><span class="ow-code">W13</span> <span class="ow-badge ow-badge--new">NEW</span></div>
+              <h4 class="ow-name" data-i18n="org.wk2.n13">세미</h4>
+              <p class="ow-role" data-i18n="org.wk2.r13">14일 채굴·보강 DB 수치 집계·Storage 푸시</p>
+              <div class="ow-foot"><span class="ow-axis" data-i18n="org.wk2.a13">스냅샷 갱신</span><span class="ow-when" data-i18n="org.wk2.t13">30분 주기</span></div>
+            </article>
+            <article class="ow-card ow-card--new">
+              <div class="ow-top"><span class="ow-code">W14</span> <span class="ow-badge ow-badge--new">NEW</span></div>
+              <h4 class="ow-name" data-i18n="org.wk2.n14">시험이</h4>
+              <p class="ow-role" data-i18n="org.wk2.r14">100명 × 25워커 E2E 시뮬레이션·잔여 데이터 0건 검증</p>
+              <div class="ow-foot"><span class="ow-axis" data-i18n="org.wk2.a14">스테이징 검증</span><span class="ow-when" data-i18n="org.wk2.t14">하루 4회</span></div>
+            </article>
+          </div>
+          <p class="org-wk2-foot" data-i18n="org.wk2.foot">워커 14종은 판크 명함이 없고 좌석(276명)과 따로 셉니다. 외부 발송·차단·환불처럼 되돌리기 어려운 일은 의장 승인선을 거칩니다.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -2695,7 +2817,7 @@
   </div>
 </footer>
 
-<script src="/assets/i18n.js?v=20261222orgglobal"></script>
+<script src="/assets/i18n.js?v=20261222workers"></script>
 <script src="/assets/eco-world.js?v=20261222countries50"></script>
 <script>
 (function(){
