@@ -1,8 +1,8 @@
-/* AIDODO 허브 #organization 하단 — 50개국 국가 본부장(49명) + 신규 글로벌 조직 176명 (2026-12-22)
+/* AIDODO 허브 #organization — 50개국 국가 본부장(49명) + 글로벌 담당자 176명
  * - 정적 공개 JSON 1회 fetch: /assets/agent-routing-276.json (유료 API 0원 · 읽기 전용)
  * - 5개국어(ko·en·ja·vi·zh): ko는 한국어 실명·직함 / 그 외는 display_name_en·role_title_en (한글 잔존 0)
  * - html[lang] 변경 감지(MutationObserver) → 칩·카드·라벨 즉시 다시 렌더
- * - 기본 노출: 국가 본부장 49장 전부 + 신규 176명 중 12장(국가 칩 필터 · 「전체 펼치기 (176명)」 버튼)
+ * - 기본 노출: 국가 본부장 49장 전부 + 글로벌 담당자 176명 중 12장(국가 칩 필터 · 「전체 펼치기」 버튼)
  */
 (function () {
   'use strict';
@@ -11,8 +11,8 @@
   if (window.__AIDODO_ORG_GLOBAL_276__) return;
   window.__AIDODO_ORG_GLOBAL_276__ = true;
 
-  var DATA_URL = '/assets/agent-routing-276.json?v=20261222a';
-  var PREVIEW = 12; /* 「전체 176명」 칩 선택 시 첫 화면 기본 노출 카드 수 */
+  var DATA_URL = '/assets/agent-routing-276.json?v=20261222c';
+  var PREVIEW = 12; /* 「전체」 칩 선택 시 첫 화면 기본 노출 카드 수 */
   var LANGS = ['ko', 'en', 'ja', 'vi', 'zh'];
 
   var chGrid = document.getElementById('orgChGrid');
@@ -143,7 +143,7 @@
     chGrid.innerHTML = list.map(chCard).join('');
   }
 
-  /* ---------- 신규 글로벌 조직 176명 (매트릭스 144 + 씨앗 32) ---------- */
+  /* ---------- 글로벌 담당자 176명 ---------- */
   function newSeats() {
     return ((state.data && state.data.agents) || []).filter(function (a) {
       return a.entity_type === 'matrix' || a.entity_type === 'seed32';
@@ -153,10 +153,8 @@
   function newCard(a) {
     var cc = a.country || '';
     var url = a.card_url || (a.card_id ? ('https://panc.krsys.net/c/' + a.card_id) : 'https://panc.krsys.net');
-    var isSeed = a.entity_type === 'seed32';
     var h = '<article class="og-card">';
     h += '<div class="og-top"><span class="og-flag" aria-hidden="true">' + esc(flag(cc)) + '</span><span class="og-cc">' + esc(cc) + '</span>';
-    h += '<span class="og-badge' + (isSeed ? ' og-badge--sd' : '') + '">' + esc(isSeed ? T('org.g.seed32') : T('org.g.matrix')) + '</span>';
     if (a.is_country_head) h += '<span class="og-badge og-badge--ch">👑</span>';
     h += '</div>';
     h += '<h4 class="og-name"><a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(nameOf(a)) + '</a></h4>';

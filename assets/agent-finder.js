@@ -422,7 +422,7 @@
       if (!site) return; // 이 사이트 매핑이 없으면 정적 본부장 카드 유지
       state.site = site;
 
-      // 이 사이트의 국가 목록: 매트릭스(씨앗 포함) 국가 + 국가 본부장이 확정된 영업 대표 국가
+      // 이 사이트의 국가 목록: 글로벌 담당 국가 + 국가 본부장이 확정된 영업 대표 국가
       var byCode = {};
       var heads = state.data.country_heads || {};
       allAgents().forEach(function (a) {
