@@ -223,6 +223,22 @@
   .sh-ul li{position:relative;padding-left:14px;font-size:12.6px;line-height:1.66;color:var(--slate);word-break:keep-all;overflow-wrap:anywhere;}
   .sh-ul li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--gold);}
 
+  /* ---------- HQ 4-step support ---------- */
+  .ptn-sec--hq{background:linear-gradient(180deg,#FFFFFF 0%, var(--soft) 100%);}
+  .hq-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0 0;padding:0;list-style:none;}
+  .hq-step{position:relative;min-width:0;border:1px solid var(--line);border-radius:16px;background:#fff;padding:18px 18px 16px;box-shadow:var(--shadow-sm);}
+  .hq-step:first-child{border-color:#E6D8BC;background:#FCF9F2;}
+  .hq-no{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:var(--navy);color:#fff;font-size:12.6px;font-weight:850;line-height:1;}
+  .hq-step h3{margin:10px 0 0;font-size:14.8px;font-weight:830;color:var(--navy);letter-spacing:-.02em;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;}
+  .hq-step h3 em{display:inline-block;font-style:normal;margin:2px 0 0 6px;padding:2px 7px;border-radius:999px;background:#E9F5EF;color:#0F5132;border:1px solid #BFE0D3;font-size:10.4px;font-weight:820;vertical-align:middle;line-height:1.5;}
+  .hq-step p{margin:8px 0 0;font-size:12.8px;line-height:1.72;color:var(--slate);word-break:keep-all;overflow-wrap:anywhere;}
+  .hq-step p b{color:var(--navy);font-weight:820;}
+  .hq-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:12px;}
+  .hq-num{min-width:0;border:1px solid #EADFCB;border-radius:11px;background:#fff;padding:9px 6px;text-align:center;}
+  .hq-num b{display:block;font-size:17px;font-weight:850;letter-spacing:-.02em;color:#8A5A1F;line-height:1.2;white-space:nowrap;}
+  .hq-num span{display:block;margin-top:2px;font-size:10.6px;font-weight:740;color:var(--muted);line-height:1.4;word-break:keep-all;}
+  .hq-note{margin:14px 0 0;padding:13px 15px;border-left:3px solid var(--gold);background:#fff;border-radius:0 10px 10px 0;font-size:12.4px;line-height:1.72;color:#3C4C61;word-break:keep-all;overflow-wrap:anywhere;}
+
   /* ---------- edge products (GEO · PRO · AXC) ---------- */
   .edge{margin:22px 0 0;border:1px solid var(--line);border-radius:18px;background:var(--soft);padding:18px 18px 16px;}
   .edge-head{max-width:940px;}
@@ -430,7 +446,7 @@
   .ptn-foot p{margin:0 0 6px;word-break:keep-all;overflow-wrap:anywhere;}
 
   @media (max-width:980px){
-    .tr-grid,.sh-grid,.ww-grid,.cmp,.pd-grid,.edge-grid{grid-template-columns:1fr;}
+    .tr-grid,.sh-grid,.ww-grid,.cmp,.pd-grid,.edge-grid,.hq-steps{grid-template-columns:1fr;}
     .rm-cross-grid{grid-template-columns:1fr;}
     .ld-grid{grid-template-columns:1fr;}
     .steps{grid-template-columns:repeat(2,minmax(0,1fr));}
@@ -451,6 +467,9 @@
     .calc-box{padding:14px;}
     .edge{padding:14px 12px 12px;border-radius:16px;}
     .edge-card{padding:14px 13px;}
+    .hq-step{padding:15px 14px 14px;}
+    .hq-num b{font-size:15px;}
+    .hq-num span{font-size:10px;}
     /* 모바일: 표를 연차별 카드(2열 소형·중형)로 재배치 */
     .rm-wrap{padding:6px;border-radius:16px;}
     .rm-tbl,.rm-tbl tbody,.rm-tbl tr,.rm-tbl th,.rm-tbl td{display:block;width:auto;}
@@ -654,6 +673,45 @@
         </div>
         <p class="book-note" data-i18n="ptn.who.book.note">읽어 보신 책과 한 줄 소감은 아래 접수 폼에 선택으로 남길 수 있습니다.</p>
       </div>
+    </div>
+  </section>
+
+  <section id="support" class="ptn-sec ptn-sec--hq">
+    <div class="container">
+      <div class="ptn-head">
+        <p class="ptn-eyebrow" data-i18n="ptn.hq.eyebrow">HQ SUPPORT · 본사가 먼저 해 드리는 4단계</p>
+        <h2 class="ptn-h2" data-i18n="ptn.hq.h2">“아, 본사에서 어느 정도는 해 주는구나” — 본사(AIDODO AI)가 먼저 해 드리는 4단계 지원</h2>
+        <p class="ptn-lead" data-i18n="ptn.hq.lead">맨땅에 헤딩하지 않도록 본사 AI 엔진이 앞단을 밀어 줍니다. 파트너는 사람만이 할 수 있는 마무리에 집중하고, 마무리할수록 더 많이 가져갑니다.</p>
+      </div>
+      <ol class="hq-steps">
+        <li class="hq-step">
+          <span class="hq-no">1</span>
+          <h3 data-i18n="ptn.hq.s1.h">데이터 채굴·확보 <em>이미 가동 중</em></h3>
+          <p data-i18n="ptn.hq.s1.p">1차 5개국 실측 데이터 — 매일 확장 중입니다.</p>
+          <div class="hq-nums">
+            <div class="hq-num"><b data-i18n="ptn.hq.s1.v1">192만+</b><span data-i18n="ptn.hq.s1.n1">수집 매장</span></div>
+            <div class="hq-num"><b data-i18n="ptn.hq.s1.v2">104만+</b><span data-i18n="ptn.hq.s1.n2">리드</span></div>
+            <div class="hq-num"><b data-i18n="ptn.hq.s1.v3">50만+</b><span data-i18n="ptn.hq.s1.n3">이메일</span></div>
+            <div class="hq-num"><b data-i18n="ptn.hq.s1.v4">150만+</b><span data-i18n="ptn.hq.s1.n4">SNS</span></div>
+          </div>
+        </li>
+        <li class="hq-step">
+          <span class="hq-no">2</span>
+          <h3 data-i18n="ptn.hq.s2.h">24시간 AI 1차 영업·응대</h3>
+          <p data-i18n="ptn.hq.s2.p">다국어 이메일 초안·발송 준비 · 문의 접수 · 가견적 초안 · AI 검색(GEO) 노출까지 — AI 팀 <b>276명</b>이 지원합니다.</p>
+        </li>
+        <li class="hq-step">
+          <span class="hq-no">3</span>
+          <h3 data-i18n="ptn.hq.s3.h">담당 권역 연결 &amp; 파트너 서포트</h3>
+          <p data-i18n="ptn.hq.s3.p">관심 기업·매장을 담당 권역 파트너에게 연결합니다. 파트너는 대면 신뢰·조건 조율·마무리 지원에 집중합니다. 본인이 직접 영업한 건은 <b>직접 클로징 50%</b> 등 더 높은 몫을 받습니다.</p>
+        </li>
+        <li class="hq-step">
+          <span class="hq-no">4</span>
+          <h3 data-i18n="ptn.hq.s4.h">입금 확인 후 투명 정산</h3>
+          <p data-i18n="ptn.hq.s4.p">실제 고객 입금·체결이 확인된 건에 한해 투명하게 정산합니다. Pay는 비수탁(Non-custodial) 허브 · 수익 보장은 아닙니다.</p>
+        </li>
+      </ol>
+      <p class="hq-note" data-i18n="ptn.hq.note">본사가 앞단을 밀어 주는 것이지, 아무것도 하지 않아도 수익이 생긴다는 뜻은 아닙니다. 실제 성과는 파트너의 현장 활동과 고객의 선택에 달려 있습니다.</p>
     </div>
   </section>
 
