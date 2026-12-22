@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AIDODO 통합 조직도 — 276명 · 50개국 · 판크 명함 276 | AIDODO</title>
-<meta name="description" content="AIDODO 통합 조직도 — 50개국 · 13개 본부 + 2개 전문 데스크 · 12개 해외 국가 본부장 + KR 고도희 · 276명 전원 판크 명함 발급 완료(2026-12-22). 국가·본부·플랫폼·계층으로 거르고 이름·슬롯 ID·dedup_key로 검색하는 읽기 전용 조직도. 여유 예비군 24석 별도(실투입 276 + 여유 24).">
+<meta name="description" content="AIDODO 통합 조직도 — 50개국 · 13개 본부 + 2개 전문 데스크 · 50개국 국가 본부장 49명(👑) · 276명 전원 판크 명함 발급 완료·현지 실명 부여(2026-12-22). 국가·본부·플랫폼·계층·국가 본부장만 보기로 거르고 이름·슬롯 ID·dedup_key로 검색하는 읽기 전용 조직도. 여유 예비군 24석 별도(실투입 276 + 여유 24).">
 <meta name="author" content="이영도(Lino)">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://aidodo.kr/org/">
@@ -20,7 +20,7 @@
 <meta property="og:site_name" content="AIDODO · 실전 AX 컨설팅">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="AIDODO 통합 조직도 — 276명 · 50개국">
-<meta property="og:description" content="50개국 · 13개 본부 + 2개 전문 데스크 · 276명 판크 명함 발급 완료. 국가·본부·플랫폼·계층 필터형 통합 조직도.">
+<meta property="og:description" content="50개국 · 13개 본부 + 2개 전문 데스크 · 50개국 국가 본부장 49명(👑) · 276명 판크 명함 발급 완료·현지 실명 부여. 국가·본부·플랫폼·계층·본부장 필터형 통합 조직도.">
 <meta property="og:url" content="https://aidodo.kr/org/">
 <meta property="og:image" content="https://aidodo.kr/assets/og-aidodo.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -32,7 +32,7 @@
   "@id": "https://aidodo.kr/org/#page",
   "url": "https://aidodo.kr/org/",
   "name": "AIDODO 통합 조직도 — 276명 · 50개국",
-  "description": "AIDODO의 50개국 · 13개 본부 + 2개 전문 데스크 · 276명 통합 조직도(읽기 전용). 276명 전원 판크 명함 발급 완료(2026-12-22).",
+  "description": "AIDODO의 50개국 · 13개 본부 + 2개 전문 데스크 · 50개국 국가 본부장 49명 · 276명 통합 조직도(읽기 전용). 276명 전원 판크 명함 발급 완료·현지 실명 부여(2026-12-22).",
   "inLanguage": ["ko", "en", "vi", "ja", "zh"],
   "isPartOf": {"@id": "https://aidodo.kr/#org"},
   "about": {"@type": "Organization", "name": "AIDODO", "url": "https://aidodo.kr/", "founder": {"@type": "Person", "name": "이영도"}}
@@ -134,7 +134,7 @@
 
   /* ---------- filters --- */
   .org-filters{padding:18px 0 6px;position:sticky;top:66px;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:saturate(160%) blur(10px);-webkit-backdrop-filter:saturate(160%) blur(10px);border-bottom:1px solid var(--line-2);}
-  .of-bar{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr)) auto;gap:9px;align-items:end;}
+  .of-bar{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr)) auto auto;gap:9px;align-items:end;}
   .of-field{display:flex;flex-direction:column;gap:4px;min-width:0;}
   .of-lab{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);}
   .of-field input,.of-field select{width:100%;min-width:0;height:42px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font:inherit;font-size:13.6px;font-weight:600;padding:0 11px;letter-spacing:-.01em;}
@@ -143,6 +143,9 @@
   .of-field input:focus,.of-field select:focus{outline:2px solid var(--accent);outline-offset:1px;}
   .of-reset{height:42px;border:1px solid var(--line);background:#fff;color:var(--slate);border-radius:11px;padding:0 14px;font:inherit;font-size:12.8px;font-weight:750;cursor:pointer;white-space:nowrap;}
   .of-reset:hover{background:var(--soft);color:var(--navy);}
+  .of-toggle{height:42px;border:1px solid var(--line);background:#fff;color:var(--slate);border-radius:11px;padding:0 13px;font:inherit;font-size:12.8px;font-weight:800;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:5px;}
+  .of-toggle:hover{background:var(--soft);color:var(--navy);}
+  .of-toggle[aria-pressed="true"]{background:#FDF4DC;border-color:#D9B465;color:#7A5314;}
   .of-resultbar{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:space-between;padding:9px 0 8px;}
   .of-count{margin:0;font-size:13px;font-weight:750;color:var(--navy);}
   .of-legend{margin:0;font-size:11.4px;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
@@ -161,6 +164,8 @@
   .ch-chip--candidate b{background:var(--gold);}
   .ch-chip .ch-cn{flex:0 0 auto;color:var(--muted);font-weight:600;}
   .ch-chip a{font-weight:800;color:var(--accent);overflow-wrap:anywhere;}
+  .ch-chip .ch-co{flex:0 1 auto;color:var(--gold);font-weight:700;font-size:11px;overflow-wrap:anywhere;}
+  .ch-chip .ch-co a{font-weight:800;color:var(--accent);}
   .ch-chip em{font-style:normal;color:var(--gold);font-weight:750;}
   .ch-note{padding:8px 16px 14px;font-size:11.6px;color:var(--muted);line-height:1.6;word-break:keep-all;}
 
@@ -192,10 +197,12 @@
   .oc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:8px;}
   .oc{display:flex;flex-direction:column;gap:4px;min-width:0;padding:11px 12px 10px;border:1px solid var(--line);border-radius:12px;background:#fff;}
   .oc--pending{background:#FCFBF7;border-color:#EADFCB;}
+  .oc--ch{background:linear-gradient(180deg,#FFFDF6 0%,#FFFFFF 100%);border-color:#E7D6AE;}
   .oc-top{display:flex;align-items:flex-start;gap:6px;}
   .oc-name{flex:1 1 auto;min-width:0;font-size:13.4px;font-weight:800;letter-spacing:-.02em;color:var(--navy);line-height:1.42;word-break:keep-all;overflow-wrap:anywhere;}
   .oc-badge{flex:0 0 auto;display:inline-flex;align-items:center;padding:2px 6px;border-radius:999px;font-size:9.6px;font-weight:850;letter-spacing:.02em;background:#F3EADF;color:#8A5A1F;border:1px solid #E7D3B6;white-space:nowrap;}
   .oc-badge--sample{white-space:normal;}
+  .oc-badge--ch{background:#FDF4DC;color:#7A5314;border-color:#E6C97E;font-weight:850;}
   .oc-role{margin:0;font-size:11.8px;line-height:1.55;color:var(--slate);word-break:keep-all;overflow-wrap:anywhere;}
   .oc-meta{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 0;}
   .oc-chip{display:inline-flex;align-items:center;padding:1px 6px;border-radius:6px;background:var(--soft-2);color:var(--slate);font-size:10.4px;font-weight:700;line-height:1.6;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;}
@@ -215,6 +222,7 @@
     .of-bar{grid-template-columns:1fr 1fr;gap:8px;}
     .of-field--search{grid-column:1 / -1;}
     .of-reset{grid-column:1 / -1;height:40px;}
+    .of-toggle{grid-column:1 / -1;height:40px;}
     .os-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
   }
   @media (max-width:600px){
@@ -334,7 +342,7 @@
       <div class="os-grid">
         <div class="os-card"><b id="statTotal">276</b><span data-i18n="org276.st1.l">실투입 인원 · 의장 포함</span><i data-i18n="org276.st1.sub">여유 예비군 24석 별도</i></div>
         <div class="os-card"><b id="statCountries">50</b><span data-i18n="org276.st2.l">활동 국가</span><i data-i18n="org276.st2.sub">매트릭스 18 + 씨앗 32</i></div>
-        <div class="os-card"><b>13+2</b><span data-i18n="org276.st3.l">본부 + 전문 데스크</span><i data-i18n="org276.st3.sub">국가 본부장 12 + KR 고도희</i></div>
+        <div class="os-card"><b>13+2</b><span data-i18n="org276.st3.l">본부 + 전문 데스크</span><i data-i18n="org276.st3.sub">국가 본부장 50개국 · 49명</i></div>
         <div class="os-card"><b id="statCards">276</b><span data-i18n="org276.st4.l">판크 명함 발급 완료</span><i data-i18n="org276.st4.sub">276 / 300장</i></div>
       </div>
     </div>
@@ -355,11 +363,12 @@
           <select id="orgPlatform"><option value="" data-i18n="org276.f.allplatform">전체 플랫폼</option></select></label>
         <label class="of-field"><span class="of-lab" data-i18n="org276.f.layer">계층</span>
           <select id="orgLayer"><option value="" data-i18n="org276.f.alllayer">전체 계층</option></select></label>
+        <button class="of-toggle" id="orgHeadOnly" type="button" aria-pressed="false" data-i18n="org276.f.headonly">👑 국가 본부장만 보기</button>
         <button class="of-reset" id="orgReset" type="button" data-i18n="org276.f.reset">필터 초기화</button>
       </div>
       <div class="of-resultbar">
         <p id="orgCount" class="of-count" aria-live="polite" data-i18n="org276.loading">조직도를 불러오는 중…</p>
-        <p class="of-legend"><span class="oc-badge oc-badge--sample" data-i18n="org276.hrpending">HR 이름 대기</span><span data-i18n="org276.legend">= 2026-12-22 신규 176석 · 이름은 HR(한지원 CHRO) 부여 전 가칭</span></p>
+        <p class="of-legend"><span class="oc-badge oc-badge--ch" data-i18n="org276.chbadge">👑 국가 본부장</span><span data-i18n="org276.legend">= 50개국 49명 (KR 고도희 겸임 · 해외 데스크 12 · PH·TW·IN·BR 4 · 씨앗 32) · 신규 176석 현지 실명 부여 완료 (HR 이름 대기 0건)</span></p>
       </div>
     </div>
   </section>
@@ -367,9 +376,9 @@
   <section class="org-ch" aria-label="국가 본부장">
     <div class="container">
       <details class="ch-box">
-        <summary><span data-i18n="org276.ch.t">국가 본부장 — 12개 해외 데스크 + KR 고도희</span><span class="ch-sub" id="chSummary"></span></summary>
+        <summary><span data-i18n="org276.ch.t">국가 본부장 — 50개국 49명 (KR 고도희 겸임 포함)</span><span class="ch-sub" id="chSummary"></span></summary>
         <div id="chGrid" class="ch-grid"></div>
-        <p class="ch-note" data-i18n="org276.ch.note">국가 본부장은 그 국가의 영업·매트릭스 담당을 총괄합니다. 후보 4개국(PH·TW·IN·BR)은 후보 슬롯이 국가 총괄을 겸하며 이름은 HR 부여 대기입니다.</p>
+        <p class="ch-note" data-i18n="org276.ch.note">국가 본부장은 그 국가의 영업·매트릭스 담당을 총괄합니다. 50개국 전 나라에 국가 본부장이 지정되어 있습니다. US·SG·SA는 각각 US·CA / SG·MY / SA·AE 2개국을 겸임하고, KR은 고도희(d1)가 겸임합니다. NL·PL은 기존 데스크 본부장과 씨앗 슬롯 본부장을 함께 표기합니다.</p>
       </details>
     </div>
   </section>
@@ -377,7 +386,7 @@
   <section class="org-tree-276" aria-label="276명 조직 트리">
     <div class="container">
       <div id="orgTree" class="org-tree-276-in"><p class="org-empty" data-i18n="org276.loading">조직도를 불러오는 중…</p></div>
-      <p class="org-note" data-i18n="org276.note">176석은 HR(한지원 CHRO) 이름 부여 전이라 가칭으로 표시하며 'HR 이름 대기' 배지가 붙습니다. 모든 명함 링크는 panc.krsys.net 공개 명함이며, 이 페이지는 읽기 전용(결제·입력·발송 없음)입니다.</p>
+      <p class="org-note" data-i18n="org276.note">신규 176석(매트릭스 144 + 씨앗 32)은 각 국가에 맞는 현지 실명을 부여했습니다(2026-12-22 · HR 이름 대기 0건). 50개국 전 나라에 국가 본부장(👑)이 있으며, NL·PL은 기존 데스크 본부장과 씨앗 본부장을 함께 표기합니다. 모든 명함 링크는 panc.krsys.net 공개 명함이며, 이 페이지는 읽기 전용(결제·입력·발송 없음)입니다.</p>
     </div>
   </section>
 
@@ -397,7 +406,7 @@
   var I18N = window.AIDODO_I18N || {ko:{}};
   var lang = "ko";
   var DATA = null;
-  var state = {country:"", division:"", platform:"", layer:"", q:""};
+  var state = {country:"", division:"", platform:"", layer:"", headOnly:false, q:""};
   var PLATFORM_ORDER = ["KAMF","GEO","KAMF+GEO","B2B","Trade","B2B+Trade","Job","BPO","ALL","Lead"];
   var LAYERS = [["chair",1],["head",14],["staff",46],["sales",39],["matrix",144],["seed32",32]];
 
@@ -499,6 +508,7 @@
     if (state.division && a.divisions.indexOf(state.division) === -1) return false;
     if (state.platform && a.platform !== state.platform) return false;
     if (state.layer && a.layer !== state.layer) return false;
+    if (state.headOnly && !a.is_country_head) return false;
     if (state.q) {
       var hay = [a.display_name,a.name,a.agent_id,a.slug,a.slot_id,a.dedup_key,a.role_title,a.easy_title,a.country,a.country_name,a.division_name,a.vertical,a.platform].filter(Boolean).join(" ").toLowerCase();
       var toks = state.q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -551,14 +561,16 @@
   }
 
   function cardHtml(a){
-    var badge = a.name_placeholder ? '<span class="oc-badge">' + esc(T("org276.hrpending")) + "</span>" : "";
+    var badge = "";
+    if (a.name_placeholder) badge += '<span class="oc-badge">' + esc(T("org276.hrpending")) + "</span>";
+    if (a.is_country_head) badge += '<span class="oc-badge oc-badge--ch">' + esc(a.country_head_badge || ("👑 " + T("org276.ch.head"))) + "</span>";
     var meta = [];
     if (a.country) meta.push('<span class="oc-chip oc-chip--cc">' + esc(a.country) + "</span>");
     if (a.platform) meta.push('<span class="oc-chip">' + esc(platformLabel(a.platform)) + "</span>");
     if (a.vertical) meta.push('<span class="oc-chip oc-chip--v">' + esc(a.vertical) + "</span>");
     if (a.easy_title && !a.vertical) meta.push('<span class="oc-chip oc-chip--e">' + esc(a.easy_title) + "</span>");
     var code = a.dedup_key || a.slot_id || a.agent_id;
-    return '<article class="oc' + (a.name_placeholder ? " oc--pending" : "") + '" data-agent="' + esc(a.agent_id) + '">'
+    return '<article class="oc' + (a.name_placeholder ? " oc--pending" : "") + (a.is_country_head ? " oc--ch" : "") + '" data-agent="' + esc(a.agent_id) + '">'
       + '<div class="oc-top"><h4 class="oc-name">' + esc(a.display_name) + "</h4>" + badge + "</div>"
       + '<p class="oc-role">' + esc(a.role_title || "") + "</p>"
       + (meta.length ? '<p class="oc-meta">' + meta.join("") + "</p>" : "")
@@ -575,7 +587,8 @@
     var cn = h.country_name || cc;
     var right = "";
     if (h.status === "confirmed") {
-      right = '<span class="cg-head"><span class="cg-k">' + esc(T("org276.ch.head")) + '</span> <a href="' + esc(h.card_url) + '" target="_blank" rel="noopener">' + esc(h.name) + " ↗</a></span>";
+      var co = (h.co_heads || []).map(function(x){ return ' <span class="cg-k">+</span> <a href="' + esc(x.card_url) + '" target="_blank" rel="noopener">' + esc(x.name) + " ↗</a>"; }).join("");
+      right = '<span class="cg-head"><span class="cg-k">👑 ' + esc(T("org276.ch.head")) + '</span> <a href="' + esc(h.card_url) + '" target="_blank" rel="noopener">' + esc(h.name) + " ↗</a>" + co + "</span>";
     } else if (h.status === "candidate") {
       right = '<span class="cg-head cg-head--cand"><span class="cg-k">' + esc(T("org276.ch.cand")) + '</span> <a href="' + esc(h.card_url) + '" target="_blank" rel="noopener">' + esc(h.name) + " ↗</a></span>";
     }
@@ -640,15 +653,16 @@
     var html = "";
     confirmed.concat(cands).forEach(function(cc){
       var h = DATA.country_heads[cc];
+      var co = (h.co_heads || []).map(function(x){ return ' <span class="ch-co">+ <a href="' + esc(x.card_url) + '" target="_blank" rel="noopener">' + esc(x.name) + " ↗</a></span>"; }).join("");
       html += '<div class="ch-chip ch-chip--' + h.status + '"><b>' + esc(cc) + '</b><span class="ch-cn">' + esc(h.country_name || "") + "</span>"
         + (h.status === "confirmed"
-            ? '<a href="' + esc(h.card_url) + '" target="_blank" rel="noopener">' + esc(h.name) + " ↗</a>"
+            ? '<a href="' + esc(h.card_url) + '" target="_blank" rel="noopener">' + esc(h.name) + " ↗</a>" + co
             : "<em>" + esc(T("org276.ch.candshort")) + " · " + esc(h.name) + "</em>")
         + "</div>";
     });
     box.innerHTML = html;
     var sm = document.getElementById("chSummary");
-    if (sm) sm.textContent = T("org276.ch.sub", { c: confirmed.length, k: DATA.counts.country_heads_promoted_people, cand: cands.length });
+    if (sm) sm.textContent = T("org276.ch.sub", { c: confirmed.length, p: DATA.counts.country_head_people, k: DATA.counts.country_heads_promoted_people, cand: cands.length });
   }
 
   function fillSelects(){
@@ -693,13 +707,15 @@
         var v = state[k];
         if (v) u.searchParams.set(k, v); else u.searchParams.delete(k);
       });
+      if (state.headOnly) u.searchParams.set("head", "1"); else u.searchParams.delete("head");
       history.replaceState(null, "", u.pathname + (u.search || "") + u.hash);
     } catch(e){}
   }
   function readURL(){
     var p = new URLSearchParams(location.search);
     var cSel = document.getElementById("orgCountry"), dSel = document.getElementById("orgDivision"),
-        pSel = document.getElementById("orgPlatform"), lSel = document.getElementById("orgLayer"), qIn = document.getElementById("orgSearch");
+        pSel = document.getElementById("orgPlatform"), lSel = document.getElementById("orgLayer"), qIn = document.getElementById("orgSearch"),
+        hBtn = document.getElementById("orgHeadOnly");
     var c = (p.get("country") || "").toUpperCase();
     if (c && cSel.querySelector('option[value="' + c.replace(/"/g, "") + '"]')) { state.country = c; cSel.value = c; }
     var dv = p.get("division") || "";
@@ -710,21 +726,30 @@
     if (ly && lSel.querySelector('option[value="' + ly.replace(/"/g, "") + '"]')) { state.layer = ly; lSel.value = ly; }
     var q = p.get("q") || "";
     if (q) { state.q = q; qIn.value = q; }
+    var hd = p.get("head") || "";
+    if (hd === "1" || hd === "true") { state.headOnly = true; if (hBtn) hBtn.setAttribute("aria-pressed", "true"); }
   }
 
   function bind(){
     var cSel = document.getElementById("orgCountry"), dSel = document.getElementById("orgDivision"),
-        pSel = document.getElementById("orgPlatform"), lSel = document.getElementById("orgLayer"), qIn = document.getElementById("orgSearch");
+        pSel = document.getElementById("orgPlatform"), lSel = document.getElementById("orgLayer"), qIn = document.getElementById("orgSearch"),
+        hBtn = document.getElementById("orgHeadOnly");
     function onSel(){ state.country = cSel.value; state.division = dSel.value; state.platform = pSel.value; state.layer = lSel.value; writeURL(); render(); }
     [cSel, dSel, pSel, lSel].forEach(function(s){ s.addEventListener("change", onSel); });
+    if (hBtn) hBtn.addEventListener("click", function(){
+      state.headOnly = !state.headOnly;
+      hBtn.setAttribute("aria-pressed", state.headOnly ? "true" : "false");
+      writeURL(); render();
+    });
     var tmr = null;
     qIn.addEventListener("input", function(){
       clearTimeout(tmr);
       tmr = setTimeout(function(){ state.q = qIn.value.trim(); writeURL(); render(); }, 120);
     });
     document.getElementById("orgReset").addEventListener("click", function(){
-      state = {country:"", division:"", platform:"", layer:"", q:""};
+      state = {country:"", division:"", platform:"", layer:"", headOnly:false, q:""};
       cSel.value = ""; dSel.value = ""; pSel.value = ""; lSel.value = ""; qIn.value = "";
+      if (hBtn) hBtn.setAttribute("aria-pressed", "false");
       writeURL(); render();
     });
   }
@@ -741,7 +766,7 @@
     renderCountryHeads();
   }
 
-  fetch("../assets/agent-routing-276.json", { cache: "force-cache" })
+  fetch("../assets/agent-routing-276.json?v=20261222b", { cache: "force-cache" })
     .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(init)
     .catch(function(err){
