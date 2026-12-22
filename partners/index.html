@@ -296,6 +296,41 @@
   /* 일본어·중국어는 문장 중간 줄바꿈 허용(keep-all 해제) */
   html[lang="ja"] [class], html[lang="zh"] [class]{word-break:normal;}
 
+  /* ---------- roadmap (1·2·3년 차 수익 비교 · 교차 소개 30%) ---------- */
+  .rm-wrap{margin-top:20px;border:1px solid var(--line);border-radius:18px;background:#fff;padding:8px;box-shadow:var(--shadow-sm);}
+  .rm-tbl{width:100%;border-collapse:collapse;table-layout:fixed;}
+  .rm-tbl caption{caption-side:top;text-align:left;padding:10px 12px 8px;font-size:11.6px;font-weight:750;color:var(--muted);line-height:1.55;word-break:keep-all;overflow-wrap:anywhere;}
+  .rm-tbl th,.rm-tbl td{padding:13px 12px;text-align:left;vertical-align:top;border-top:1px solid var(--line-2);overflow-wrap:anywhere;}
+  .rm-tbl thead th{border-top:0;background:var(--soft);font-size:12.4px;font-weight:840;color:var(--navy);line-height:1.45;}
+  .rm-tbl thead th:first-child{border-radius:11px 0 0 11px;}
+  .rm-tbl thead th:last-child{border-radius:0 11px 11px 0;}
+  .rm-col-t{display:block;font-size:12.8px;font-weight:850;letter-spacing:-.01em;color:var(--navy);line-height:1.35;}
+  .rm-col-s{display:block;margin-top:2px;font-size:10.8px;font-weight:650;color:var(--muted);line-height:1.45;}
+  .rm-tdl{display:none;}
+  .rm-y{display:block;font-size:14.6px;font-weight:850;letter-spacing:-.02em;color:var(--navy);line-height:1.3;}
+  .rm-ys{display:block;margin-top:2px;font-size:11.6px;font-weight:760;color:var(--gold);line-height:1.4;}
+  .rm-yk{display:inline-block;margin-top:6px;padding:2px 7px;border-radius:999px;background:#EEF3FB;color:#1D4ED8;border:1px solid #D6E2F8;font-size:10.4px;font-weight:800;line-height:1.5;}
+  .rm-yr{display:block;font-size:15.4px;font-weight:850;letter-spacing:-.02em;color:var(--navy);line-height:1.32;}
+  .rm-mo{display:block;margin-top:3px;font-size:12.2px;font-weight:760;color:var(--slate);line-height:1.45;}
+  .rm-d{display:block;margin-top:5px;font-size:10.8px;font-weight:650;color:var(--muted-2);line-height:1.45;}
+  .rm-tbl tbody tr:last-child td{background:#FCF9F2;}
+  .rm-tbl tbody tr:last-child .rm-yr{color:#8A5A1F;}
+  .rm-basis{margin:10px 0 0;font-size:11.4px;line-height:1.62;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere;}
+  .rm-cross{margin-top:20px;border-radius:18px;background:radial-gradient(720px 300px at 88% -30%, #2A3F63 0%, transparent 62%), linear-gradient(135deg,#0B1220,#16243C);color:#fff;padding:20px;box-shadow:var(--shadow);}
+  .rm-cross-tag{font-size:10.8px;font-weight:850;letter-spacing:.12em;text-transform:uppercase;color:#D9BE93;line-height:1.5;}
+  .rm-cross-h{margin-top:8px;font-size:clamp(18px,2.2vw,23px);font-weight:840;color:#fff;letter-spacing:-.03em;line-height:1.35;word-break:keep-all;}
+  .rm-cross-grid{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.24fr);gap:10px;margin-top:14px;}
+  .rm-c{min-width:0;border-radius:14px;padding:14px 15px 13px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.055);}
+  .rm-c--ref{border-color:rgba(217,190,147,.46);background:rgba(217,190,147,.09);}
+  .rm-c-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;}
+  .rm-c-k{display:block;font-size:10.8px;font-weight:820;letter-spacing:.04em;color:#C3CEDE;line-height:1.5;}
+  .rm-c--ref .rm-c-k{color:#E9D9BF;}
+  .rm-30{flex:0 0 auto;font-size:26px;font-weight:850;letter-spacing:-.03em;color:#D9BE93;line-height:1;}
+  .rm-c-num{display:block;margin-top:7px;font-size:clamp(17px,1.9vw,21px);font-weight:850;letter-spacing:-.02em;color:#F3E6D0;line-height:1.32;word-break:keep-all;overflow-wrap:anywhere;}
+  .rm-c-p{margin:7px 0 0;font-size:12.7px;line-height:1.72;color:#D6DEEA;word-break:keep-all;overflow-wrap:anywhere;}
+  .rm-c--ref .rm-c-p{color:#EDE3D2;}
+  .legal-box p{margin:0;font-size:12.4px;line-height:1.68;color:var(--slate);word-break:keep-all;overflow-wrap:anywhere;}
+
   /* ---------- FAQ ---------- */
   .faq-list{margin-top:18px;border-top:1px solid var(--line);}
   .faq-item{border-bottom:1px solid var(--line);}
@@ -365,6 +400,7 @@
 
   @media (max-width:980px){
     .tr-grid,.sh-grid,.ww-grid,.cmp,.pd-grid{grid-template-columns:1fr;}
+    .rm-cross-grid{grid-template-columns:1fr;}
     .ld-grid{grid-template-columns:1fr;}
     .steps{grid-template-columns:repeat(2,minmax(0,1fr));}
     .ct-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
@@ -382,6 +418,27 @@
     .chk-grid{grid-template-columns:1fr;}
     .fm-card{padding:16px;}
     .calc-box{padding:14px;}
+    /* 모바일: 표를 연차별 카드(2열 소형·중형)로 재배치 */
+    .rm-wrap{padding:6px;border-radius:16px;}
+    .rm-tbl,.rm-tbl tbody,.rm-tbl tr,.rm-tbl th,.rm-tbl td{display:block;width:auto;}
+    .rm-tbl colgroup,.rm-tbl thead{display:none;}
+    .rm-tbl caption{display:block;padding:8px 8px 6px;font-size:11px;}
+    .rm-tbl tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:12px 6px;border-top:1px solid var(--line-2);}
+    .rm-tbl tbody tr:first-child{border-top:0;}
+    .rm-tbl tbody tr:last-child td{background:#FCF9F2;}
+    .rm-tbl th[scope="row"]{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:0 2px;border-top:0;}
+    .rm-y{font-size:14.4px;}
+    .rm-ys{margin-top:0;font-size:11.6px;}
+    .rm-yk{margin-top:0;margin-left:auto;font-size:10.4px;white-space:nowrap;}
+    .rm-tbl td{padding:10px 10px 9px;border:1px solid var(--line);border-radius:12px;background:var(--soft);}
+    .rm-tdl{display:block;margin-bottom:6px;padding-bottom:6px;border-bottom:1px dashed var(--line);}
+    .rm-tdl b{display:block;font-size:11.6px;font-weight:850;color:var(--navy);line-height:1.35;}
+    .rm-tdl i{display:block;font-style:normal;margin-top:1px;font-size:10px;font-weight:650;color:var(--muted);line-height:1.4;}
+    .rm-yr{font-size:14px;}
+    .rm-mo{font-size:11.4px;}
+    .rm-d{font-size:10.2px;}
+    .rm-cross{padding:16px 15px 15px;}
+    .rm-c-num{font-size:17px;}
     .sh-nums{gap:12px;}
     .hero-cta .btn-primary,.hero-cta .btn-ghost{flex:1 1 auto;}
     .big-quote{padding:16px 16px;}
@@ -989,6 +1046,68 @@
     </div>
   </section>
 
+  <section id="roadmap" class="ptn-sec">
+    <div class="container">
+      <div class="ptn-head">
+        <p class="ptn-eyebrow" data-i18n="ptn.rm.eyebrow">ROADMAP · 1·2·3년 차 현실 수익 로드맵</p>
+        <h2 class="ptn-h2" data-i18n="ptn.rm.h2">1·2·3년 차 현실 수익 로드맵 — 보수형(소형) vs 중형 체급</h2>
+        <p class="ptn-lead" data-i18n="ptn.rm.lead">복합 캡틴형 1팀이 3년에 걸쳐 쌓는 연 수익을 두 체급으로 나란히 비교했습니다. 환율 1,350원 기준의 예시 시뮬레이션입니다.</p>
+      </div>
+      <div class="rm-wrap">
+        <table class="rm-tbl">
+          <caption data-i18n="ptn.rm.cap">복합 캡틴형 1팀 기준 · 연 수익(월 평균) · 환율 1,350원 · 예시 시뮬레이션</caption>
+          <colgroup><col style="width:28%"><col style="width:36%"><col style="width:36%"></colgroup>
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="ptn.rm.col1">연차 · KAMF 매장</th>
+              <th scope="col"><span class="rm-col-t" data-i18n="ptn.rm.col2">보수형 · 소형</span><span class="rm-col-s" data-i18n="ptn.rm.col2s">B2B $5만 · BPO 월 200만</span></th>
+              <th scope="col"><span class="rm-col-t" data-i18n="ptn.rm.col3">중형 체급</span><span class="rm-col-s" data-i18n="ptn.rm.col3s">B2B $20만 · BPO 월 500만</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><span class="rm-y" data-i18n="ptn.rm.y1">1년 차</span><span class="rm-ys" data-i18n="ptn.rm.y1s">씨앗 다지기</span><span class="rm-yk" data-i18n="ptn.rm.y1k">KAMF 200매장</span></th>
+              <td><span class="rm-tdl"><b data-i18n="ptn.rm.col2">보수형 · 소형</b><i data-i18n="ptn.rm.col2s">B2B $5만 · BPO 월 200만</i></span><span class="rm-yr" data-i18n="ptn.rm.y1a.yr">연 2,463만 원</span><span class="rm-mo" data-i18n="ptn.rm.y1a.mo">월 205만 원</span><span class="rm-d" data-i18n="ptn.rm.y1a.d">B2B 4건 · BPO 2곳</span></td>
+              <td><span class="rm-tdl"><b data-i18n="ptn.rm.col3">중형 체급</b><i data-i18n="ptn.rm.col3s">B2B $20만 · BPO 월 500만</i></span><span class="rm-yr" data-i18n="ptn.rm.y1b.yr">연 5,973만 원</span><span class="rm-mo" data-i18n="ptn.rm.y1b.mo">월 498만 원</span><span class="rm-d" data-i18n="ptn.rm.y1b.d">B2B 3건 · BPO 2곳</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-y" data-i18n="ptn.rm.y2">2년 차</span><span class="rm-ys" data-i18n="ptn.rm.y2s">본업 안착</span><span class="rm-yk" data-i18n="ptn.rm.y2k">KAMF 500매장</span></th>
+              <td><span class="rm-tdl"><b data-i18n="ptn.rm.col2">보수형 · 소형</b><i data-i18n="ptn.rm.col2s">B2B $5만 · BPO 월 200만</i></span><span class="rm-yr" data-i18n="ptn.rm.y2a.yr">연 6,158만 원</span><span class="rm-mo" data-i18n="ptn.rm.y2a.mo">월 513만 원</span><span class="rm-d" data-i18n="ptn.rm.y2a.d">B2B 10건 · BPO 5곳</span></td>
+              <td><span class="rm-tdl"><b data-i18n="ptn.rm.col3">중형 체급</b><i data-i18n="ptn.rm.col3s">B2B $20만 · BPO 월 500만</i></span><span class="rm-yr" data-i18n="ptn.rm.y2b.yr">연 1억 3,470만 원</span><span class="rm-mo" data-i18n="ptn.rm.y2b.mo">월 1,122만 원</span><span class="rm-d" data-i18n="ptn.rm.y2b.d">B2B 8건 · BPO 4곳</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-y" data-i18n="ptn.rm.y3">3년 차</span><span class="rm-ys" data-i18n="ptn.rm.y3s">누적 자산</span><span class="rm-yk" data-i18n="ptn.rm.y3k">KAMF 1,000매장</span></th>
+              <td><span class="rm-tdl"><b data-i18n="ptn.rm.col2">보수형 · 소형</b><i data-i18n="ptn.rm.col2s">B2B $5만 · BPO 월 200만</i></span><span class="rm-yr" data-i18n="ptn.rm.y3a.yr">연 1억 1,258만 원</span><span class="rm-mo" data-i18n="ptn.rm.y3a.mo">월 938만 원</span><span class="rm-d" data-i18n="ptn.rm.y3a.d">B2B 18건 · BPO 9곳</span></td>
+              <td><span class="rm-tdl"><b data-i18n="ptn.rm.col3">중형 체급</b><i data-i18n="ptn.rm.col3s">B2B $20만 · BPO 월 500만</i></span><span class="rm-yr" data-i18n="ptn.rm.y3b.yr">연 2억 3,790만 원</span><span class="rm-mo" data-i18n="ptn.rm.y3b.mo">월 1,982만 원</span><span class="rm-d" data-i18n="ptn.rm.y3b.d">B2B 14건 · BPO 7곳</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="rm-basis" data-i18n="ptn.rm.basis">계산 기준: 환율 1,350원 · KAMF 월 29,000원(크루 25%·캡틴 5%) · B2B+Trade FOB $5만/건(수수료 5%·직접 클로징 50%) · BPO+Cloud 월 200만~500만 원 × 30%</p>
+
+      <div class="rm-cross">
+        <p class="rm-cross-tag" data-i18n="ptn.rm.cross.tag">ROLE SPLIT &amp; CROSS-REFERRAL · 30%</p>
+        <h3 class="rm-cross-h" data-i18n="ptn.rm.cross.h">역할 분리 + 교차 소개 30%</h3>
+        <div class="rm-cross-grid">
+          <article class="rm-c rm-c--crew">
+            <span class="rm-c-k" data-i18n="ptn.rm.crew.k">개인 크루 단독 참고 · 부업·누적형</span>
+            <p class="rm-c-num" data-i18n="ptn.rm.crew.p">월 29만 → 65만 → 109만 원</p>
+            <p class="rm-c-p" data-i18n="ptn.rm.crew.s">매장 40 → 90 → 150곳 유지 시</p>
+          </article>
+          <article class="rm-c rm-c--ref">
+            <div class="rm-c-top"><span class="rm-c-k" data-i18n="ptn.rm.ref.k">교차 소개 보상</span><b class="rm-30">30%</b></div>
+            <p class="rm-c-p" data-i18n="ptn.rm.ref.p">KAMF 캡틴·크루가 상권을 돌다 만난 로컬 유통사·프랜차이즈·제조사를 B2B·Trade·BPO에 연결해 성사되면 소개 수수료 30%를 받습니다. KAMF는 만남의 입구, B2B·BPO는 큰 수익의 엔진입니다.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="legal-box">
+        <h3 data-i18n="ptn.rm.warn.h">유의</h3>
+        <p data-i18n="ptn.rm.warn.p">예시 시뮬레이션이며 수익 보장이 아닙니다. KAMF는 첫 3개월 무료 이후 유료 전환·유지 기준이며, 실제 정산은 고객 입금 확인 및 법률 검토 후 단계적으로 적용됩니다.</p>
+      </div>
+    </div>
+  </section>
+
   <section id="faq" class="ptn-sec">
     <div class="container">
       <div class="ptn-head">
@@ -1208,7 +1327,7 @@
 </main>
 
 <script src="/assets/i18n.js?v=20261223ptn"></script>
-<script src="/assets/partners-i18n.js?v=20261223a"></script>
+<script src="/assets/partners-i18n.js?v=20261223b"></script>
 <script>
 (function(){
   "use strict";
