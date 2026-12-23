@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko">
+<head>
+<link rel="preload" as="image" href="/assets/aidodo-logo-mark.png" fetchpriority="high">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>제미나이 기업용 연결 — 주소 하나로 켜는 AIDODO MCP | AIDODO</title>
+<meta name="description" content="Gemini Enterprise(제미나이 기업용) 관리자와 Gemini CLI에서 https://api.aidodo.kr/mcp/public 주소 하나만 복사해 붙이면 켜집니다. Streamable HTTP · 무인증(auth: none) · 9개 도구 · 한/영 안내 · Claude 게시 완료 · OpenAI 심사 중 · Gemini 지금 연결 가능.">
+<meta name="author" content="이영도(Lino)">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://aidodo.kr/gemini/">
+<link rel="alternate" hreflang="ko" href="https://aidodo.kr/gemini/">
+<link rel="alternate" hreflang="en" href="https://aidodo.kr/gemini/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://aidodo.kr/gemini/">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt (AI용 사이트 안내)">
+<link rel="ai-catalog" href="/ai-catalog.json" type="application/ai-catalog+json">
+<link rel="mcp-server" href="https://api.aidodo.kr/mcp/public">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIDODO · 실전 AX 컨설팅">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="제미나이 기업용 연결 — 주소 하나로 켜는 AIDODO MCP">
+<meta property="og:description" content="Gemini Enterprise 관리자와 Gemini CLI에서 https://api.aidodo.kr/mcp/public 주소 하나만 복사해 붙이면 켜집니다. Streamable HTTP · 무인증 · 9개 도구.">
+<meta property="og:url" content="https://aidodo.kr/gemini/">
+<meta property="og:image" content="https://aidodo.kr/assets/og-aidodo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F172A">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/site.css?v=20261212d">
+<style>
+  [data-la]{display:none}
+  html[data-lang="ko"] [data-la="ko"],html[data-lang="en"] [data-la="en"]{display:revert}
+  .gm-hero{padding:88px 0 48px;background:var(--navy);color:#fff;}
+  .gm-hero .eyebrow{color:#D8B689;letter-spacing:.12em;font-size:11px;font-weight:800;text-transform:uppercase;margin:0;}
+  .gm-hero h1{margin:12px 0 0;font-size:clamp(27px,3.6vw,44px);font-weight:820;letter-spacing:-.04em;line-height:1.3;word-break:keep-all;color:#fff;}
+  .gm-hero h1 .hl{color:#E3C89E;}
+  .gm-hero .lead{margin:14px 0 0;max-width:46em;font-size:15.5px;line-height:1.8;color:#C3CEDE;word-break:keep-all;}
+  .gm-hero .lead strong{color:#fff;}
+  .gm-hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+  .langsw{display:flex;gap:6px;}
+  .langsw button{font:inherit;font-size:12.5px;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#D7E1EE;cursor:pointer;}
+  .langsw button[aria-pressed="true"]{background:#E3C89E;border-color:#E3C89E;color:#1B1408;font-weight:700;}
+  .ep{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:14px 16px;}
+  .ep span.k{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#9FB0C6;}
+  .ep code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#EAF0F7;word-break:break-all;}
+  .ep-copy{margin-left:auto;background:#E3C89E;color:#1B1408;border:0;border-radius:8px;padding:9px 16px;font-size:13px;font-weight:800;cursor:pointer;min-height:38px;}
+  .ep-copy:active{transform:translateY(1px);}
+  .chips{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;}
+  .chips span{font-size:12px;font-weight:700;color:#DCE6F2;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 11px;background:rgba(255,255,255,.05);}
+  .gm-body{padding:56px 0 8px;}
+  .gm-body h2{margin:0 0 6px;font-size:clamp(20px,2.2vw,26px);font-weight:800;letter-spacing:-.035em;color:var(--navy);word-break:keep-all;}
+  .gm-body .sub{margin:0 0 22px;font-size:13.5px;line-height:1.75;color:var(--muted);word-break:keep-all;}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 18px;}
+  .step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow-sm);}
+  .step .n{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:999px;background:var(--navy);color:#fff;font-size:13px;font-weight:800;}
+  .step b{display:block;margin-top:12px;font-size:15.5px;font-weight:780;color:var(--navy);letter-spacing:-.02em;line-height:1.45;word-break:keep-all;}
+  .step p{margin:8px 0 0;font-size:13px;line-height:1.72;color:var(--muted);word-break:keep-all;}
+  .step p code,.sub code,.note code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:#F1F5FA;border-radius:5px;padding:2px 6px;color:#1E3A5F;word-break:break-all;}
+  .path{margin:8px 0 0;font-size:12.5px;font-weight:700;color:#1E3A5F;background:#F1F5FA;border-radius:8px;padding:8px 10px;line-height:1.6;word-break:break-word;}
+  pre.code{position:relative;margin:0 0 22px;background:#0F172A;color:#DCE6F2;border-radius:12px;padding:16px 18px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.8px;line-height:1.7;white-space:pre;-webkit-overflow-scrolling:touch;}
+  pre.code .c{color:#7E93AE;}
+  .code-wrap{margin:0 0 30px;}
+  .code-wrap pre.code{margin-bottom:8px;}
+  .code-copy{display:inline-flex;align-items:center;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:8px;padding:7px 12px;font-size:12px;font-weight:750;cursor:pointer;min-height:34px;}
+  .tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 34px;}
+  .tool{display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:13px 15px;min-width:0;}
+  .tool code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:#1E3A5F;word-break:break-all;font-weight:700;}
+  .tool span{font-size:12.5px;line-height:1.6;color:var(--muted);word-break:keep-all;}
+  .ai-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 30px;}
+  .ai-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 19px;box-shadow:var(--shadow-sm);}
+  .ai-card .badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.03em;border-radius:999px;padding:4px 10px;}
+  .ai-card .badge.live{background:#E8F5EC;color:#146B34;}
+  .ai-card .badge.wait{background:#FBF1E1;color:#8A5A14;}
+  .ai-card .badge.now{background:#E8EEFA;color:#1E3A8A;}
+  .ai-card b{display:block;margin-top:10px;font-size:16px;font-weight:800;color:var(--navy);letter-spacing:-.02em;}
+  .ai-card p{margin:6px 0 0;font-size:13px;line-height:1.7;color:var(--muted);word-break:keep-all;}
+  .note{margin:0 0 34px;border-left:3px solid var(--gold);background:#FBF8F2;border-radius:0 10px 10px 0;padding:18px 20px;}
+  .note b{color:var(--navy);}
+  .note ul{margin:10px 0 0;padding-left:20px;}
+  .note li{margin:6px 0;font-size:13.5px;line-height:1.72;color:#3C4C61;word-break:keep-all;}
+  .links{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 34px;}
+  .link-card{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 17px;text-decoration:none;min-width:0;}
+  .link-card b{display:block;font-size:14px;font-weight:750;color:var(--navy);word-break:keep-all;}
+  .link-card span{display:block;margin-top:4px;font-size:12px;color:var(--muted);word-break:break-all;line-height:1.6;}
+  @media (max-width:860px){
+    .steps,.ai-grid{grid-template-columns:1fr;}
+    .tool-grid,.links{grid-template-columns:1fr;}
+    .gm-hero{padding:72px 0 40px;}
+  }
+  @media (max-width:560px){
+    .ep{padding:12px;}
+    .ep code{font-size:13px;}
+    .ep-copy{margin-left:0;width:100%;}
+    pre.code{font-size:11.8px;padding:14px;}
+  }
+</style>
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/aidodo-favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/aidodo-favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/aidodo-apple-touch-180.png">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="AIDODO 홈으로">
+      <img class="aidodo-brand-img" src="/assets/aidodo-logo-mark.png" alt="" width="512" height="269" style="height:26px;width:auto;max-width:none;display:inline-block;vertical-align:middle;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin:0;flex:0 0 auto;" loading="eager" decoding="sync" fetchpriority="high">
+      <span class="brand-name">AIDODO</span>
+      <span class="brand-sub">도도(Dodo)</span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="주요 메뉴">
+      <a href="/">메인</a>
+      <a href="/mcp/">MCP 안내</a>
+      <a href="/#pricing">상품·가격</a>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="/mcp/">MCP 안내</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">메뉴</button>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="gm-hero">
+  <div class="container">
+    <div class="gm-hero-top">
+      <p class="eyebrow">GEMINI ENTERPRISE · CUSTOM MCP · STREAMABLE HTTP</p>
+      <div class="langsw" role="group" aria-label="Language">
+        <button type="button" data-l="ko" aria-pressed="true">한국어</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+    <h1><span data-la="ko">제미나이 기업용,<br><span class="hl">주소 하나</span>면 켜집니다</span><span data-la="en">Gemini Enterprise:<br>one <span class="hl">URL</span> and it’s on</span></h1>
+    <p class="lead"><span data-la="ko"><strong>Gemini Enterprise(기업용)</strong> 관리자와 <strong>Gemini CLI</strong>에서 아래 주소를 그대로 복사해 붙이면 끝입니다. 로그인도, API 키도 없습니다. <strong>Streamable HTTP · 무인증 · 9개 도구</strong>.</span><span data-la="en">For a <strong>Gemini Enterprise</strong> administrator or <strong>Gemini CLI</strong>, copy the URL below and paste it in — that is all. No sign-in, no API key. <strong>Streamable HTTP · no auth · 9 tools</strong>.</span></p>
+    <div class="ep">
+      <span class="k">MCP Server URL</span>
+      <code id="epUrl">https://api.aidodo.kr/mcp/public</code>
+      <button class="ep-copy" id="epCopy" type="button"><span data-la="ko">주소 복사</span><span data-la="en">Copy URL</span></button>
+    </div>
+    <div class="chips">
+      <span><span data-la="ko">9개 도구</span><span data-la="en">9 tools</span></span>
+      <span><span data-la="ko">무인증 (auth: none)</span><span data-la="en">No auth (auth: none)</span></span>
+      <span>Streamable HTTP</span>
+      <span><span data-la="ko">24시간</span><span data-la="en">24/7</span></span>
+    </div>
+  </div>
+</section>
+
+<div class="container gm-body">
+
+  <h2><span data-la="ko">주소만 넣으면 켜지는 순서 — Gemini Enterprise</span><span data-la="en">Three steps — Gemini Enterprise</span></h2>
+  <p class="sub"><span data-la="ko">Google Cloud Console의 Gemini Enterprise 앱에 <strong>Custom MCP Server</strong>로 추가합니다. 아래 순서대로만 하면 됩니다.</span><span data-la="en">Add it as a <strong>Custom MCP Server</strong> in your Gemini Enterprise app in the Google Cloud console. Just follow these steps.</span></p>
+  <div class="steps">
+    <div class="step">
+      <span class="n">1</span>
+      <b><span data-la="ko">위 <strong>주소 복사</strong> 버튼 누르기</span><span data-la="en">Press <strong>Copy URL</strong> above</span></b>
+      <p><span data-la="ko"><code>https://api.aidodo.kr/mcp/public</code> 가 클립보드에 담깁니다.</span><span data-la="en">Copies <code>https://api.aidodo.kr/mcp/public</code> to your clipboard.</span></p>
+    </div>
+    <div class="step">
+      <span class="n">2</span>
+      <b><span data-la="ko">Gemini Enterprise → Connected Data Stores → Add new data store</span><span data-la="en">Gemini Enterprise → Connected Data Stores → Add new data store</span></b>
+      <p class="path">Custom MCP Server → Add MCP server</p>
+      <p><span data-la="ko">데이터 소스 검색창에 <strong>Custom MCP Server</strong>를 입력해 추가합니다.</span><span data-la="en">Search <strong>Custom MCP Server</strong> in Select a data source and add it.</span></p>
+    </div>
+    <div class="step">
+      <span class="n">3</span>
+      <b><span data-la="ko">Authentication: <strong>No authentication</strong> → URL 붙여넣기 → Create</span><span data-la="en">Authentication: <strong>No authentication</strong> → paste URL → Create</span></b>
+      <p><span data-la="ko">MCP Server URL 칸에 복사한 주소를 붙여넣고 <strong>Continue → Create</strong>. 상태가 <strong>Active</strong>가 되면 연결 완료입니다.</span><span data-la="en">Paste the URL into MCP Server URL and press <strong>Continue → Create</strong>. When the state turns <strong>Active</strong>, you are connected.</span></p>
+    </div>
+  </div>
+  <p class="sub"><span data-la="ko">조직 정책에서 <code>api.aidodo.kr</code> 의 egress(FQDN 허용)가 막혀 있다면 관리자 정책에서 허용이 필요할 수 있습니다.</span><span data-la="en">If your organization policy blocks egress, allow the FQDN <code>api.aidodo.kr</code> in the egress policy.</span></p>
+
+  <h2><span data-la="ko">Gemini CLI — 한 줄이면 끝</span><span data-la="en">Gemini CLI — one line</span></h2>
+  <p class="sub"><span data-la="ko">터미널에서 아래 한 줄을 실행하면 모든 프로젝트에서 쓰도록 <code>~/.gemini/settings.json</code>에 등록됩니다.</span><span data-la="en">Run this line in a terminal to register the server for every project in <code>~/.gemini/settings.json</code>.</span></p>
+  <div class="code-wrap">
+    <pre class="code" id="cliCmd">gemini mcp add --transport http --scope user aidodo https://api.aidodo.kr/mcp/public</pre>
+    <button class="code-copy" id="cliCopy" type="button"><span data-la="ko">명령 복사</span><span data-la="en">Copy command</span></button>
+  </div>
+  <p class="sub"><span data-la="ko">직접 적을 때는 <code>httpUrl</code> 키를 씁니다. (<code>url</code>은 구형 SSE 전송입니다.)</span><span data-la="en">Writing it by hand? Use the <code>httpUrl</code> key (<code>url</code> means the legacy SSE transport).</span></p>
+  <pre class="code">{
+  "mcpServers": {
+    "aidodo": { "httpUrl": "https://api.aidodo.kr/mcp/public" }
+  }
+}</pre>
+  <p class="sub"><span data-la="ko">Gemini CLI를 다시 열고 <code>/mcp</code> 를 입력하면 <code>aidodo</code> 서버와 도구 9개가 보입니다.</span><span data-la="en">Reopen Gemini CLI and type <code>/mcp</code> — the <code>aidodo</code> server and its 9 tools appear.</span></p>
+
+  <h2><span data-la="ko">연결 확인 (선택)</span><span data-la="en">Check the connection (optional)</span></h2>
+  <div class="code-wrap">
+    <pre class="code" id="curlCmd">curl -s -X POST https://api.aidodo.kr/mcp/public \
+  -H 'content-type: application/json' \
+  -H 'accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'</pre>
+    <button class="code-copy" id="curlCopy" type="button"><span data-la="ko">명령 복사</span><span data-la="en">Copy command</span></button>
+  </div>
+
+  <h2><span data-la="ko">이 창구로 할 수 있는 것 — 9개 도구</span><span data-la="en">What the public endpoint offers — 9 tools</span></h2>
+  <div class="tool-grid">
+    <div class="tool"><code>aidodo_list_services</code><span><span data-la="ko">서비스·가격 목록(13개 도메인)</span><span data-la="en">Service and price catalogue (13 domains)</span></span></div>
+    <div class="tool"><code>aidodo_get_requirements</code><span><span data-la="ko">접수 요건·규제 서류 세트</span><span data-la="en">Intake requirements and document sets</span></span></div>
+    <div class="tool"><code>aidodo_submit_request</code><span><span data-la="ko">문의 접수(접수번호 반환)</span><span data-la="en">Submit an inquiry (returns a reference)</span></span></div>
+    <div class="tool"><code>aidodo_check_status</code><span><span data-la="ko">접수 상태 확인</span><span data-la="en">Check inquiry status</span></span></div>
+    <div class="tool"><code>kamf_search_stores</code><span><span data-la="ko">매장·기업·공공기관 디렉토리 검색</span><span data-la="en">Search stores, SMEs and public institutions</span></span></div>
+    <div class="tool"><code>geo_audit_site</code><span><span data-la="ko">웹사이트 AI 준비도(GEO) 실측 진단</span><span data-la="en">Measured AI-readiness (GEO) audit</span></span></div>
+    <div class="tool"><code>trade_demand_search</code><span><span data-la="ko">국가·품목별 수입 수요 통계</span><span data-la="en">Import demand by country and HS product</span></span></div>
+    <div class="tool"><code>trade_compliance_check</code><span><span data-la="ko">관세·FTA·필수 인증 확인</span><span data-la="en">Duty, FTA rate and required certifications</span></span></div>
+    <div class="tool"><code>b2b_request_quote</code><span><span data-la="ko">B2B 견적(RFQ) 문의 접수</span><span data-la="en">Submit a B2B quote request (RFQ)</span></span></div>
+  </div>
+  <p class="sub"><span data-la="ko">도구별 상세 설명은 <a href="/mcp/#tools">MCP 안내</a>와 <a href="/ai-catalog.json">ai-catalog.json</a>을 보세요.</span><span data-la="en">See the <a href="/mcp/">MCP guide</a> and <a href="/ai-catalog.json">ai-catalog.json</a> for details.</span></p>
+
+  <div class="note">
+    <b><span data-la="ko">지켜지는 선</span><span data-la="en">What stays protected</span></b>
+    <ul>
+      <li><span data-la="ko">접수는 <b>문의</b>입니다. 가격·납기·계약·예약 확정은 사람의 회신으로만 이뤄집니다.</span><span data-la="en">A submission is an <b>inquiry</b>. Prices, lead times, contracts and bookings are confirmed only by a human reply.</span></li>
+      <li><span data-la="ko">결제·서명·외부 발송은 이 창구에서 일어나지 않으며, 카드번호를 요구하지 않습니다.</span><span data-la="en">This endpoint never pays, signs or sends messages, and never asks for a card number.</span></li>
+      <li><span data-la="ko">익명 호출자에게는 개인 이메일·전화번호 원문을 돌려주지 않습니다.</span><span data-la="en">Anonymous callers never receive raw personal e-mail addresses or phone numbers.</span></li>
+      <li><span data-la="ko">로그인·토큰·API 키가 필요 없습니다(<code>auth: none</code>).</span><span data-la="en">No sign-in, token or API key is needed (<code>auth: none</code>).</span></li>
+    </ul>
+  </div>
+
+  <h2><span data-la="ko">3대 AI 연결 현황</span><span data-la="en">Status across the three major AI assistants</span></h2>
+  <p class="sub"><span data-la="ko">2026년 12월 23일 기준입니다.</span><span data-la="en">As of 23 December 2026.</span></p>
+  <div class="ai-grid">
+    <div class="ai-card">
+      <span class="badge live"><span data-la="ko">게시 완료</span><span data-la="en">Listed</span></span>
+      <b>Claude</b>
+      <p><span data-la="ko">Claude 공식 디렉터리 <strong>「AIDODO Global」</strong> 전 세계 게시 완료 · 공개 9도구 · 같은 주소 <code>https://api.aidodo.kr/mcp/public</code></span><span data-la="en">Listed worldwide in the official Claude directory as <strong>AIDODO Global</strong> · 9 public tools · same URL <code>https://api.aidodo.kr/mcp/public</code></span></p>
+    </div>
+    <div class="ai-card">
+      <span class="badge wait"><span data-la="ko">심사 중</span><span data-la="en">In review</span></span>
+      <b>OpenAI · ChatGPT</b>
+      <p><span data-la="ko">ChatGPT 플러그인 <strong>v1.9.3</strong> 제출 접수 · 심사 대기 중(예상 완료 2027-01-05) · 46도구 <code>/mcp</code></span><span data-la="en">ChatGPT plugin <strong>v1.9.3</strong> submitted and under review (expected 2027-01-05) · 46 tools on <code>/mcp</code></span></p>
+    </div>
+    <div class="ai-card">
+      <span class="badge now"><span data-la="ko">지금 연결 가능</span><span data-la="en">Available now</span></span>
+      <b>Gemini</b>
+      <p><span data-la="ko">Gemini Enterprise Custom MCP · Gemini CLI · 공개 9도구 · 이 페이지의 주소 <code>https://api.aidodo.kr/mcp/public</code></span><span data-la="en">Gemini Enterprise Custom MCP · Gemini CLI · 9 public tools · the URL on this page <code>https://api.aidodo.kr/mcp/public</code></span></p>
+    </div>
+  </div>
+  <p class="sub"><span data-la="ko">카카오 PlayMCP도 재심사가 진행 중입니다. Gemini 소비자 앱에는 단일 MCP 디렉터리가 없어, 기업용(Gemini Enterprise)과 CLI가 지금 바로 연결하는 길입니다.</span><span data-la="en">Kakao PlayMCP is in re-review. The consumer Gemini app has no single MCP directory, so Gemini Enterprise and the CLI are the ways to connect today.</span></p>
+
+  <h2><span data-la="ko">도메인 인증·정책 안내</span><span data-la="en">Domain verification and policies</span></h2>
+  <div class="links">
+    <a class="link-card" href="https://api.aidodo.kr/.well-known/google-connected-apps">
+      <b>google-connected-apps</b>
+      <span>https://api.aidodo.kr/.well-known/google-connected-apps — HTTP 200 JSON · endpoint · streamable-http · auth none</span>
+    </a>
+    <a class="link-card" href="/privacy.html#mcp">
+      <b><span data-la="ko">개인정보처리방침 · MCP 데이터 범위</span><span data-la="en">Privacy Policy · MCP data scope</span></b>
+      <span>aidodo.kr/privacy.html#mcp</span>
+    </a>
+    <a class="link-card" href="/terms.html#mcp">
+      <b><span data-la="ko">이용약관 · MCP 공개 엔드포인트 이용</span><span data-la="en">Terms of Service · public MCP endpoint</span></b>
+      <span>aidodo.kr/terms.html#mcp</span>
+    </a>
+    <a class="link-card" href="/mcp/">
+      <b><span data-la="ko">MCP 전체 안내</span><span data-la="en">Full MCP guide</span></b>
+      <span>aidodo.kr/mcp/</span>
+    </a>
+  </div>
+
+</div>
+</main>
+
+<footer class="site">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-brand">AIDODO</p>
+        <p style="margin-top:10px;max-width:26em;">실전 AX 컨설팅 · 작가 리노(Lino)<br>케이알시스 창업자이자 의장 이영도</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <b>상담</b>
+          <a href="https://panc.krsys.net/c/cmxb4crzj011d8pn7jvjchriw" target="_blank" rel="noopener">리노 AI 명함 (24시간)</a>
+          <a href="https://bitcard.gumroad.com/l/lino-ai-triage" target="_blank" rel="noopener">Gumroad $149 진단서</a>
+        </div>
+        <div class="foot-col">
+          <b>바로가기</b>
+          <a href="/">메인</a>
+          <a href="/mcp/">MCP 안내</a>
+          <a href="/#pricing">상품·가격</a>
+        </div>
+        <div class="foot-col">
+          <b>더 보기</b>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="https://www.krsys.net" target="_blank" rel="noopener">케이알시스 (krsys.net)</a>
+        </div>
+      </div>
+    </div>
+    <p class="foot-legal">
+      이 사이트의 상담·진단서 작성·특강은 AI(리노)가 진행합니다. 진단은 경영과 업무 방식만 다루고 법률·세무·노무 판단은 포함하지 않습니다. 원화 금액은 부가세 별도입니다.<br>
+      © 2026 AIDODO · 이영도(작가 리노). All rights reserved.
+    </p>
+    <div class="biz" id="biz-info" aria-label="사업자 정보">
+      <p class="biz-name">주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도</p>
+      <p class="biz-line">사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호</p>
+      <p class="biz-line">경기도 용인특례시 기흥구 한보라2로 47-70</p>
+      <p class="biz-line"><span>대표전화 02-1544-7668 · 이메일 ydlee@krsys.net</span> · <a href="https://www.krsys.net" target="_blank" rel="noopener">www.krsys.net</a></p>
+      <p class="biz-links"><a href="/terms.html">이용약관</a><span class="sep" aria-hidden="true">·</span><a href="/privacy.html">개인정보처리방침</a><span class="sep" aria-hidden="true">·</span><a href="/gemini/">제미나이 기업용 연결</a><span class="sep" aria-hidden="true">·</span><a href="#biz-info">사업자 정보</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var q = new URLSearchParams(location.search).get('lang');
+  var saved = null; try { saved = localStorage.getItem('aidodo-gemini-lang'); } catch (e) {}
+  var start = (q === 'en' || q === 'ko') ? q : ((saved === 'en' || saved === 'ko') ? saved : 'ko');
+  function apply(l){
+    root.setAttribute('data-lang', l);
+    root.setAttribute('lang', l);
+    Array.prototype.forEach.call(document.querySelectorAll('.langsw button'), function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-l') === l ? 'true' : 'false');
+    });
+    try { localStorage.setItem('aidodo-gemini-lang', l); } catch (e) {}
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.langsw button'), function(b){
+    b.addEventListener('click', function(){ apply(b.getAttribute('data-l')); });
+  });
+  apply(start);
+
+  var menu = document.getElementById('menuBtn');
+  var nav = document.getElementById('navLinks');
+  if (menu && nav) menu.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    menu.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  function copyText(text, btn, okKo, okEn, idleHtml){
+    var lang = root.getAttribute('data-lang') || 'ko';
+    var done = function(){
+      btn.textContent = lang === 'en' ? okEn : okKo;
+      setTimeout(function(){ btn.innerHTML = idleHtml; bindCopy(btn); }, 1600);
+    };
+    var fail = function(){ window.prompt(lang === 'en' ? 'Copy this text' : '복사해서 쓰세요', text); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fail);
+    } else { fail(); }
+  }
+  function bindCopy(btn){
+    var id = btn.getAttribute('data-copy');
+    if (!id) return;
+    var fresh = btn.cloneNode(true);
+    btn.parentNode.replaceChild(fresh, btn);
+    fresh.addEventListener('click', function(){
+      var el = document.getElementById(id);
+      if (!el) return;
+      var text = el.textContent.trim();
+      var lang = root.getAttribute('data-lang') || 'ko';
+      var okKo = fresh.getAttribute('data-ok-ko') || '복사됨';
+      var okEn = fresh.getAttribute('data-ok-en') || 'Copied';
+      var idleHtml = fresh.innerHTML;
+      var done = function(){ fresh.textContent = lang === 'en' ? okEn : okKo; setTimeout(function(){ fresh.innerHTML = idleHtml; bindCopy(fresh); }, 1600); };
+      var fail = function(){ window.prompt(lang === 'en' ? 'Copy this text' : '복사해서 쓰세요', text); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fail); else fail();
+    });
+  }
+  var epCopy = document.getElementById('epCopy');
+  if (epCopy) {
+    epCopy.setAttribute('data-copy', 'epUrl');
+    epCopy.setAttribute('data-ok-ko', '복사됨');
+    epCopy.setAttribute('data-ok-en', 'Copied');
+    bindCopy(epCopy);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.code-copy'), function(btn){
+    if (btn.id === 'cliCopy') btn.setAttribute('data-copy', 'cliCmd');
+    if (btn.id === 'curlCopy') btn.setAttribute('data-copy', 'curlCmd');
+    bindCopy(btn);
+  });
+})();
+</script>
+<script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261219my2" defer></script>
+<script src="/assets/aidodo-brand.js?v=20261221b" defer></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "name": "kr.aidodo/aidodo-mcp",
+  "title": "AIDODO Global — Dodo MCP (public · token-free)",
+  "description": "AIDODO Global — public, token-free Streamable HTTP MCP server (9 read/intake tools) for services, store search, GEO audit, trade data and inquiry intake by AI assistants. Endpoint: https://api.aidodo.kr/mcp/public",
+  "version": "1.9.3",
+  "protocolVersion": "2026-07-28",
+  "supportedProtocolVersions": [
+    "2026-07-28",
+    "2025-11-25",
+    "2025-06-18",
+    "2025-03-26",
+    "2024-11-05"
+  ],
+  "endpoint": "https://api.aidodo.kr/mcp/public",
+  "url": "https://api.aidodo.kr/mcp/public",
+  "transport": "streamable-http",
+  "auth": "none",
+  "toolCount": 9,
+  "tools": [
+    "aidodo_list_services",
+    "aidodo_get_requirements",
+    "aidodo_submit_request",
+    "aidodo_check_status",
+    "kamf_search_stores",
+    "geo_audit_site",
+    "trade_demand_search",
+    "trade_compliance_check",
+    "b2b_request_quote"
+  ],
+  "websiteUrl": "https://aidodo.kr/gemini/",
+  "documentationUrl": "https://aidodo.kr/gemini/",
+  "policies": {
+    "privacy": "https://aidodo.kr/privacy.html",
+    "terms": "https://aidodo.kr/terms.html",
+    "support": "https://aidodo.kr/support"
+  },
+  "verification_tokens": [],
+  "updatedAt": "2026-12-23"
+}
