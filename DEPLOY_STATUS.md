@@ -436,3 +436,16 @@
   - **스타일**: `.ptn-sec--fnd` · `.fnd-quote`(네이비 카드 · 골드 라인) · `.fnd-grid` 2열(모바일 1열 ≤980px) · `.fnd-card`/`.fnd-no` · `.legal-box--fnd`. 모바일(≤640px) 여백 조정.
   - **다국어**: `assets/partners-i18n.js`에 `ptn.fnd.*` 13키 × 5개국어(ko·en·vi·ja·zh) 추가(총 522키/언어), 캐시버스터 `partners-i18n.js?v=20261223e`.
 - **검증(로컬·라이브 Playwright, 5개국어 × 390x844·1440x900 = 10회)**: HTTP 200 · 콘솔/페이지/요청 오류 0 · 가로 넘침 0px · 비한국어 한글 잔존 0자(섹션·페이지 전체) · 카드 4 · 그리드 2열(1440)/1열(390) · 법률 박스 rgb(255,255,255) + 3px rgb(159,18,57) 확인. 결과 `work/.scratch/founding_qa_local_20261223.json` · `work/.scratch/founding_qa_live_20261223.json`. 스크린샷 `downloads/aidodo-partners-founding-390.png` · `downloads/aidodo-partners-founding-1440.png`.
+
+## 2026-12-23 — /partners/ 「영상」 메뉴·섹션(#videos) 신설 — 1편 웹 재생 + 2~5편 예고 (5개국어)
+
+- **요청(핸드오프)**: `https://aidodo.kr/partners/`에 「영상」 메뉴와 섹션(`#videos`)을 신설해 1편을 웹에서 바로 재생되게 배포하고 2~5편 자리를 함께 구성.
+- **커밋 `feat(partners): 영상 섹션(#videos)`** → origin/main push → GitHub Pages 반영.
+  - **`partners/media/` 신규**: `ep1-web.mp4` 1280×720 · H.264 Main L3.1 · 30fps · 640k video + 96k AAC stereo 48k · 2-pass · faststart · 3:24.53(204.53s) · **19,093,837 bytes(약 19.1MB, 18.2MiB)**; `ep1-poster.jpg` 1280×720 · 115,772 bytes · progressive; `ep1-ko.vtt` WebVTT 57큐(원본 SRT `downloads/aidodo-partner-ep1-ko.srt` 변환).
+  - **`partners/index.html`**: ① 좌측 ☰ 서랍 「허브 안내」에 `파트너 영상 (1편)` → `/partners/#videos` ② 히어로 CTA에 `1편 영상 보기 ▶` → `#videos` ③ 철학 섹션 뒤 `#videos` 신설(`.ptn-sec--vid` 화이트→소프트 그라데이션 · `scroll-margin-top:74px`).
+  - **1편 플레이어 카드**: `<video id="ep1Player" controls preload="metadata" playsinline poster="/partners/media/ep1-poster.jpg">` + `<source ep1-web.mp4>` + `<track kind="subtitles" srclang="ko" src="ep1-ko.vtt">`(언어별 label 번역) · 제목 `1편 · 당신이 잘하는 일에만 집중하세요` · `3:24` · `지금 재생 가능` 배지 · `한국어 자막 포함` · `영상 보고 접수하기 →`.
+  - **2~5편 예고 카드 4장**(2열 980px↓ · 1열 640px↓): 2편 `B2B + Trade — AI가 찾고, 당신이 닫습니다`(제작 중) · 3편 `BPO + AX Cloud — 기업의 반복 업무를 24시간으로`(준비 중) · 4편 `KAMF 캡틴 · 상권 크루 — 동네 50~100곳에서 시작하는 AI 검색`(준비 중) · 5편 `접수부터 1년 계약까지 — 판크 1차·화상 2차·5개국 로드쇼`(준비 중).
+  - **하단**: 수익 예시 고지 한 줄(legal) + `AIDODO Global 공식 채널` YouTube 버튼(`https://www.youtube.com/channel/UCv3zleBREhkoqnOGp5yjUJQ`).
+  - **YouTube 교체 구조**: 인라인 스크립트 `PTN_VIDEOS = { ep1..ep5 }` — `youtube` 값에 영상 ID 또는 embed URL을 넣으면 `initVideos()`가 플레이어를 `iframe`으로 자동 교체(`youtube: null`이면 로컬 mp4 `<video>` 재생).
+  - **다국어**: `assets/partners-i18n.js`에 `ptn.vid.*` 30키 + `rail.videos` + `ptn.hero.cta3` × 5개국어(ko/en/vi/ja/zh) 추가(총 550키/언어), 캐시버스터 `partners-i18n.js?v=20261223f`.
+- **검증(로컬 Playwright, 5개국어 × 1440·390 = 10회)**: HTTP 200 · 가로 넘침 0px · 콘솔/페이지/요청 오류 0 · 비한국어 한글 잔존 0자 · `readyState=4` · duration 204.53 · 1280×720 · `play()` 진행 확인(currentTime>1s) · VTT 200(57큐) · 카드 5(ep1~ep5) · 미번역 키 0 · ☰ 서랍 클릭 → `#videos`(top 74px). 기존 섹션 회귀(수익 계산기·지역 조회기·접수 폼·로드맵 16개) 정상. 스크린샷 `downloads/aidodo-partners-videos-390.png` · `downloads/aidodo-partners-videos-1440.png`.
