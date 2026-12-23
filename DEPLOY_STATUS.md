@@ -427,3 +427,12 @@
   - `#support` ①번 카드 문구 정돈 + `[지역별 실측 보기 ↓]` 버튼(`.hq-link` → `#countries`).
 - **커밋 `a409ff9`** → origin/main push → GitHub Pages 반영. 라이브 HTTP 200.
 - **검증(로컬·라이브 Playwright, 5개국어 × 390/1440 = 10회)**: 가로 넘침 0px · 콘솔/페이지/HTTP 오류 0 · 비한국어 한글 잔존 0자 · 클릭 동작(KR→서울 6,282/552,422/847,523 · VN→호치민 146,761/30,203/80,787/144,168/5,615 · VN→하이퐁 '리드 보유 · 매장 추가 수집 예정'+3,796 · JP→도쿄 55,524/40,122/52,567/54,586/6,794) 확인. 폭 320~1440 스윕에서 #countries 넘침 0. 스크린샷 `downloads/partners-city-data-390.png` · `downloads/partners-city-data-full-390.png` · `downloads/partners-city-data-1440.png` · `downloads/partners-city-data-vn-hcmc-390.png` · 라이브 QA JSON `downloads/partners-city-data-live-qa.json`.
+
+## 2026-12-23 — /partners/ 창립 파트너(Founding Partner) 4대 성장 혜택 섹션(#founding) 신설 (5개국어 · 정본 blueprint §10)
+
+- **요청(핸드오프)**: 「창립 파트너(Founding Partner) 4대 성장 혜택 & 공통 가치관」 섹션을 `https://aidodo.kr/partners/`에 5개국어(KO·EN·JA·VI·ZH) 동시 반영. 정본 `work/agents/shared/global-partner-blueprint-50-20261223.md` §10.
+- **커밋 `762e384`** → origin/main push → GitHub Pages 반영(라이브 200 · `partners-i18n.js?v=20261223e`).
+  - **`partners/index.html` `#founding` 신설(`#support` 바로 아래 · `.ptn-sec--fnd` 소프트→화이트 그라데이션)**: 헤드 인용문 “AI도도가 크면 여러분도 더 커집니다. 우리는 같은 가치관으로, 늘 힘들고 어렵고 불편한 고객들을 위해 함께 일하는 동반자입니다.” + 4대 혜택 카드 ① 창립 파트너 공식 배지(Founding Partner) ② 본사 유입 리드·문의 우선 배정 ③ 새 사업·기능·정책 선행 공유 & 우선권 ④ 성장 보너스·스톡옵션 풀 검토 자격 + 법률 유의 한 줄(`.legal-box.legal-box--fnd` 흰 배경 · 좌측 3px #9F1239 선): 「지분·스톡옵션·추가 성장 보상은 법인 설립, 법률 검토 및 개별 서면 계약 후 확정하며, 현재 단계에서 확정 약정이나 수익 보장으로 표시하지 않습니다.」.
+  - **스타일**: `.ptn-sec--fnd` · `.fnd-quote`(네이비 카드 · 골드 라인) · `.fnd-grid` 2열(모바일 1열 ≤980px) · `.fnd-card`/`.fnd-no` · `.legal-box--fnd`. 모바일(≤640px) 여백 조정.
+  - **다국어**: `assets/partners-i18n.js`에 `ptn.fnd.*` 13키 × 5개국어(ko·en·vi·ja·zh) 추가(총 522키/언어), 캐시버스터 `partners-i18n.js?v=20261223e`.
+- **검증(로컬·라이브 Playwright, 5개국어 × 390x844·1440x900 = 10회)**: HTTP 200 · 콘솔/페이지/요청 오류 0 · 가로 넘침 0px · 비한국어 한글 잔존 0자(섹션·페이지 전체) · 카드 4 · 그리드 2열(1440)/1열(390) · 법률 박스 rgb(255,255,255) + 3px rgb(159,18,57) 확인. 결과 `work/.scratch/founding_qa_local_20261223.json` · `work/.scratch/founding_qa_live_20261223.json`. 스크린샷 `downloads/aidodo-partners-founding-390.png` · `downloads/aidodo-partners-founding-1440.png`.
