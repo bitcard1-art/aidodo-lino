@@ -30,6 +30,7 @@
 <style>
   [data-la]{display:none}
   html[data-lang="ko"] [data-la="ko"],html[data-lang="en"] [data-la="en"]{display:revert}
+  html[data-lang="ko"] [data-la="en"],html[data-lang="en"] [data-la="ko"]{display:none !important}
   .gm-hero{padding:88px 0 48px;background:var(--navy);color:#fff;}
   .gm-hero .eyebrow{color:#D8B689;letter-spacing:.12em;font-size:11px;font-weight:800;text-transform:uppercase;margin:0;}
   .gm-hero h1{margin:12px 0 0;font-size:clamp(27px,3.6vw,44px);font-weight:820;letter-spacing:-.04em;line-height:1.3;word-break:keep-all;color:#fff;}
@@ -308,6 +309,9 @@
   function apply(l){
     root.setAttribute('data-lang', l);
     root.setAttribute('lang', l);
+    document.title = l === 'en'
+      ? 'Gemini Enterprise connection — AIDODO MCP in one URL | AIDODO'
+      : '제미나이 기업용 연결 — 주소 하나로 켜는 AIDODO MCP | AIDODO';
     Array.prototype.forEach.call(document.querySelectorAll('.langsw button'), function(b){
       b.setAttribute('aria-pressed', b.getAttribute('data-l') === l ? 'true' : 'false');
     });
