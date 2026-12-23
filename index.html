@@ -1218,6 +1218,128 @@
     #promo-video .lang-btn{padding:7px 11px;font-size:11.5px;}
     #promo-video .video-badge{top:8px;right:8px;font-size:10px;padding:4px 7px;}
   }
+
+  /* ============================================================
+     2026-12-24 · UI 단순화 + 하단 캄프식 정리 (GEO·MCP 무손상)
+     - 첫 화면: 히어로(짧은 리드) → 세 가지 주력(#axes) → 목적별(#purpose)
+     - 반복·장문·AI·개발자 안내 섹션은 하단 기본 접힘 #aiDevInfo 안 .dev-paper 로 이동(텍스트 삭제 0)
+     ============================================================ */
+  .hero{padding-bottom:34px;}
+  .hero-lead--short{max-width:56em;}
+  .hero-datacaveat{display:block;margin-top:10px;padding:0;border:0;border-radius:0;background:none;color:#8FA0B7;font-size:12px;font-weight:600;line-height:1.65;}
+
+  /* 세 가지 주력 — 1·2·3축 (BPO · KAMF/GEO · B2B/Trade) */
+  .axes{padding:56px 0 58px;background:var(--bg);}
+  .axes-grid{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+  .axis{display:flex;flex-direction:column;gap:10px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 20px 16px;box-shadow:var(--shadow-sm);}
+  .axis-n{margin:0;font-size:11px;font-weight:850;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);}
+  .axis h3{margin:0;font-size:18.5px;line-height:1.4;letter-spacing:-.026em;word-break:keep-all;overflow-wrap:anywhere;}
+  .axis-d{margin:0;font-size:13.5px;line-height:1.7;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere;flex:1;}
+  .axis-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px;}
+  .axis-link{display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);font-size:12.8px;font-weight:750;line-height:1.3;white-space:normal;word-break:keep-all;}
+  .axis-link.is-primary{background:var(--navy);border-color:var(--navy);color:#fff;}
+  .axis-link:hover{border-color:#C9D2DE;}
+  .axis-link.is-primary:hover{background:var(--navy-2);}
+  .axis-dom{margin:0;font-size:11px;color:var(--muted-2);letter-spacing:.01em;}
+  .axes-more{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px 20px;font-size:12.5px;font-weight:700;line-height:1.6;}
+  .axes-more a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;}
+  @media (max-width:900px){ .axes-grid{grid-template-columns:1fr;} }
+  @media (max-width:720px){ .axes{padding:40px 0 44px;} .axis{padding:18px 16px 14px;} .axis h3{font-size:17px;} }
+  /* 큰 화면 — 히어로 여백을 짧게 해서 1·2·3축 카드가 첫 화면 가까이에 보이게 한다 */
+  @media (min-width:1121px){
+    .hero{padding-top:38px;padding-bottom:20px;}
+    .hero h1{margin-top:11px;font-size:clamp(34px,4.5vw,52px);}
+    .hero-en{margin-top:7px;}
+    .hero-lead{margin-top:12px;}
+    .search-block{margin-top:16px;}
+    .search-hint{margin-top:6px;}
+    .chips{margin-top:8px;}
+    .hero-facts{margin-top:18px;}
+    .hero-facts li{padding:11px 4px 13px;}
+    .hero-datacaveat{margin-top:6px;}
+    .axes{padding:30px 0 46px;}
+    .axes .section-head{max-width:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;}
+    .axes .section-head .eyebrow{margin:0;}
+    .axes .section-head h2{margin:0;font-size:clamp(26px,3vw,36px);}
+    .axes-grid{margin-top:14px;}
+    .axes-more{margin-top:12px;}
+  }
+
+  /* 하단 캄프 스타일 — 필수 링크 1줄 → 접힘 2단 → 법정 사업자 고지 2줄 */
+  footer.site.site-slim{padding:34px 0 28px;}
+  footer.site.site-slim .foot-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;padding:0 0 14px;border-bottom:1px solid var(--line);}
+  footer.site.site-slim .foot-brand{font-weight:850;font-size:14px;letter-spacing:.1em;color:var(--ink);}
+  footer.site.site-slim .foot-brand span{color:var(--muted);font-weight:700;letter-spacing:.04em;margin-left:4px;font-size:12.5px;}
+  footer.site.site-slim .foot-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;min-width:0;}
+  footer.site.site-slim .foot-links .foot-link{font-size:12.5px;font-weight:700;color:var(--ink);text-decoration:none;min-width:0;}
+  footer.site.site-slim .foot-links .foot-link:hover{color:var(--gold);text-decoration:underline;text-underline-offset:3px;}
+  .foot-fold{border-top:1px solid var(--line);}
+  .foot-top + .foot-fold{border-top:0;}
+  .foot-fold + .foot-fold{border-top:1px solid var(--line);}
+  .foot-fold > summary{display:flex;align-items:center;gap:8px;padding:13px 0;list-style:none;cursor:pointer;font-size:12.8px;font-weight:750;color:var(--ink);line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent;user-select:none;}
+  .foot-fold > summary::-webkit-details-marker{display:none;}
+  .foot-fold > summary::before{content:"\25B8";display:inline-block;font-size:11px;line-height:1;color:var(--gold);transition:transform .16s ease;}
+  .foot-fold[open] > summary::before{transform:rotate(90deg);}
+  .foot-fold > summary:hover{color:var(--gold);}
+  .foot-fold > summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:5px;}
+  .foot-fold-body{padding:2px 0 16px;min-width:0;}
+  .foot-brandline{margin:2px 0 10px;font-size:12px;line-height:1.7;color:var(--muted);word-break:keep-all;}
+  .foot-dev{margin:4px 0 12px;font-size:11.5px;line-height:1.85;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere;}
+  .foot-dev a{color:var(--slate);text-decoration:none;border-bottom:1px solid rgba(51,65,85,.35);}
+  .foot-dev a:hover{color:var(--accent);}
+  /* 접힘 안 이동 컨텐츠 — 흰 종이 위에 원래 모양대로 렌더(텍스트 삭제 0) */
+  .dev-paper{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:2px 18px 12px;margin:8px 0 10px;overflow:hidden;}
+  .dev-paper .container{padding:0;max-width:none;}
+  .dev-paper .section{padding:28px 0;border-top:1px solid var(--line-2);border-bottom:0;background:transparent;}
+  .dev-paper .section:first-child{border-top:0;}
+  .dev-paper .section--soft{background:transparent;border-top:1px solid var(--line-2);border-bottom:0;}
+  .dev-paper .section.assets-band{background:linear-gradient(180deg,#0E1728,#0B1220);color:#fff;border-radius:12px;padding:34px 22px;margin:14px 0;border:0;}
+  .dev-paper .section.fly-section{background:radial-gradient(ellipse at 50% 15%, #15243B 0%, #0B1220 72%);border-radius:12px;padding:34px 22px;margin:14px 0;border:1px solid rgba(255,255,255,.08);}
+  .dev-paper .section.hero-video{border-radius:12px;padding:34px 22px;margin:0 0 14px;border:1px solid rgba(255,255,255,.08);}
+  .dev-paper .section h2{font-size:clamp(21px,2.6vw,30px);}
+  .dev-paper .section-head{max-width:none;}
+  .dev-lead{padding:14px 0 8px;}
+  .dev-lead p{margin:0 0 10px;font-size:13.2px;line-height:1.72;color:var(--slate);word-break:keep-all;overflow-wrap:anywhere;}
+  .dev-lead .hero-lead{font-size:13.6px;line-height:1.78;color:var(--slate);max-width:none;margin:0 0 10px;}
+  .dev-lead .hero-lead strong{color:var(--ink);}
+  .dev-legal{margin:18px 0 0;padding:14px 0 0;border-top:1px solid var(--line-2);font-size:11.5px;line-height:1.8;color:var(--muted);}
+  .dev-legal p{margin:0 0 6px;word-break:keep-all;overflow-wrap:anywhere;}
+  .dev-legal .biz-links a{color:var(--slate);text-decoration:underline;text-underline-offset:2px;}
+  .dev-legal .sep{margin:0 6px;color:var(--line);}
+  /* 패밀리 사이트 카드 (기본 접힘 안) */
+  .fam-sites .eco-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:4px 0 10px;}
+  .fam-sites .eco-head .eco-kicker{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:none;color:var(--slate);}
+  .fam-sites .eco-head .eco-lead{margin-top:0;font-size:11.5px;color:var(--muted);}
+  .fam-sites .eco-grid{margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:8px;}
+  .fam-sites .eco-card{display:flex;flex-direction:column;gap:2px;min-width:0;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:#fff;text-decoration:none;color:inherit;}
+  .fam-sites .eco-card:hover,.fam-sites .eco-card:focus-visible{border-color:var(--gold);background:var(--soft);box-shadow:none;outline:none;}
+  .fam-sites .eco-name{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.8px;font-weight:800;letter-spacing:-.01em;color:var(--ink);line-height:1.35;}
+  .fam-sites .eco-role{font-size:11.2px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere;}
+  .fam-sites .eco-dom{font-size:10.6px;color:var(--muted-2);font-weight:600;letter-spacing:.01em;}
+  .fam-sites .eco-tag{font-size:9.5px;font-weight:800;letter-spacing:.03em;color:#fff;background:var(--gold);border-radius:999px;padding:1px 6px;}
+  .fam-sites .eco-card.is-current{border-color:#E7D6BC;background:var(--gold-soft);}
+  .fam-more{margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:6px;font-size:11.8px;line-height:1.85;color:var(--muted);}
+  .fam-more p{margin:0;word-break:keep-all;overflow-wrap:anywhere;}
+  .fam-more b{display:inline-block;min-width:58px;margin-right:6px;font-size:10.6px;font-weight:850;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);}
+  .fam-more a{color:var(--slate);text-decoration:none;margin-right:10px;}
+  .fam-more a:hover{color:var(--accent);text-decoration:underline;}
+  /* 법정 사업자 고지 — 2줄 + © */
+  footer.site.site-slim .foot-legal{margin:0;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;align-items:flex-start;font-size:11px;line-height:1.65;color:var(--muted);max-width:none;}
+  footer.site.site-slim .foot-legal .biz{margin:0;padding:0;border:0;flex:1 1 560px;min-width:0;font-size:11px;line-height:1.65;color:var(--muted);}
+  footer.site.site-slim .foot-legal .biz p{margin:0 0 2px;max-width:none;font-size:11px;line-height:1.65;color:var(--muted);}
+  footer.site.site-slim .foot-legal .biz .sep{opacity:.5;margin:0 3px;color:inherit;}
+  footer.site.site-slim .foot-legal .foot-copy{margin:0;font-size:11px;color:var(--muted);white-space:nowrap;}
+  @media (max-width:760px){
+    .foot-fold > summary{padding:12px 0;}
+    .dev-paper{padding:2px 12px 10px;}
+    .dev-paper .section{padding:22px 0;}
+    .dev-paper .section.assets-band,.dev-paper .section.fly-section,.dev-paper .section.hero-video{padding:26px 16px;}
+    .fam-sites .eco-grid{grid-template-columns:1fr 1fr;}
+    footer.site.site-slim .foot-legal .biz{flex-basis:100%;font-size:10.5px;}
+    footer.site.site-slim .foot-legal .biz p{font-size:10.5px;}
+    footer.site.site-slim .foot-legal .foot-copy{white-space:normal;font-size:10.5px;}
+  }
+  @media (max-width:480px){ .fam-sites .eco-grid{grid-template-columns:1fr;} }
 </style>
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/aidodo-favicon-64.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/aidodo-favicon-192.png">
@@ -1273,6 +1395,7 @@
     <div class="rail-grp">
       <p class="rail-h" data-i18n="railh.hub">허브 안내</p>
       <a class="rail-a" href="#top" data-rail-spy><span data-i18n="rail.top">소개 · 첫 화면</span></a>
+      <a class="rail-a" href="#axes" data-rail-spy><span data-i18n="rail.axes">세 가지 주력</span></a>
       <a class="rail-a" href="#purpose" data-rail-spy><span data-i18n="rail.purpose">목적별 바로가기</span></a>
       <a class="rail-a" href="#axc" data-rail-spy><span data-i18n="rail.axc">AX 진단 · 가격</span></a>
       <a class="rail-a" href="#vision" data-rail-spy><span data-i18n="rail.vision">철학 · 기반 기술</span></a>
@@ -1370,8 +1493,7 @@
       <p class="hero-eyebrow" data-i18n="hero.eyebrow">AIDODO · 글로벌 AI 비즈니스 플랫폼</p>
       <h1 data-i18n="hero.title">AI가 일하고,<br><span class="hl">사람이 결정합니다.</span></h1>
       <p class="hero-en" data-i18n="hero.en">AI Works. You Decide.</p>
-      <p class="hero-lead" data-i18n="hero.lead">11대 핵심 플랫폼(AXC · Cloud · BPO · B2B · Trade · PRO · Showcase · KAMF · Pay · GEO · Job)이 대표 허브 aidodo.kr과 통합 고객센터 cs.aidodo.kr에서 하나의 계정으로 이어집니다. 개인의 기록은 자산이 되고, 전문가의 AI 분신이 상담하며, 가게에는 AI 매니저가, 회사에는 AI 직원이 붙습니다. 무역과 결제는 국경을 넘고 — 결정은 언제나 사람이 합니다.</p>
-      <p class="hero-datacaveat" data-i18n="hero.datacaveat">※ 매장·바이어·기업 수치는 공개 데이터·자체 구축 풀 기준이며, 유료 계약·도입 실적이 아닙니다.</p>
+      <p class="hero-lead hero-lead--short" data-i18n="hero.leadShort">11대 핵심 플랫폼(AXC · Cloud · BPO · B2B · Trade · PRO · Showcase · KAMF · Pay · GEO · Job)이 <strong>하나의 계정</strong>으로 이어집니다. 오늘 시작할 세 갈래 — <strong>BPO · KAMF/GEO · B2B/Trade</strong>.</p>
 
       <div class="search-block">
         <p class="search-label"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.search.label">무엇을 하고 싶으신가요?</span></p>
@@ -1397,35 +1519,49 @@
         <li><b data-i18n="hero.fact3.v">1.16억+</b><span data-i18n="hero.fact3.l">AIDODO 글로벌 통합 DB · 공개 원천 + 자체 보강</span></li>
       </ul>
       <p class="hero-structure" data-i18n="hero.structure">11대 핵심 플랫폼 + 대표 허브 aidodo.kr + 통합 고객센터 cs.aidodo.kr (도메인 13개 · 플랫폼은 11개)</p>
+      <p class="hero-datacaveat" data-i18n="hero.datacaveat">※ 매장·바이어·기업 수치는 공개 데이터·자체 구축 풀 기준이며, 유료 계약·도입 실적이 아닙니다.</p>
     </div>
   </section>
 
-  <!-- PROMO VIDEO (5개국어 더빙·자막) -->
-  <section class="section section--dark hero-video" id="promo-video" aria-labelledby="promoTitle">
+  <!-- 2026-12-24 · 1·2·3축 주력 — 첫 화면 바로 아래 핵심 동선 (BPO · KAMF/GEO · B2B/Trade) -->
+  <section class="section axes" id="axes" aria-labelledby="axesTitle">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow" data-i18n="promo.eyebrow">AIDODO COMPANY BRIEF · 5분 회사 소개 영상</p>
-        <h2 id="promoTitle" data-i18n="promo.title">5분으로 보는 AIDODO</h2>
-        <p class="section-lead" data-i18n="promo.lead">새 로고·슬로건 「당신과 함께 갑니다.」와 13개 플랫폼 패밀리, 1.16억+ 통합 DB, 2027년 1월부터 런칭 기념 3개월 무료 오픈(1~3월)까지 — 업데이트된 AIDODO를 5분 투자자 설명 영상으로 정리했습니다. 한국어·영어·베트남어·일본어·중국어 더빙·자막을 지원합니다.</p>
+        <p class="eyebrow" data-i18n="axes.eyebrow">START HERE · 세 가지 주력</p>
+        <h2 id="axesTitle" data-i18n="axes.title">지금 바로 시작하는 세 갈래</h2>
       </div>
-      <div class="promo-wrap">
-        <div class="video-lang" role="group" aria-label="영상 언어 · Video language">
-          <span class="lang-k" data-i18n="promo.langlabel">영상 언어</span>
-          <button type="button" class="lang-btn is-active" data-promo-lang="ko" aria-pressed="true">한국어<em>KO</em></button>
-          <button type="button" class="lang-btn" data-promo-lang="en" aria-pressed="false">English<em>EN</em></button>
-          <button type="button" class="lang-btn" data-promo-lang="vi" aria-pressed="false">Tiếng Việt<em>VI</em></button>
-          <button type="button" class="lang-btn" data-promo-lang="ja" aria-pressed="false">日本語<em>JA</em></button>
-          <button type="button" class="lang-btn" data-promo-lang="zh" aria-pressed="false">中文<em>ZH</em></button>
-        </div>
-        <figure style="margin:0;">
-          <div class="video-shell">
-            <video id="promoVideo" controls preload="metadata" playsinline poster="/assets/aidodo-promo-poster-ko.jpg" data-lang="ko" aria-label="AIDODO 5분 투자자 설명 영상">
-              <source id="promoSource" src="/video/aidodo-promo-ko.mp4" type="video/mp4">
-            </video>
+      <div class="axes-grid">
+        <article class="axis">
+          <p class="axis-n" data-i18n="axes.a1.k">1축 · 업무 위탁</p>
+          <h3 data-i18n="axes.a1.t">반복 업무를 통째로 맡기세요</h3>
+          <p class="axis-d" data-i18n="axes.a1.d">콜센터·CS·해외영업·수출입·재무정산·시장리서치 6대 업무를 AI에게 위탁합니다. 2주 파일럿.</p>
+          <div class="axis-links">
+            <a class="axis-link is-primary" href="https://bpo.aidodo.kr/"><span data-i18n="axes.a1.cta">BPO · AI 아웃소싱</span> <b aria-hidden="true">→</b></a>
           </div>
-          <figcaption class="video-cap" data-i18n="promo.cap">5분 투자자 설명 영상 · 5개국어 더빙·자막 — 사이트 언어를 바꾸면 영상도 함께 바뀝니다. 영상 언어는 위 버튼으로도 고를 수 있습니다.</figcaption>
-        </figure>
+          <p class="axis-dom">bpo.aidodo.kr</p>
+        </article>
+        <article class="axis">
+          <p class="axis-n" data-i18n="axes.a2.k">2축 · 매장 · AI 검색</p>
+          <h3 data-i18n="axes.a2.t">가게에는 AI 매니저, AI 검색에는 실측 진단</h3>
+          <p class="axis-d" data-i18n="axes.a2.d">KAMF는 예약·안내·실방문 검증을 맡는 매장 AI 매니저, GEO는 AI 검색 노출을 16개 항목으로 실측 진단합니다.</p>
+          <div class="axis-links">
+            <a class="axis-link is-primary" href="https://kamf.aidodo.kr/"><span data-i18n="axes.a2.cta1">KAMF · 매장 AI</span> <b aria-hidden="true">→</b></a>
+            <a class="axis-link" href="https://geo.aidodo.kr/"><span data-i18n="axes.a2.cta2">GEO · AI 검색 진단</span> <b aria-hidden="true">→</b></a>
+          </div>
+          <p class="axis-dom">kamf.aidodo.kr · geo.aidodo.kr</p>
+        </article>
+        <article class="axis">
+          <p class="axis-n" data-i18n="axes.a3.k">3축 · 글로벌 판로</p>
+          <h3 data-i18n="axes.a3.t">해외 바이어 매칭부터 AI 무역 협상까지</h3>
+          <p class="axis-d" data-i18n="axes.a3.d">190+개국 32,379개사 바이어 데이터(B2B)와 AI 비서끼리 24시간 협상하는 글로벌 AI 무역장터(Trade).</p>
+          <div class="axis-links">
+            <a class="axis-link is-primary" href="https://b2b.aidodo.kr/"><span data-i18n="axes.a3.cta1">B2B · 글로벌 무역</span> <b aria-hidden="true">→</b></a>
+            <a class="axis-link" href="https://trade.aidodo.kr/"><span data-i18n="axes.a3.cta2">Trade · AI 무역장터</span> <b aria-hidden="true">→</b></a>
+          </div>
+          <p class="axis-dom">b2b.aidodo.kr · trade.aidodo.kr</p>
+        </article>
       </div>
+      <p class="axes-more"><a href="#purpose" data-i18n="axes.more">11대 핵심 플랫폼 전체 목적별로 보기 ↓</a> <a href="#fees" data-i18n="axes.fees">공식 요금·무료 정책 보기 ↓</a></p>
     </div>
   </section>
 
@@ -1507,6 +1643,199 @@
         </a>
       </div>
       <p class="purpose-note" data-i18n="purpose.note">①번 AXC는 기존 aidodo.kr/pro/ · aidodo.kr/intake/ 링크도 axc.aidodo.kr로 이어받습니다.</p>
+    </div>
+  </section>
+
+  <!-- CASES & PROOF · 사례 및 실증 현황 -->
+  <section class="section" id="cases-proof">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="hsec.0">CASE &amp; PROOF · 사례 및 실증 현황</p>
+        <h2 data-i18n="hsec.1">사례 및 실증 현황</h2>
+        <p class="section-lead" data-i18n="hsec.2">허위 고객 후기는 쓰지 않습니다. 확인된 것과 확인되지 않은 것을 나눠 적습니다.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;">
+        <article style="border:1px solid #E3E8EF;border-radius:14px;padding:18px 20px;background:#fff;">
+          <p style="margin:0;font-size:12px;font-weight:800;color:#1D4ED8;letter-spacing:.02em;" data-i18n="hsec.3">① 주식회사 케이알시스 사내 실증 · 6건</p>
+          <h3 style="margin:8px 0 0;font-size:16px;font-weight:800;color:#0B1220;line-height:1.45;" data-i18n="hsec.4">먼저 자기 회사에 넣고 확인한 기록 (<a href="/cases/" style="color:#1D4ED8;">aidodo.kr/cases/</a>)</h3>
+          <ul style="margin:10px 0 0;padding-left:18px;display:grid;gap:6px;font-size:13px;line-height:1.7;color:#3C4C61;word-break:keep-all;">
+            <li data-i18n="hsec.95"><b>법인카드·경비 정산</b> — 사용내역 23건 기준 하루~하루 반나절 → 특이사항 확인 1~2시간 (적용)</li>
+            <li data-i18n="hsec.96"><b>판크(PANC) AI 명함</b> — 의장 명함 대화 57건 중 45건이 익명 데모·스팸, 실제 문의 6건 (적용)</li>
+            <li data-i18n="hsec.97"><b>영업·견적 AI</b> — 5단계 보드 후보 61곳 정리. 성사·계약 실적은 아직 없음 (구축·검토)</li>
+            <li data-i18n="hsec.98"><b>콜센터 AX</b> — 하루 평균 중복거래 보류 1,200건·상담사 8명·일괄 보류해제 약 30% → 4주 파일럿 제안, 실행 전 (파일럿 제안)</li>
+            <li data-i18n="hsec.99"><b>판크+PPR</b> — 명함마다 다른 승인선 운영 (적용)</li>
+            <li data-i18n="hsec.100"><b>자사 사이트 GEO 진단</b> — 2026-12-13 94점 → 보강 뒤 100점 (적용)</li>
+          </ul>
+        </article>
+        <article style="border:1px solid #E3E8EF;border-radius:14px;padding:18px 20px;background:#fff;">
+          <p style="margin:0;font-size:12px;font-weight:800;color:#1D4ED8;letter-spacing:.02em;" data-i18n="hsec.11">② 공공기관 — 지자체 대상 영업·유지보수 파일럿</p>
+          <h3 style="margin:8px 0 0;font-size:16px;font-weight:800;color:#0B1220;line-height:1.45;" data-i18n="hsec.12">공공·금융 IT 운영 경험 위에서 지자체 영업·유지보수 파일럿</h3>
+          <p style="margin:10px 0 0;font-size:13px;line-height:1.78;color:#3C4C61;word-break:keep-all;" data-i18n="hsec.13">운영법인 주식회사 케이알시스는 2006년 설립된 공공·금융 분야 IT 솔루션 기업으로, 공식 홈페이지(krsys.net)에 전국 160개 이상 자치단체 운영 경험을 공표하고 있습니다. 지방세·세외수입 ARS, 무인수납기, 상하수도 요금 납부·유지보수 사업을 운영하며, 2026년 12월에는 수원시청·용인시청·천안시청 등 지자체 대상 무인수납기·지방세 시스템 영업·유지보수 파일럿으로 견적·사업계획서를 접수·작성했습니다.</p>
+          <p style="margin:10px 0 0;font-size:12.5px;line-height:1.7;color:#5C6A7E;word-break:keep-all;" data-i18n="hsec.102"><b>확인되지 않은 것</b> — 위 2026년 12월 지자체 건은 영업·견적 단계이며 계약·납품·도입이 확정된 실적이 아닙니다. AIDODO 플랫폼의 공공기관 도입 사례도 아직 없습니다.</p>
+        </article>
+        <article style="border:1px solid #E3E8EF;border-radius:14px;padding:18px 20px;background:#fff;">
+          <p style="margin:0;font-size:12px;font-weight:800;color:#1D4ED8;letter-spacing:.02em;" data-i18n="hsec.15">③ AIDODO 13개 도메인 자체 실증 현황 (2026-12-20 기준)</p>
+          <h3 style="margin:8px 0 0;font-size:16px;font-weight:800;color:#0B1220;line-height:1.45;" data-i18n="hsec.16">대표 허브 aidodo.kr + 11대 핵심 플랫폼 — 지금 상태를 그대로</h3>
+          <p style="margin:10px 0 0;font-size:13px;line-height:1.78;color:#3C4C61;word-break:keep-all;" data-i18n="hsec.105">허브·11대 플랫폼의 현재 상태는 위 생태계 지도 카드의 상태 배지와 같습니다 — AXC·B2B·GEO 오픈/상담 가능, AX Cloud·BPO·PRO·KAMF 시범·파일럿, Trade 라이브 오픈(24시간 AI 무인 협상), Job 1단계 안전 오픈, Showcase 준비 중, Pay 설계 단계.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFICIAL FEES · 공식 요금·무료 정책 -->
+  <section class="section section--soft" id="fees">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="hsec.29">PRICING · 공식 요금·무료 정책</p>
+        <h2 data-i18n="hsec.30">공식 요금·무료 정책</h2>
+        <p class="section-lead" data-i18n="hsec.31">2026-12-18 공개 기준, 각 플랫폼 공식 사이트에 표기된 요금만 적었습니다. 원화 금액은 부가세(VAT) 별도이며, 접수는 문의이고 최종 금액·일정·계약은 사람의 회신으로 확정합니다.</p>
+      </div>
+      <div class="price-list">
+        <div class="price"><span class="p">₩0</span><div><p class="t" data-i18n="hsec.32">KAMF — 매장 기본 등록·지도 목록 무료 + 첫 3개월 무료 파일럿</p><p class="d" data-i18n="hsec.33">매장 기본 등록은 등록비 0원, 지도 목록은 무료입니다. 입점·기본 AI 응대는 로그인 즉시 무료 시작 매장 첫 3개월 무료 파일럿(파일럿 기간 결제 없음) 뒤 월 29,000원부터(매장 1곳 기준, VAT 별도).</p></div></div>
+        <div class="price"><span class="p">₩0</span><div><p class="t" data-i18n="hsec.34">AIDODO GEO — 16개 항목 기본 실측 진단·AI 6종 인용 시험성적표 무료</p><p class="d" data-i18n="hsec.35">robots.txt·sitemap.xml·llms.txt·JSON-LD·AI 크롤러 허용 등 16개 항목을 실측한 점수와 AI 6종(Gemini·ChatGPT·Perplexity·Claude·피클·메타 뮤즈) 인용 시험성적표를 무료로 제공합니다. 점수는 기술 항목 준비도이며 노출 순위를 보장하지 않습니다.</p></div></div>
+        <div class="price"><span class="p" data-i18n="hsec.36">월 99,000원</span><div><p class="t" data-i18n="hsec.37">AIDODO GEO 구독 — AI 인용 추적·자동 처방</p><p class="d" data-i18n="hsec.38">일반 월 99,000원 · AIDODO 회원 상시 월 79,000원 · 첫 달 69,000원(VAT 별도). AI 6종 인용 시험성적표 정기 측정, 미인용 AI 맞춤 처방 패치, 경쟁사 비교 추적, 판크×피클 사전 조율·실행 연결. 상담 접수 후 계약·결제.</p></div></div>
+        <div class="price"><span class="p">₩0 → $149</span><div><p class="t" data-i18n="hsec.39">리노(Lino) AX 경영진단 — 무료 자가진단 → $149 맞춤 진단서</p><p class="d" data-i18n="hsec.40">무료 자가진단(1분·10문항) → $149 맞춤 진단서(4쪽, 영업일 24시간 내 이메일, Gumroad USD 결제) → 40만 원 비동기 심화 → 80만 원 런치 패키지 → 150만 원 경영진 60분 라이브 특강(정가 200만 원). 원화 금액은 VAT 별도.</p></div></div>
+        <div class="price"><span class="p" data-i18n="hsec.41">비수탁</span><div><p class="t" data-i18n="hsec.42">AIDODO B2B 소싱 데스크 — 바이어 무료, 공급사 부담</p><p class="d" data-i18n="hsec.43">성사된 거래의 FOB 금액 기준 · 공급사(제조사·수출사) 부담 · 바이어 무료 · 대금 입금·성사 시 정산 · 요율은 품목·규모별 거래별 서면 협의. AIDODO는 매매 대금을 보관하지 않습니다(비수탁). 착수비·입점비 없음.</p></div></div>
+        <div class="price"><span class="p" data-i18n="hsec.44">99만~150만 원</span><div><p class="t" data-i18n="hsec.45">AIDODO BPO 2주 파일럿 (유료)</p><p class="d" data-i18n="hsec.46">업무 1~2개를 기존 방식과 병행해 실측하는 2주 파일럿(VAT 별도). 본계약으로 전환하면 파일럿 비용 전액을 월 위탁 운영료에서 차감합니다.</p></div></div>
+        <div class="price"><span class="p">0.5%</span><div><p class="t" data-i18n="hsec.47">AIDODO Pay — 정산 수수료 0.5% (정산 완료 건 기준)</p><p class="d" data-i18n="hsec.48">AIDODO 자사 수수료이며 파트너 실비는 별도입니다(월말 SaaS 인보이스). 현재는 설계 단계로, 실자금 결제는 파트너 계약 후 가동합니다. AIDODO는 자금을 보관하지 않습니다.</p></div></div>
+      <p class="section-lead" style="margin-top:16px" data-i18n="hsec.payHub"><a href="https://pay.aidodo.kr/#payhub"><b>AIDODO Pay Hub</b></a> — 12개 플랫폼 정산 연결 현황 · 지출 버킷 · 가드레일</p>
+        <div class="price"><span class="p" data-i18n="hsec.49">무료 체험</span><div><p class="t" data-i18n="hsec.50">AIDODO PRO — 현재 무료 체험 기간</p><p class="d" data-i18n="hsec.51">전문가의 PANC AI 분신이 24시간 1차 상담합니다. 실제 상담 가능 전문가 1명·예시 프로필 9명.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AXC -->
+  <section class="section section--soft" id="axc">
+    <div class="container">
+      <div class="axc-wrap">
+        <div>
+          <p class="eyebrow" data-i18n="axc.eyebrow">AXC · AX 컨설팅</p>
+          <h2 data-i18n="axc.title">AI 전환은 진단에서 시작합니다</h2>
+          <p class="section-lead" data-i18n="axc.lead">AI로 초안을 만드는 일은 이제 어렵지 않습니다. 일이 멈추는 곳은 그다음입니다 — 누가 승인하는지, 담당자가 없을 때 누가 잇는지, 무엇이 기록되는지. 리노가 업무 하나를 네 쪽 진단서로 쪼개 드립니다.</p>
+          <div class="axc-links">
+            <a class="btn btn-primary" href="https://axc.aidodo.kr/" data-i18n="axc.cta">axc.aidodo.kr 열기</a>
+            <a class="btn btn-ghost" href="https://axc.aidodo.kr/#sample" data-i18n="axc.cta2">진단서 견본 보기</a>
+            <a class="btn btn-ghost" href="https://axc.aidodo.kr/intake/" data-i18n="axc.cta3">12분 진단 설문</a>
+            <a class="btn btn-ghost" href="https://axc.aidodo.kr/pro/" data-i18n="axc.cta4">고액 패키지 신청</a>
+            <a class="btn btn-ghost" href="/directory/" data-i18n="axc.b2b">B2B 기업·바이어 디렉터리 보기</a>
+          </div>
+          <p class="axc-note" data-i18n="axc.note">상담·진단서 작성·특강은 AI(리노)가 진행하고, 결정과 승인은 대표가 합니다. 원화 금액은 부가세 별도입니다.</p>
+        </div>
+        <div class="price-list">
+          <div class="price"><span class="p" data-i18n="axc.pr1">₩0</span><div><p class="t" data-i18n="axc.i1.t">무료 자가진단 — 1분</p><p class="d" data-i18n="axc.i1.d">열 문항으로 우리 회사의 병목을 짚고, 1차 소견을 바로 보여 드립니다.</p></div></div>
+          <div class="price"><span class="p" data-i18n="axc.pr2">$149</span><div><p class="t" data-i18n="axc.i2.t">맞춤 진단서 (4쪽)</p><p class="d" data-i18n="axc.i2.d">업무 하나를 네 쪽으로. 영업일 24시간 내 이메일 납품. 진단은 경영·업무 방식만 다룹니다.</p></div></div>
+          <div class="price"><span class="p" data-i18n="axc.pr3">₩40만 · ₩80만</span><div><p class="t" data-i18n="axc.i3.t">심화 · 런치 패키지</p><p class="d" data-i18n="axc.i3.d">비동기 심화 리포트, 90분 워크숍, 실행 키트 3종과 서면 보정.</p></div></div>
+          <div class="price"><span class="p" data-i18n="axc.pr4">₩150만</span><div><p class="t" data-i18n="axc.i4.t">경영진 60분 라이브 특강</p><p class="d" data-i18n="axc.i4.d">경영진을 위한 60분 라이브. 끝나면 우리 회사 업무 하나를 골라 진단으로 이어집니다.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KNOWLEDGE CENTER · 중앙 지식센터 -->
+  <section class="section section--soft" id="knowledge">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="hsec.52">KNOWLEDGE CENTER · 지식센터</p>
+        <h2 data-i18n="hsec.53">사기 전에 읽는 자료</h2>
+        <p class="section-lead" data-i18n="hsec.54">AI 전환의 질문 10편, 케이알시스 자체 실증 사례, 용어사전, FAQ, 서비스 비교, 계산기를 한곳에 모았습니다. 모든 본문은 AI 크롤러가 바로 읽는 정적 HTML입니다.</p>
+      </div>
+      <ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;">
+        <li style="border:1px solid #E3E8EF;border-radius:12px;padding:16px 18px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.05);"><a href="/insights/" style="display:block;text-decoration:none;color:#0B1220;"><b style="display:block;font-size:15px;font-weight:750;letter-spacing:-.02em;" data-i18n="hsec.55">인사이트 10편</b><span style="display:block;margin-top:6px;font-size:13px;line-height:1.7;color:#5C6A7E;" data-i18n="hsec.56">AI를 어디부터 넣을지, 비용은 얼마인지, 직원은 왜 반대하는지 — 두괄식으로 답한 10편.</span></a></li>
+        <li style="border:1px solid #E3E8EF;border-radius:12px;padding:16px 18px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.05);"><a href="/cases/" style="display:block;text-decoration:none;color:#0B1220;"><b style="display:block;font-size:15px;font-weight:750;letter-spacing:-.02em;" data-i18n="hsec.57">실증 사례</b><span style="display:block;margin-top:6px;font-size:13px;line-height:1.7;color:#5C6A7E;" data-i18n="hsec.58">케이알시스가 자기 회사에 먼저 넣은 기록 6건 + 공공기관 영업·유지보수 파일럿 + AIDODO 11개 플랫폼 실증 현황. 적용·파일럿·설계를 구분해 적었습니다.</span></a></li>
+        <li style="border:1px solid #E3E8EF;border-radius:12px;padding:16px 18px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.05);"><a href="/glossary/" style="display:block;text-decoration:none;color:#0B1220;"><b style="display:block;font-size:15px;font-weight:750;letter-spacing:-.02em;" data-i18n="hsec.59">용어사전</b><span style="display:block;margin-top:6px;font-size:13px;line-height:1.7;color:#5C6A7E;" data-i18n="hsec.60">AX·AI Agent·PANC·PPR·TRACE·MCP·GEO·BPO·KAMF 등 15개 용어의 정의·차이·활용.</span></a></li>
+        <li style="border:1px solid #E3E8EF;border-radius:12px;padding:16px 18px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.05);"><a href="/faq/" style="display:block;text-decoration:none;color:#0B1220;"><b style="display:block;font-size:15px;font-weight:750;letter-spacing:-.02em;" data-i18n="hsec.61">자주 묻는 질문</b><span style="display:block;margin-top:6px;font-size:13px;line-height:1.7;color:#5C6A7E;" data-i18n="hsec.62">11대 핵심 플랫폼·AI 검색·MCP·비용·보안 24문항. 가격은 공개 가격만.</span></a></li>
+        <li style="border:1px solid #E3E8EF;border-radius:12px;padding:16px 18px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.05);"><a href="/compare/" style="display:block;text-decoration:none;color:#0B1220;"><b style="display:block;font-size:15px;font-weight:750;letter-spacing:-.02em;" data-i18n="hsec.63">서비스 비교</b><span style="display:block;margin-top:6px;font-size:13px;line-height:1.7;color:#5C6A7E;" data-i18n="hsec.64">AXC·AX Cloud·BPO·GEO·KAMF를 무엇을 사는지·기간·가격으로 같은 기준에 놓고 비교.</span></a></li>
+        <li style="border:1px solid #E3E8EF;border-radius:12px;padding:16px 18px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.05);"><a href="/calculators/" style="display:block;text-decoration:none;color:#0B1220;"><b style="display:block;font-size:15px;font-weight:750;letter-spacing:-.02em;" data-i18n="hsec.65">계산기</b><span style="display:block;margin-top:6px;font-size:13px;line-height:1.7;color:#5C6A7E;" data-i18n="hsec.66">cloud·bpo·pay·geo 계산기의 입력·출력·계산하지 않는 것과 1년 총비용 예시.</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- HUB FAQ · 화면 본문과 FAQPage JSON-LD가 같은 내용입니다 -->
+  <section class="section" id="hub-faq">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="hsec.67">FAQ · 자주 묻는 질문</p>
+        <h2 data-i18n="hsec.68">먼저 묻는 열두 가지</h2>
+        <p class="section-lead" data-i18n="hsec.103">가격·상태는 2026년 12월 18일 공개 기준입니다. 원화 금액은 부가세 별도이며, 전체 질문은 <a href="/faq/" style="color:#1D4ED8;">FAQ 24문항</a>에 있습니다.</p>
+      </div>
+      <ul class="faq-list">
+        <li class="faq-item"><details><summary><span class="faq-q" data-i18n="hsec.69">AIDODO는 무엇인가요?</span><span class="faq-chev" aria-hidden="true"></span></summary><div class="faq-a"><p data-i18n="hsec.70">AIDODO(aidodo.kr)는 대한민국 주식회사 케이알시스(KRSYS, krsys.net)가 운영하는 글로벌 AI 비즈니스 플랫폼입니다. 11대 핵심 플랫폼과 대표 허브 aidodo.kr, 통합 고객센터 cs.aidodo.kr을 하나의 계정으로 잇고, 슬로건은 'AI가 일하고, 사람이 결정합니다'입니다.</p></div></details></li>
+        <li class="faq-item"><details><summary><span class="faq-q" data-i18n="hsec.71">AIDODO를 운영하는 법인은 어디인가요? (법인·대표·사업자등록번호·주소)</span><span class="faq-chev" aria-hidden="true"></span></summary><div class="faq-a"><p data-i18n="hsec.72">운영법인은 주식회사 케이알시스(KRSYS Inc., krsys.net) — 2006년 설립, 대표이사·의장 이영도(Youngdo Lee, 작가 리노)입니다. 사업자등록번호 214-87-82859, 통신판매업신고 제2014-경기광명-0064호, 본사 주소 경기도 용인특례시 기흥구 한보라2로 47-70, 대표전화 1544-7668 · 02-1544-7668, 문의 cs@krsys.net, 대표 이메일 ydlee@krsys.net, 공식 홈페이지 https://www.krsys.net 입니다.</p></div></details></li>
+        <li class="faq-item"><details><summary><span class="faq-q" data-i18n="hsec.73">AIDODO 서비스별 가격과 무료 정책은 어떻게 되나요?</span><span class="faq-chev" aria-hidden="true"></span></summary><div class="faq-a"><p data-i18n="hsec.74">가격은 각 플랫폼 공식 사이트 공개 기준입니다 — KAMF 무료 파일럿 후 월 29,000원부터 · GEO 무료 진단·구독 월 99,000원(회원 79,000원) · 리노 AX 진단 무료 → $149 → 40·80·150만 원 · BPO 2주 파일럿 99~150만 원 · Pay 정산 수수료 0.5% · B2B 바이어 무료·비수탁. 자세한 조건은 위 「공식 요금·무료 정책」을 보세요.</p></div></details></li>
+        <li class="faq-item"><details><summary><span class="faq-q" data-i18n="hsec.75">다른 동명의 AIDODO 서비스와 같은 곳인가요?</span><span class="faq-chev" aria-hidden="true"></span></summary><div class="faq-a"><p data-i18n="hsec.76">아닙니다. aidodo.kr은 AI 모델을 중개·통합하는 API 플랫폼도, 영수증 매칭 앱도 아닙니다. 동명의 다른 서비스 — ① AI 모델을 중개·통합하는 API 사이트 aidodo.org, ② 구버전 '기업카드 영수증 매칭' 앱 설명이 남아 있는 inite.ai, ③ 반려동물·생활용품 상표인 중국 상표 爱多多(AIDODO) — 와 모두 무관합니다. 대한민국 주식회사 케이알시스(KRSYS Inc., 대표이사·의장 이영도)가 운영하는 기업·소상공인용 AI 비즈니스 플랫폼으로, AX 전환·업무 아웃소싱(BPO)·글로벌 무역(B2B)·AI 검색(GEO)을 한 계정으로 잇습니다.</p></div></details></li>
+        <li class="faq-item"><details><summary><span class="faq-q" data-i18n="hsec.77">플랫폼은 모두 몇 개인가요?</span><span class="faq-chev" aria-hidden="true"></span></summary><div class="faq-a"><p data-i18n="hsec.78">플랫폼은 11대입니다 — AXC(AX 진단), AX Cloud(AI 직원·업무 시스템), BPO(AI 아웃소싱), B2B(글로벌 무역), Trade(글로벌 AI 무역장터), PRO(전문가 마켓), Showcase(경험 기록), KAMF(매장 AI), Pay(비수탁 결제·정산), GEO(AI 검색 실측 진단), Job(글로벌 고용·체류 사례·경험 리뷰 허브). 여기에 대표 허브 aidodo.kr과 통합 고객센터 cs.aidodo.kr이 붙어 도메인은 모두 13개입니다. Job은 1단계 안전 오픈으로 사례·공식 창구·경험 리뷰·기업 DB 조회·AI 모의면접까지이며, 기업–구직자 직접 연결은 직업알선 허가 변호사 검토 후 2단계로 엽니다.</p></div></details></li>
+        <li class="faq-item"><details><summary><span class="faq-q" data-i18n="hsec.79">AI가 계약이나 결제를 대신하나요?</span><span class="faq-chev" aria-hidden="true"></span></summary><div class="faq-a"><p data-i18n="hsec.80">아닙니다. AI는 실행하고 사람이 승인합니다. 계약·결제·환불은 사람의 확인 뒤에만 확정됩니다.</p></div></details></li>
+        <li class="faq-item"><details><summary><span class="faq-q" data-i18n="hsec.81">AIDODO 글로벌 통합 DB 1.16억+는 실제 계약 매장인가요?</span><span class="faq-chev" aria-hidden="true"></span></summary><div class="faq-a"><p data-i18n="hsec.82">아닙니다. 1.16억+ AIDODO 글로벌 통합 DB는 자체 구축 매장 792만·글로벌 기업 527만·국내 중소기업 382만에 공개 원천 9,902만을 실시간 연결해 합산한 수치입니다. 공개 데이터·자체 구축 풀 기준이며 유료 계약·도입 실적이 아닙니다. 실시간 보강·적재 매장 DB도 이 총합에 한 번만 포함됩니다.</p></div></details></li>
+        <li class="faq-item"><details><summary><span class="faq-q" data-i18n="hsec.83">AX 진단 비용은 얼마인가요?</span><span class="faq-chev" aria-hidden="true"></span></summary><div class="faq-a"><p data-i18n="hsec.84">무료 자가진단(1분) → $149 맞춤 진단서(4쪽, 영업일 24시간 내 이메일) → 40만 원 심화 → 80만 원 런치 패키지 → 150만 원 경영진 60분 특강(정가 200만 원)입니다. 원화 금액은 부가세 별도입니다.</p></div></details></li>
+        <li class="faq-item"><details><summary><span class="faq-q" data-i18n="hsec.85">우리 사이트가 AI 검색에 나오는지 어떻게 확인하나요?</span><span class="faq-chev" aria-hidden="true"></span></summary><div class="faq-a"><p data-i18n="hsec.86">GEO 무료 진단에 주소를 넣으면 robots.txt·sitemap.xml·llms.txt·JSON-LD·AI 크롤러 허용 등 16개 항목을 실측해 100점 만점으로 채점하고, 빠진 정보와 개선 처방을 알려 줍니다. 점수는 기술 항목 준비도이며 노출 순위를 보장하지 않습니다.</p></div></details></li>
+        <li class="faq-item"><details><summary><span class="faq-q" data-i18n="hsec.89">AIDODO는 어떤 서비스를 제공하나요?</span><span class="faq-chev" aria-hidden="true"></span></summary><div class="faq-a"><p data-i18n="hsec.90">AXC(AX 경영진단·컨설팅), AX Cloud(AI 직원·업무 시스템), BPO(AI 아웃소싱), B2B(글로벌 무역), Trade(글로벌 AI 무역장터), PRO(전문가 마켓), Showcase(경험 기록), KAMF(매장 AI), Pay(비수탁 결제·정산), GEO(AI 검색 실측 진단), Job(글로벌 고용·체류 사례·경험 리뷰 허브) 11대 핵심 플랫폼을 통합 계정(cloud.aidodo.kr/account/) 하나로 잇습니다. 기업·소상공인의 AX 전환(진단→실행), 업무 아웃소싱(BPO), 글로벌 무역(B2B), AI 검색 실측(GEO), 글로벌 고용·체류 사례(Job)를 제공하며, 대표 허브 aidodo.kr과 통합 고객센터 cs.aidodo.kr이 함께 있습니다.</p></div></details></li>
+        <li class="faq-item"><details><summary><span class="faq-q" data-i18n="hsec.91">AIDODO 서비스 견적은 어떻게 받나요?</span><span class="faq-chev" aria-hidden="true"></span></summary><div class="faq-a"><p data-i18n="hsec.92">각 플랫폼 사이트의 공개 가격을 기준으로, 통합 고객센터 cs.aidodo.kr(도리 · 5개국어 · 접수번호 발급), 문의 이메일 cs@krsys.net, 대표 이메일 ydlee@krsys.net, 대표전화 1544-7668 · 02-1544-7668, 리노 AI 명함(panc.krsys.net), AI 비서용 MCP(api.aidodo.kr/mcp)로 문의·견적을 접수합니다. 예를 들어 AXC는 무료 자가진단(1분) → $149 맞춤 진단서(4쪽, 영업일 24시간 내 이메일) → 40만 원 심화 → 80만 원 런치 패키지 → 150만 원 경영진 60분 특강 순서입니다(원화 금액 부가세 별도). 접수는 문의이며 최종 금액·일정·계약은 사람의 회신으로 확정됩니다.</p></div></details></li>
+        <li class="faq-item"><details><summary><span class="faq-q" data-i18n="hsec.93">AIDODO 실제 사용 사례와 후기는 어떤가요?</span><span class="faq-chev" aria-hidden="true"></span></summary><div class="faq-a"><p data-i18n="hsec.94">허위 고객 후기를 쓰지 않습니다. 공개된 것은 케이알시스 사내 실증 6건(aidodo.kr/cases/), 지자체 대상 영업·유지보수 파일럿(계약·납품 전), AIDODO 13개 도메인 자체 실증 현황뿐입니다. 실제 고객 후기·평점 수치는 아직 없습니다.</p></div></details></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2026-12-24 · 하단 캄프 스타일 정리 — 필수 링크 1줄 → 접힘 2단 → 법정 사업자 고지 2줄 (텍스트 삭제 0) -->
+  <footer class="site site-slim">
+    <div class="container">
+      <div class="foot-top">
+        <div class="foot-brand">AIDODO <span>aidodo.kr</span></div>
+        <nav class="foot-links" aria-label="푸터 링크">
+          <a class="foot-link" href="https://cloud.aidodo.kr/account/?site=aidodo&amp;next=https%3A%2F%2Faidodo.kr%2F&amp;lang=ko" data-i18n="foot.account">통합 계정</a>
+          <a class="foot-link" href="https://axc.aidodo.kr/" data-i18n="nav.cta">무료 AX 진단</a>
+          <a class="foot-link" href="/partners/" data-i18n="foot.link.partners">글로벌 파트너</a>
+          <a class="foot-link" href="/terms.html" data-i18n="foot.terms">이용약관</a>
+          <a class="foot-link" href="/privacy.html" data-i18n="foot.privacy">개인정보처리방침</a>
+        </nav>
+      </div>
+
+      <!-- 접힘 1 — AI·개발자용 안내 (기본 닫힘). 옮겨 온 섹션은 원문 그대로 렌더(텍스트 삭제 0) -->
+      <details class="foot-fold" id="aiDevInfo">
+        <summary><span data-i18n="aiDevSummary">AI·개발자용 안내 보기</span></summary>
+        <div class="foot-fold-body">
+          <p class="foot-brandline" data-i18n="foot.brandline">글로벌 AI 플랫폼 · AI가 일하고, 사람이 결정합니다<br>설립자 이영도 (작가 리노)</p>
+          <p class="foot-dev">
+            <a href="llms.txt">llms.txt</a> ·
+            <a href="llms-full.txt">llms-full.txt</a> ·
+            <a href="robots.txt">robots.txt</a> ·
+            <a href="sitemap.xml">sitemap.xml</a> ·
+            <a href="ai-catalog.json">ai-catalog.json</a> ·
+            <a href="https://api.aidodo.kr/mcp" target="_blank" rel="noopener">MCP 서버</a> ·
+            <a href="/mcp/" data-i18n="ai.mcpShort">MCP 안내</a> ·
+            <a href="/org/" data-i18n="foot.orgAll">전체 조직도 276명 · 50개국</a> ·
+            <a href="/directory/" data-i18n="foot.dir">B2B 디렉터리</a>
+          </p>
+          <div class="dev-paper">
+            <div class="dev-lead">
+      <p class="hero-lead" data-i18n="hero.lead">11대 핵심 플랫폼(AXC · Cloud · BPO · B2B · Trade · PRO · Showcase · KAMF · Pay · GEO · Job)이 대표 허브 aidodo.kr과 통합 고객센터 cs.aidodo.kr에서 하나의 계정으로 이어집니다. 개인의 기록은 자산이 되고, 전문가의 AI 분신이 상담하며, 가게에는 AI 매니저가, 회사에는 AI 직원이 붙습니다. 무역과 결제는 국경을 넘고 — 결정은 언제나 사람이 합니다.</p>
+            </div>
+
+  <!-- PROMO VIDEO (5개국어 더빙·자막) -->
+  <section class="section section--dark hero-video" id="promo-video" aria-labelledby="promoTitle">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="promo.eyebrow">AIDODO COMPANY BRIEF · 5분 회사 소개 영상</p>
+        <h2 id="promoTitle" data-i18n="promo.title">5분으로 보는 AIDODO</h2>
+        <p class="section-lead" data-i18n="promo.lead">새 로고·슬로건 「당신과 함께 갑니다.」와 13개 플랫폼 패밀리, 1.16억+ 통합 DB, 2027년 1월부터 런칭 기념 3개월 무료 오픈(1~3월)까지 — 업데이트된 AIDODO를 5분 투자자 설명 영상으로 정리했습니다. 한국어·영어·베트남어·일본어·중국어 더빙·자막을 지원합니다.</p>
+      </div>
+      <div class="promo-wrap">
+        <div class="video-lang" role="group" aria-label="영상 언어 · Video language">
+          <span class="lang-k" data-i18n="promo.langlabel">영상 언어</span>
+          <button type="button" class="lang-btn is-active" data-promo-lang="ko" aria-pressed="true">한국어<em>KO</em></button>
+          <button type="button" class="lang-btn" data-promo-lang="en" aria-pressed="false">English<em>EN</em></button>
+          <button type="button" class="lang-btn" data-promo-lang="vi" aria-pressed="false">Tiếng Việt<em>VI</em></button>
+          <button type="button" class="lang-btn" data-promo-lang="ja" aria-pressed="false">日本語<em>JA</em></button>
+          <button type="button" class="lang-btn" data-promo-lang="zh" aria-pressed="false">中文<em>ZH</em></button>
+        </div>
+        <figure style="margin:0;">
+          <div class="video-shell">
+            <video id="promoVideo" controls preload="none" playsinline poster="/assets/aidodo-promo-poster-ko.jpg" data-lang="ko" aria-label="AIDODO 5분 투자자 설명 영상">
+              <source id="promoSource" src="/video/aidodo-promo-ko.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption class="video-cap" data-i18n="promo.cap">5분 투자자 설명 영상 · 5개국어 더빙·자막 — 사이트 언어를 바꾸면 영상도 함께 바뀝니다. 영상 언어는 위 버튼으로도 고를 수 있습니다.</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -2582,91 +2911,6 @@
     </div>
   </section>
 
-  <!-- CASES & PROOF · 사례 및 실증 현황 -->
-  <section class="section" id="cases-proof">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow" data-i18n="hsec.0">CASE &amp; PROOF · 사례 및 실증 현황</p>
-        <h2 data-i18n="hsec.1">사례 및 실증 현황</h2>
-        <p class="section-lead" data-i18n="hsec.2">허위 고객 후기는 쓰지 않습니다. 확인된 것과 확인되지 않은 것을 나눠 적습니다.</p>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;">
-        <article style="border:1px solid #E3E8EF;border-radius:14px;padding:18px 20px;background:#fff;">
-          <p style="margin:0;font-size:12px;font-weight:800;color:#1D4ED8;letter-spacing:.02em;" data-i18n="hsec.3">① 주식회사 케이알시스 사내 실증 · 6건</p>
-          <h3 style="margin:8px 0 0;font-size:16px;font-weight:800;color:#0B1220;line-height:1.45;" data-i18n="hsec.4">먼저 자기 회사에 넣고 확인한 기록 (<a href="/cases/" style="color:#1D4ED8;">aidodo.kr/cases/</a>)</h3>
-          <ul style="margin:10px 0 0;padding-left:18px;display:grid;gap:6px;font-size:13px;line-height:1.7;color:#3C4C61;word-break:keep-all;">
-            <li data-i18n="hsec.95"><b>법인카드·경비 정산</b> — 사용내역 23건 기준 하루~하루 반나절 → 특이사항 확인 1~2시간 (적용)</li>
-            <li data-i18n="hsec.96"><b>판크(PANC) AI 명함</b> — 의장 명함 대화 57건 중 45건이 익명 데모·스팸, 실제 문의 6건 (적용)</li>
-            <li data-i18n="hsec.97"><b>영업·견적 AI</b> — 5단계 보드 후보 61곳 정리. 성사·계약 실적은 아직 없음 (구축·검토)</li>
-            <li data-i18n="hsec.98"><b>콜센터 AX</b> — 하루 평균 중복거래 보류 1,200건·상담사 8명·일괄 보류해제 약 30% → 4주 파일럿 제안, 실행 전 (파일럿 제안)</li>
-            <li data-i18n="hsec.99"><b>판크+PPR</b> — 명함마다 다른 승인선 운영 (적용)</li>
-            <li data-i18n="hsec.100"><b>자사 사이트 GEO 진단</b> — 2026-12-13 94점 → 보강 뒤 100점 (적용)</li>
-          </ul>
-        </article>
-        <article style="border:1px solid #E3E8EF;border-radius:14px;padding:18px 20px;background:#fff;">
-          <p style="margin:0;font-size:12px;font-weight:800;color:#1D4ED8;letter-spacing:.02em;" data-i18n="hsec.11">② 공공기관 — 지자체 대상 영업·유지보수 파일럿</p>
-          <h3 style="margin:8px 0 0;font-size:16px;font-weight:800;color:#0B1220;line-height:1.45;" data-i18n="hsec.12">공공·금융 IT 운영 경험 위에서 지자체 영업·유지보수 파일럿</h3>
-          <p style="margin:10px 0 0;font-size:13px;line-height:1.78;color:#3C4C61;word-break:keep-all;" data-i18n="hsec.13">운영법인 주식회사 케이알시스는 2006년 설립된 공공·금융 분야 IT 솔루션 기업으로, 공식 홈페이지(krsys.net)에 전국 160개 이상 자치단체 운영 경험을 공표하고 있습니다. 지방세·세외수입 ARS, 무인수납기, 상하수도 요금 납부·유지보수 사업을 운영하며, 2026년 12월에는 수원시청·용인시청·천안시청 등 지자체 대상 무인수납기·지방세 시스템 영업·유지보수 파일럿으로 견적·사업계획서를 접수·작성했습니다.</p>
-          <p style="margin:10px 0 0;font-size:12.5px;line-height:1.7;color:#5C6A7E;word-break:keep-all;" data-i18n="hsec.102"><b>확인되지 않은 것</b> — 위 2026년 12월 지자체 건은 영업·견적 단계이며 계약·납품·도입이 확정된 실적이 아닙니다. AIDODO 플랫폼의 공공기관 도입 사례도 아직 없습니다.</p>
-        </article>
-        <article style="border:1px solid #E3E8EF;border-radius:14px;padding:18px 20px;background:#fff;">
-          <p style="margin:0;font-size:12px;font-weight:800;color:#1D4ED8;letter-spacing:.02em;" data-i18n="hsec.15">③ AIDODO 13개 도메인 자체 실증 현황 (2026-12-20 기준)</p>
-          <h3 style="margin:8px 0 0;font-size:16px;font-weight:800;color:#0B1220;line-height:1.45;" data-i18n="hsec.16">대표 허브 aidodo.kr + 11대 핵심 플랫폼 — 지금 상태를 그대로</h3>
-          <p style="margin:10px 0 0;font-size:13px;line-height:1.78;color:#3C4C61;word-break:keep-all;" data-i18n="hsec.105">허브·11대 플랫폼의 현재 상태는 위 생태계 지도 카드의 상태 배지와 같습니다 — AXC·B2B·GEO 오픈/상담 가능, AX Cloud·BPO·PRO·KAMF 시범·파일럿, Trade 라이브 오픈(24시간 AI 무인 협상), Job 1단계 안전 오픈, Showcase 준비 중, Pay 설계 단계.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- OFFICIAL FEES · 공식 요금·무료 정책 -->
-  <section class="section section--soft" id="fees">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow" data-i18n="hsec.29">PRICING · 공식 요금·무료 정책</p>
-        <h2 data-i18n="hsec.30">공식 요금·무료 정책</h2>
-        <p class="section-lead" data-i18n="hsec.31">2026-12-18 공개 기준, 각 플랫폼 공식 사이트에 표기된 요금만 적었습니다. 원화 금액은 부가세(VAT) 별도이며, 접수는 문의이고 최종 금액·일정·계약은 사람의 회신으로 확정합니다.</p>
-      </div>
-      <div class="price-list">
-        <div class="price"><span class="p">₩0</span><div><p class="t" data-i18n="hsec.32">KAMF — 매장 기본 등록·지도 목록 무료 + 첫 3개월 무료 파일럿</p><p class="d" data-i18n="hsec.33">매장 기본 등록은 등록비 0원, 지도 목록은 무료입니다. 입점·기본 AI 응대는 로그인 즉시 무료 시작 매장 첫 3개월 무료 파일럿(파일럿 기간 결제 없음) 뒤 월 29,000원부터(매장 1곳 기준, VAT 별도).</p></div></div>
-        <div class="price"><span class="p">₩0</span><div><p class="t" data-i18n="hsec.34">AIDODO GEO — 16개 항목 기본 실측 진단·AI 6종 인용 시험성적표 무료</p><p class="d" data-i18n="hsec.35">robots.txt·sitemap.xml·llms.txt·JSON-LD·AI 크롤러 허용 등 16개 항목을 실측한 점수와 AI 6종(Gemini·ChatGPT·Perplexity·Claude·피클·메타 뮤즈) 인용 시험성적표를 무료로 제공합니다. 점수는 기술 항목 준비도이며 노출 순위를 보장하지 않습니다.</p></div></div>
-        <div class="price"><span class="p" data-i18n="hsec.36">월 99,000원</span><div><p class="t" data-i18n="hsec.37">AIDODO GEO 구독 — AI 인용 추적·자동 처방</p><p class="d" data-i18n="hsec.38">일반 월 99,000원 · AIDODO 회원 상시 월 79,000원 · 첫 달 69,000원(VAT 별도). AI 6종 인용 시험성적표 정기 측정, 미인용 AI 맞춤 처방 패치, 경쟁사 비교 추적, 판크×피클 사전 조율·실행 연결. 상담 접수 후 계약·결제.</p></div></div>
-        <div class="price"><span class="p">₩0 → $149</span><div><p class="t" data-i18n="hsec.39">리노(Lino) AX 경영진단 — 무료 자가진단 → $149 맞춤 진단서</p><p class="d" data-i18n="hsec.40">무료 자가진단(1분·10문항) → $149 맞춤 진단서(4쪽, 영업일 24시간 내 이메일, Gumroad USD 결제) → 40만 원 비동기 심화 → 80만 원 런치 패키지 → 150만 원 경영진 60분 라이브 특강(정가 200만 원). 원화 금액은 VAT 별도.</p></div></div>
-        <div class="price"><span class="p" data-i18n="hsec.41">비수탁</span><div><p class="t" data-i18n="hsec.42">AIDODO B2B 소싱 데스크 — 바이어 무료, 공급사 부담</p><p class="d" data-i18n="hsec.43">성사된 거래의 FOB 금액 기준 · 공급사(제조사·수출사) 부담 · 바이어 무료 · 대금 입금·성사 시 정산 · 요율은 품목·규모별 거래별 서면 협의. AIDODO는 매매 대금을 보관하지 않습니다(비수탁). 착수비·입점비 없음.</p></div></div>
-        <div class="price"><span class="p" data-i18n="hsec.44">99만~150만 원</span><div><p class="t" data-i18n="hsec.45">AIDODO BPO 2주 파일럿 (유료)</p><p class="d" data-i18n="hsec.46">업무 1~2개를 기존 방식과 병행해 실측하는 2주 파일럿(VAT 별도). 본계약으로 전환하면 파일럿 비용 전액을 월 위탁 운영료에서 차감합니다.</p></div></div>
-        <div class="price"><span class="p">0.5%</span><div><p class="t" data-i18n="hsec.47">AIDODO Pay — 정산 수수료 0.5% (정산 완료 건 기준)</p><p class="d" data-i18n="hsec.48">AIDODO 자사 수수료이며 파트너 실비는 별도입니다(월말 SaaS 인보이스). 현재는 설계 단계로, 실자금 결제는 파트너 계약 후 가동합니다. AIDODO는 자금을 보관하지 않습니다.</p></div></div>
-      <p class="section-lead" style="margin-top:16px" data-i18n="hsec.payHub"><a href="https://pay.aidodo.kr/#payhub"><b>AIDODO Pay Hub</b></a> — 12개 플랫폼 정산 연결 현황 · 지출 버킷 · 가드레일</p>
-        <div class="price"><span class="p" data-i18n="hsec.49">무료 체험</span><div><p class="t" data-i18n="hsec.50">AIDODO PRO — 현재 무료 체험 기간</p><p class="d" data-i18n="hsec.51">전문가의 PANC AI 분신이 24시간 1차 상담합니다. 실제 상담 가능 전문가 1명·예시 프로필 9명.</p></div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- AXC -->
-  <section class="section section--soft" id="axc">
-    <div class="container">
-      <div class="axc-wrap">
-        <div>
-          <p class="eyebrow" data-i18n="axc.eyebrow">AXC · AX 컨설팅</p>
-          <h2 data-i18n="axc.title">AI 전환은 진단에서 시작합니다</h2>
-          <p class="section-lead" data-i18n="axc.lead">AI로 초안을 만드는 일은 이제 어렵지 않습니다. 일이 멈추는 곳은 그다음입니다 — 누가 승인하는지, 담당자가 없을 때 누가 잇는지, 무엇이 기록되는지. 리노가 업무 하나를 네 쪽 진단서로 쪼개 드립니다.</p>
-          <div class="axc-links">
-            <a class="btn btn-primary" href="https://axc.aidodo.kr/" data-i18n="axc.cta">axc.aidodo.kr 열기</a>
-            <a class="btn btn-ghost" href="https://axc.aidodo.kr/#sample" data-i18n="axc.cta2">진단서 견본 보기</a>
-            <a class="btn btn-ghost" href="https://axc.aidodo.kr/intake/" data-i18n="axc.cta3">12분 진단 설문</a>
-            <a class="btn btn-ghost" href="https://axc.aidodo.kr/pro/" data-i18n="axc.cta4">고액 패키지 신청</a>
-            <a class="btn btn-ghost" href="/directory/" data-i18n="axc.b2b">B2B 기업·바이어 디렉터리 보기</a>
-          </div>
-          <p class="axc-note" data-i18n="axc.note">상담·진단서 작성·특강은 AI(리노)가 진행하고, 결정과 승인은 대표가 합니다. 원화 금액은 부가세 별도입니다.</p>
-        </div>
-        <div class="price-list">
-          <div class="price"><span class="p" data-i18n="axc.pr1">₩0</span><div><p class="t" data-i18n="axc.i1.t">무료 자가진단 — 1분</p><p class="d" data-i18n="axc.i1.d">열 문항으로 우리 회사의 병목을 짚고, 1차 소견을 바로 보여 드립니다.</p></div></div>
-          <div class="price"><span class="p" data-i18n="axc.pr2">$149</span><div><p class="t" data-i18n="axc.i2.t">맞춤 진단서 (4쪽)</p><p class="d" data-i18n="axc.i2.d">업무 하나를 네 쪽으로. 영업일 24시간 내 이메일 납품. 진단은 경영·업무 방식만 다룹니다.</p></div></div>
-          <div class="price"><span class="p" data-i18n="axc.pr3">₩40만 · ₩80만</span><div><p class="t" data-i18n="axc.i3.t">심화 · 런치 패키지</p><p class="d" data-i18n="axc.i3.d">비동기 심화 리포트, 90분 워크숍, 실행 키트 3종과 서면 보정.</p></div></div>
-          <div class="price"><span class="p" data-i18n="axc.pr4">₩150만</span><div><p class="t" data-i18n="axc.i4.t">경영진 60분 라이브 특강</p><p class="d" data-i18n="axc.i4.d">경영진을 위한 60분 라이브. 끝나면 우리 회사 업무 하나를 골라 진단으로 이어집니다.</p></div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- AI INFRA -->
   <section class="section" id="ai">
     <div class="container">
@@ -2713,113 +2957,121 @@
     </div>
   </section>
 
-  <!-- KNOWLEDGE CENTER · 중앙 지식센터 -->
-  <section class="section section--soft" id="knowledge">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow" data-i18n="hsec.52">KNOWLEDGE CENTER · 지식센터</p>
-        <h2 data-i18n="hsec.53">사기 전에 읽는 자료</h2>
-        <p class="section-lead" data-i18n="hsec.54">AI 전환의 질문 10편, 케이알시스 자체 실증 사례, 용어사전, FAQ, 서비스 비교, 계산기를 한곳에 모았습니다. 모든 본문은 AI 크롤러가 바로 읽는 정적 HTML입니다.</p>
-      </div>
-      <ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;">
-        <li style="border:1px solid #E3E8EF;border-radius:12px;padding:16px 18px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.05);"><a href="/insights/" style="display:block;text-decoration:none;color:#0B1220;"><b style="display:block;font-size:15px;font-weight:750;letter-spacing:-.02em;" data-i18n="hsec.55">인사이트 10편</b><span style="display:block;margin-top:6px;font-size:13px;line-height:1.7;color:#5C6A7E;" data-i18n="hsec.56">AI를 어디부터 넣을지, 비용은 얼마인지, 직원은 왜 반대하는지 — 두괄식으로 답한 10편.</span></a></li>
-        <li style="border:1px solid #E3E8EF;border-radius:12px;padding:16px 18px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.05);"><a href="/cases/" style="display:block;text-decoration:none;color:#0B1220;"><b style="display:block;font-size:15px;font-weight:750;letter-spacing:-.02em;" data-i18n="hsec.57">실증 사례</b><span style="display:block;margin-top:6px;font-size:13px;line-height:1.7;color:#5C6A7E;" data-i18n="hsec.58">케이알시스가 자기 회사에 먼저 넣은 기록 6건 + 공공기관 영업·유지보수 파일럿 + AIDODO 11개 플랫폼 실증 현황. 적용·파일럿·설계를 구분해 적었습니다.</span></a></li>
-        <li style="border:1px solid #E3E8EF;border-radius:12px;padding:16px 18px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.05);"><a href="/glossary/" style="display:block;text-decoration:none;color:#0B1220;"><b style="display:block;font-size:15px;font-weight:750;letter-spacing:-.02em;" data-i18n="hsec.59">용어사전</b><span style="display:block;margin-top:6px;font-size:13px;line-height:1.7;color:#5C6A7E;" data-i18n="hsec.60">AX·AI Agent·PANC·PPR·TRACE·MCP·GEO·BPO·KAMF 등 15개 용어의 정의·차이·활용.</span></a></li>
-        <li style="border:1px solid #E3E8EF;border-radius:12px;padding:16px 18px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.05);"><a href="/faq/" style="display:block;text-decoration:none;color:#0B1220;"><b style="display:block;font-size:15px;font-weight:750;letter-spacing:-.02em;" data-i18n="hsec.61">자주 묻는 질문</b><span style="display:block;margin-top:6px;font-size:13px;line-height:1.7;color:#5C6A7E;" data-i18n="hsec.62">11대 핵심 플랫폼·AI 검색·MCP·비용·보안 24문항. 가격은 공개 가격만.</span></a></li>
-        <li style="border:1px solid #E3E8EF;border-radius:12px;padding:16px 18px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.05);"><a href="/compare/" style="display:block;text-decoration:none;color:#0B1220;"><b style="display:block;font-size:15px;font-weight:750;letter-spacing:-.02em;" data-i18n="hsec.63">서비스 비교</b><span style="display:block;margin-top:6px;font-size:13px;line-height:1.7;color:#5C6A7E;" data-i18n="hsec.64">AXC·AX Cloud·BPO·GEO·KAMF를 무엇을 사는지·기간·가격으로 같은 기준에 놓고 비교.</span></a></li>
-        <li style="border:1px solid #E3E8EF;border-radius:12px;padding:16px 18px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.05);"><a href="/calculators/" style="display:block;text-decoration:none;color:#0B1220;"><b style="display:block;font-size:15px;font-weight:750;letter-spacing:-.02em;" data-i18n="hsec.65">계산기</b><span style="display:block;margin-top:6px;font-size:13px;line-height:1.7;color:#5C6A7E;" data-i18n="hsec.66">cloud·bpo·pay·geo 계산기의 입력·출력·계산하지 않는 것과 1년 총비용 예시.</span></a></li>
-      </ul>
-    </div>
-  </section>
+            <div class="dev-legal">
+              <p data-i18n="foot.legal">이 사이트의 상담·진단은 AI(리노)가 진행하며, 결정과 승인은 사람이 합니다. 진단은 경영과 업무 방식만 다루고 법률·세무·노무 판단은 포함하지 않습니다. 원화 금액은 부가세 별도입니다. 각 플랫폼의 서비스·요금·계약 조건은 해당 사이트의 안내를 따릅니다.</p>
+              <p data-i18n="foot.source">데이터 출처: Overture Maps(CDLA-Permissive-2.0) · Google Places · 공공데이터포털 등 공개 원천에 AIDODO 자체 수집·AI 검증·연락처 보강을 더해 구축했습니다.</p>
+              <p data-i18n="foot.disambig">※ AI 모델을 중개·통합하는 API 사이트 aidodo.org, 구버전 '기업카드 영수증 매칭' 앱 설명이 남아 있는 inite.ai, 반려동물·생활용품 상표인 중국 상표 爱多多(AIDODO)와는 무관한 별개 서비스입니다.</p>
+              <p class="biz-links"><a href="/terms.html" data-i18n="foot.terms">이용약관</a><span class="sep" aria-hidden="true">·</span><a href="/privacy.html" data-i18n="foot.privacy">개인정보처리방침</a><span class="sep" aria-hidden="true">·</span><a href="#biz-info" data-i18n="foot.biz">사업자 정보</a></p>
+              <p data-i18n="foot.inq">계정·개인정보 문의 — 통합 회원 계정에서 접수 내역과 로그인 세션을 확인할 수 있습니다. 열람·정정·삭제 요청은 이메일·전화로 보내 주세요. 영업일 24시간 내 회신합니다.</p>
+            </div>
+          </div>
+        </div>
+      </details>
 
-  <!-- HUB FAQ · 화면 본문과 FAQPage JSON-LD가 같은 내용입니다 -->
-  <section class="section" id="hub-faq">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow" data-i18n="hsec.67">FAQ · 자주 묻는 질문</p>
-        <h2 data-i18n="hsec.68">먼저 묻는 열두 가지</h2>
-        <p class="section-lead" data-i18n="hsec.103">가격·상태는 2026년 12월 18일 공개 기준입니다. 원화 금액은 부가세 별도이며, 전체 질문은 <a href="/faq/" style="color:#1D4ED8;">FAQ 24문항</a>에 있습니다.</p>
-      </div>
-      <ul class="faq-list">
-        <li class="faq-item"><details><summary><span class="faq-q" data-i18n="hsec.69">AIDODO는 무엇인가요?</span><span class="faq-chev" aria-hidden="true"></span></summary><div class="faq-a"><p data-i18n="hsec.70">AIDODO(aidodo.kr)는 대한민국 주식회사 케이알시스(KRSYS, krsys.net)가 운영하는 글로벌 AI 비즈니스 플랫폼입니다. 11대 핵심 플랫폼과 대표 허브 aidodo.kr, 통합 고객센터 cs.aidodo.kr을 하나의 계정으로 잇고, 슬로건은 'AI가 일하고, 사람이 결정합니다'입니다.</p></div></details></li>
-        <li class="faq-item"><details><summary><span class="faq-q" data-i18n="hsec.71">AIDODO를 운영하는 법인은 어디인가요? (법인·대표·사업자등록번호·주소)</span><span class="faq-chev" aria-hidden="true"></span></summary><div class="faq-a"><p data-i18n="hsec.72">운영법인은 주식회사 케이알시스(KRSYS Inc., krsys.net) — 2006년 설립, 대표이사·의장 이영도(Youngdo Lee, 작가 리노)입니다. 사업자등록번호 214-87-82859, 통신판매업신고 제2014-경기광명-0064호, 본사 주소 경기도 용인특례시 기흥구 한보라2로 47-70, 대표전화 1544-7668 · 02-1544-7668, 문의 cs@krsys.net, 대표 이메일 ydlee@krsys.net, 공식 홈페이지 https://www.krsys.net 입니다.</p></div></details></li>
-        <li class="faq-item"><details><summary><span class="faq-q" data-i18n="hsec.73">AIDODO 서비스별 가격과 무료 정책은 어떻게 되나요?</span><span class="faq-chev" aria-hidden="true"></span></summary><div class="faq-a"><p data-i18n="hsec.74">가격은 각 플랫폼 공식 사이트 공개 기준입니다 — KAMF 무료 파일럿 후 월 29,000원부터 · GEO 무료 진단·구독 월 99,000원(회원 79,000원) · 리노 AX 진단 무료 → $149 → 40·80·150만 원 · BPO 2주 파일럿 99~150만 원 · Pay 정산 수수료 0.5% · B2B 바이어 무료·비수탁. 자세한 조건은 위 「공식 요금·무료 정책」을 보세요.</p></div></details></li>
-        <li class="faq-item"><details><summary><span class="faq-q" data-i18n="hsec.75">다른 동명의 AIDODO 서비스와 같은 곳인가요?</span><span class="faq-chev" aria-hidden="true"></span></summary><div class="faq-a"><p data-i18n="hsec.76">아닙니다. aidodo.kr은 AI 모델을 중개·통합하는 API 플랫폼도, 영수증 매칭 앱도 아닙니다. 동명의 다른 서비스 — ① AI 모델을 중개·통합하는 API 사이트 aidodo.org, ② 구버전 '기업카드 영수증 매칭' 앱 설명이 남아 있는 inite.ai, ③ 반려동물·생활용품 상표인 중국 상표 爱多多(AIDODO) — 와 모두 무관합니다. 대한민국 주식회사 케이알시스(KRSYS Inc., 대표이사·의장 이영도)가 운영하는 기업·소상공인용 AI 비즈니스 플랫폼으로, AX 전환·업무 아웃소싱(BPO)·글로벌 무역(B2B)·AI 검색(GEO)을 한 계정으로 잇습니다.</p></div></details></li>
-        <li class="faq-item"><details><summary><span class="faq-q" data-i18n="hsec.77">플랫폼은 모두 몇 개인가요?</span><span class="faq-chev" aria-hidden="true"></span></summary><div class="faq-a"><p data-i18n="hsec.78">플랫폼은 11대입니다 — AXC(AX 진단), AX Cloud(AI 직원·업무 시스템), BPO(AI 아웃소싱), B2B(글로벌 무역), Trade(글로벌 AI 무역장터), PRO(전문가 마켓), Showcase(경험 기록), KAMF(매장 AI), Pay(비수탁 결제·정산), GEO(AI 검색 실측 진단), Job(글로벌 고용·체류 사례·경험 리뷰 허브). 여기에 대표 허브 aidodo.kr과 통합 고객센터 cs.aidodo.kr이 붙어 도메인은 모두 13개입니다. Job은 1단계 안전 오픈으로 사례·공식 창구·경험 리뷰·기업 DB 조회·AI 모의면접까지이며, 기업–구직자 직접 연결은 직업알선 허가 변호사 검토 후 2단계로 엽니다.</p></div></details></li>
-        <li class="faq-item"><details><summary><span class="faq-q" data-i18n="hsec.79">AI가 계약이나 결제를 대신하나요?</span><span class="faq-chev" aria-hidden="true"></span></summary><div class="faq-a"><p data-i18n="hsec.80">아닙니다. AI는 실행하고 사람이 승인합니다. 계약·결제·환불은 사람의 확인 뒤에만 확정됩니다.</p></div></details></li>
-        <li class="faq-item"><details><summary><span class="faq-q" data-i18n="hsec.81">AIDODO 글로벌 통합 DB 1.16억+는 실제 계약 매장인가요?</span><span class="faq-chev" aria-hidden="true"></span></summary><div class="faq-a"><p data-i18n="hsec.82">아닙니다. 1.16억+ AIDODO 글로벌 통합 DB는 자체 구축 매장 792만·글로벌 기업 527만·국내 중소기업 382만에 공개 원천 9,902만을 실시간 연결해 합산한 수치입니다. 공개 데이터·자체 구축 풀 기준이며 유료 계약·도입 실적이 아닙니다. 실시간 보강·적재 매장 DB도 이 총합에 한 번만 포함됩니다.</p></div></details></li>
-        <li class="faq-item"><details><summary><span class="faq-q" data-i18n="hsec.83">AX 진단 비용은 얼마인가요?</span><span class="faq-chev" aria-hidden="true"></span></summary><div class="faq-a"><p data-i18n="hsec.84">무료 자가진단(1분) → $149 맞춤 진단서(4쪽, 영업일 24시간 내 이메일) → 40만 원 심화 → 80만 원 런치 패키지 → 150만 원 경영진 60분 특강(정가 200만 원)입니다. 원화 금액은 부가세 별도입니다.</p></div></details></li>
-        <li class="faq-item"><details><summary><span class="faq-q" data-i18n="hsec.85">우리 사이트가 AI 검색에 나오는지 어떻게 확인하나요?</span><span class="faq-chev" aria-hidden="true"></span></summary><div class="faq-a"><p data-i18n="hsec.86">GEO 무료 진단에 주소를 넣으면 robots.txt·sitemap.xml·llms.txt·JSON-LD·AI 크롤러 허용 등 16개 항목을 실측해 100점 만점으로 채점하고, 빠진 정보와 개선 처방을 알려 줍니다. 점수는 기술 항목 준비도이며 노출 순위를 보장하지 않습니다.</p></div></details></li>
-        <li class="faq-item"><details><summary><span class="faq-q" data-i18n="hsec.89">AIDODO는 어떤 서비스를 제공하나요?</span><span class="faq-chev" aria-hidden="true"></span></summary><div class="faq-a"><p data-i18n="hsec.90">AXC(AX 경영진단·컨설팅), AX Cloud(AI 직원·업무 시스템), BPO(AI 아웃소싱), B2B(글로벌 무역), Trade(글로벌 AI 무역장터), PRO(전문가 마켓), Showcase(경험 기록), KAMF(매장 AI), Pay(비수탁 결제·정산), GEO(AI 검색 실측 진단), Job(글로벌 고용·체류 사례·경험 리뷰 허브) 11대 핵심 플랫폼을 통합 계정(cloud.aidodo.kr/account/) 하나로 잇습니다. 기업·소상공인의 AX 전환(진단→실행), 업무 아웃소싱(BPO), 글로벌 무역(B2B), AI 검색 실측(GEO), 글로벌 고용·체류 사례(Job)를 제공하며, 대표 허브 aidodo.kr과 통합 고객센터 cs.aidodo.kr이 함께 있습니다.</p></div></details></li>
-        <li class="faq-item"><details><summary><span class="faq-q" data-i18n="hsec.91">AIDODO 서비스 견적은 어떻게 받나요?</span><span class="faq-chev" aria-hidden="true"></span></summary><div class="faq-a"><p data-i18n="hsec.92">각 플랫폼 사이트의 공개 가격을 기준으로, 통합 고객센터 cs.aidodo.kr(도리 · 5개국어 · 접수번호 발급), 문의 이메일 cs@krsys.net, 대표 이메일 ydlee@krsys.net, 대표전화 1544-7668 · 02-1544-7668, 리노 AI 명함(panc.krsys.net), AI 비서용 MCP(api.aidodo.kr/mcp)로 문의·견적을 접수합니다. 예를 들어 AXC는 무료 자가진단(1분) → $149 맞춤 진단서(4쪽, 영업일 24시간 내 이메일) → 40만 원 심화 → 80만 원 런치 패키지 → 150만 원 경영진 60분 특강 순서입니다(원화 금액 부가세 별도). 접수는 문의이며 최종 금액·일정·계약은 사람의 회신으로 확정됩니다.</p></div></details></li>
-        <li class="faq-item"><details><summary><span class="faq-q" data-i18n="hsec.93">AIDODO 실제 사용 사례와 후기는 어떤가요?</span><span class="faq-chev" aria-hidden="true"></span></summary><div class="faq-a"><p data-i18n="hsec.94">허위 고객 후기를 쓰지 않습니다. 공개된 것은 케이알시스 사내 실증 6건(aidodo.kr/cases/), 지자체 대상 영업·유지보수 파일럿(계약·납품 전), AIDODO 13개 도메인 자체 실증 현황뿐입니다. 실제 고객 후기·평점 수치는 아직 없습니다.</p></div></details></li>
-      </ul>
-    </div>
-  </section>
+      <!-- 접힘 2 — AIDODO 패밀리 사이트 (기본 닫힘) -->
+      <details class="foot-fold foot-family" id="familySites">
+        <summary><span data-i18n="famSummary">AIDODO 패밀리 사이트 보기</span></summary>
+        <div class="foot-fold-body">
+          <nav class="fam-sites" aria-labelledby="ecoSitesTitle">
+            <div class="eco-head">
+              <p class="eco-kicker" id="ecoSitesTitle" data-i18n="foot.title">AIDODO 생태계</p>
+              <p class="eco-lead" data-i18n="foot.lead">같은 사람과 같은 엔진이 운영하는 11대 핵심 플랫폼과 대표 허브·통합 고객센터입니다.</p>
+            </div>
+            <ul class="eco-grid">
+              <li><a class="eco-card is-current" href="https://aidodo.kr/" aria-current="page"><span class="eco-name"><span data-i18n="foot.hub">AIDODO 대표 허브</span> <span class="eco-tag" data-i18n="foot.cur">현재 사이트</span></span><span class="eco-role" data-i18n="brand.sub">글로벌 AI 비즈니스 플랫폼</span><span class="eco-dom">aidodo.kr</span></a></li>
+              <li><a class="eco-card" href="https://axc.aidodo.kr/" target="_blank" rel="noopener"><span class="eco-name"><span data-i18n="foot.axc">AXC · AX 진단</span></span><span class="eco-role" data-i18n="eco.s4.tag">AX 경영진단 · 작가 리노</span><span class="eco-dom">axc.aidodo.kr</span></a></li>
+              <li><a class="eco-card" href="https://cloud.aidodo.kr/" target="_blank" rel="noopener"><span class="eco-name"><span data-i18n="purpose.c2.m">AX Cloud</span></span><span class="eco-role" data-i18n="eco.s5.tag">기업용 AI 인프라</span><span class="eco-dom">cloud.aidodo.kr</span></a></li>
+              <li><a class="eco-card" href="https://bpo.aidodo.kr/" target="_blank" rel="noopener"><span class="eco-name"><span data-i18n="purpose.c3.m">AIDODO AI 아웃소싱</span></span><span class="eco-role" data-i18n="eco.s6.tag">업무 위탁 · AI 아웃소싱</span><span class="eco-dom">bpo.aidodo.kr</span></a></li>
+              <li><a class="eco-card" href="https://b2b.aidodo.kr/" target="_blank" rel="noopener"><span class="eco-name"><span data-i18n="purpose.c4.m">AIDODO B2B 글로벌 무역</span></span><span class="eco-role" data-i18n="eco.s7.tag">크로스보더 글로벌 무역</span><span class="eco-dom">b2b.aidodo.kr</span></a></li>
+              <li><a class="eco-card" href="https://trade.aidodo.kr/" target="_blank" rel="noopener"><span class="eco-name"><span data-i18n="purpose.c10.m">AIDODO Trade 글로벌 AI 무역장터</span></span><span class="eco-role" data-i18n="eco.s8.tag">글로벌 AI 무역장터 · 공개 거래소</span><span class="eco-dom">trade.aidodo.kr</span></a></li>
+              <li><a class="eco-card" href="https://pro.aidodo.kr/" target="_blank" rel="noopener"><span class="eco-name"><span data-i18n="purpose.c5.m">AIDODO PRO 전문가 마켓</span></span><span class="eco-role" data-i18n="eco.s3.tag">전문가 분신 마켓</span><span class="eco-dom">pro.aidodo.kr</span></a></li>
+              <li><a class="eco-card" href="https://showcase.aidodo.kr/" target="_blank" rel="noopener"><span class="eco-name"><span data-i18n="purpose.c6.m">AIDODO Showcase</span></span><span class="eco-role" data-i18n="eco.s1.tag">개인 · 생애 판단 기록</span><span class="eco-dom">showcase.aidodo.kr</span></a></li>
+              <li><a class="eco-card" href="https://kamf.aidodo.kr/" target="_blank" rel="noopener"><span class="eco-name"><span data-i18n="purpose.c7.m">KAMF AI 매장 매니저</span></span><span class="eco-role" data-i18n="eco.s2.tag">소상공인 · 매장 AI 매니저</span><span class="eco-dom">kamf.aidodo.kr</span></a></li>
+              <li><a class="eco-card" href="https://pay.aidodo.kr/#payhub" target="_blank" rel="noopener"><span class="eco-name"><span data-i18n="purpose.c8.m">AIDODO Pay</span></span><span class="eco-role" data-i18n="eco.s9.tag">해외 결제 · 정산 라우팅</span><span class="eco-dom">pay.aidodo.kr</span></a></li>
+              <li><a class="eco-card" href="https://geo.aidodo.kr/" target="_blank" rel="noopener"><span class="eco-name"><span data-i18n="purpose.c9.m">AIDODO GEO</span></span><span class="eco-role" data-i18n="eco.s10.tag">AI 검색 · GEO 진단</span><span class="eco-dom">geo.aidodo.kr</span></a></li>
+              <li><a class="eco-card" href="https://job.aidodo.kr/" target="_blank" rel="noopener"><span class="eco-name"><span data-i18n="purpose.c11.m">AIDODO Job 글로벌 고용·체류</span></span><span class="eco-role" data-i18n="eco.s11.tag">글로벌 고용·체류 사례</span><span class="eco-dom">job.aidodo.kr</span></a></li>
+              <li><a class="eco-card" href="https://cs.aidodo.kr/" target="_blank" rel="noopener"><span class="eco-name"><span data-i18n="rail.cs">통합 고객센터 (CS)</span></span><span class="eco-role" data-i18n="foot.col.contact">상담·문의</span><span class="eco-dom">cs.aidodo.kr</span></a></li>
+            </ul>
+          </nav>
+          <div class="fam-more">
+            <p><b data-i18n="foot.col.contact">상담·문의</b>
+              <a href="https://panc.krsys.net/c/cmxb4crzj011d8pn7jvjchriw" target="_blank" rel="noopener" data-i18n="foot.ai">리노 AI 명함 (24시간)</a>
+              <a href="https://cloud.aidodo.kr/account/?site=aidodo&amp;next=https%3A%2F%2Faidodo.kr%2F&amp;lang=ko" data-i18n="foot.account">통합 계정</a>
+              <a href="https://axc.aidodo.kr/" data-i18n="foot.axc">AXC · AX 진단</a>
+            </p>
+            <p><b data-i18n="foot.col.more">더 보기</b>
+              <a href="https://blog.naver.com/ydlee69" target="_blank" rel="noopener" data-i18n="foot.blog">네이버 블로그</a>
+              <a href="https://bitcard.gumroad.com/l/lino-ai-triage" target="_blank" rel="noopener" data-i18n="foot.book">저서·학습자료</a>
+            </p>
+            <p><b data-i18n="foot.col.go">바로가기</b>
+              <a href="#ecosystem" data-i18n="nav.ecosystem">생태계 · 플랫폼</a>
+              <a href="#organization" data-i18n="nav.org">조직도</a>
+              <a href="#purpose" data-i18n="nav.purpose">목적별 바로가기</a>
+              <a href="#assets" data-i18n="nav.assets">자산</a>
+              <a href="#brand-story" data-i18n="nav.brand">브랜드</a>
+              <a href="#cases-proof" data-i18n="foot.link.cases">사례 및 실증 현황</a>
+              <a href="#fees" data-i18n="foot.link.fees">공식 요금·무료 정책</a>
+              <a href="/insights/" data-i18n="foot.link.insights">지식센터 · 인사이트 10편</a>
+              <a href="/partners/" data-i18n="foot.link.partners">글로벌 파트너</a>
+              <a href="/cases/" data-i18n="foot.link.casesShort">실증 사례</a>
+              <a href="/glossary/" data-i18n="foot.link.glossary">용어사전</a>
+              <a href="/faq/" data-i18n="foot.link.faq">자주 묻는 질문</a>
+              <a href="/compare/" data-i18n="foot.link.compare">서비스 비교</a>
+              <a href="/calculators/" data-i18n="foot.link.calc">계산기</a>
+              <a href="/directory/" data-i18n="foot.dir">B2B 디렉터리</a>
+              <a href="/b2b/" data-i18n="purpose.c4.m">AIDODO B2B 글로벌 무역</a>
+              <a href="https://trade.aidodo.kr/" data-i18n="purpose.c10.m">AIDODO Trade 글로벌 AI 무역장터</a>
+              <a href="https://geo.aidodo.kr/" data-i18n="purpose.c9.m">AIDODO GEO</a>
+              <a href="https://job.aidodo.kr/" data-i18n="purpose.c11.m">AIDODO Job 글로벌 고용·체류</a>
+            </p>
+          </div>
+        </div>
+      </details>
 
+      <!-- 법정 사업자 고지 — 2줄 + © -->
+      <div class="foot-legal">
+        <div class="biz" id="biz-info" aria-label="사업자 정보">
+          <p class="biz-line"><span data-i18n="foot.oper">AIDODO · 운영 주식회사 케이알시스(KRSYS, krsys.net) · 설립자 이영도 (작가 리노)</span><span class="sep" aria-hidden="true"> · </span><span data-i18n="foot.bizno"><span>사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호</span></span></p>
+          <p class="biz-line"><span data-i18n="foot.addr"><span>본사 경기도 용인특례시 기흥구 한보라2로 47-70</span></span><span class="sep" aria-hidden="true"> · </span><span data-i18n="foot.tel"><span>대표전화 1544-7668(02-1544-7668) · 문의 cs@krsys.net · 대표 이메일 ydlee@krsys.net</span></span></p>
+        </div>
+        <p class="foot-copy" data-i18n="foot.copy">© 2026 AIDODO · 이영도(작가 리노). All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+<script>
+/* 2026-12-24 · 접힘 안으로 옮긴 섹션(#promo-video·#ecosystem·#organization·#vision·#assets·#ai 등)으로 가는 해시 링크·딥링크는 해당 details를 먼저 연다 */
+(function () {
+  function openForTarget(el) {
+    if (!el) return false;
+    var d = el.closest ? el.closest("details") : null;
+    if (d && !d.open) { d.open = true; return true; }
+    return false;
+  }
+  function revealHash(id) {
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (!el) return;
+    if (openForTarget(el)) setTimeout(function () { try { el.scrollIntoView({ block: "start" }); } catch (e) { el.scrollIntoView(); } }, 40);
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    if (href.length < 2) return;
+    var el = document.getElementById(href.slice(1));
+    if (el && el.closest("details") && !el.closest("details").open) {
+      el.closest("details").open = true;
+      setTimeout(function () { try { el.scrollIntoView({ block: "start" }); } catch (err) { el.scrollIntoView(); } }, 40);
+    }
+  });
+  if (location.hash) revealHash(location.hash.slice(1));
+  window.addEventListener("hashchange", function () { revealHash(location.hash.slice(1)); });
+})();
+</script>
 </main>
 
-<footer class="site">
-  <div class="container">
-    
-
-    <div class="foot-grid">
-      <div>
-        <p class="foot-brand">AIDODO</p>
-        <p class="foot-brand-sub" data-i18n="foot.brandline">글로벌 AI 플랫폼 · AI가 일하고, 사람이 결정합니다<br>설립자 이영도 (작가 리노)</p>
-      </div>
-      <div class="foot-cols">
-        <div class="foot-col">
-          <b data-i18n="foot.col.contact">상담·문의</b>
-          <a href="https://panc.krsys.net/c/cmxb4crzj011d8pn7jvjchriw" target="_blank" rel="noopener" data-i18n="foot.ai">리노 AI 명함 (24시간)</a>
-          <a href="https://cloud.aidodo.kr/account/?site=aidodo&next=https%3A%2F%2Faidodo.kr%2F&lang=ko" data-i18n="foot.account">통합 계정</a>
-          <a href="https://axc.aidodo.kr/" data-i18n="foot.axc">AXC · AX 진단</a>
-        </div>
-        <div class="foot-col">
-          <b data-i18n="foot.col.more">더 보기</b>
-          <a href="https://blog.naver.com/ydlee69" target="_blank" rel="noopener" data-i18n="foot.blog">네이버 블로그</a>
-          <a href="https://bitcard.gumroad.com/l/lino-ai-triage" target="_blank" rel="noopener" data-i18n="foot.book">저서·학습자료</a>
-        </div>
-        <div class="foot-col">
-          <b data-i18n="foot.col.go">바로가기</b>
-          <a href="#ecosystem" data-i18n="nav.ecosystem">생태계 · 플랫폼</a>
-          <a href="#organization" data-i18n="nav.org">조직도</a>
-          <a href="#purpose" data-i18n="nav.purpose">목적별 바로가기</a>
-          <a href="#assets" data-i18n="nav.assets">자산</a>
-          <a href="#brand-story" data-i18n="nav.brand">브랜드</a>
-          <a href="#cases-proof" data-i18n="foot.link.cases">사례 및 실증 현황</a>
-          <a href="#fees" data-i18n="foot.link.fees">공식 요금·무료 정책</a>
-          <a href="/insights/" data-i18n="foot.link.insights">지식센터 · 인사이트 10편</a>
-          <a href="/partners/" data-i18n="foot.link.partners">글로벌 파트너</a>
-          <a href="/cases/" data-i18n="foot.link.casesShort">실증 사례</a>
-          <a href="/glossary/" data-i18n="foot.link.glossary">용어사전</a>
-          <a href="/faq/" data-i18n="foot.link.faq">자주 묻는 질문</a>
-          <a href="/compare/" data-i18n="foot.link.compare">서비스 비교</a>
-          <a href="/calculators/" data-i18n="foot.link.calc">계산기</a>
-          <a href="/directory/" data-i18n="foot.dir">B2B 디렉터리</a>
-          <a href="/b2b/" data-i18n="purpose.c4.m">AIDODO B2B 글로벌 무역</a>
-          <a href="https://trade.aidodo.kr/" data-i18n="purpose.c10.m">AIDODO Trade 글로벌 AI 무역장터</a>
-          <a href="https://geo.aidodo.kr/" data-i18n="purpose.c9.m">AIDODO GEO</a>
-          <a href="https://job.aidodo.kr/" data-i18n="purpose.c11.m">AIDODO Job 글로벌 고용·체류</a>
-        </div>
-      </div>
-    </div>
-
-    <p class="foot-legal"><span data-i18n="foot.legal">이 사이트의 상담·진단은 AI(리노)가 진행하며, 결정과 승인은 사람이 합니다. 진단은 경영과 업무 방식만 다루고 법률·세무·노무 판단은 포함하지 않습니다. 원화 금액은 부가세 별도입니다. 각 플랫폼의 서비스·요금·계약 조건은 해당 사이트의 안내를 따릅니다.</span><br><span data-i18n="foot.source">데이터 출처: Overture Maps(CDLA-Permissive-2.0) · Google Places · 공공데이터포털 등 공개 원천에 AIDODO 자체 수집·AI 검증·연락처 보강을 더해 구축했습니다.</span><br><span data-i18n="foot.copy">© 2026 AIDODO · 이영도(작가 리노). All rights reserved.</span></p>
-
-    <div class="biz" id="biz-info" aria-label="운영 안내">
-      <p class="biz-name" data-i18n="foot.oper">AIDODO · 운영 주식회사 케이알시스(KRSYS, krsys.net) · 설립자 이영도 (작가 리노)</p>
-      <p class="biz-line" data-i18n="foot.addr"><span>본사 경기도 용인특례시 기흥구 한보라2로 47-70</span></p>
-      <p class="biz-line" data-i18n="foot.tel"><span>대표전화 1544-7668 · 02-1544-7668 · 문의 cs@krsys.net · 대표 이메일 ydlee@krsys.net</span></p>
-      <p class="biz-line" data-i18n="foot.bizno"><span>사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호</span></p>
-      <p class="biz-line" data-i18n="foot.disambig"><span>※ AI 모델을 중개·통합하는 API 사이트 aidodo.org, 구버전 '기업카드 영수증 매칭' 앱 설명이 남아 있는 inite.ai, 반려동물·생활용품 상표인 중국 상표 爱多多(AIDODO)와는 무관한 별개 서비스입니다.</span></p>
-      <p class="biz-links"><a href="/terms.html" data-i18n="foot.terms">이용약관</a><span class="sep" aria-hidden="true">·</span><a href="/privacy.html" data-i18n="foot.privacy">개인정보처리방침</a><span class="sep" aria-hidden="true">·</span><a href="#biz-info" data-i18n="foot.biz">사업자 정보</a></p>
-      <p class="biz-line biz-inquiry" data-i18n="foot.inq">계정·개인정보 문의 — 통합 회원 계정에서 접수 내역과 로그인 세션을 확인할 수 있습니다. 열람·정정·삭제 요청은 이메일·전화로 보내 주세요. 영업일 24시간 내 회신합니다.</p>
-    </div>
-  </div>
-</footer>
-
-<script src="/assets/i18n.js?v=20261223ptn"></script>
+<script src="/assets/i18n.js?v=20261224clean"></script>
 <script src="/assets/eco-world.js?v=20261222countries50"></script>
 <script>
 (function(){
@@ -2912,6 +3164,10 @@
   var promoEl = document.getElementById('promoVideo');
   var promoSourceEl = document.getElementById('promoSource');
   var promoCur = null;
+  function promoInFolded(){
+    var d = promoEl && promoEl.closest ? promoEl.closest('details') : null;
+    return !!(d && !d.open);
+  }
   function applyPromoLang(lang, opts){
     if (!promoEl || !promoSourceEl) return;
     if (PROMO_LANGS.indexOf(lang) === -1) lang = 'ko';
@@ -2922,7 +3178,8 @@
     promoSourceEl.src = '/video/aidodo-promo-' + lang + '.mp4';
     promoEl.poster = '/assets/aidodo-promo-poster-' + lang + '.jpg';
     promoEl.setAttribute('data-lang', lang);
-    try { promoEl.load(); } catch(e){}
+    /* 2026-12-24 — 접힘 #aiDevInfo 안에 있을 때는 38MB 영상을 먼저 받지 않는다(펼친 뒤에만 load) */
+    if (!promoInFolded()) { try { promoEl.load(); } catch(e){} }
     if (!reset) { try { promoEl.currentTime = 0; } catch(e){} }
     if (wasPlaying) { var pp = promoEl.play(); if (pp && pp.catch) pp.catch(function(){}); }
     var btns = document.querySelectorAll('[data-promo-lang]');
@@ -3225,7 +3482,8 @@
     var el = id ? document.getElementById(id) : null;
     return el ? { a: a, el: el } : null;
   }).filter(Boolean).sort(function(x, y){
-    return x.el.getBoundingClientRect().top - y.el.getBoundingClientRect().top;
+    /* 2026-12-24 — 접힘 안으로 옮긴 섹션은 rect가 0이므로 DOM 순서로 정렬한다 */
+    return (x.el.compareDocumentPosition(y.el) & Node.DOCUMENT_POSITION_FOLLOWING) ? -1 : 1;
   });
   if (!items.length) return;
 
@@ -3234,10 +3492,12 @@
   function paint(){
     ticking = false;
     var y = window.scrollY + 120, cur = null;
-    items.forEach(function(it){
+    /* 2026-12-24 — 접힘 안으로 옮긴 섹션(닫힌 details 안)은 활성 메뉴 계산에서 건너뛴다 */
+    var vis = items.filter(function(it){ var d = it.el.closest ? it.el.closest('details') : null; return !(d && !d.open); });
+    vis.forEach(function(it){
       if (it.el.getBoundingClientRect().top + window.scrollY <= y) cur = it;
     });
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = items[items.length - 1];
+    if (vis.length && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = vis[vis.length - 1];
     items.forEach(function(it){
       if (it === cur) it.a.setAttribute("aria-current", "true");
       else it.a.removeAttribute("aria-current");
