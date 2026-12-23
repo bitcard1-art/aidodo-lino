@@ -1,5 +1,17 @@
 # 배포·검증 기록 — aidodo.kr (aidodo-lino)
 
+## 2026-12-23 — 🔗 제미나이 기업용 MCP 연결(3·4·5번) — /gemini/ 안내 · google-connected-apps · 방침·약관 MCP 데이터 범위
+
+- **요청(핸드오프 — `work/agents/shared/gemini-enterprise-mcp-brief-20261223.md` 3·4·5번)**: 제미나이 기업용 커스텀 MCP 연결 체크리스트 중 도메인 인증 파일 · 개인정보처리방침/이용약관 MCP 데이터 범위 · 연결 안내 페이지 구현·배포·실측.
+- **커밋 `b1deb0f` → `d8b4301`** → origin/main push → GitHub Pages 반영.
+  - **신설 `/gemini/index.html`** (ko/en 토글): 히어로에 주소 1개 `https://api.aidodo.kr/mcp/public` + 원클릭 `주소 복사` 버튼(클립보드 확인) · Gemini Enterprise 3단계(Connected Data Stores → Custom MCP Server → No authentication → URL → Create → Active) · Gemini CLI 한 줄(`gemini mcp add --transport http --scope user aidodo …`) + `httpUrl` settings.json · curl 확인 · 공개 9도구 카드 · 지켜지는 선 · 3대 AI 현황 카드(Claude 게시 완료 / OpenAI 심사 중 v1.9.3·예상 2027-01-05 / Gemini 지금 연결 가능) · 도메인 인증·정책 링크.
+  - **신설 `.well-known/google-connected-apps`** — 공개 MCP 메타 JSON(`endpoint https://api.aidodo.kr/mcp/public`, `transport streamable-http`, `auth none`, 9도구, `verification_tokens: []` — 가짜 토큰 없음). GitHub Pages 가 `application/octet-stream` 으로 서빙(HTTP 200 · JSON 본문).
+  - **`privacy.html` §12 신설** 「MCP 공개 엔드포인트(도도 · Dodo)의 데이터 처리」 (ko/en) · 13·14 재번호 · 최종 개정 2026-12-23 · **`terms.html` 제16조 신설** 「MCP 공개 엔드포인트의 이용」 (ko/en) · `#mcp` 앵커.
+  - **`mcp/index.html`** `/mcp/public` 10 → 9도구 정합(geo_visibility_check 제거) · `/gemini/` 링크 · meta 설명 9도구 · `sitemap.xml` `/gemini/` 추가.
+- **백엔드 (`b2b-aidodo-api` 커밋 `1b82809`, 서울 Lightsail `.deploy-commit=1b82809`)**: `src/mcp-server/discovery.js` 에 `GET /.well-known/google-connected-apps` 추가 — 200 `application/json; charset=utf-8` · `endpoint https://api.aidodo.kr/mcp/public` · `transport streamable-http` · `auth none` · `toolCount 9` · `verification_tokens []`(env `GOOGLE_CONNECTED_APPS_TOKENS` 있을 때만 토큰 반영) · `websiteUrl https://aidodo.kr/gemini/`.
+- **실측**: 라이브 `api.aidodo.kr/.well-known/google-connected-apps` 200 JSON(1136B) · `aidodo.kr/.well-known/google-connected-apps` 200 · `POST /mcp/public` tools/list(9도구) **배포 전 스냅샷과 바이트 동일** · `POST /mcp` tools/list(46도구) **바이트 동일** · `test/mcp*.test.js` 171/171 PASS(신규 1).
+- **Playwright 라이브(ko·en × 1440·390)**: 콘솔 오류 0 · 페이지 오류 0 · 실패 요청 0 · 가로 넘침 0px · 언어 전환 시 반대 언어 잔존 0 · 주소 복사 클립보드 일치 · `mcp/public` 9도구 카드 9 · 3대 AI 배지(게시 완료/심사 중/지금 연결 가능). 스크린샷 `downloads/aidodo-gemini-connect-390.png`.
+
 ## 2026-12-21 (5) — 🏢 aidodo.kr 조직도 100명 체제 — 전문 영업 AI 39명 본부별 배치 · 판크 명함 100장(의장 포함 100명 / AI 직원 99명)
 
 - **요청(핸드오프 — `aidodo.kr/#organization` 정적 조직도 100명 반영)**: 61명/65석 체제 표기를 **100명 체제(의장 포함 100명 · AI 직원 99명 = 기존 60 + 신규 전문 영업 AI 39명)** 로 최신화. 참고: `work/_panc-39-sales/state.json` · `work/b2b-aidodo-api/src/mcp-server/data/panc-directory.js`(org_card_count=99 · directory_size=100) · `work/pmm-worker/org/2026-12-21-panc-39-sales-cards.md`.
