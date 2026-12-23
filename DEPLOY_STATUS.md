@@ -1,5 +1,24 @@
 # 배포·검증 기록 — aidodo.kr (aidodo-lino)
 
+## 2026-12-24 — ✨ 대표 허브 UI 단순화 + 하단 캄프식 정리 (GEO·MCP 무손상, 커밋 `94e9537`)
+
+- **지시(핸드오프)**: 12-23 완료한 7개 사이트(`kamf`·`showcase`·`pro`·`trade`·`b2b`·`bpo`·`geo`)와 12-24 `axc.aidodo.kr`와 **동일한 표준 원칙**으로 대표 허브 `aidodo.kr` UI를 단순화 — ① 사람 눈엔 핵심만(첫 화면 반복·긴 나열 ↓, **1·2·3축 주력 `BPO · KAMF/GEO · B2B/Trade`**를 위로) ② GEO·MCP 무손상(장문·AI·개발자 안내는 하단 기본 접힘 `<details>`로 이동, 텍스트 삭제 0, `<main>`이 `<footer>`를 감쌈) ③ 캄프식 하단 푸터(필수 링크 1줄 → 접힘 2단 → 법정 사업자 고지 2줄) ④ 판크 명함 중복 0·외국인 한글 발음 병기 0 ⑤ 브랜드·가격·`/partners/` 링크 무손상.
+- **커밋 `94e9537`** → origin/main push → GitHub Pages 반영 (라이브 `index.html` MD5 = 로컬 `aacf5c40…`, `assets/i18n.js` = `332d1086…` 일치). 변경 파일은 `index.html` · `assets/i18n.js` 두 개(inline CSS·DOM·JS·i18n 키 추가만 — `llms.txt`·`llms-full.txt`·`ai-catalog.json`·JSON-LD·`robots.txt`·`sitemap.xml` 무수정).
+- **보이는 동선(사람 눈엔 핵심만)** — `hero`(리드 짧게) → **`#axes` 신설: 1·2·3축 주력** (① BPO AI 아웃소싱 → `bpo.aidodo.kr` ② KAMF·GEO → `kamf`·`geo` ③ B2B·Trade → `b2b`·`trade`) → `#purpose`(목적별 11대) → `#cases-proof` → `#fees` → `#axc` → `#knowledge` → `#hub-faq` → 브랜드 스토리(기존 주입) → 푸터.
+  - 히어로 긴 리드 원문은 접힘 안 `.dev-lead`로 이동, 새 짧은 리드(`hero.leadShort`, 5개국어)로 교체. `hero-datacaveat`는 골드 배너 → 작은 회색 각주로 완화(문구 그대로).
+  - 큰 화면(≥1121px)에서 히어로 여백·제목 크기를 줄여 **`#axes` 제목과 1·2·3축 카드가 첫 화면(1440×900) 안에 보이게** 함(hero 821→663px, axes top 730px).
+  - 좌측 ☰ 서랍에 `#axes`(「세 가지 주력」) 메뉴 추가 · 스크롤 활성 메뉴는 DOM 순서 정렬 + 닫힌 details 안 항목 건너뛰기로 보정.
+- **하단 기본 접힘 `<details id="aiDevInfo">` 「AI·개발자용 안내 보기」** 안 `.dev-paper`로 이동(원문 그대로, 텍스트 삭제 0 · href 누락 0):
+  - `#promo-video`(5분 회사 소개 영상 · 5개국어) — `preload="none"` + 접힘 동안 `load()` 보류로 **38MB 영상 선로딩 제거**(펼친 뒤에만 로드)
+  - `#ecosystem`(생태계 선순환·50개국 지도·11대 플랫폼 카드) · `#organization`(13본부·2데스크·50개국 276명) · `#vision`(철학·기반 기술 PANC·PPR·PICKLE·TRACE) · `#assets`(숫자·실시간 상황판) · `#ai`(AI 비서용 인프라 llms·MCP·JSON-LD) · 기존 링크 안내(`#legacy`) · 법정 안내 전문(foot.legal/source/disambig/inq·biz-links)
+  - 접힘 안 링크 1줄: llms.txt · llms-full.txt · robots.txt · sitemap.xml · ai-catalog.json · MCP 서버 · `/mcp/` · `/org/` · `/directory/`
+  - 접힘 안 섹션·딥링크(`#ecosystem`·`#organization`·`#vision`·`#assets`·`#ai`·`#promo-video`)로 가는 해시 링크는 details를 먼저 열고 스크롤하는 스크립트 추가(레일 클릭·`location.hash` 모두 확인).
+- **하단 푸터(캄프 스타일, `footer.site.site-slim`, `<main>` 안으로 이동)**: `AIDODO aidodo.kr | 통합 계정 · 무료 AX 진단 · 글로벌 파트너 · 이용약관 · 개인정보처리방침` 1줄 → 접힘 1 **AI·개발자용 안내 보기** → 접힘 2 **AIDODO 패밀리 사이트 보기**(13카드: 허브 현재 + 11대 플랫폼 + CS, 기존 5개국어 라벨 재사용, 아래 《더 보기·바로가기》 기존 푸터 링크 22개 보존) → 법정 사업자 고지 **2줄**(운영·사업자번호 / 주소·전화·이메일) + `© 2026 AIDODO · 이영도(작가 리노)` — 두 접힘 모두 기본 닫힘. 5개국어 키 `aiDevSummary`·`famSummary`·`axes.*`·`hero.leadShort`·`rail.axes` 추가(`i18n.js?v=20261224clean`), 패밀리 리드 9대→11대 정정.
+- **판크 명함·발음 병기**: 판크 링크 90개 고유(105회 — 레일·푸터·검색 JS 등 중복 링크일 뿐 **중복 명함 카드 0**, sales-card류 0). 외국인 한글 발음 병기 0건(`Trần Minh Thư`·`Putri Wulandari` 등 표시·alt 로마자만). 가격(`$149`·40·80·150만·99,000원·0.5%)·브랜드 문구·`/partners/` 링크 변경 없음.
+- **Before → After 실측**: 높이 **390 44,644 → 13,384px(-70%) / 1440 27,132 → 8,243px(-70%) / 360 49,874 → 13,919px(-72%)** · 푸터 **1,561→446px / 1,127→321px** · 가로 넘침 0px(360·390·1440, 접힘 열림 포함) · 라이브 콘솔 오류 0 · 실패 요청 0 · 라이브 Playwright **70/70 PASS**(로컬 59/59 PASS) · 5개국어(ko·en·ja·vi·zh) 제목·접힘 라벨·넘침 확인.
+- **GEO / MCP 무손상**: 공식 `POST https://api.aidodo.kr/v1/geo/audit` **100 A → 100 A**(19/19 pass) · 본문 추출 **92.1% → 96.5%**(본문 25,980→28,852자, 노이즈 2,243→1,056자, 전체 28,223→29,908자) · MCP 해시 동일(`/mcp/public` 9도구 `aac6046b…2364` · `/mcp` 46도구 `893c2c21…f551`, Before = After).
+- **산출물**: `downloads/aidodo-clean-{390-top,390-bottom,1440-top}.png`(+`aidodo-clean-1440-bottom.png`, Before `aidodo-before-*.png`) · `downloads/aidodo-geo-before.json`·`aidodo-geo-after.json` · `downloads/aidodo-mcp-hash-before.txt`·`-after.txt` · 스크립트 `.scratch/aidodo-clean-20261224/`(`restructure.py`·`apply_i18n.py`·`local_qa.py`·`live_qa.py`).
+
 ## 2026-12-23 — 🔗 제미나이 기업용 MCP 연결(3·4·5번) — /gemini/ 안내 · google-connected-apps · 방침·약관 MCP 데이터 범위
 
 - **요청(핸드오프 — `work/agents/shared/gemini-enterprise-mcp-brief-20261223.md` 3·4·5번)**: 제미나이 기업용 커스텀 MCP 연결 체크리스트 중 도메인 인증 파일 · 개인정보처리방침/이용약관 MCP 데이터 범위 · 연결 안내 페이지 구현·배포·실측.
