@@ -494,6 +494,42 @@
   .fm-res-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
   .fm-mailnote{margin:10px 0 0;font-size:11.6px;line-height:1.62;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere;}
 
+  /* ---------- partner videos (#videos) ---------- */
+  #videos{scroll-margin-top:74px;}
+  .ptn-sec--vid{background:linear-gradient(180deg,#FFFFFF 0%, var(--soft) 100%);}
+  .vid-feature{margin:22px 0 0;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);}
+  .vid-player-wrap{position:relative;background:#060C1A;min-width:0;aspect-ratio:16/9;}
+  .vid-player-wrap video,.vid-player-wrap iframe{position:absolute;inset:0;width:100%;height:100%;display:block;background:#060C1A;border:0;}
+  .vid-info{padding:22px 24px 20px;display:flex;flex-direction:column;gap:10px;min-width:0;background:linear-gradient(180deg,#FFFFFF 0%,#FBFCFE 100%);}
+  .vid-tags{display:flex;align-items:center;flex-wrap:wrap;gap:7px;}
+  .vid-ep{display:inline-flex;align-items:center;justify-content:center;height:24px;padding:0 9px;border-radius:7px;background:var(--navy);color:#fff;font-size:11px;font-weight:850;letter-spacing:.05em;line-height:1;white-space:nowrap;}
+  .vid-ep--gold{background:#F6EEE2;border:1px solid #E6D8BC;color:#8A5A1F;}
+  .vid-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;background:#E9F5EF;color:#0F5132;border:1px solid #BFE0D3;font-size:10.6px;font-weight:820;line-height:1.5;white-space:nowrap;}
+  .vid-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:#0F766E;flex:0 0 auto;}
+  .vid-badge--soon{background:#F6EEE2;color:#8A5A1F;border-color:#E6D8BC;}
+  .vid-badge--soon::before{display:none;}
+  .vid-dur{font-size:11.4px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:.02em;}
+  .vid-title{margin:0;font-size:clamp(17px,1.9vw,21px);font-weight:840;letter-spacing:-.03em;line-height:1.42;color:var(--navy);word-break:keep-all;overflow-wrap:anywhere;}
+  .vid-desc{font-size:13px;line-height:1.78;color:var(--slate);word-break:keep-all;overflow-wrap:anywhere;}
+  .vid-subrow{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+  .vid-pill{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:11.6px;font-weight:760;color:var(--slate);line-height:1.45;white-space:nowrap;}
+  .vid-pill--link{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:800;}
+  .vid-pill--link:hover{background:#16243C;}
+  .vid-soon-h{margin:22px 0 0;display:flex;align-items:center;gap:9px;font-size:11px;font-weight:850;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);line-height:1.5;}
+  .vid-soon-h::before{content:"";width:18px;height:1.5px;background:currentColor;display:block;flex:0 0 18px;}
+  .vid-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0 0;padding:0;list-style:none;}
+  .vid-card{position:relative;min-width:0;border:1px solid var(--line);border-radius:16px;background:#fff;padding:16px 16px 15px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:7px;}
+  .vid-card--next{border-color:#D6E2F8;background:linear-gradient(180deg,#F5F8FE 0%,#FFFFFF 100%);}
+  .vid-card-top{display:flex;align-items:center;flex-wrap:wrap;gap:6px;}
+  .vid-card h3{margin:2px 0 0;font-size:13.8px;font-weight:830;color:var(--navy);letter-spacing:-.02em;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;}
+  .vid-card p{font-size:12.2px;line-height:1.68;color:var(--slate);word-break:keep-all;overflow-wrap:anywhere;}
+  .vid-legal{margin:16px 0 0;font-size:11.8px;line-height:1.65;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere;}
+  .vid-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 0;padding-top:16px;border-top:1px solid var(--line);}
+  .vid-yt{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:12px;background:var(--navy);color:#fff;font-size:13px;font-weight:800;line-height:1.35;white-space:nowrap;}
+  .vid-yt:hover{background:#16243C;}
+  .vid-yt svg{width:17px;height:17px;flex:0 0 auto;}
+  .vid-allnote{margin:0;font-size:11.8px;color:var(--muted);line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;}
+
   /* ---------- legal notice (차분한 좌측 라인) ---------- */
   .legal-box{margin:18px 0 0;border:1px solid var(--line);border-left:3px solid #9F1239;border-radius:0 12px 12px 0;background:#FCFBFB;padding:16px 18px;}
   .legal-box h3{margin:0 0 8px;font-size:13.4px;font-weight:840;color:#9F1239;letter-spacing:-.01em;line-height:1.45;word-break:keep-all;}
@@ -507,6 +543,8 @@
 
   @media (max-width:980px){
     .tr-grid,.sh-grid,.ww-grid,.cmp,.pd-grid,.edge-grid,.hq-steps,.fnd-grid{grid-template-columns:1fr;}
+    .vid-feature{grid-template-columns:1fr;}
+    .vid-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
     .rm-cross-grid{grid-template-columns:1fr;}
     .ld-grid{grid-template-columns:1fr;}
     .steps{grid-template-columns:repeat(2,minmax(0,1fr));}
@@ -515,6 +553,11 @@
   }
   @media (max-width:640px){
     .container{padding:0 16px;}
+    .vid-info{padding:16px 15px 15px;}
+    .vid-grid{grid-template-columns:1fr;gap:10px;}
+    .vid-foot{align-items:flex-start;flex-direction:column;}
+    .vid-yt{width:100%;justify-content:center;}
+    .vid-soon-h{letter-spacing:.1em;}
     .nav-inner{padding:0 12px;gap:8px;height:60px;}
     .brand-sub{display:none;}
     .ptn-hero{padding:34px 0 26px;}
@@ -592,6 +635,7 @@
       <a class="rail-a" href="/#organization"><span data-i18n="rail.org">조직도</span></a>
       <a class="rail-a" href="/org/"><span data-i18n="rail.orgall">전체 조직도 · 276명</span></a>
       <a class="rail-a" href="/partners/" aria-current="page"><span data-i18n="rail.partners">글로벌 파트너</span></a>
+      <a class="rail-a" href="/partners/#videos" data-vid-rail><span data-i18n="rail.videos">파트너 영상 (1편)</span></a>
       <a class="rail-a" href="/office/"><span data-i18n="rail.plaza">도도 광장 · DODO OFFICE</span></a>
       <a class="rail-a" href="/edu/"><span data-i18n="rail.edu">AI 자아 교육 · AIDODO EDU</span></a>
       <a class="rail-a" href="/insights/"><span data-i18n="rail.insights">지식센터 · 인사이트</span></a>
@@ -671,6 +715,7 @@
       <div class="hero-cta">
         <a class="btn-primary btn-lg" href="#apply" data-i18n="ptn.hero.cta1">상세 접수하기</a>
         <a class="btn-ghost btn-lg" href="#tracks" data-i18n="ptn.hero.cta2">트랙 · 수익 계산기 보기</a>
+        <a class="btn-ghost btn-lg" href="#videos" data-i18n="ptn.hero.cta3">1편 영상 보기 ▶</a>
       </div>
       <p class="hero-note" data-i18n="ptn.hero.note">접수는 비구속 사전 의향서(LOI) 단계입니다 · 가입비·고정비 0원 · 마감일 없음</p>
     </div>
@@ -714,6 +759,84 @@
             <li data-i18n="ptn.phi.hu.li4">지역의 목소리를 본사 AI 팀에 전달</li>
           </ul>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="videos" class="ptn-sec ptn-sec--vid">
+    <div class="container">
+      <div class="ptn-head">
+        <p class="ptn-eyebrow" data-i18n="ptn.vid.eyebrow">PARTNER VIDEOS · 글로벌 파트너 영상 시리즈</p>
+        <h2 class="ptn-h2" data-i18n="ptn.vid.h2">영상으로 먼저 보세요 — 글로벌 파트너 5편 시리즈</h2>
+        <p class="ptn-lead" data-i18n="ptn.vid.lead">1편은 지금 바로 재생할 수 있고, 2~5편은 순서대로 공개합니다. 1편은 플레이어 메뉴에서 한국어 자막을 켜고 끌 수 있습니다.</p>
+      </div>
+
+      <article class="vid-feature" data-video-id="ep1">
+        <div class="vid-player-wrap" id="vidPlayerWrap">
+          <video id="ep1Player" class="vid-player" controls preload="metadata" playsinline poster="/partners/media/ep1-poster.jpg" aria-label="1편 영상 플레이어 — 당신이 잘하는 일에만 집중하세요 (3분 24초)" data-i18n-aria="ptn.vid.aria.player">
+            <source src="/partners/media/ep1-web.mp4" type="video/mp4">
+            <track kind="subtitles" srclang="ko" label="한국어" src="/partners/media/ep1-ko.vtt" data-i18n-label="ptn.vid.sub.ko">
+          </video>
+        </div>
+        <div class="vid-info">
+          <div class="vid-tags">
+            <span class="vid-ep">EP.1</span>
+            <span class="vid-badge" data-i18n="ptn.vid.ep1.badge">지금 재생 가능</span>
+            <span class="vid-dur">3:24</span>
+          </div>
+          <h3 class="vid-title" data-i18n="ptn.vid.ep1.t">1편 · 당신이 잘하는 일에만 집중하세요</h3>
+          <p class="vid-desc" data-i18n="ptn.vid.ep1.d">276명의 AI 직원과 50개국 — 밤에도 일하는 AI 명함, 본사 4단계 지원, 수익 구조와 1·2·3년 로드맵까지 3분 24초로 먼저 보여 드립니다.</p>
+          <div class="vid-subrow">
+            <span class="vid-pill" data-i18n="ptn.vid.ep1.sub">한국어 자막 포함</span>
+            <a class="vid-pill vid-pill--link" href="#apply" data-i18n="ptn.vid.ep1.cta">영상 보고 접수하기 →</a>
+          </div>
+        </div>
+      </article>
+
+      <h3 class="vid-soon-h" data-i18n="ptn.vid.soon.h">다음 편 예고 (2~5편)</h3>
+      <ul class="vid-grid" id="vidGrid">
+        <li class="vid-card vid-card--next" data-video-id="ep2">
+          <div class="vid-card-top">
+            <span class="vid-ep vid-ep--gold">EP.2</span>
+            <span class="vid-badge vid-badge--soon" data-i18n="ptn.vid.ep2.status">제작 중</span>
+          </div>
+          <h3 data-i18n="ptn.vid.ep2.t">2편 · B2B + Trade — AI가 찾고, 당신이 닫습니다</h3>
+          <p data-i18n="ptn.vid.ep2.d">바이어·공급사 리드를 AI가 찾고 정리하면, 파트너가 대면 신뢰와 계약 마무리를 맡습니다.</p>
+        </li>
+        <li class="vid-card vid-card--next" data-video-id="ep3">
+          <div class="vid-card-top">
+            <span class="vid-ep vid-ep--gold">EP.3</span>
+            <span class="vid-badge vid-badge--soon" data-i18n="ptn.vid.ep3.status">준비 중</span>
+          </div>
+          <h3 data-i18n="ptn.vid.ep3.t">3편 · BPO + AX Cloud — 기업의 반복 업무를 24시간으로</h3>
+          <p data-i18n="ptn.vid.ep3.d">반복 업무를 AI 직원이 24시간 처리하는 BPO·AX Cloud 구조와 기업 단가를 설명합니다.</p>
+        </li>
+        <li class="vid-card vid-card--next" data-video-id="ep4">
+          <div class="vid-card-top">
+            <span class="vid-ep vid-ep--gold">EP.4</span>
+            <span class="vid-badge vid-badge--soon" data-i18n="ptn.vid.ep4.status">준비 중</span>
+          </div>
+          <h3 data-i18n="ptn.vid.ep4.t">4편 · KAMF 캡틴 · 상권 크루 — 동네 50~100곳에서 시작하는 AI 검색</h3>
+          <p data-i18n="ptn.vid.ep4.d">동네 매장 50~100곳을 AI 검색 노출(GEO)로 묶는 캡틴·크루 모델을 소개합니다.</p>
+        </li>
+        <li class="vid-card vid-card--next" data-video-id="ep5">
+          <div class="vid-card-top">
+            <span class="vid-ep vid-ep--gold">EP.5</span>
+            <span class="vid-badge vid-badge--soon" data-i18n="ptn.vid.ep5.status">준비 중</span>
+          </div>
+          <h3 data-i18n="ptn.vid.ep5.t">5편 · 접수부터 1년 계약까지 — 판크 1차·화상 2차·5개국 로드쇼</h3>
+          <p data-i18n="ptn.vid.ep5.d">판크(AI 명함) 1차 면접, 화상 2차 면접, 5개국 순회 설명회까지 합류 여정을 따라갑니다.</p>
+        </li>
+      </ul>
+
+      <p class="vid-legal" data-i18n="ptn.vid.legal">※ 본 영상의 수익 예시는 이해를 돕기 위한 가정이며 수익을 보장하지 않습니다.</p>
+
+      <div class="vid-foot">
+        <a class="vid-yt" href="https://www.youtube.com/channel/UCv3zleBREhkoqnOGp5yjUJQ" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>
+          <span data-i18n="ptn.vid.yt">AIDODO Global 공식 채널</span>
+        </a>
+        <p class="vid-allnote" data-i18n="ptn.vid.ytnote">2~5편은 완성되는 대로 이 섹션과 공식 채널에 순서대로 올라갑니다.</p>
       </div>
     </div>
   </section>
@@ -1548,7 +1671,7 @@
 </main>
 
 <script src="/assets/i18n.js?v=20261223ptn"></script>
-<script src="/assets/partners-i18n.js?v=20261223e"></script>
+<script src="/assets/partners-i18n.js?v=20261223f"></script>
 <script>
 (function(){
   "use strict";
@@ -1581,6 +1704,50 @@
   }
   function $(id){ return document.getElementById(id); }
   function val(id){ var el = $(id); return el ? String(el.value || "").trim() : ""; }
+
+  /* ---------- 파트너 영상 시리즈 (ep1~ep5) ----------
+     YouTube 임베드로 교체할 때: 해당 편의 youtube 값에 영상 ID(예: "dQw4w9WgXcQ")나
+     전체 embed URL(https://www.youtube.com/embed/…)을 넣으면 플레이어가 자동으로 교체됩니다.
+     ep1은 youtube가 null이면 로컬 mp4(partners/media/ep1-web.mp4)를 <video>로 재생합니다. */
+  var PTN_VIDEOS = {
+    ep1: { no: 1, title: "ptn.vid.ep1.t", duration: "3:24", status: "ready",
+           src: "/partners/media/ep1-web.mp4", poster: "/partners/media/ep1-poster.jpg",
+           track: { src: "/partners/media/ep1-ko.vtt", srclang: "ko" }, youtube: null },
+    ep2: { no: 2, title: "ptn.vid.ep2.t", status: "soon", youtube: null },
+    ep3: { no: 3, title: "ptn.vid.ep3.t", status: "soon", youtube: null },
+    ep4: { no: 4, title: "ptn.vid.ep4.t", status: "soon", youtube: null },
+    ep5: { no: 5, title: "ptn.vid.ep5.t", status: "soon", youtube: null }
+  };
+  function vidYtEmbed(v){
+    if (!v) return null;
+    if (/^https?:\/\//i.test(v)) return v;
+    return "https://www.youtube.com/embed/" + encodeURIComponent(v) + "?rel=0&enablejsapi=0";
+  }
+  function initVideos(){
+    var ep1 = PTN_VIDEOS.ep1;
+    var wrap = $("vidPlayerWrap");
+    if (!wrap || !ep1) return;
+    var yt = vidYtEmbed(ep1.youtube);
+    if (yt) {
+      var fr = document.createElement("iframe");
+      fr.src = yt;
+      fr.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+      fr.setAttribute("allowfullscreen", "");
+      fr.setAttribute("loading", "lazy");
+      fr.setAttribute("title", "Episode 1");
+      fr.setAttribute("data-i18n-aria", "ptn.vid.aria.player");
+      wrap.innerHTML = "";
+      wrap.appendChild(fr);
+      return;
+    }
+    var v = $("ep1Player");
+    if (!v) return;
+    if (ep1.poster) v.setAttribute("poster", ep1.poster);
+    var s = v.querySelector("source");
+    if (s && ep1.src && s.getAttribute("src") !== ep1.src) { s.setAttribute("src", ep1.src); v.load(); }
+    var t = v.querySelector("track");
+    if (t && ep1.track && ep1.track.src && t.getAttribute("src") !== ep1.track.src) t.setAttribute("src", ep1.track.src);
+  }
 
   /* ---------- ☰ 서랍 ---------- */
   (function(){
@@ -2097,6 +2264,10 @@
       var v = trKey(el.getAttribute("data-i18n-title"), l);
       if (v != null) el.setAttribute("title", v);
     });
+    document.querySelectorAll("[data-i18n-label]").forEach(function(el){
+      var v = trKey(el.getAttribute("data-i18n-label"), l);
+      if (v != null) el.setAttribute("label", v);
+    });
     var sel = document.querySelector("[data-lang-select]");
     if (sel) sel.value = l;
     var code = document.querySelector("[data-lang-code]");
@@ -2128,6 +2299,7 @@
     else if (nav.indexOf("zh") === 0) initial = "zh";
     else initial = "ko";
   }
+  initVideos();
   applyLang(initial);
 })();
 </script>
