@@ -239,6 +239,18 @@
   .hq-num span{display:block;margin-top:2px;font-size:10.6px;font-weight:740;color:var(--muted);line-height:1.4;word-break:keep-all;}
   .hq-note{margin:14px 0 0;padding:13px 15px;border-left:3px solid var(--gold);background:#fff;border-radius:0 10px 10px 0;font-size:12.4px;line-height:1.72;color:#3C4C61;word-break:keep-all;overflow-wrap:anywhere;}
 
+  /* ---------- founding partner 4대 성장 혜택 ---------- */
+  .ptn-sec--fnd{background:linear-gradient(180deg,var(--soft) 0%,#FFFFFF 100%);}
+  .fnd-quote{position:relative;margin:20px 0 0;padding:20px 22px 20px 24px;border-radius:16px;background:radial-gradient(720px 300px at 88% -30%, #2A3F63 0%, transparent 62%), linear-gradient(135deg,#0B1220,#16243C);color:#fff;font-size:clamp(18px,2.2vw,24px);font-weight:820;letter-spacing:-.03em;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;box-shadow:var(--shadow);}
+  .fnd-quote::before{content:"";display:block;width:26px;height:2px;margin:0 0 12px;border-radius:2px;background:#D9BE93;}
+  .fnd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0 0;padding:0;list-style:none;}
+  .fnd-card{position:relative;min-width:0;border:1px solid var(--line);border-radius:16px;background:#fff;padding:18px 18px 16px;box-shadow:var(--shadow-sm);}
+  .fnd-card:first-child{border-color:#E6D8BC;background:#FCF9F2;}
+  .fnd-no{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:#F6EEE2;border:1px solid #E6D8BC;color:#8A5A1F;font-size:12.6px;font-weight:850;line-height:1;}
+  .fnd-card h3{margin:10px 0 0;font-size:15px;font-weight:830;color:var(--navy);letter-spacing:-.02em;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;}
+  .fnd-card p{margin:8px 0 0;font-size:12.9px;line-height:1.72;color:var(--slate);word-break:keep-all;overflow-wrap:anywhere;}
+  .legal-box.legal-box--fnd{margin-top:16px;background:#fff;}
+
   /* ---------- edge products (GEO · PRO · AXC) ---------- */
   .edge{margin:22px 0 0;border:1px solid var(--line);border-radius:18px;background:var(--soft);padding:18px 18px 16px;}
   .edge-head{max-width:940px;}
@@ -494,7 +506,7 @@
   .ptn-foot p{margin:0 0 6px;word-break:keep-all;overflow-wrap:anywhere;}
 
   @media (max-width:980px){
-    .tr-grid,.sh-grid,.ww-grid,.cmp,.pd-grid,.edge-grid,.hq-steps{grid-template-columns:1fr;}
+    .tr-grid,.sh-grid,.ww-grid,.cmp,.pd-grid,.edge-grid,.hq-steps,.fnd-grid{grid-template-columns:1fr;}
     .rm-cross-grid{grid-template-columns:1fr;}
     .ld-grid{grid-template-columns:1fr;}
     .steps{grid-template-columns:repeat(2,minmax(0,1fr));}
@@ -524,6 +536,8 @@
     .edge{padding:14px 12px 12px;border-radius:16px;}
     .edge-card{padding:14px 13px;}
     .hq-step{padding:15px 14px 14px;}
+    .fnd-quote{padding:16px 15px 16px 16px;font-size:17px;}
+    .fnd-card{padding:15px 14px 14px;}
     .hq-num b{font-size:15px;}
     .hq-num span{font-size:10px;}
     /* 모바일: 표를 연차별 카드(2열 소형·중형)로 재배치 */
@@ -769,6 +783,42 @@
         </li>
       </ol>
       <p class="hq-note" data-i18n="ptn.hq.note">본사가 앞단을 밀어 주는 것이지, 아무것도 하지 않아도 수익이 생긴다는 뜻은 아닙니다. 실제 성과는 파트너의 현장 활동과 고객의 선택에 달려 있습니다.</p>
+    </div>
+  </section>
+
+  <section id="founding" class="ptn-sec ptn-sec--fnd">
+    <div class="container">
+      <div class="ptn-head">
+        <p class="ptn-eyebrow" data-i18n="ptn.fnd.eyebrow">FOUNDING PARTNER · 창립 파트너 4대 성장 혜택</p>
+        <h2 class="ptn-h2" data-i18n="ptn.fnd.h2">창립 파트너(Founding Partner) 4대 성장 혜택</h2>
+        <p class="fnd-quote" data-i18n="ptn.fnd.quote">“AI도도가 크면 여러분도 더 커집니다. 우리는 같은 가치관으로, 늘 힘들고 어렵고 불편한 고객들을 위해 함께 일하는 동반자입니다.”</p>
+        <p class="ptn-lead" data-i18n="ptn.fnd.lead">같은 가치관으로 먼저 함께 걷는 1기 창립 파트너에게 드리는 네 가지입니다.</p>
+      </div>
+      <ol class="fnd-grid">
+        <li class="fnd-card">
+          <span class="fnd-no">1</span>
+          <h3 data-i18n="ptn.fnd.c1.h">창립 파트너 공식 배지 (Founding Partner)</h3>
+          <p data-i18n="ptn.fnd.c1.p">1기(초기 합류·일정 기준 달성) 파트너에게 영구 공식 호칭 및 프로필·명함 배지를 부여합니다.</p>
+        </li>
+        <li class="fnd-card">
+          <span class="fnd-no">2</span>
+          <h3 data-i18n="ptn.fnd.c2.h">본사 유입 리드·문의 우선 배정</h3>
+          <p data-i18n="ptn.fnd.c2.p">AI 검색(GEO)·홈페이지·외부 AI 채널로 새로 들어오는 해당 권역 고객·바이어 문의를 창립 파트너에게 먼저 배정합니다.</p>
+        </li>
+        <li class="fnd-card">
+          <span class="fnd-no">3</span>
+          <h3 data-i18n="ptn.fnd.c3.h">새 사업·기능·정책 선행 공유 &amp; 우선권</h3>
+          <p data-i18n="ptn.fnd.c3.p">신규 국가·플랫폼 오픈, 새로운 AI 영업 도구·정책 변경을 외부 공개 전에 먼저 공유하고 파일럿·확장 권역 참여 기회를 우선 제공합니다.</p>
+        </li>
+        <li class="fnd-card">
+          <span class="fnd-no">4</span>
+          <h3 data-i18n="ptn.fnd.c4.h">성장 보너스·스톡옵션 풀 검토 자격</h3>
+          <p data-i18n="ptn.fnd.c4.p">법인 설립 및 투자 라운드 진행 시 성과 우수 파트너 대상 별도 보상·옵션 풀 검토 자격을 부여합니다.</p>
+        </li>
+      </ol>
+      <div class="legal-box legal-box--fnd">
+        <p data-i18n="ptn.fnd.legal">지분·스톡옵션·추가 성장 보상은 법인 설립, 법률 검토 및 개별 서면 계약 후 확정하며, 현재 단계에서 확정 약정이나 수익 보장으로 표시하지 않습니다.</p>
+      </div>
     </div>
   </section>
 
@@ -1498,7 +1548,7 @@
 </main>
 
 <script src="/assets/i18n.js?v=20261223ptn"></script>
-<script src="/assets/partners-i18n.js?v=20261223d"></script>
+<script src="/assets/partners-i18n.js?v=20261223e"></script>
 <script>
 (function(){
   "use strict";
