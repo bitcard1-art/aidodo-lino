@@ -1,5 +1,11 @@
 # 배포·검증 기록 — aidodo.kr (aidodo-lino)
 
+## 2026-12-24 (4) — 🏥 KAMF 업종 드롭다운 정리 · 피부과·성형외과 전담(장우석) 라우팅 JSON 반영 (커밋 `682811a`)
+
+- **지시(의장 2026-12-24 14:31~14:36)**: KAMF `국가와 업종을 고르면 담당이 나옵니다`에 피부과·성형외과 전담 담당자 배치 + 업종 드롭다운 정리.
+- **변경 파일 1개**: `assets/agent-routing-276.json` — `sites["kamf.aidodo.kr"].vertical_options`를 6개 업종(업종 전체는 JS 자동)으로 정리: `음식점·카페` · `호텔·숙박·여행` · `피부과·성형외과`(신규, `dedicated_agent_ids:["sales-janguseok"]` · 배지 `피부과·성형외과 전담` · BPO 1호 링크 `https://bpo.aidodo.kr/in_call/?wf=dermatology`) · `뷰티·헤어·스파` · `기타 매장·지역 총괄`(구 `로컬·관광·병원 통합`, `strict`). 각 옵션에 5개국어 라벨(`vertical_en/ja/vi/zh`), 기존 로스터 업종 별칭(`match_verticals`) 추가. `sales-janguseok` 직책 → `한국 KAMF 피부과·성형외과 전담 영업 대표`, `matrix-mx-kr-kamf-beauty-01`(이서현) → `한국 KAMF 뷰티·헤어·스파 영업 대표`(이발소 제거).
+- **검증**: 라이브 `https://aidodo.kr/assets/agent-routing-276.json` 반영 확인 · kamf 라이브 Playwright 390·1440에서 드롭다운 6개·전담 카드·BPO 링크·5개국어 확인(커밋 `67b01c3` kamf-aidodo 기록 참조).
+
 ## 2026-12-24 (3) — 🧹 전수 문구·배지·수치 정합 + 세계지도 밑 본부장급 16명 + 좌측 서랍 최상단 조직도 (커밋 `87818a4`)
 
 - **지시(의장 2026-12-24 10:07~10:08)**: ① "Aidodo.kr 내용은 체크 안 했나? 쇼케이스 정상운영 중"(캡처 7번 카드 Showcase가 `준비 중`·`화면 미리보기 공개`) ② "내용 중에 혹시 맞지 않는 건 있는지 확인해 봐" ③ "지도 밑에 지금 본부장급들은 표시를 해 주는 게 좋을 것 같은데" ④ "조직도는 좌측에서 볼 수 있게끔."
