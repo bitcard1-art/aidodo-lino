@@ -1243,6 +1243,24 @@
   .axis-dom{margin:0;font-size:11px;color:var(--muted-2);letter-spacing:.01em;}
   .axes-more{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px 20px;font-size:12.5px;font-weight:700;line-height:1.6;}
   .axes-more a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;}
+  /* 세계지도 — 50개국 글로벌 네트워크 (2026-12-24 · 메인 노출) */
+  .world-band{background:radial-gradient(ellipse at 50% 12%, #16294A 0%, #0A1120 74%);border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.08);color:#fff;padding:46px 0 50px;position:relative;overflow:hidden;}
+  .world-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 30px;}
+  .world-head .eyebrow{color:#F0CF96;letter-spacing:.12em;}
+  .world-head h2{margin-top:10px;color:#fff;font-size:clamp(24px,2.7vw,34px);letter-spacing:-.03em;}
+  .world-lead{flex:1 1 300px;max-width:44em;font-size:13.5px;line-height:1.75;color:#B9C6D8;word-break:keep-all;overflow-wrap:anywhere;}
+  .world-band .fly-diagram-wrap{max-width:880px;margin:20px auto 0;padding:18px 16px 14px;background:rgba(9,15,28,.82);}
+  .world-band .ew-rail{margin-top:10px;}
+  .world-band .fly-diagram-cap{margin-top:10px;}
+  html[lang="ja"] .world-band p,html[lang="zh"] .world-band p,
+  html[lang="ja"] .world-head h2,html[lang="zh"] .world-head h2{word-break:normal;overflow-wrap:anywhere;}
+  @media (max-width:900px){ .world-head{display:block;} .world-lead{margin-top:8px;max-width:none;} }
+  @media (max-width:720px){
+    .world-band{padding:34px 0 38px;}
+    .world-head h2{font-size:22px;}
+    .world-lead{font-size:12.8px;line-height:1.65;}
+    .world-band .fly-diagram-wrap{margin-top:14px;padding:12px 10px 10px;border-radius:16px;}
+  }
   @media (max-width:900px){ .axes-grid{grid-template-columns:1fr;} }
   @media (max-width:720px){ .axes{padding:40px 0 44px;} .axis{padding:18px 16px 14px;} .axis h3{font-size:17px;} }
   /* 큰 화면 — 히어로 여백을 짧게 해서 1·2·3축 카드가 첫 화면 가까이에 보이게 한다 */
@@ -1396,6 +1414,7 @@
       <p class="rail-h" data-i18n="railh.hub">허브 안내</p>
       <a class="rail-a" href="#top" data-rail-spy><span data-i18n="rail.top">소개 · 첫 화면</span></a>
       <a class="rail-a" href="#axes" data-rail-spy><span data-i18n="rail.axes">세 가지 주력</span></a>
+      <a class="rail-a" href="#world" data-rail-spy><span data-i18n="rail.world">세계지도 · 50개국</span></a>
       <a class="rail-a" href="#purpose" data-rail-spy><span data-i18n="rail.purpose">목적별 바로가기</span></a>
       <a class="rail-a" href="#axc" data-rail-spy><span data-i18n="rail.axc">AX 진단 · 가격</span></a>
       <a class="rail-a" href="#vision" data-rail-spy><span data-i18n="rail.vision">철학 · 기반 기술</span></a>
@@ -1561,7 +1580,65 @@
           <p class="axis-dom">b2b.aidodo.kr · trade.aidodo.kr</p>
         </article>
       </div>
-      <p class="axes-more"><a href="#purpose" data-i18n="axes.more">11대 핵심 플랫폼 전체 목적별로 보기 ↓</a> <a href="#fees" data-i18n="axes.fees">공식 요금·무료 정책 보기 ↓</a></p>
+      <p class="axes-more"><a href="#purpose" data-i18n="axes.more">11대 핵심 플랫폼 전체 목적별로 보기 ↓</a> <a href="#fees" data-i18n="axes.fees">공식 요금·무료 정책 보기 ↓</a> <a href="#world" data-i18n="axes.world">🌍 세계지도 보기 ↓</a></p>
+    </div>
+  </section>
+
+  <!-- 2026-12-24 · 세계지도 — 50개국 글로벌 네트워크 (하단 접힘 #aiDevInfo 안 #ecosystem 에서 메인으로 이동) -->
+  <section class="section world-band" id="world" aria-labelledby="worldTitle">
+    <div class="container">
+      <div class="world-head">
+        <div class="world-head-t">
+          <p class="eyebrow" data-i18n="world.eyebrow">🌍 WORLD MAP · 세계지도</p>
+          <h2 id="worldTitle" data-i18n="world.title">50개국 글로벌 네트워크 — 세계지도</h2>
+        </div>
+        <p class="world-lead" data-i18n="world.lead">50개국 거점과 1.16억+ 글로벌 DB가 밤하늘 세계지도 위에서 AI 무역·데이터·결제·상담으로 이어집니다.</p>
+      </div>
+      <div class="fly-diagram-wrap">
+        <div class="ew-map" id="ecoWorld" role="region" aria-label="AIDODO 글로벌 50개국 거점 네트워크 — 밤하늘 세계지도 시뮬레이션">
+          <div class="ew-stage">
+            <canvas id="ecoWorldCanvas" class="ew-canvas" aria-hidden="true"></canvas>
+            <div class="ew-top">
+              <span class="ew-core"><i aria-hidden="true"></i><b>AIDODO CORE</b><span data-i18n="eco.map.core">글로벌 선순환 허브 · SSO · PANC · TRACE</span></span>
+              <span class="ew-stats">
+                <span class="ew-stat" data-i18n="eco.map.statDb"><b>1.16억+</b><span>글로벌 DB</span></span>
+                <span class="ew-stat" data-i18n="eco.map.statCountries"><b>50</b><span>개국 네트워크</span></span>
+              </span>
+            </div>
+            <div class="ew-legend">
+              <span class="ew-lg ew-lg--trade"><i aria-hidden="true"></i><span data-i18n="eco.map.type.trade">무역</span></span>
+              <span class="ew-lg ew-lg--data"><i aria-hidden="true"></i><span data-i18n="eco.map.type.data">데이터</span></span>
+              <span class="ew-lg ew-lg--pay"><i aria-hidden="true"></i><span data-i18n="eco.map.type.pay">결제</span></span>
+              <span class="ew-lg ew-lg--consult"><i aria-hidden="true"></i><span data-i18n="eco.map.type.consult">상담</span></span>
+            </div>
+            <div class="ew-tip" id="ecoWorldTip" hidden></div>
+          </div>
+          <nav class="ew-rail" aria-label="11대 핵심 플랫폼 선순환 흐름">
+            <a class="ew-chip" href="https://showcase.aidodo.kr/" data-ew-step="0"><span class="n">01</span><span class="nm">Showcase</span></a>
+            <span class="ew-sep" aria-hidden="true">→</span>
+            <a class="ew-chip" href="https://kamf.aidodo.kr/" data-ew-step="1"><span class="n">02</span><span class="nm">KAMF</span></a>
+            <span class="ew-sep" aria-hidden="true">→</span>
+            <a class="ew-chip" href="https://pro.aidodo.kr/" data-ew-step="2"><span class="n">03</span><span class="nm">PRO</span></a>
+            <span class="ew-sep" aria-hidden="true">→</span>
+            <a class="ew-chip" href="https://axc.aidodo.kr/" data-ew-step="3"><span class="n">04</span><span class="nm">AXC</span></a>
+            <span class="ew-sep" aria-hidden="true">→</span>
+            <a class="ew-chip" href="https://cloud.aidodo.kr/" data-ew-step="4"><span class="n">05</span><span class="nm">AX Cloud</span></a>
+            <span class="ew-sep" aria-hidden="true">→</span>
+            <a class="ew-chip" href="https://bpo.aidodo.kr/" data-ew-step="5"><span class="n">06</span><span class="nm">BPO</span></a>
+            <span class="ew-sep" aria-hidden="true">→</span>
+            <a class="ew-chip" href="https://b2b.aidodo.kr/" data-ew-step="6"><span class="n">07</span><span class="nm">B2B</span></a>
+            <span class="ew-sep" aria-hidden="true">→</span>
+            <a class="ew-chip" href="https://trade.aidodo.kr/" data-ew-step="7"><span class="n">08</span><span class="nm">Trade</span></a>
+            <span class="ew-sep" aria-hidden="true">→</span>
+            <a class="ew-chip" href="https://pay.aidodo.kr/#payhub" data-ew-step="8"><span class="n">09</span><span class="nm">Pay</span></a>
+            <span class="ew-sep" aria-hidden="true">→</span>
+            <a class="ew-chip" href="https://geo.aidodo.kr/" data-ew-step="9"><span class="n">10</span><span class="nm">GEO</span></a>
+            <span class="ew-sep" aria-hidden="true">→</span>
+            <a class="ew-chip" href="https://job.aidodo.kr/" data-ew-step="10"><span class="n">11</span><span class="nm">Job</span></a>
+          </nav>
+          <p class="fly-diagram-cap ew-now" id="ecoWorldNow" data-i18n="eco.diagram.cap">밤하늘에서 내려다본 세계 거점 지도 — 거점이 반짝이고, AI 무역·데이터·결제·상담 연결선이 흐릅니다. 아래 11대 핵심 플랫폼에 마우스를 올리면 그 흐름이 강조되고, 누르면 각 사이트로 이동합니다.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1847,52 +1924,6 @@
         <p class="eyebrow" data-i18n="eco.eyebrow">ECOSYSTEM · AI 생태계 선순환 &amp; 플랫폼 지도</p>
         <h2 data-i18n="eco.title">AIDODO 생태계 선순환 · 플랫폼 지도</h2>
         <p class="section-lead" data-i18n="eco.lead">개인의 기록이 소상공인의 손님이 되고, 전문가의 자문이 기업의 AI 인프라로 확장되며, 글로벌 무역과 결제의 기록이 다시 개인과 매장의 신뢰 자산으로 이어지는 목표 구조입니다. 11대 핵심 플랫폼이 어느 단계에서 무엇을 맡고 지금 어디까지 왔는지 카드마다 적었습니다. 상태 배지는 지금 상태를 표시합니다.</p>
-      </div>
-
-      <div class="fly-diagram-wrap">
-        <div class="ew-map" id="ecoWorld" role="region" aria-label="AIDODO 글로벌 50개국 거점 네트워크 — 밤하늘 세계지도 시뮬레이션">
-          <div class="ew-stage">
-            <canvas id="ecoWorldCanvas" class="ew-canvas" aria-hidden="true"></canvas>
-            <div class="ew-top">
-              <span class="ew-core"><i aria-hidden="true"></i><b>AIDODO CORE</b><span data-i18n="eco.map.core">글로벌 선순환 허브 · SSO · PANC · TRACE</span></span>
-              <span class="ew-stats">
-                <span class="ew-stat" data-i18n="eco.map.statDb"><b>1.16억+</b><span>글로벌 DB</span></span>
-                <span class="ew-stat" data-i18n="eco.map.statCountries"><b>50</b><span>개국 네트워크</span></span>
-              </span>
-            </div>
-            <div class="ew-legend">
-              <span class="ew-lg ew-lg--trade"><i aria-hidden="true"></i><span data-i18n="eco.map.type.trade">무역</span></span>
-              <span class="ew-lg ew-lg--data"><i aria-hidden="true"></i><span data-i18n="eco.map.type.data">데이터</span></span>
-              <span class="ew-lg ew-lg--pay"><i aria-hidden="true"></i><span data-i18n="eco.map.type.pay">결제</span></span>
-              <span class="ew-lg ew-lg--consult"><i aria-hidden="true"></i><span data-i18n="eco.map.type.consult">상담</span></span>
-            </div>
-            <div class="ew-tip" id="ecoWorldTip" hidden></div>
-          </div>
-          <nav class="ew-rail" aria-label="11대 핵심 플랫폼 선순환 흐름">
-            <a class="ew-chip" href="https://showcase.aidodo.kr/" data-ew-step="0"><span class="n">01</span><span class="nm">Showcase</span></a>
-            <span class="ew-sep" aria-hidden="true">→</span>
-            <a class="ew-chip" href="https://kamf.aidodo.kr/" data-ew-step="1"><span class="n">02</span><span class="nm">KAMF</span></a>
-            <span class="ew-sep" aria-hidden="true">→</span>
-            <a class="ew-chip" href="https://pro.aidodo.kr/" data-ew-step="2"><span class="n">03</span><span class="nm">PRO</span></a>
-            <span class="ew-sep" aria-hidden="true">→</span>
-            <a class="ew-chip" href="https://axc.aidodo.kr/" data-ew-step="3"><span class="n">04</span><span class="nm">AXC</span></a>
-            <span class="ew-sep" aria-hidden="true">→</span>
-            <a class="ew-chip" href="https://cloud.aidodo.kr/" data-ew-step="4"><span class="n">05</span><span class="nm">AX Cloud</span></a>
-            <span class="ew-sep" aria-hidden="true">→</span>
-            <a class="ew-chip" href="https://bpo.aidodo.kr/" data-ew-step="5"><span class="n">06</span><span class="nm">BPO</span></a>
-            <span class="ew-sep" aria-hidden="true">→</span>
-            <a class="ew-chip" href="https://b2b.aidodo.kr/" data-ew-step="6"><span class="n">07</span><span class="nm">B2B</span></a>
-            <span class="ew-sep" aria-hidden="true">→</span>
-            <a class="ew-chip" href="https://trade.aidodo.kr/" data-ew-step="7"><span class="n">08</span><span class="nm">Trade</span></a>
-            <span class="ew-sep" aria-hidden="true">→</span>
-            <a class="ew-chip" href="https://pay.aidodo.kr/#payhub" data-ew-step="8"><span class="n">09</span><span class="nm">Pay</span></a>
-            <span class="ew-sep" aria-hidden="true">→</span>
-            <a class="ew-chip" href="https://geo.aidodo.kr/" data-ew-step="9"><span class="n">10</span><span class="nm">GEO</span></a>
-            <span class="ew-sep" aria-hidden="true">→</span>
-            <a class="ew-chip" href="https://job.aidodo.kr/" data-ew-step="10"><span class="n">11</span><span class="nm">Job</span></a>
-          </nav>
-          <p class="fly-diagram-cap ew-now" id="ecoWorldNow" data-i18n="eco.diagram.cap">밤하늘에서 내려다본 세계 거점 지도 — 거점이 반짝이고, AI 무역·데이터·결제·상담 연결선이 흐릅니다. 아래 11대 핵심 플랫폼에 마우스를 올리면 그 흐름이 강조되고, 누르면 각 사이트로 이동합니다.</p>
-        </div>
       </div>
 
       <div class="fly-phases" aria-label="선순환 4대 단계">
@@ -3071,7 +3102,7 @@
 </script>
 </main>
 
-<script src="/assets/i18n.js?v=20261224clean"></script>
+<script src="/assets/i18n.js?v=20261224world"></script>
 <script src="/assets/eco-world.js?v=20261222countries50"></script>
 <script>
 (function(){

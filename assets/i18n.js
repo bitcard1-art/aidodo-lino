@@ -2753,3 +2753,45 @@ window.AIDODO_I18N = {
   };
   Object.keys(fix).forEach(function(l){ if(!window.AIDODO_I18N[l]) window.AIDODO_I18N[l]={}; Object.assign(window.AIDODO_I18N[l], fix[l]); });
 })();
+
+/* 2026-12-24 — 세계지도(#world) 메인 노출: 섹션 제목·리드·레일/축 링크 (5개국어) */
+(function(){
+  var addWorld = {
+    ko: {
+      "world.eyebrow": "🌍 WORLD MAP · 세계지도",
+      "world.title": "50개국 글로벌 네트워크 — 세계지도",
+      "world.lead": "50개국 거점과 1.16억+ 글로벌 DB가 밤하늘 세계지도 위에서 AI 무역·데이터·결제·상담으로 이어집니다.",
+      "rail.world": "세계지도 · 50개국",
+      "axes.world": "🌍 세계지도 보기 ↓"
+    },
+    en: {
+      "world.eyebrow": "🌍 WORLD MAP · GLOBAL NETWORK",
+      "world.title": "A 50-country global network — world map",
+      "world.lead": "Nodes in 50 countries and a 116M+ global DB connect through AI trade, data, payments and consulting on a night-sky world map.",
+      "rail.world": "World map · 50 countries",
+      "axes.world": "🌍 View world map ↓"
+    },
+    vi: {
+      "world.eyebrow": "🌍 BẢN ĐỒ THẾ GIỚI · MẠNG LƯỚI TOÀN CẦU",
+      "world.title": "Mạng lưới toàn cầu 50 quốc gia — bản đồ thế giới",
+      "world.lead": "Các điểm cầu tại 50 quốc gia và kho dữ liệu toàn cầu hơn 116 triệu kết nối bằng thương mại, dữ liệu, thanh toán và tư vấn AI trên bản đồ thế giới đêm.",
+      "rail.world": "Bản đồ thế giới · 50 quốc gia",
+      "axes.world": "🌍 Xem bản đồ thế giới ↓"
+    },
+    ja: {
+      "world.eyebrow": "🌍 世界地図 · グローバルネットワーク",
+      "world.title": "50か国のグローバルネットワーク — 世界地図",
+      "world.lead": "50か国の拠点と1.16億+のグローバルDBが、夜空の世界地図の上でAIの貿易・データ・決済・相談としてつながります。",
+      "rail.world": "世界地図 · 50か国",
+      "axes.world": "🌍 世界地図を見る ↓"
+    },
+    zh: {
+      "world.eyebrow": "🌍 世界地图 · 全球网络",
+      "world.title": "50 国全球网络 — 世界地图",
+      "world.lead": "50 国据点与 1.16 亿+ 全球数据库，在夜空世界地图上以 AI 贸易、数据、支付与咨询相连。",
+      "rail.world": "世界地图 · 50 国",
+      "axes.world": "🌍 查看世界地图 ↓"
+    }
+  };
+  Object.keys(addWorld).forEach(function(l){ if(!window.AIDODO_I18N[l]) window.AIDODO_I18N[l]={}; Object.assign(window.AIDODO_I18N[l], addWorld[l]); });
+})();
