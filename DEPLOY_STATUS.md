@@ -1,5 +1,19 @@
 # 배포·검증 기록 — aidodo.kr (aidodo-lino)
 
+
+## 2026-12-24 (5) — 📊 메인 통계 Global Lake 반영·메인 노출 + W01 캐미 주기 정정 (커밋 `b24c214`)
+
+- **지시(의장 2026-12-24 22:22~22:26)**: "Aidodo.kr 도. 통계 변경해" + "보여 주기 위한 것도 커" → 운영 DB 정본 `1.16억+`는 유지하고 **Global Lake 데이터 레이크**(원시 4.98억 · 중복 제거 활성 고유 1.93억 · 즉시사용 이메일 5,369만)를 메인 화면에서 한눈에 크게. (추가) W01 캐미 카드 옛 표기 `매일 02:05` → `매시간 순환`.
+- **커밋 `b24c214`** → origin/main push → GitHub Pages built(`b24c214`) 확인. 변경 5파일: `index.html` · `assets/i18n.js`(끝에 5개국어 오버레이 추가, `?v=20261224lake1`) · `assets/global-lake-stats.json`(신규 스냅샷) · `llms.txt` · `llms-full.txt`.
+- **통계 밴드 메인 노출**: 하단 접힘 `#aiDevInfo` 안에 있던 `#assets`(숫자로 보는 AIDODO)를 꺼내 `#world` 바로 아래로 이동(`main > section` 순서 axes→world→assets→directors→…). 텍스트 삭제 0.
+- **Global Lake 지표 카드(`#lakeBand`)**: 다크 밴드 안 청록 카드 3장 — 원시 수집(Bronze) **4.98억** · 중복 제거 활성 고유(Silver) **1.93억** · 즉시사용 이메일 **5,369만**(숫자 58px 데스크톱 / 36px 모바일). 헤더에 정직 라벨 칩 **"교차 중복 제거 진행 중 · 운영 DB와 별도"**, 각주(별도 데이터 레이크 · 합산 안 함 · 교차 중복 제거 진행 중) + 기준 시각(`2026-12-25 00:33 KST`).
+- **스냅샷 정본**: `assets/global-lake-stats.json` — `work/kr-ax-cloud/scripts/build_global_lake_snapshot.py --out work/aidodo-deploy/assets/global-lake-stats.json`로 생성. 값: bronze 497,891,670(451파일·23.60GB, P1~P3 492,190,666 + UK CH 5,701,004) · silver active_unique 193,246,693(활성 216,430,429 − 교차중복 23,183,736) · email_usable 53,695,505 · queue 40,028,295 · lake_carry 585. 페이지가 같은 출처로 fetch(실패 시 HTML 정본값 유지).
+- **운영 DB 정본 유지**: `#assetStores` 1.16억+ (live `/v1/public/stats` unified_total 116,023,230 → 1.16억+), 바이어 32,379 · 국내 기업 3,822,435, 실시간 상황판 7,595,070 매장 · 5,278,728 리드 — 그대로.
+- **5개국어**: KO 4.98억/1.93억/5,369만 · EN 497.9M/193.2M/53.7M · VI 497,9 triệu/193,2 triệu/53,7 triệu · JA 4.98億/1.93億/5,369万 · ZH 4.98亿/1.93亿/5,369万. 새 키 `lake.*` 11개 + `db.basis.lake` · `assets.lead` · `hsec.82` 갱신(5개국어). 언어 전환 시 `__paintLake` 재도색.
+- **같이 갱신**: meta description · og:description · JSON-LD FAQ · 화면 FAQ에 Global Lake 문구, `llms.txt`·`llms-full.txt` 실측 자산 표에 Global Lake 행.
+- **W01 캐미 주기**: `org.wk2.t1` `매일 02:05` → **`매시간 순환`**(스케줄 `🌏-캐미-해외-매장-매일-순환-수집` every 1h · 2026-12-22 의장 확정). EN Hourly cycle · VI Chu kỳ mỗi giờ · JA 毎時巡回 · ZH 每小时循环.
+- **검증(로컬·라이브 Playwright)**: 390·1440(라이브) 가로 넘침 **0px** · 콘솔 오류 **0** · 실패 요청 **0** · `#assets` details 밖 · lakeVisible · 숫자/칩/기준시각 확인 · 4개 언어(lang=) 넘침 0 · 미번역 0. 스크린샷 `downloads/aidodo-hub-stats-live-390.png` · `downloads/aidodo-hub-stats-live-1440.png`.
+
 ## 2026-12-24 (4) — 🏥 KAMF 업종 드롭다운 정리 · 피부과·성형외과 전담(장우석) 라우팅 JSON 반영 (커밋 `682811a`)
 
 - **지시(의장 2026-12-24 14:31~14:36)**: KAMF `국가와 업종을 고르면 담당이 나옵니다`에 피부과·성형외과 전담 담당자 배치 + 업종 드롭다운 정리.
