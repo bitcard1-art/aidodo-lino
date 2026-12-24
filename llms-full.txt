@@ -312,6 +312,7 @@ English: Four shared parts — PANC (context/identity), PPR (judgment rules and 
 |---|---|---|
 | AIDODO 글로벌 통합 DB 매장 | 1억+ | 자체 구축 매장 759만 · 글로벌 발굴 리드 527만 · 국내 중소기업 382만 + 공개 오버추어 9,902만 실시간 연결. 수집·검증한 공개 데이터·자체 구축 풀. |
 | 실시간 보강·적재 매장 DB | 변동(수십만 건) | AIDODO가 자체 수집·보강한 KAMF 점수 테이블 기준. 기초 풀 1억+과 합산하지 않음. 원본: api.aidodo.kr/v1/public/stats · cloud.aidodo.kr/admin. |
+| Global Lake 데이터 레이크 (별도 트랙 · 운영 DB 미합산) | 원시 4.98억 · 중복 제거 활성 고유 1.93억 · 즉시사용 이메일 5,369만 | 정부 사업자 등록·Overture·Foursquare 등 공개 원천에서 대량 수집·정제 중. **교차 중복 제거 진행 중 · 운영 DB와 별도**(운영 DB 정본에 합산하지 않음). 원본: assets/global-lake-stats.json. |
 | 바이어 | 32,379 | 190+개국 수출입 기업 데이터. |
 | 국내 기업 | 3,822,435 | 업종별 정리. 공개 데이터(벤처확인기업 등) 병합 포함. |
 | 무역 업종 | 7 | B2B 전용관 수. |
@@ -320,7 +321,7 @@ English: Four shared parts — PANC (context/identity), PPR (judgment rules and 
 
 성사 실적(유료 계약·도입·매출)과 위 데이터를 섞어 말하지 않습니다. 확인한 것만 적습니다. 상태 표기 기준: 오픈/상담 가능 · 시범·파일럿 · 운영 중 · 라이브 오픈 · 1단계 안전 오픈.
 
-English: Counts are collected public data and our own built pools, not paid contracts or closed deals. The AIDODO unified DB / base pool (1억+) and the live enriched store DB (separate count) are never added together.
+English: Counts are collected public data and our own built pools, not paid contracts or closed deals. The AIDODO unified DB / base pool (1억+) and the live enriched store DB (separate count) are never added together. Global Lake (raw 498M · active unique after dedupe 193M · usable emails 53.7M) is a separate data lake with cross-source deduplication in progress and is never added to the operating DB total.
 
 ## 5-1. 사례 및 실증 현황 (2026-12-24 공개 기준) / Cases & proof — 허위 후기 없음
 
