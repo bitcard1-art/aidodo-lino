@@ -1,5 +1,16 @@
 # 배포·검증 기록 — aidodo.kr (aidodo-lino)
 
+## 2026-12-24 (2) — 🌍 세계지도(50개국 글로벌 네트워크) 메인 노출 (커밋 `911e821`)
+
+- **지시(의장 2026-12-24 09:12)**: "aidodo.kr에 세계지도 나오는 게 있거든. 간략하게. 근데 그건 표시를 해 줬으면 좋겠어. 메인으로 이렇게 보일 수 있게끔 해 줬으면 좋겠는데." — 직전 정리(`94e9537`)로 세계지도가 하단 접힘 `#aiDevInfo`(「AI·개발자용 안내 보기」) 안 `#ecosystem`에 들어가 닫힌 상태였음 → 메인으로 꺼내 표시.
+- **커밋 `911e821`** → origin/main push → GitHub Pages 반영 (라이브 `index.html` MD5 = 로컬 `0508ea65…` 일치, `assets/i18n.js?v=20261224world` 5개국어 키 서빙). 변경 파일 `index.html`·`assets/i18n.js` 두 개(텍스트 삭제 0, `llms.txt`·`llms-full.txt`·`ai-catalog.json`·JSON-LD·`robots.txt`·`sitemap.xml` 무수정).
+- **어디서 → 어디로**: `.fly-diagram-wrap`(밤하늘 세계지도 캔버스 `#ecoWorld` + 11대 플랫폼 칩 레일 + 설명 캡션)을 `#aiDevInfo` 안 `#ecosystem`(닫힌 접힘)에서 꺼내 **`#axes`(1·2·3축 주력) 바로 아래 새 섹션 `#world`**(`section.world-band`, 다크 네이비 밴드)로 이동. ID·data-i18n·JS(`eco-world.js` 무수정) 그대로라 지도·호버·칩 강조 동작 유지.
+- **표시(마커) 3곳**: ① 새 섹션 제목 `🌍 WORLD MAP · 세계지도` / `50개국 글로벌 네트워크 — 세계지도` + 한 줄 리드 ② `#axes` 하단 링크 `🌍 세계지도 보기 ↓`(→ `#world`) ③ 좌측 ☰ 서랍 「허브 안내」에 `세계지도 · 50개국`(스크롤 활성 메뉴 연동). 새 키 `world.eyebrow`·`world.title`·`world.lead`·`rail.world`·`axes.world` × 5개국어(ko·en·vi·ja·zh) 추가.
+- **레이아웃**: 데스크톱 지도 카드 `max-width:880px`(스테이지 846×481) 중앙 정렬 · 섹션 높이 1440 831px(상단 1123px = `#axes` 끝 바로 아래) / 390 644px(상단 2055px, 스테이지 332×210) / 360 625px. `#ecosystem`에는 `fly-phases`·11대 플랫폼 카드 11장 그대로 유지(접힘 안).
+- **검증(로컬 45/45 · 라이브 Playwright)**: 1440·390·360 — 가로 넘침 **0px**, 넘친 요소 0, 콘솔 오류 0, 페이지 오류 0, 요청 실패 0, `#world`가 `#axes` 바로 다음(`['hero','axes','world','purpose']`), `#ecoWorld` 50 hubs·60 routes·10 labels, 캔버스 렌더 확인, 칩 11·호버 시 캡션 `STEP 02 · KAMF` 전환, `#axes` 링크 클릭 → `#world` top 84px, 390 ☰ 서랍에 `세계지도 · 50개국` 노출, 접힘 전부 닫힘(details open 0), 해시 `#ecosystem`·`#organization` 딥링크는 기존대로 접힘 열림. 5개국어(en·vi·ja·zh) 라이브 제목·링크 번역 + 넘침 0 + 콘솔 0.
+- **무손상 확인**: 지도 블록 텍스트 before = after 290자 동일 · 정적 판크 링크 105회/90고유 before = after 동일(중복 카드 0, sales-card 0) · 외국인 한글 발음 병기 0 · GEO `POST https://api.aidodo.kr/v1/geo/audit` **100 A(19/19) → 100 A(19/19)** · MCP 해시 동일(`/mcp/public` 9도구 `aac6046b…2364` · `/mcp` 46도구 `893c2c21…f551`). DOM 기준 판크 링크는 226회/138고유이며 중복 74건은 전부 동적 `#organization` 명단(같은 인물이 여러 목록에 표시)으로 이번 변경과 무관(기존과 동일).
+- **산출물**: `downloads/aidodo-worldmap-390.png` · `downloads/aidodo-worldmap-1440.png` · `downloads/aidodo-worldmap-geo-{before,after}.json` · `downloads/aidodo-worldmap-mcp-{before,after}.txt` · `downloads/aidodo-worldmap-live-qa.json` · `downloads/aidodo-worldmap-local-qa.json` · 스크립트 `.scratch/aidodo-worldmap-20261224/`.
+
 ## 2026-12-24 — ✨ 대표 허브 UI 단순화 + 하단 캄프식 정리 (GEO·MCP 무손상, 커밋 `94e9537`)
 
 - **지시(핸드오프)**: 12-23 완료한 7개 사이트(`kamf`·`showcase`·`pro`·`trade`·`b2b`·`bpo`·`geo`)와 12-24 `axc.aidodo.kr`와 **동일한 표준 원칙**으로 대표 허브 `aidodo.kr` UI를 단순화 — ① 사람 눈엔 핵심만(첫 화면 반복·긴 나열 ↓, **1·2·3축 주력 `BPO · KAMF/GEO · B2B/Trade`**를 위로) ② GEO·MCP 무손상(장문·AI·개발자 안내는 하단 기본 접힘 `<details>`로 이동, 텍스트 삭제 0, `<main>`이 `<footer>`를 감쌈) ③ 캄프식 하단 푸터(필수 링크 1줄 → 접힘 2단 → 법정 사업자 고지 2줄) ④ 판크 명함 중복 0·외국인 한글 발음 병기 0 ⑤ 브랜드·가격·`/partners/` 링크 무손상.
