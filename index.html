@@ -521,6 +521,47 @@
   .db-basis ul{margin:0;padding-left:18px;display:grid;gap:6px;}
   .db-basis li{font-size:12.5px;line-height:1.7;color:#CBD5E1;word-break:keep-all;}
   .db-basis li b{color:#F7FAFE;}
+  /* 2026-12-24 · #assets 외부용 한눈 구성 — 확보 총량 → 통합 고유 → 즉시 사용 이메일 · 권역별 분포표 · 실전 배지 · 각주 */
+  .asset-flow{margin-top:34px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:0 8px;}
+  .flow-step{background:linear-gradient(180deg,#12233D,#0E1728);border:1px solid rgba(216,185,139,.28);border-radius:16px;padding:22px 20px 20px;min-width:0;}
+  .flow-step--key{border-color:rgba(52,211,192,.55);background:linear-gradient(180deg,rgba(16,52,66,.92),#0E1728);box-shadow:0 0 0 1px rgba(52,211,192,.12) inset;}
+  .flow-step b{display:block;font-size:clamp(38px,5.6vw,66px);font-weight:850;letter-spacing:-.045em;line-height:1.02;color:#fff;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;word-break:keep-all;}
+  .flow-step--key b{color:#7DF2E2;}
+  .flow-k{margin-top:10px;font-size:14.5px;font-weight:820;color:#E8D7BC;letter-spacing:-.01em;word-break:keep-all;}
+  .flow-step--key .flow-k{color:#9FE6DC;}
+  .flow-s{margin-top:5px;font-size:12px;color:#93A5BC;line-height:1.55;overflow-wrap:anywhere;word-break:keep-all;}
+  .flow-arrow{align-self:center;font-size:24px;font-weight:850;color:#D8B98B;line-height:1;}
+  .region-block{margin-top:20px;border:1px solid rgba(255,255,255,.1);border-radius:16px;overflow:hidden;background:rgba(14,23,40,.72);}
+  .region-title{margin:0;padding:14px 18px 12px;font-size:13px;font-weight:850;letter-spacing:.05em;color:#E8D7BC;border-bottom:1px solid rgba(255,255,255,.08);}
+  .region-table{width:100%;border-collapse:collapse;}
+  .region-table thead th{padding:10px 14px;font-size:11.5px;font-weight:750;color:#8FA5BB;text-align:right;letter-spacing:.01em;line-height:1.35;overflow-wrap:anywhere;}
+  .region-table thead th:first-child{text-align:left;width:28%;}
+  .region-table tbody th{padding:11px 14px;font-size:13.5px;font-weight:750;color:#E4EBF4;text-align:left;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere;}
+  .region-table tbody td{padding:11px 14px;font-size:14px;font-weight:750;color:#fff;text-align:right;line-height:1.4;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .region-table tbody td:last-child{color:#7DF2E2;}
+  .region-table tbody tr+tr th,.region-table tbody tr+tr td{border-top:1px solid rgba(255,255,255,.07);}
+  .region-table .rt-l{display:none;}
+  .asset-badges{margin:18px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;}
+  .asset-badges li{display:inline-flex;align-items:baseline;gap:7px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);border-radius:999px;padding:7px 14px;min-width:0;max-width:100%;}
+  .asset-badges b{font-size:14px;font-weight:820;color:#F7FAFE;font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap;}
+  .asset-badges span{font-size:11.5px;color:#93A5BC;font-weight:650;white-space:nowrap;}
+  .asset-footnote{margin-top:16px;font-size:11.5px;color:#8FA0B7;line-height:1.7;max-width:76em;overflow-wrap:anywhere;word-break:keep-all;}
+  @media (max-width:900px){
+    .asset-flow{grid-template-columns:minmax(0,1fr);gap:0;}
+    .flow-arrow{justify-self:center;padding:5px 0;transform:rotate(90deg);}
+    .flow-step{padding:18px 18px 17px;}
+    .flow-step b{font-size:clamp(42px,13vw,58px);}
+  }
+  @media (max-width:640px){
+    .region-table,.region-table tbody{display:block;}
+    .region-table thead{display:none;}
+    .region-table tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 8px;padding:12px 14px;border-top:1px solid rgba(255,255,255,.08);}
+    .region-table tbody tr:first-child{border-top:0;}
+    .region-table tbody tr+tr th,.region-table tbody tr+tr td{border-top:0;}
+    .region-table tbody th{grid-column:1 / -1;padding:0;font-size:14px;font-weight:800;}
+    .region-table tbody td{padding:0;text-align:left;font-size:15px;white-space:normal;display:flex;flex-direction:column;gap:1px;min-width:0;}
+    .region-table .rt-l{display:block;font-size:10.5px;font-weight:700;color:#8FA5BB;line-height:1.3;letter-spacing:0;overflow-wrap:anywhere;}
+  }
   /* 2026-12-24 · Global Lake 데이터 레이크 — 운영 DB 정본과 별도 트랙 · assets/global-lake-stats.json */
   .lake-band{margin-top:16px;border:1px solid rgba(52,211,192,.34);border-radius:16px;background:linear-gradient(180deg,rgba(13,52,64,.55),rgba(10,30,46,.6));padding:20px 22px 18px;}
   .lake-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;}
@@ -1714,133 +1755,105 @@
   </section>
 
 
-  <!-- ASSETS -->
-  <section class="section assets-band" id="assets">
+  <!-- ASSETS · 2026-12-24 외부용 한눈 구성 — 확보 총량 4.98억 → 통합 고유 ≈2.33억 → 즉시 사용 이메일 5,370만 + 권역별 분포표
+       정본: work/agents/shared/unified-dedup-canonical-analysis-20261224.md (운영 DB 116,023,275 × Global Lake 193,246,693 교차 중복 실측) -->
+  <section class="section assets-band" id="assets" aria-labelledby="assetsTitle">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow" data-i18n="assets.eyebrow">ASSETS · 실측 데이터</p>
-        <h2 data-i18n="assets.title">숫자로 보는 AIDODO</h2>
-        <p class="section-lead" data-i18n="assets.lead">수집하고 검증한 공개 데이터·자체 구축 풀 기준입니다. 유료 계약·도입 실적과 섞지 않고, 확인한 것만 적습니다.</p>
+        <h2 id="assetsTitle" data-i18n="assets.title">숫자로 보는 AIDODO</h2>
+        <p class="section-lead" data-i18n="assets.lead">전 세계 254개국 기업·매장 데이터를 한눈에. 2026-12-24 기준이며, 유료 계약·도입 실적과 섞지 않고 확인한 것만 적습니다.</p>
       </div>
-      <div class="asset-grid">
-        <div class="asset">
-          <b id="assetStores" data-i18n="hero.fact3.v">1.16억+</b>
-          <p class="l" data-i18n="assets.a1">AIDODO 글로벌 통합 DB (공개 원천 + 자체 AI 검증·연락처 보강)</p>
+
+      <!-- ① 한 줄 흐름 간판 3칸 (가장 크게) -->
+      <div class="asset-flow" id="assetFlow">
+        <div class="flow-step">
+          <b title="497,891,670" data-i18n="assets.flow1.v">4.98억</b>
+          <p class="flow-k" data-i18n="assets.flow1.k">확보 총량</p>
+          <p class="flow-s" data-i18n="assets.flow1.s">전 세계 254개국 원시 수집 · 중복 포함</p>
         </div>
-        <div class="asset">
-          <b id="assetBuyers">32,379</b>
-          <p class="l" data-i18n="assets.a2">글로벌 바이어</p>
-          <p class="s" data-i18n="assets.a2s">190+개국에 걸친 수출입 기업 데이터</p>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <div class="flow-step flow-step--key">
+          <b title="232,960,239 · 범위 223,456,189~239,263,357" data-i18n="assets.flow2.v">≈ 2.33억</b>
+          <p class="flow-k" data-i18n="assets.flow2.k">통합 고유 사업체</p>
+          <p class="flow-s" data-i18n="assets.flow2.s">운영 DB·Global Lake 교차 중복 제거 · 표본 실측 (범위 2.23~2.39억)</p>
         </div>
-        <div class="asset">
-          <b id="assetCompanies">3,822,435</b>
-          <p class="l" data-i18n="assets.a3">국내 기업</p>
-          <p class="s" data-i18n="assets.a3s">업종별로 정리한 국내 기업 데이터베이스</p>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <div class="flow-step">
+          <b title="53,695,505" data-i18n="assets.flow3.v">5,370만</b>
+          <p class="flow-k" data-i18n="assets.flow3.k">즉시 사용 이메일</p>
+          <p class="flow-s" data-i18n="assets.flow3.s">Global Lake 정제 완료 · 지속 확대 중</p>
         </div>
       </div>
 
-      <!-- 2026-12-24 · Global Lake 데이터 레이크 — 운영 DB 정본(위)과 합산하지 않는 별도 트랙 · assets/global-lake-stats.json -->
-      <div class="lake-band" id="lakeBand">
-        <div class="lake-head">
-          <div>
-            <p class="lake-kicker" data-i18n="lake.kicker">GLOBAL LAKE · 데이터 레이크</p>
-            <h3 class="lake-title" data-i18n="lake.title">Global Lake — 글로벌 데이터 레이크</h3>
-          </div>
-          <span class="lake-chip" data-i18n="lake.chip">교차 중복 제거 진행 중 · 운영 DB와 별도</span>
-        </div>
-        <div class="lake-grid">
-          <div class="lake-cell">
-            <span class="k" data-i18n="lake.raw.k">원시 수집 (Bronze)</span>
-            <b id="lakeRaw" title="497,891,670">4.98억</b>
-            <span class="s" data-i18n="lake.raw.s">공개 원천 원본 누적 — 정부 사업자 등록·Overture·Foursquare 등</span>
-          </div>
-          <div class="lake-cell">
-            <span class="k" data-i18n="lake.uniq.k">중복 제거 활성 고유 (Silver)</span>
-            <b id="lakeUnique" title="193,246,693">1.93억</b>
-            <span class="s" data-i18n="lake.uniq.s">활성 사업체 고유 기준 · 교차 중복 제거 진행 중</span>
-          </div>
-          <div class="lake-cell">
-            <span class="k" data-i18n="lake.email.k">즉시사용 이메일</span>
-            <b id="lakeEmail" title="53,695,505">5,369만</b>
-            <span class="s" data-i18n="lake.email.s">바로 발송에 쓸 수 있는 이메일</span>
-          </div>
-        </div>
-        <p class="lake-note"><span data-i18n="lake.note">Global Lake는 정부 사업자 등록·Overture·Foursquare 등 공개 원천에서 대량 수집·정제 중인 별도 데이터 레이크입니다. 위 AIDODO 글로벌 통합 DB(1.16억+)와 합산하지 않으며, 교차 중복 제거가 진행 중입니다.</span> <span class="lake-stamp" id="lakeStamp"></span></p>
+      <!-- ② 권역별 분포표 (390px에서는 카드형으로 펼침 · 가로 넘침 0) -->
+      <div class="region-block">
+        <h3 class="region-title" data-i18n="assets.region.title">권역별 분포</h3>
+        <table class="region-table">
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="assets.region.h.region">권역</th>
+              <th scope="col" data-i18n="assets.region.h.raw">확보 총량</th>
+              <th scope="col" data-i18n="assets.region.h.uniq">고유 사업체</th>
+              <th scope="col" data-i18n="assets.region.h.mail">즉시 사용 이메일</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" data-i18n="assets.region.eu">유럽</th>
+              <td><span class="rt-l" data-i18n="assets.region.h.raw">확보 총량</span><span data-i18n="assets.region.eu.raw">1.28억</span></td>
+              <td><span class="rt-l" data-i18n="assets.region.h.uniq">고유 사업체</span><span data-i18n="assets.region.eu.uniq">5,346만</span></td>
+              <td><span class="rt-l" data-i18n="assets.region.h.mail">즉시 사용 이메일</span><span data-i18n="assets.region.eu.mail">879만</span></td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="assets.region.latam">남미·중남미</th>
+              <td><span class="rt-l" data-i18n="assets.region.h.raw">확보 총량</span><span data-i18n="assets.region.latam.raw">2.44억</span></td>
+              <td><span class="rt-l" data-i18n="assets.region.h.uniq">고유 사업체</span><span data-i18n="assets.region.latam.uniq">4,448만</span></td>
+              <td><span class="rt-l" data-i18n="assets.region.h.mail">즉시 사용 이메일</span><span data-i18n="assets.region.latam.mail">2,901만</span></td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="assets.region.na">북미</th>
+              <td><span class="rt-l" data-i18n="assets.region.h.raw">확보 총량</span><span data-i18n="assets.region.na.raw">4,610만</span></td>
+              <td><span class="rt-l" data-i18n="assets.region.h.uniq">고유 사업체</span><span data-i18n="assets.region.na.uniq">3,316만</span></td>
+              <td><span class="rt-l" data-i18n="assets.region.h.mail">즉시 사용 이메일</span><span data-i18n="assets.region.na.mail">1,141만</span></td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="assets.region.neasia">동북아</th>
+              <td><span class="rt-l" data-i18n="assets.region.h.raw">확보 총량</span><span data-i18n="assets.region.neasia.raw">2,183만</span></td>
+              <td><span class="rt-l" data-i18n="assets.region.h.uniq">고유 사업체</span><span data-i18n="assets.region.neasia.uniq">1,764만</span></td>
+              <td><span class="rt-l" data-i18n="assets.region.h.mail">즉시 사용 이메일</span><span data-i18n="assets.region.neasia.mail">76만</span></td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="assets.region.seasia">동남아</th>
+              <td><span class="rt-l" data-i18n="assets.region.h.raw">확보 총량</span><span data-i18n="assets.region.seasia.raw">1,844만</span></td>
+              <td><span class="rt-l" data-i18n="assets.region.h.uniq">고유 사업체</span><span data-i18n="assets.region.seasia.uniq">1,758만</span></td>
+              <td><span class="rt-l" data-i18n="assets.region.h.mail">즉시 사용 이메일</span><span data-i18n="assets.region.seasia.mail">156만</span></td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="assets.region.oceania">오세아니아</th>
+              <td><span class="rt-l" data-i18n="assets.region.h.raw">확보 총량</span><span data-i18n="assets.region.oceania.raw">2,224만</span></td>
+              <td><span class="rt-l" data-i18n="assets.region.h.uniq">고유 사업체</span><span data-i18n="assets.region.oceania.uniq">1,034만</span></td>
+              <td><span class="rt-l" data-i18n="assets.region.h.mail">즉시 사용 이메일</span><span data-i18n="assets.region.oceania.mail">17만</span></td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="assets.region.other">중동·남아시아·아프리카·기타</th>
+              <td><span class="rt-l" data-i18n="assets.region.h.raw">확보 총량</span><span data-i18n="assets.region.other.raw">1,737만</span></td>
+              <td><span class="rt-l" data-i18n="assets.region.h.uniq">고유 사업체</span><span data-i18n="assets.region.other.uniq">1,659만</span></td>
+              <td><span class="rt-l" data-i18n="assets.region.h.mail">즉시 사용 이메일</span><span data-i18n="assets.region.other.mail">199만</span></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
-      <div class="db-basis" id="dbBasis">
-        <p class="db-basis-h" data-i18n="db.basis.h">수치 기준 — 무엇을 세는 숫자인가</p>
-        <ul>
-          <li data-i18n="db.basis.1"><b>AIDODO 글로벌 통합 DB 1.16억+</b> = 자체 구축 매장 759만 · 글로벌 발굴 리드 527만 · 국내 중소기업 382만 + 공개 오버추어(Overture) 9,902만 실시간 연결. 자체 적재분과 공개 원천을 합산한 수치이며, 유료 계약·도입 실적이 아닙니다. (기준 2026-12-24 · api.aidodo.kr/v1/public/stats)</li>
-          <li data-i18n="db.basis.2"><b>실시간 보강·적재 매장 DB</b>(아래 실시간 상황판)는 AIDODO가 자체 수집·보강한 KAMF 점수 테이블 기준이며, AIDODO 글로벌 통합 DB 1.16억+ 총합에 한 번만 합산됩니다. 원본은 api.aidodo.kr/v1/public/stats · cloud.aidodo.kr/admin 기준입니다.</li>
-          <li data-i18n="db.basis.lake"><b>Global Lake 데이터 레이크</b> — 정부 사업자 등록·Overture·Foursquare 등 공개 원천에서 대량 수집·정제 중인 별도 트랙입니다. AIDODO 글로벌 통합 DB 1.16억+와 합산하지 않으며, 교차 중복 제거가 진행 중입니다. (원본 assets/global-lake-stats.json)</li>
-        </ul>
-      </div>
-
-      <!-- 실시간 상황판 — api.aidodo.kr/v1/public/stats · 30초 자동 갱신 -->
-      <div class="live-board" id="liveBoard" aria-live="polite">
-        <div class="live-board-head">
-          <div>
-            <p class="live-kicker"><span class="live-dot" aria-hidden="true"></span><span data-i18n="live.kicker">실시간 상황판</span></p>
-            <h3 data-i18n="live.title">실시간 보강·적재 매장 DB — 지금 이 순간의 숫자</h3>
-          </div>
-          <p class="live-stamp"><span data-i18n="live.updated">갱신</span> <b id="liveUpdated">—</b><span class="live-refresh" data-i18n="live.auto">30초 자동 갱신</span></p>
-        </div>
-        <div class="live-grid">
-          <div class="live-cell main">
-            <span class="k" data-i18n="live.stores">실시간 보강·적재 매장 DB</span>
-            <b id="liveStoresTotal">—</b>
-            <span class="s" data-i18n="live.storesSub">AIDODO 자체 보강분 · AIDODO 글로벌 통합 DB 총합에 한 번만 포함</span>
-          </div>
-          <div class="live-cell">
-            <span class="k" data-i18n="live.chA">수집 채널 A</span>
-            <b id="liveChA">—</b>
-            <span class="s" data-i18n="live.chASub">자체 보강분</span>
-          </div>
-          <div class="live-cell">
-            <span class="k" data-i18n="live.chB">수집 채널 B</span>
-            <b id="liveChB">—</b>
-            <span class="s" data-i18n="live.chBSub">실시간 검색 수집</span>
-          </div>
-          <div class="live-cell">
-            <span class="k" data-i18n="live.email">이메일 확보</span>
-            <b id="liveEmail">—</b>
-            <span class="s" data-i18n="live.emailSub">MX 검증 포함 공개 이메일</span>
-          </div>
-          <div class="live-cell">
-            <span class="k" data-i18n="live.sns">SNS 확보</span>
-            <b id="liveSns">—</b>
-            <span class="s" data-i18n="live.snsSub">공개 SNS 링크</span>
-          </div>
-          <div class="live-cell">
-            <span class="k" data-i18n="live.domestic">기초 풀 국내 매장 데이터</span>
-            <b id="liveDomestic">—</b>
-            <span class="s" data-i18n="live.domesticSub">국내 매장 데이터 — AIDODO 글로벌 통합 DB의 국내분</span>
-          </div>
-          <div class="live-cell">
-            <span class="k" data-i18n="live.leads">발굴 리드</span>
-            <b id="liveLeads">—</b>
-            <span class="s" id="liveLeadsSub" data-i18n="live.leadsSub">발굴 리드 누적</span>
-          </div>
-          <div class="live-cell">
-            <span class="k" data-i18n="live.cities">수집 도시</span>
-            <b id="liveCities">—</b>
-            <span class="s" id="liveCitiesSub">—</span>
-          </div>
-        </div>
-        <div class="live-workers">
-          <p class="live-workers-k"><span data-i18n="live.workers">24시 수집 워커</span> <b id="liveWorkerCount">—</b></p>
-          <div class="live-worker-list" id="liveWorkers"><span class="live-worker" data-i18n="live.loading">불러오는 중…</span></div>
-        </div>
-      </div>
-
-      <ul class="asset-mini">
-        <li><b data-i18n="assets.s1v">7</b><span data-i18n="assets.s1l">무역 전문 업종</span></li>
-        <li><b data-i18n="assets.s2v">9</b><span data-i18n="assets.s2l">아웃소싱 핵심 업무</span></li>
-        <li><b data-i18n="assets.s3v">2</b><span data-i18n="assets.s3l">특허 출원</span></li>
-        <li class="fourth"><b>11</b><span><b class="fw" data-i18n="assets.a4">핵심 플랫폼</b> · <span data-i18n="assets.a4s">하나의 계정, 하나의 결제, 하나의 기록</span></span></li>
+      <!-- ③ 하단 작은 실전 배지 줄 -->
+      <ul class="asset-badges">
+        <li><b data-i18n="assets.badge1.v">3,822,435</b><span data-i18n="assets.badge1.l">국내 기업</span></li>
+        <li><b title="해외 바이어 32,379 + 수입 인콰이어리 40,230" data-i18n="assets.badge2.v">72,609</b><span data-i18n="assets.badge2.l">글로벌 바이어</span></li>
+        <li><b data-i18n="assets.badge3.v">304,456건</b><span data-i18n="assets.badge3.l">조달 낙찰</span></li>
       </ul>
-      <p class="asset-note" id="assetNote" data-i18n="assets.note">집계 기준일 2026-12-24. 특허 출원 제10–2026–0142305호 · 제10–2026–0142332호.</p>
+
+      <!-- ④ 정직한 각주 1줄 -->
+      <p class="asset-footnote" id="assetsFootnote" data-i18n="assets.footnote">확보 총량(4.98억)은 중복 포함 원시 수집 기준이며, 통합 고유(≈2.33억)는 Overture·Global Lake 교차 중복을 제거한 표본 실측치(2.23억~2.39억)입니다. 유료 계약·도입 실적과 섞지 않았습니다.</p>
     </div>
   </section>
 
@@ -3234,7 +3247,7 @@
 </script>
 </main>
 
-<script src="/assets/i18n.js?v=20261224lake1"></script>
+<script src="/assets/i18n.js?v=20261224oneline1"></script>
 <script src="/assets/eco-world.js?v=20261222countries50"></script>
 <script>
 (function(){
