@@ -2628,7 +2628,8 @@ window.AIDODO_I18N = {
       "aiDevSummary": "AI·개발자용 안내 보기",
       "famSummary": "AIDODO 패밀리 사이트 보기",
       "ai.mcpShort": "MCP 안내",
-      "foot.orgAll": "전체 조직도 276명 · 50개국"
+      "foot.orgAll": "전체 조직도 276명 · 50개국",
+      "foot.mcpServer": "MCP 서버"
     },
     en: {
       "hero.leadShort": "Eleven core platforms (AXC · Cloud · BPO · B2B · Trade · PRO · Showcase · KAMF · Pay · GEO · Job) connect under <strong>one account</strong>. Three lanes to start today — <strong>BPO · KAMF/GEO · B2B/Trade</strong>.",
@@ -2655,7 +2656,8 @@ window.AIDODO_I18N = {
       "aiDevSummary": "Show notes for AI & developers",
       "famSummary": "AIDODO family sites",
       "ai.mcpShort": "MCP guide",
-      "foot.orgAll": "Full org chart: 276 people · 50 countries"
+      "foot.orgAll": "Full org chart: 276 people · 50 countries",
+      "foot.mcpServer": "MCP server"
     },
     vi: {
       "hero.leadShort": "11 nền tảng cốt lõi (AXC · Cloud · BPO · B2B · Trade · PRO · Showcase · KAMF · Pay · GEO · Job) kết nối trong <strong>một tài khoản</strong>. Ba hướng bắt đầu hôm nay — <strong>BPO · KAMF/GEO · B2B/Trade</strong>.",
@@ -2682,7 +2684,8 @@ window.AIDODO_I18N = {
       "aiDevSummary": "Xem ghi chú cho AI & nhà phát triển",
       "famSummary": "Các trang trong hệ sinh thái AIDODO",
       "ai.mcpShort": "Hướng dẫn MCP",
-      "foot.orgAll": "Sơ đồ tổ chức đầy đủ 276 người · 50 quốc gia"
+      "foot.orgAll": "Sơ đồ tổ chức đầy đủ 276 người · 50 quốc gia",
+      "foot.mcpServer": "Máy chủ MCP"
     },
     ja: {
       "hero.leadShort": "11の主要プラットフォーム（AXC · Cloud · BPO · B2B · Trade · PRO · Showcase · KAMF · Pay · GEO · Job）が<strong>ひとつのアカウント</strong>でつながります。今日から始める3つの軸 — <strong>BPO · KAMF/GEO · B2B/Trade</strong>。",
@@ -2709,7 +2712,8 @@ window.AIDODO_I18N = {
       "aiDevSummary": "AI・開発者向けの案内を見る",
       "famSummary": "AIDODO ファミリーサイトを見る",
       "ai.mcpShort": "MCPガイド",
-      "foot.orgAll": "全組織図 276名 · 50か国"
+      "foot.orgAll": "全組織図 276名 · 50か国",
+      "foot.mcpServer": "MCPサーバー"
     },
     zh: {
       "hero.leadShort": "11 大核心平台（AXC · Cloud · BPO · B2B · Trade · PRO · Showcase · KAMF · Pay · GEO · Job）接入<strong>同一个账号</strong>。今天即可从三大主线开始 — <strong>BPO · KAMF/GEO · B2B/Trade</strong>。",
@@ -2736,7 +2740,8 @@ window.AIDODO_I18N = {
       "aiDevSummary": "查看 AI 與開發者說明",
       "famSummary": "查看 AIDODO 家族網站",
       "ai.mcpShort": "MCP 说明",
-      "foot.orgAll": "完整组织图 276 人 · 50 国"
+      "foot.orgAll": "完整组织图 276 人 · 50 国",
+      "foot.mcpServer": "MCP 服务器"
     }
   };
   Object.keys(addAidodoClean1224).forEach(function(l){ if(!window.AIDODO_I18N[l]) window.AIDODO_I18N[l]={}; Object.assign(window.AIDODO_I18N[l], addAidodoClean1224[l]); });
