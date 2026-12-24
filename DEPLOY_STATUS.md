@@ -1,5 +1,17 @@
 # 배포·검증 기록 — aidodo.kr (aidodo-lino)
 
+## 2026-12-24 (3) — 🧹 전수 문구·배지·수치 정합 + 세계지도 밑 본부장급 16명 + 좌측 서랍 최상단 조직도 (커밋 `87818a4`)
+
+- **지시(의장 2026-12-24 10:07~10:08)**: ① "Aidodo.kr 내용은 체크 안 했나? 쇼케이스 정상운영 중"(캡처 7번 카드 Showcase가 `준비 중`·`화면 미리보기 공개`) ② "내용 중에 혹시 맞지 않는 건 있는지 확인해 봐" ③ "지도 밑에 지금 본부장급들은 표시를 해 주는 게 좋을 것 같은데" ④ "조직도는 좌측에서 볼 수 있게끔."
+- **커밋 `87818a4`** → origin/main push → GitHub Pages 반영 (라이브 `index.html` sha256 = 로컬 `eeff99ee…` 일치). 변경 13파일: `index.html`·`assets/i18n.js`(끝에 5개국어 오버레이 6줄 추가, `?v=20261224fix1`)·`assets/agent-routing-276.json`·`llms.txt`·`llms-full.txt`·`faq/`·`compare/`·`glossary/`·`calculators/`·`cases/`·`insights/ax-cost/`·`insights/scale-30-vs-300/`·`404.html`.
+- **① Showcase**: `준비 중`(tidy) → **`운영 중 · 오픈테스트 무료`**(open, 새 키 `plat.status.live`), 설명 "메모 한 줄이 하루 일기가 되고… 로그인 없이 바로 시작 — 오픈테스트 기간 무료(이용료 0원·수수료 0%)"(purpose.c6.d·eco.s1.scale·hsec.24·hsec.105·eco.grid.note·JSON-LD·faq·llms 전 동기화).
+- **② 전수 정합(전→후)**: 매장 792만→**759만** · 글로벌 기업 527만→**글로벌 발굴 리드 527만** · 공개 원천 9,902만→**공개 오버추어 9,902만** · 국내 기업 3,828,672→**3,822,435** · Pay `설계 단계`→**`시범 서비스`**(한국 법인 단일·Airwallex, 실자금 전) · GEO 16→**19개 항목**, GEO 유료 구독(월 99,000/79,000/69,000) **삭제**(별도 구독 없음, 유료는 KAMF 통일) · BPO 6대→**9대 업무**(콜센터·CS·해외영업·수출입·정산·리서치·영업·규제·인증·공공조달) + 런칭 3개월 무료(2027년 1~3월) · CS 14개→**16개 상담 에이전트** · Job 27건→**44건**(공식 채용관 54곳) · B2B FOB **5~7%** 공개 기준 · Trade 오픈테스트 무료(수수료 0%) · PRO 정식 49,000원·60% · KAMF 첫 3개월 무료 파일럿 · 기준일 2026-12-18/12-20/12-13→**2026-12-24** · `13개 플랫폼 패밀리`→13개 사이트 패밀리.
+- **③ `#directors` 신설(#world 바로 아래)**: 의장 1 + 열세 본부장(고도희·유진서·차수빈·배은영·문서아·송채원·최유진·정하영·강수연·Marcus Vance·오태훈·윤지호·한지원 CHRO) + 글로벌 규제·인증 데스크 본부장 2(Trần Minh Thư·Putri Wulandari) = **16명**, 판크 명함 **16장 고유(중복 0)**. `#axes → #world → #directors → #purpose` 순. 데스크 2명 카드는 점선 테두리, 의장 카드는 골드. 새 키 `dir.*`(eyebrow·title·lead·more·org·panc·r0~r15) × 5개국어.
+- **④ 좌측 ☰ 서랍 최상단**: `.rail-org` 카드 **`조직도 (276명 · 50개국)`**(부제: 의장·본부장급 16명 · 전체 276명 필터형 조직도) → `/org/` 이동. 바로 아래 `#organization` 앵커(클릭 시 접힘 `#aiDevInfo` 열고 이동), 허브 안내에 `본부장급 라인업 · 16명`(`#directors`) 추가. 새 키 `rail.orgtop`·`rail.orgtop.sub`·`rail.directors` × 5개국어.
+- **검증(라이브 Playwright)**: 360·390·1440 가로 넘침 **0px** · 콘솔 오류 **0** · 실패 요청 **0** · 본문 구표기(`792만`·`16개 항목`·`화면 미리보기`·`월 99,000`·`14개 CS`·`6대 업무`·`사례 27건`·`설계 단계`) **0** · `#directors` 카드 16·고유 링크 16 · 5개국어(ko·en·vi·ja·zh) 미번역 키 0·빈 텍스트 0·넘침 0 · 서랍 390·1440 최상단 노출(첫 항목)·`/org/` 이동 확인 · `#organization` 앵커 → details 열림 · 실시간 상황판 `1.16억+`·`3,822,435` 표시.
+- **GEO / MCP**: `POST https://api.aidodo.kr/v1/geo/audit` **100 A (19/19 pass)** 유지 · MCP `/mcp/public` 9도구 · `/mcp` 46도구 — 이전 기록(09:29)과 도구명·순서 완전 동일(무변경).
+- **산출물**: `downloads/aidodo-fixed-cards-390.png` · `downloads/aidodo-world-directors-390.png` · `downloads/aidodo-world-directors-1440.png` · `downloads/aidodo-world-directors-{390,1440}-context.png` · `downloads/aidodo-rail-org-{390,1440}.png` · `downloads/aidodo-fix-live-qa.json` · `downloads/aidodo-fix-local-qa.json` · `downloads/aidodo-fix-geo-after.json` · `downloads/aidodo-fix-mcp.txt` · 스크립트 `work/.scratch/audit-aidodo-1224/`.
+
 ## 2026-12-24 (2) — 🌍 세계지도(50개국 글로벌 네트워크) 메인 노출 (커밋 `911e821`)
 
 - **지시(의장 2026-12-24 09:12)**: "aidodo.kr에 세계지도 나오는 게 있거든. 간략하게. 근데 그건 표시를 해 줬으면 좋겠어. 메인으로 이렇게 보일 수 있게끔 해 줬으면 좋겠는데." — 직전 정리(`94e9537`)로 세계지도가 하단 접힘 `#aiDevInfo`(「AI·개발자용 안내 보기」) 안 `#ecosystem`에 들어가 닫힌 상태였음 → 메인으로 꺼내 표시.
