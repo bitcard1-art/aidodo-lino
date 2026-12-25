@@ -553,3 +553,15 @@
   - **YouTube 교체 구조**: 인라인 스크립트 `PTN_VIDEOS = { ep1..ep5 }` — `youtube` 값에 영상 ID 또는 embed URL을 넣으면 `initVideos()`가 플레이어를 `iframe`으로 자동 교체(`youtube: null`이면 로컬 mp4 `<video>` 재생).
   - **다국어**: `assets/partners-i18n.js`에 `ptn.vid.*` 30키 + `rail.videos` + `ptn.hero.cta3` × 5개국어(ko/en/vi/ja/zh) 추가(총 550키/언어), 캐시버스터 `partners-i18n.js?v=20261223f`.
 - **검증(로컬 Playwright, 5개국어 × 1440·390 = 10회)**: HTTP 200 · 가로 넘침 0px · 콘솔/페이지/요청 오류 0 · 비한국어 한글 잔존 0자 · `readyState=4` · duration 204.53 · 1280×720 · `play()` 진행 확인(currentTime>1s) · VTT 200(57큐) · 카드 5(ep1~ep5) · 미번역 키 0 · ☰ 서랍 클릭 → `#videos`(top 74px). 기존 섹션 회귀(수익 계산기·지역 조회기·접수 폼·로드맵 16개) 정상. 스크린샷 `downloads/aidodo-partners-videos-390.png` · `downloads/aidodo-partners-videos-1440.png`.
+
+## 2026-12-26 — 무인 자동 워커 15종 — W15 마케미 추가 (허브 #orgWorkers · aidodo.kr/org/ 밴드 신설 · 5개국어)
+
+- **요청(의장 지시 2026-12-26 05:43 KST)**: "마케미 … aidodo.kr/org/ 조직도에도 반영해 주세요."
+- **커밋 `a51f8e0`** → origin/main push → GitHub Pages 빌드 완료(`a51f8e0` · 2026-12-25T20:52:42Z built) → 라이브 반영.
+  - **`assets/i18n.js`**: `addWorkers15` 블록 append(5개국어 ko·en·ja·vi·zh) — `org.wk2.title`("무인 자동 워커 — 15종")·`lead`·`foot`·`globalsum` 15종으로 갱신, `org.wk2.sep` 신설, W15 키(`org.wk2.n15` 마케미/Makemi · `r15` 13개 도메인 카피·콘텐츠·캠페인 초안 · `a15` 마케팅 · 콘텐츠 · `t15` 매일 08:40) 추가. 캐시버스터 `i18n.js?v=20261226w15`(허브·/org/).
+  - **`index.html`(허브 #organization)**: `#orgWorkers` 14종 → **15종** — W15 카드 추가(기존 `.ow-card` 스타일 그대로 · NEW 배지 없음), 제목·lead·foot·상단 `org.globalsum` 문구 15종으로 갱신.
+  - **`org/index.html`(aidodo.kr/org/)**: 276명 조직 트리 아래에 「무인 자동 워커 — 15종」 밴드 신설(`section.org-workers-band > #orgWorkers`, 허브와 같은 `.ow-card` 그리드·문구·i18n 키, W01~W15 카드 15장, 5개국어) + 별도 고지 `org.wk2.sep`("워커 15종은 판크 명함이 없어 276명 통합 조직도와 별도로 셉니다"). 276명 통계 카드·`agent-routing-276.json`·판크 명함 수치는 무변경.
+  - **`work/agents/shared/workers-roster-20261222.md`(워크스페이스)**: §3 「2026-12-26 신설 워커 (1종 · W15)」 — 마케미(마케팅·콘텐츠, 매일 08:40, 판크 명함 없음) 추가, 헤더 14종 → 15종.
+  - `work/makemi-worker/onboarding.json` `public_site_reflected: true` + `public_site_reflection`(a51f8e0) · README 변경 기록 갱신 · `verify_onboarding.py` PASS.
+- **검증(라이브 Playwright, /org/ 5개국어 × 1440·390 + 허브 5개국어 × 1440·390)**: HTTP 200 · `#orgWorkers` 카드 **15**(W01~W15) · W15 `마케미`/`Makemi` · 제목 "무인 자동 워커 — 15종"(5개국어 번역) · 가로 넘침 0px · 콘솔/페이지 오류 0 · 비한국어 한글 잔존 0자 · /org/ `statTotal 276`·`statCards 276`·`276 / 276명 표시`·판크 링크 454 유지 · 허브 `.org-stat` 276·50·13+2·276 유지. 스크린샷 `downloads/aidodo-org-w15-{1440,390}.png` · `downloads/aidodo-hub-w15-{1440,390}.png`.
+- **도도 광장**: `TRACE-1280` (아래 기록 참고).
