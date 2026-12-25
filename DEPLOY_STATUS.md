@@ -1,6 +1,15 @@
 # 배포·검증 기록 — aidodo.kr (aidodo-lino)
 
 
+## 2026-12-25 — 🔌 /mcp/kamf · /mcp/ip 공식 엔드포인트 표·설명 추가 — 슬림 무토큰 엔드포인트 5종 (커밋 `3bf531b`)
+
+- **배경**: Claude 공식 디렉터리 제출 패키지(2026-12-25) — 문서 URL https://aidodo.kr/mcp/ 에 `/mcp/kamf`·`/mcp/ip` 미등재(실측 0회) → KAMF·IP 문구 정리 배포(b2b-aidodo-api `d8b66cd`)와 함께 표·설명 추가.
+- **커밋 `3bf531b`** → origin/main push → GitHub Pages 반영 (라이브 `mcp/index.html`·`llms.txt`·`llms-full.txt` SHA-256 = 로컬 일치 · 200). 변경 3파일: `mcp/index.html` · `llms.txt` · `llms-full.txt`.
+- **mcp/index.html**: 「슬림 엔드포인트 3종」 → **5종(무토큰)** — 표에 `https://api.aidodo.kr/mcp/kamf`(3개: `kamf_search_stores`·`kamf_request_quote`·`kamf_check_request`) · `https://api.aidodo.kr/mcp/ip`(3개: `ip_search_catalog`·`ip_get_detail`·`ip_request_inquiry`) 행 추가 · 사용 예 5개씩 note · 코드 블록 2줄 · meta/og description · Registry 카드(슬림 무토큰 5종) 갱신.
+- **llms.txt · llms-full.txt**: 같은 5종 목록·설명(한/영) 동기화.
+- **검증(라이브)**: `https://aidodo.kr/mcp/` 200 · 33,440 bytes — `/mcp/kamf`·`/mcp/ip` 각 8회 · "엔드포인트 5종" ✓ · `https://aidodo.kr/llms.txt` 200 65,939 bytes · `llms-full.txt` 200 71,680 bytes — 로컬 SHA-256 일치.
+
+
 ## 2026-12-24 (6) — 🌐 메인 #assets 「외부용 한눈 구성」 교체 — 확보 총량 4.98억 → 통합 고유 ≈2.33억 → 즉시 사용 이메일 5,370만 + 권역별 분포표 (커밋 `2e5667c`)
 
 - **지시(의장 2026-12-24 23:39)**: "aidodo.kr 메인 DB 통계를 복잡한 내부 용어 빼고 '확보 총량 4.98억 → 통합 고유 약 2.33억(표본 실측) + 권역별 분포표' 한 줄 흐름으로 바로 교체·배포해 주세요."
