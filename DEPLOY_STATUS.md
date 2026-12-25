@@ -1,6 +1,16 @@
 # 배포·검증 기록 — aidodo.kr (aidodo-lino)
 
 
+## 2026-12-25 — 🚀 /mcp/geo · /mcp/bpo · /mcp/b2b 공식 엔드포인트 표·설명 추가 — 슬림 무토큰 엔드포인트 8종 (커밋 `16018bd`)
+
+- **배경**: Claude 공식 디렉터리 2순위 제출 — 백엔드에 `/mcp/geo`·`/mcp/bpo`·`/mcp/b2b` 게스트 엔드포인트 3종 신설(b2b-aidodo-api `f293268`·`175dbc3`, 서울 Lightsail 배포 완료)에 맞춰 문서 https://aidodo.kr/mcp/ 에 3종 행·설명 추가.
+- **커밋 `16018bd`** → origin/main push → GitHub Pages 반영 (라이브 `mcp/index.html`·`llms.txt`·`llms-full.txt` SHA-256 = 로컬 일치 · 200). 변경 3파일: `mcp/index.html` · `llms.txt` · `llms-full.txt`.
+- **mcp/index.html**: 「슬림 엔드포인트 5종」 → **8종(무토큰)** — 표에 `https://api.aidodo.kr/mcp/geo`(3개: `geo_audit_url`·`geo_get_action_card`·`geo_request_fix`) · `https://api.aidodo.kr/mcp/bpo`(3개: `bpo_list_services`·`bpo_get_case_study`·`bpo_request_pilot`) · `https://api.aidodo.kr/mcp/b2b`(3개: `b2b_search_suppliers`·`b2b_get_supplier_detail`·`b2b_request_inquiry`) 행 추가 · 사용 예 5개씩 추가 · meta/og 설명·curl 안내·Registry 줄의 5종→8종 갱신.
+- **llms.txt · llms-full.txt**: 같은 8종 목록·설명(한/영) 동기화.
+- **검증(라이브)**: `https://aidodo.kr/mcp/` 200 · 37,833 bytes — `/mcp/geo`·`/mcp/bpo`·`/mcp/b2b` 등장 ✓ · `https://aidodo.kr/llms.txt` 200 67,250 bytes · `llms-full.txt` 200 72,614 bytes — 로컬 SHA-256 일치.
+- **도도 광장**: `TRACE-1206` (d10 · kind dev · status done).
+
+
 ## 2026-12-25 — 🔌 /mcp/kamf · /mcp/ip 공식 엔드포인트 표·설명 추가 — 슬림 무토큰 엔드포인트 5종 (커밋 `3bf531b`)
 
 - **배경**: Claude 공식 디렉터리 제출 패키지(2026-12-25) — 문서 URL https://aidodo.kr/mcp/ 에 `/mcp/kamf`·`/mcp/ip` 미등재(실측 0회) → KAMF·IP 문구 정리 배포(b2b-aidodo-api `d8b66cd`)와 함께 표·설명 추가.
