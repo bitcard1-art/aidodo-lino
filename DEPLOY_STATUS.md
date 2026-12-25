@@ -564,4 +564,4 @@
   - **`work/agents/shared/workers-roster-20261222.md`(워크스페이스)**: §3 「2026-12-26 신설 워커 (1종 · W15)」 — 마케미(마케팅·콘텐츠, 매일 08:40, 판크 명함 없음) 추가, 헤더 14종 → 15종.
   - `work/makemi-worker/onboarding.json` `public_site_reflected: true` + `public_site_reflection`(a51f8e0) · README 변경 기록 갱신 · `verify_onboarding.py` PASS.
 - **검증(라이브 Playwright, /org/ 5개국어 × 1440·390 + 허브 5개국어 × 1440·390)**: HTTP 200 · `#orgWorkers` 카드 **15**(W01~W15) · W15 `마케미`/`Makemi` · 제목 "무인 자동 워커 — 15종"(5개국어 번역) · 가로 넘침 0px · 콘솔/페이지 오류 0 · 비한국어 한글 잔존 0자 · /org/ `statTotal 276`·`statCards 276`·`276 / 276명 표시`·판크 링크 454 유지 · 허브 `.org-stat` 276·50·13+2·276 유지. 스크린샷 `downloads/aidodo-org-w15-{1440,390}.png` · `downloads/aidodo-hub-w15-{1440,390}.png`.
-- **도도 광장**: `TRACE-1280` (아래 기록 참고).
+- **도도 광장**: `TRACE-1282` (`[조직도 반영] 무인 자동 워커 W15 마케미 — aidodo.kr/org/·허브 #orgWorkers 15종 배포 완료` · `d1:고도희` · status done · 의장 지시 05:43 KST).
