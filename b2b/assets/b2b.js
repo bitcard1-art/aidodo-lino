@@ -7,7 +7,7 @@
   var KO = window.B2B_KO || {};
   var META = window.B2B_META || {};
   var INDUSTRY = META.industry || { en: "", ko: "" };
-  var MAIL = META.mail || "bitcard1@gmail.com";
+  var MAIL = META.mail || "godori@aidodo.kr";
 
   var EN = {};
   var ATTR = {};

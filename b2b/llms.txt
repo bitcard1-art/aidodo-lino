@@ -38,7 +38,7 @@
 
 ## 처리 순서 (바이어·공급사 공통)
 
-1. 문의 접수 — 폼·이메일(bitcard1@gmail.com)·판크 명함. 업종과 목적국, 수량, 반드시 갖춰야 하는 서류를 적습니다.
+1. 문의 접수 — 폼·이메일(godori@aidodo.kr)·판크 명함. 업종과 목적국, 수량, 반드시 갖춰야 하는 서류를 적습니다.
 2. 1차 확인 30분 — 접수 확인, 빠진 항목 역질문, 스크리닝(샘플·단가만 모으는 문의, 실제 MOQ 밖 문의 차단).
 3. 공급사 단가·서류 검증 — 기준일이 있는 단가표, 배치 CoA, 인증서 범위·유효기간, 목적국 규제 경로를 대조합니다.
 4. NCNDA 후 소개·견적 — NCNDA 체결 뒤 공급사·바이어를 소개하고, 확정 단가표에서 가견적 PI(유효 14일)를 발급합니다.
@@ -79,7 +79,7 @@
 
 ## 문의
 
-- 이메일: bitcard1@gmail.com
+- 이메일: godori@aidodo.kr
 - 판크 AI 명함(24시간): https://panc.krsys.net/c/cmxgltk5t01c15t7gf46t05lr
 - 문의 폼: https://b2b.aidodo.kr/#inquiry
 - 회사: https://krsys.net · 클라우드 AX SaaS: https://cloud.aidodo.kr/
@@ -88,4 +88,4 @@
 
 # English summary
 
-AIDODO Global Trade (https://b2b.aidodo.kr/) is an independent cross-border B2B sourcing desk for small and mid-sized companies. Buyers and suppliers on opposite sides of a border are matched under one three-gate check, a one-page NCNDA (24 months) and a TRACE log. **Korea is the first partner network in operation** — the pilot manufacturer line, forwarders and certification bodies the desk is in contact with today are Korean, and Korean export files are screened first. Inquiries from any country (APAC, EU, North America, GCC and elsewhere) are received, screened and matched in English and Korean, 24 hours a day; a partner is named only once verified for that file. Seven industry verticals: cosmetics, semiconductor parts and PCB, raw materials, health-functional foods, export logistics and customs, custom manufacturing, export compliance and testing. No stock, no title, no importer-of-record role; no certificate is issued; fees are success-based on FOB value of closed transactions. Contact: bitcard1@gmail.com · PANC card https://panc.krsys.net/c/cmxgltk5t01c15t7gf46t05lr
+AIDODO Global Trade (https://b2b.aidodo.kr/) is an independent cross-border B2B sourcing desk for small and mid-sized companies. Buyers and suppliers on opposite sides of a border are matched under one three-gate check, a one-page NCNDA (24 months) and a TRACE log. **Korea is the first partner network in operation** — the pilot manufacturer line, forwarders and certification bodies the desk is in contact with today are Korean, and Korean export files are screened first. Inquiries from any country (APAC, EU, North America, GCC and elsewhere) are received, screened and matched in English and Korean, 24 hours a day; a partner is named only once verified for that file. Seven industry verticals: cosmetics, semiconductor parts and PCB, raw materials, health-functional foods, export logistics and customs, custom manufacturing, export compliance and testing. No stock, no title, no importer-of-record role; no certificate is issued; fees are success-based on FOB value of closed transactions. Contact: godori@aidodo.kr · PANC card https://panc.krsys.net/c/cmxgltk5t01c15t7gf46t05lr

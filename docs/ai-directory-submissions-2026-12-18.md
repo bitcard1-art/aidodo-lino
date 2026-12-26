@@ -317,7 +317,7 @@
 | 1.7.0 | — | **미게시** | — | `work/b2b-aidodo-api/mcp/server.json`에 준비됨 (라이브 서버 1.7.0) |
 
 - 조회: `https://registry.modelcontextprotocol.io/v0/servers?search=kr.aidodo` · 사람용: `https://registry.modelcontextprotocol.io/?q=kr.aidodo`
-- 1.6.0 메타: `websiteUrl https://aidodo.kr/mcp/` · publisher `KRSYS Co., Ltd. (주식회사 케이알시스)` · contact `bitcard1@gmail.com` · languages ko/en.
+- 1.6.0 메타: `websiteUrl https://aidodo.kr/mcp/` · publisher `KRSYS Co., Ltd. (주식회사 케이알시스)` · contact `godori@aidodo.kr` · languages ko/en.
 - 도메인 인증 파일: `https://aidodo.kr/.well-known/mcp-registry-auth` HTTP 200 (기존 유지).
 
 ### 5-2. 확인·조치 사항
