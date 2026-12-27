@@ -1005,7 +1005,7 @@
       <div class="pd-grid">
         <article class="pd-card">
           <div class="pd-top"><h3 class="pd-name">KAMF</h3><span class="pd-tag" data-i18n="ptn.prod.kamf.tag">매장 AI · AI 검색</span></div>
-          <p class="pd-p" data-i18n="ptn.prod.kamf.p">동네 매장·병원·뷰티를 ChatGPT·Claude·구글에 잘 보이게 + 24시간 AI 응대·예약 (1~3개월 무료 + AI 검색 전/후 비교)</p>
+          <p class="pd-p" data-i18n="ptn.prod.kamf.p">동네 매장·병원·뷰티를 ChatGPT·Claude·구글에 잘 보이게 + 24시간 AI 응대·예약 (기본 캄프 무료 + AI 검색 전/후 비교)</p>
           <p class="pd-why"><b data-i18n="ptn.prod.why">왜 고객이 쓸 수밖에 없는가?</b><span data-i18n="ptn.prod.kamf.why">AI 검색에 내 가게가 안 나오면 손님은 다른 집을 먼저 찾습니다. 전/후를 직접 비교해 보여주니 사장님이 거절하기 어렵습니다.</span></p>
           <div class="pd-links"><a class="pd-link" href="https://kamf.aidodo.kr/" target="_blank" rel="noopener">kamf.aidodo.kr ↗</a></div>
         </article>
@@ -1338,18 +1338,18 @@
 
         <div class="calc-panel" id="cpanel3" role="tabpanel" aria-labelledby="ctab3" data-panel="t3" hidden>
           <div class="cf">
-            <div class="cf-head"><span data-i18n="ptn.calc.crew.stores">유료 전환 매장 수</span><b><span id="cCrewStoresV">20</span></b></div>
-            <input type="range" id="cCrewStores" min="0" max="100" step="1" value="20" aria-label="유료 전환 매장 수" data-i18n-aria="ptn.calc.crew.stores">
+            <div class="cf-head"><span data-i18n="ptn.calc.crew.stores">유료 추가 기능 이용 매장 수</span><b><span id="cCrewStoresV">20</span></b></div>
+            <input type="range" id="cCrewStores" min="0" max="100" step="1" value="20" aria-label="유료 추가 기능 이용 매장 수" data-i18n-aria="ptn.calc.crew.stores">
           </div>
           <div class="cf">
-            <div class="cf-head"><span data-i18n="ptn.calc.crew.price">월 기본 구독료</span><b id="cCrewPriceV">29,000원</b></div>
+            <div class="cf-head"><span data-i18n="ptn.calc.crew.price">월 유료 추가 기능 이용료 (기능별)</span><b id="cCrewPriceV">기능별</b></div>
           </div>
           <div class="cf">
             <div class="cf-head"><span data-i18n="ptn.calc.crew.share">내 몫 (20~25%)</span><b><span id="cCrewShareV">22.5</span>%</b></div>
             <input type="range" id="cCrewShare" min="20" max="25" step="0.5" value="22.5" aria-label="내 몫 (20~25%)" data-i18n-aria="ptn.calc.crew.share">
           </div>
-          <p class="cf-formula" data-i18n="ptn.calc.crew.formula">유료 전환 매장 수 × 29,000원 × 내 몫</p>
-          <p class="cf-note" data-i18n="ptn.calc.crew.note">1~3개월 무료 체험 종료 후 유료 전환 기준</p>
+          <p class="cf-formula" data-i18n="ptn.calc.crew.formula">유료 추가 기능 이용 매장 수 × 월 이용료(기능별) × 내 몫</p>
+          <p class="cf-note" data-i18n="ptn.calc.crew.note">KAMF 기본 캄프 무료 · 유료 추가 기능을 켤 때 가격 표시</p>
         </div>
 
         <div class="calc-panel" id="cpanel4" role="tabpanel" aria-labelledby="ctab4" data-panel="t4" hidden>
@@ -1358,14 +1358,14 @@
             <input type="range" id="cCapCrew" min="1" max="10" step="1" value="3" aria-label="소속 크루 수" data-i18n-aria="ptn.calc.cap.crew">
           </div>
           <div class="cf">
-            <div class="cf-head"><span data-i18n="ptn.calc.cap.stores">크루당 유료 매장 수</span><b><span id="cCapStoresV">30</span></b></div>
-            <input type="range" id="cCapStores" min="10" max="80" step="1" value="30" aria-label="크루당 유료 매장 수" data-i18n-aria="ptn.calc.cap.stores">
+            <div class="cf-head"><span data-i18n="ptn.calc.cap.stores">크루당 유료 추가 기능 이용 매장 수</span><b><span id="cCapStoresV">30</span></b></div>
+            <input type="range" id="cCapStores" min="10" max="80" step="1" value="30" aria-label="크루당 유료 추가 기능 이용 매장 수" data-i18n-aria="ptn.calc.cap.stores">
           </div>
           <div class="cf">
-            <div class="cf-head"><span data-i18n="ptn.calc.crew.price">월 기본 구독료</span><b id="cCapPriceV">29,000원</b></div>
+            <div class="cf-head"><span data-i18n="ptn.calc.crew.price">월 유료 추가 기능 이용료 (기능별)</span><b id="cCapPriceV">기능별</b></div>
             <div class="cf-head"><span data-i18n="ptn.calc.cap.share">캡틴 오버라이드 5%</span><b>5%</b></div>
           </div>
-          <p class="cf-formula" data-i18n="ptn.calc.cap.formula">소속 크루 수 × 크루당 유료 매장 수 × 29,000원 × 5%</p>
+          <p class="cf-formula" data-i18n="ptn.calc.cap.formula">소속 크루 수 × 크루당 유료 추가 기능 이용 매장 수 × 월 이용료(기능별) × 5%</p>
           <p class="cf-note" data-i18n="ptn.calc.cap.note">크루 5~10명을 관리·검수하는 캡틴의 관리 보너스 기준</p>
         </div>
 
@@ -1427,7 +1427,7 @@
           </tbody>
         </table>
       </div>
-      <p class="rm-basis" data-i18n="ptn.rm.basis">계산 기준: 환율 1,350원 · KAMF 월 29,000원(크루 25%·캡틴 5%) · B2B+Trade FOB $5만/건(수수료 5%·직접 클로징 50%) · BPO+Cloud 월 200만~500만 원 × 30%</p>
+      <p class="rm-basis" data-i18n="ptn.rm.basis">계산 기준: 환율 1,350원 · KAMF 기본 캄프 무료(유료 추가 기능 배분은 정식 오픈 전 확정) · B2B+Trade FOB $5만/건(수수료 5%·직접 클로징 50%) · BPO+Cloud 월 200만~500만 원 × 30%</p>
 
       <div class="rm-cross">
         <p class="rm-cross-tag" data-i18n="ptn.rm.cross.tag">ROLE SPLIT &amp; CROSS-REFERRAL · 30%</p>
@@ -1447,7 +1447,7 @@
 
       <div class="legal-box">
         <h3 data-i18n="ptn.rm.warn.h">유의</h3>
-        <p data-i18n="ptn.rm.warn.p">예시 시뮬레이션이며 수익 보장이 아닙니다. KAMF는 첫 3개월 무료 이후 유료 전환·유지 기준이며, 실제 정산은 고객 입금 확인 및 법률 검토 후 단계적으로 적용됩니다.</p>
+        <p data-i18n="ptn.rm.warn.p">예시 시뮬레이션이며 수익 보장이 아닙니다. KAMF 기본 캄프는 무료이고 유료 추가 기능 매출 배분·실제 정산은 고객 입금 확인 및 법률 검토 후 단계적으로 적용됩니다.</p>
       </div>
     </div>
   </section>
@@ -1670,8 +1670,8 @@
 
 </main>
 
-<script src="/assets/i18n.js?v=20261223ptn"></script>
-<script src="/assets/partners-i18n.js?v=20261223f"></script>
+<script src="/assets/i18n.js?v=20261227kfree1"></script>
+<script src="/assets/partners-i18n.js?v=20261227kfree1"></script>
 <script>
 (function(){
   "use strict";
@@ -1839,11 +1839,11 @@
     /* KAMF crew */
     var crewStores = Number(val("cCrewStores")) || 0;
     var crewShare = Number(val("cCrewShare")) || 0;
-    var monthCrew = crewStores * 29000 * (crewShare / 100);
+    var monthCrew = 0; /* KAMF 기본 캄프 무료 — 유료 추가 기능 이용료는 기능별로 켤 때 표시 */
     /* KAMF captain */
     var capCrew = Number(val("cCapCrew")) || 0;
     var capStores = Number(val("cCapStores")) || 0;
-    var monthCap = capCrew * capStores * 29000 * 0.05;
+    var monthCap = 0; /* KAMF 기본 캄프 무료 */
 
     /* 값 표시 */
     var e;
@@ -1858,10 +1858,10 @@
     e = $("cBpoShareV"); if (e) e.textContent = String(bpoShare);
     e = $("cCrewStoresV"); if (e) e.textContent = String(crewStores);
     e = $("cCrewShareV"); if (e) e.textContent = String(crewShare);
-    e = $("cCrewPriceV"); if (e) e.textContent = fmtKrw(29000);
+    e = $("cCrewPriceV"); if (e) e.textContent = T("ptn.calc.crew.pricev");
     e = $("cCapCrewV"); if (e) e.textContent = String(capCrew);
     e = $("cCapStoresV"); if (e) e.textContent = String(capStores);
-    e = $("cCapPriceV"); if (e) e.textContent = fmtKrw(29000);
+    e = $("cCapPriceV"); if (e) e.textContent = T("ptn.calc.crew.pricev");
 
     var main = "", sub = "";
     if (calcTab === "t1") {
@@ -1869,13 +1869,11 @@
       sub  = (b2bCur === "krw") ? fmtKrw(monthB2b * 12) : fmtUsd(monthB2b * 12);
     } else if (calcTab === "t2") {
       main = fmtKrw(monthBpo); sub = fmtKrw(monthBpo * 12);
-    } else if (calcTab === "t3") {
-      main = fmtKrw(monthCrew); sub = fmtKrw(monthCrew * 12);
-    } else {
-      main = fmtKrw(monthCap); sub = fmtKrw(monthCap * 12);
+    } else if (calcTab === "t3" || calcTab === "t4") {
+      main = T("ptn.calc.crew.nofix"); sub = "";
     }
     e = $("calcOut"); if (e) e.textContent = main;
-    e = $("calcOutSub"); if (e) e.textContent = T("ptn.calc.year") + ": " + sub;
+    e = $("calcOutSub"); if (e) e.textContent = sub ? (T("ptn.calc.year") + ": " + sub) : "";
   }
   (function initCalc(){
     var tabs = [].slice.call(document.querySelectorAll(".calc-tab"));
