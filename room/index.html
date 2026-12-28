@@ -193,6 +193,147 @@
     .topcard{max-height:none}
     #app{max-width:820px}
   }
+
+  /* ================= 카톡형 초단순 UI ================= */
+  #app.room-mode{height:100vh;height:100dvh;min-height:0;overflow:hidden;background:#fff}
+  body.sheet-open{overflow:hidden}
+  .topbar.home-top{padding:10px 14px;min-height:50px;gap:7px;background:#fff}
+  .topbar.home-top h1{font-size:17px}
+  .home-body{padding:10px 14px 22px;display:flex;flex-direction:column;gap:9px}
+  .home-meta-row{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 1px}
+  .home-meta-row::-webkit-scrollbar{display:none}
+  .meta-chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 9px;font-size:11.5px;font-weight:700;color:#475569;white-space:nowrap;min-height:28px}
+  .meta-chip.plain{background:#f8fafc;color:#64748b;cursor:default}
+  .new-room{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 11px 10px;min-width:0}
+  .new-room-row{display:flex;gap:6px;align-items:center;min-width:0}
+  .new-room-row input{flex:1;min-width:0;border:1.5px solid #c7d2fe;border-radius:12px;padding:10px 12px;font-size:14.5px;background:#fff;outline:none;min-height:44px}
+  .new-room-row input:focus{border-color:var(--indigo)}
+  .new-room-row .start-inline{flex:0 0 auto;border:0;border-radius:12px;background:var(--indigo);color:#fff;font-weight:800;font-size:14px;padding:0 15px;min-height:44px;white-space:nowrap}
+  .new-room-row .start-inline:disabled{background:#a5b4fc;cursor:not-allowed}
+  .stage-row{display:flex;gap:5px;overflow-x:auto;padding:8px 0 0;scrollbar-width:none}
+  .stage-row::-webkit-scrollbar{display:none}
+  .stage{flex:0 0 auto;display:inline-flex;align-items:center;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 10px;text-align:left;max-width:none;min-height:30px}
+  .stage b{display:inline;font-size:11.5px;font-weight:700;white-space:nowrap}
+  .stage span{display:none}
+  .stage.on{border-color:var(--indigo);background:var(--indigo-soft);color:#312e81}
+  .details{margin-top:8px;border-top:1px dashed var(--line);padding-top:7px}
+  .details summary{font-size:12.5px;font-weight:700;color:#475569;cursor:pointer;padding:3px 0;line-height:1.4}
+  .sec-title{font-size:12.5px;font-weight:800;color:#64748b;margin:6px 3px 0;display:flex;align-items:center;gap:6px}
+  .room-list{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 12px;overflow:hidden}
+  .room-item{display:flex;align-items:flex-start;gap:9px;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid #eef2f7;border-radius:0;padding:12px 2px;margin:0}
+  .room-item:last-child{border-bottom:0}
+  .room-item.pending{box-shadow:none;border-color:#eef2f7}
+  .room-item .room-main{flex:1;min-width:0}
+  .room-item .topic{display:block;font-weight:800;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .room-item .headline{display:block;font-size:12px;color:#64748b;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .room-item .chip{flex:0 0 auto;margin-top:1px}
+  .footnote{padding:6px 4px 18px;font-size:10.5px;color:#94a3b8;line-height:1.45;text-align:center}
+  .home-points{font-size:12px;color:#64748b;line-height:1.5;margin:0 2px}
+
+  /* ---------- 방: 카톡형 ---------- */
+  .room-wrap{display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:0;overflow:hidden;background:#fff}
+  .chat-head{flex:0 0 auto;height:52px;display:flex;align-items:center;gap:6px;padding:0 9px;background:#fff;border-bottom:1px solid #e8edf3;min-width:0}
+  .back-icon{flex:0 0 auto;border:0;background:transparent;border-radius:50%;width:38px;height:38px;font-size:21px;font-weight:600;line-height:1;color:#334155;display:inline-flex;align-items:center;justify-content:center}
+  .chat-head .room-title{flex:1;min-width:0;font-size:15.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chat-head .chip{flex:0 0 auto}
+  .chat-timeline{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;background:#d9e2ec;padding:10px 10px 18px;display:flex;flex-direction:column;gap:9px;min-width:0}
+  .sys-line{text-align:center;flex:0 0 auto}
+  .sys-line span{display:inline-block;background:rgba(15,23,42,.09);color:#475569;font-size:10.5px;font-weight:700;border-radius:999px;padding:4px 10px;line-height:1.25;white-space:nowrap}
+  .chat-timeline .msg{display:flex;flex-direction:column;max-width:82%;min-width:0}
+  .chat-timeline .msg.left{align-self:flex-start;align-items:flex-start}
+  .chat-timeline .msg.right{align-self:flex-end;align-items:flex-end}
+  .chat-timeline .msg .meta{display:flex;align-items:center;gap:5px;margin:0 3px 3px;max-width:100%}
+  .chat-timeline .msg .who{font-size:11.5px;font-weight:700;color:#334155;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chat-timeline .badge{font-size:10px;font-weight:800;border-radius:6px;padding:1px 5px;line-height:1.35;white-space:nowrap}
+  .chat-timeline .badge.self{background:var(--indigo);color:#fff}
+  .chat-timeline .badge.other{background:#e2e8f0;color:#334155}
+  .chat-timeline .badge.human{background:#dcfce7;color:#166534}
+  .chat-timeline .bub{border-radius:16px;padding:9px 12px;font-size:14px;line-height:1.5;white-space:pre-wrap;word-break:break-word;max-width:100%;box-shadow:0 1px 1px rgba(15,23,42,.06)}
+  .chat-timeline .msg.left .bub{background:#fff;border:0;border-top-left-radius:4px;color:#111827}
+  .chat-timeline .msg.right .bub{background:#fee500;border:0;border-top-right-radius:4px;color:#191919}
+  .chat-timeline .msg.human .bub{background:#d9fdd3;border:0;border-top-right-radius:4px;color:#111827}
+  .chat-composer{flex:0 0 auto;background:#fff;border-top:1px solid #e5eaf0;padding:7px 10px calc(5px + env(safe-area-inset-bottom));min-width:0}
+  .tool-chips{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding:0 0 6px;min-width:0}
+  .tool-chips::-webkit-scrollbar{display:none}
+  .tool-chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;border:1px solid #e2e8f0;background:#f8fafc;border-radius:999px;padding:5px 8px;font-size:11px;font-weight:800;line-height:1.2;min-height:30px;color:#334155;white-space:nowrap}
+  .tool-chip.attention{border-color:#fbbf24;background:#fffbeb;color:#92400e}
+  .tool-chip .nbadge{display:inline-flex;align-items:center;justify-content:center;background:#d97706;color:#fff;border-radius:999px;font-size:9.5px;font-weight:800;padding:0 4px;min-width:15px;height:15px;line-height:1}
+  .tool-chip .free{color:#64748b;font-size:9.5px;font-weight:700}
+  .chat-input-row{display:flex;gap:6px;align-items:center;min-width:0}
+  .chat-input-row input{flex:1;min-width:0;border:1px solid #dbe2ea;border-radius:20px;padding:9px 14px;font-size:14px;background:#f8fafc;outline:none;min-height:40px}
+  .chat-input-row input:focus{border-color:var(--indigo);background:#fff}
+  .chat-input-row .send{flex:0 0 auto;border:0;border-radius:20px;background:var(--indigo);color:#fff;font-weight:800;padding:0 15px;min-height:40px;font-size:13.5px;white-space:nowrap}
+  .demo-foot{text-align:center;font-size:10px;color:#9ca3af;margin-top:3px;line-height:1.2;white-space:nowrap}
+
+  /* ---------- 바텀시트 공통 ---------- */
+  .sheet-bg{position:fixed;inset:0;background:rgba(15,23,42,.48);z-index:80;display:flex;align-items:flex-end;justify-content:center}
+  .sheet{background:#fff;width:100%;max-width:600px;border-radius:22px 22px 0 0;max-height:91vh;overflow-y:auto;padding:0 16px calc(16px + env(safe-area-inset-bottom))}
+  .sheet-handle{width:38px;height:4px;border-radius:99px;background:#d1d5db;margin:8px auto 2px}
+  .sheet-head{display:flex;align-items:center;gap:8px;padding:4px 0 10px;position:sticky;top:0;background:#fff;z-index:2}
+  .sheet-head h2{font-size:17px;font-weight:800;margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sheet-close{flex:0 0 auto;border:0;background:#f1f5f9;border-radius:50%;width:32px;height:32px;font-size:15px;font-weight:700;color:#475569;display:inline-flex;align-items:center;justify-content:center}
+  .sheet-legal{background:var(--amber-soft);color:#78350f;border-radius:10px;padding:9px 10px;font-size:12px;font-weight:700;line-height:1.5;margin-bottom:8px;word-break:keep-all}
+  .sheet-source{font-size:11.5px;color:#475569;background:var(--indigo-soft);border-radius:9px;padding:7px 9px;line-height:1.45;margin-bottom:9px;word-break:keep-all}
+  .sheet-headline{font-size:15px;font-weight:800;line-height:1.5;margin:4px 0 8px;word-break:keep-all}
+  .sheet-sec-title{font-size:12px;font-weight:800;color:#64748b;margin:13px 0 6px;display:flex;align-items:center;gap:6px}
+  .sheet-reason{font-size:12.5px;color:#475569;line-height:1.55;background:#f8fafc;border-radius:10px;padding:8px 10px;margin-top:9px;word-break:keep-all}
+  .sheet-reason b{font-weight:800;color:#334155;display:block;font-size:11px;margin-bottom:2px}
+  .apr-card{border:1px solid #fde68a;background:#fffbeb;border-radius:12px;padding:10px;margin-top:8px}
+  .apr-card .apr-title{font-size:13.5px;font-weight:800;line-height:1.4}
+  .apr-card .apr-reason{font-size:12px;color:#475569;margin-top:3px;line-height:1.45;word-break:keep-all}
+  .apr-actions{display:flex;gap:6px;margin-top:9px}
+  .apr-actions .btn-approve,.apr-actions .btn-reject{flex:1;border:0;border-radius:10px;min-height:40px;font-size:13px;font-weight:800}
+  .apr-actions .btn-approve{background:var(--indigo);color:#fff}
+  .apr-actions .btn-reject{background:#e5e7eb;color:#374151}
+  .apr-actions button:disabled{opacity:.5}
+  .sheet .decided{display:inline-block;margin-top:7px;font-size:12px;font-weight:800;color:var(--green)}
+  .sheet .decided.rej{color:var(--red)}
+  .sheet-close-row{margin-top:16px}
+  .sheet-close-row button{width:100%;border:0;border-radius:12px;background:#eef2f7;color:#334155;font-weight:800;padding:12px;min-height:44px;font-size:14px}
+  .sheet .items .it{font-size:12px;padding:4px 8px;line-height:1.35}
+  .sheet .conflict{font-size:12px;line-height:1.45}
+
+  /* 비교표 시트 */
+  .cmp-list{display:flex;flex-direction:column;gap:9px}
+  .cmp-card{border:1px solid var(--line);border-radius:13px;padding:10px 11px;background:#fff}
+  .cmp-card .cc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+  .cmp-card .cc-who{min-width:0}
+  .cmp-card .cc-who b{font-size:13.5px;font-weight:800}
+  .cmp-card .cc-who small{font-size:10.5px;color:#64748b;font-weight:700;margin-left:4px}
+  .cmp-card .cc-item{font-size:13.5px;font-weight:800;margin-top:7px;line-height:1.4;word-break:keep-all}
+  .cmp-card .cc-cond{font-size:11.5px;color:#64748b;margin-top:2px;line-height:1.4;word-break:keep-all}
+  .cmp-card .cc-verdict{flex:0 0 auto;font-size:11px;font-weight:800;border-radius:999px;padding:3px 8px;background:#f1f5f9;color:#475569;white-space:nowrap}
+  .cmp-card .cc-verdict.ok{background:var(--green-soft);color:var(--green)}
+  .cmp-card .cc-verdict.warn{background:var(--amber-soft);color:var(--amber)}
+  .cmp-card .cc-verdict.bad{background:var(--red-soft);color:var(--red)}
+  .cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}
+  .cmp-kv{background:#f8fafc;border-radius:9px;padding:6px 8px;min-width:0}
+  .cmp-kv small{display:block;font-size:10px;color:#64748b;font-weight:700;line-height:1.3}
+  .cmp-kv b{display:block;font-size:12px;font-weight:800;margin-top:2px;line-height:1.35;word-break:break-word}
+  .cmp-inline-badge{display:inline-block;margin-left:5px;font-size:9.5px;border-radius:5px;padding:1px 4px;background:#e0e7ff;color:#3730a3;font-weight:700;vertical-align:1px}
+  .cmp-inline-badge.other{background:#e2e8f0;color:#334155}
+
+  /* 크레딧 시트 */
+  .credit-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:4px 0 12px}
+  .credit-total{font-size:30px;font-weight:900;color:#312e81;line-height:1.1;letter-spacing:-.03em}
+  .credit-free{display:inline-block;background:#dcfce7;color:#166534;font-size:11px;font-weight:800;border-radius:999px;padding:3px 8px}
+  .credit-rows{border:1px solid var(--line);border-radius:12px;padding:2px 11px;background:#fff}
+  .credit-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #f1f5f9;font-size:12.5px}
+  .credit-row:last-child{border-bottom:0}
+  .credit-row span{color:#475569}
+  .credit-row b{font-weight:800;color:#1e293b;white-space:nowrap}
+  .credit-total-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0 10px;margin-top:2px;font-size:13px;font-weight:800;color:#1e293b}
+  .credit-note{font-size:11.5px;color:#64748b;line-height:1.5;margin-top:9px;word-break:keep-all}
+
+  /* 기준 시트 */
+  .criteria-rerun{width:100%;border:1px solid #c7d2fe;background:#eef2ff;color:#3730a3;border-radius:10px;padding:8px 10px;font-size:12px;font-weight:800;min-height:38px;margin:0 0 9px}
+  .sheet .agchips{padding-bottom:5px}
+  .sheet .fgrid{gap:8px}
+
+  @media (min-width:900px){
+    #app{max-width:820px}
+    .sheet{max-width:600px}
+  }
 </style>
 </head>
 <body>
@@ -570,12 +711,17 @@
   function stageById(id){ var s=(S.data.stages||[]).filter(function(x){return x.id===id;}); return s[0]||null; }
   function statusChip(r){
     var cls = r.status==='pending'?'pending': r.status==='agreed'?'agreed': r.status==='conflict'?'conflict':'hold';
-    var label = r.status==='pending' ? ('승인 대기'+(r.pending_count?' '+r.pending_count+'건':'')) : r.status_label || r.status;
+    var label;
+    if(r.status==='pending') label='승인'+(r.pending_count?' '+r.pending_count:'');
+    else if(r.status==='agreed') label='합의';
+    else if(r.status==='conflict') label='미결'+(r.conflict_count?' '+r.conflict_count:'');
+    else label='보류';
     return '<span class="chip '+cls+'">'+esc(label)+'</span>';
   }
   function badgeHtml(badge){
-    var c = badge==='내 내부 AI' ? 'self' : badge==='사람' ? 'human' : badge==='시스템' ? 'sysb' : 'other';
-    return '<span class="badge '+c+'">'+esc(badge)+'</span>';
+    var c = (badge==='내 내부 AI'||badge==='내 AI') ? 'self' : badge==='사람' ? 'human' : badge==='시스템' ? 'sysb' : 'other';
+    var label = badge==='내 내부 AI' ? '내 AI' : badge==='상대 내부 AI' ? '상대 AI' : badge;
+    return '<span class="badge '+c+'">'+esc(label)+'</span>';
   }
   function creditNote(m){
     return (m && m.credit_preview && m.credit_preview.note) || E.CREDIT_PREVIEW_NOTE;
@@ -594,95 +740,145 @@
   }
 
   /* ---------------- HOME ---------------- */
+  function shortHeadline(r){
+    var h = r.headline || '';
+    return h.replace(/\s—\s(승인 대기(?:\s\d+건)?|보류\(반려\)|미결\s\d+건|합의 완료)$/, '');
+  }
   function renderHome(){
     var d = S.data, m = d.meta;
-    var selected = S.sel.ids;
+    var selected = S.sel.ids || [];
+    var app = document.getElementById('app');
+    app.classList.remove('room-mode');
+    document.body.classList.remove('sheet-open');
     var html = '';
-    html += '<div class="topbar"><h1>💬 AI 협업방</h1><span class="chip sim">'+(m.engine_mode==='llm'?'LLM 모드':'시뮬레이션 모드')+'</span><span class="sp"></span><a class="toplink" href="https://aidodo.kr/">aidodo.kr →</a></div>';
-    html += '<div class="pad" style="display:flex;flex-direction:column;gap:8px">';
-    html += '<div class="notice-source">'+esc(m.source_notice)+'</div>';
-    var cpH = (m.credit_preview && m.credit_preview.home_line) || E.CREDIT_PREVIEW_HOME;
-    html += '<div class="credit-home" id="creditPreviewHome" title="'+esc(creditNote(m))+'" data-est="1"><span aria-hidden="true">💳</span><span class="cb-line">'+esc(cpH)+'</span></div>';
-
-    /* 새 방 */
-    html += '<div class="card composer">';
-    html += '<div style="font-size:13px;font-weight:800;margin-bottom:6px">새 방 만들기 — 한 줄로 바로 시작</div>';
-    html += '<textarea id="topic" rows="2" maxlength="160" placeholder="예: 신년 모임 일정·장소·예산 조율">'+esc(S.sel.topic||'')+'</textarea>';
-    html += '<div class="quick">'
-      + '<button data-action="quick" data-t="2027년 1분기 오픈테스트 일정·예산 조율">오픈테스트 일정·예산</button>'
-      + '<button data-action="quick" data-t="신년 모임 일정·장소·예산 조율">신년 모임 일정·장소·예산</button>'
-      + '<button data-action="quick" data-t="사무실 인테리어 견적 비교">인테리어 견적 비교</button>'
+    html += '<div class="topbar home-top"><h1>AI 협업방</h1><span class="chip sim">'+(m.engine_mode==='llm'?'LLM':'시뮬레이션')+'</span><span class="sp"></span><a class="toplink" href="https://aidodo.kr/">aidodo.kr →</a></div>';
+    html += '<div class="home-body">';
+    html += '<div class="home-meta-row">'
+      + '<button class="meta-chip" data-action="open-sheet" data-kind="credit">💳 크레딧 미리보기</button>'
+      + '<span class="meta-chip plain" title="'+esc(m.source_notice)+'">정본 AIDODO DB</span>'
       + '</div>';
+
+    /* 새 방: 한 줄 주제 + 시작 */
+    html += '<div class="new-room">';
+    html += '<div class="new-room-row"><input id="topic" type="text" maxlength="160" autocomplete="off" placeholder="주제를 한 줄로 입력" value="'+esc(S.sel.topic||'')+'">'
+      + '<button class="start-inline" data-action="start"'+(selected.length<2?' disabled':'')+'>시작</button></div>';
     html += '<div class="stage-row">';
     (d.stages||[]).forEach(function(s){
       var on = S.sel.stage===s.id ? ' on':'';
       html += '<button class="stage'+on+'" data-action="stage" data-id="'+esc(s.id)+'" '+(s.disabled?'disabled':'')+'>'
-        + '<b>'+esc(s.label)+'</b><span>'+esc(s.desc||'')+'</span></button>';
+        + '<b>'+esc(String(s.label||'').replace(/\s*\([^)]*\)/g,'').trim())+'</b></button>';
     });
     html += '</div>';
-    var selNames = selected.map(function(id){ var a=agentById(id); return a?a.owner_name:id; }).join(', ');
-    html += '<details class="details" style="margin-top:8px;border-top:0;padding-top:0"><summary style="font-size:12.5px;color:#475569">👥 참여 명함 선택 — 현재 '+selected.length+'명: '+esc(selNames)+' ▾</summary>';
+    html += '<details class="details"><summary>👥 참여 명함 선택 — '+selected.length+'명 ▾</summary>';
     html += '<div class="parts">';
     (d.agents||[]).forEach(function(a){
       var on = selected.indexOf(a.internal_agent_id)>=0 ? ' on':'';
       var tags = '';
-      if(a.is_self) tags += '<span class="tag self">내 명함 · 내부 AI</span>';
-      if(!a.card_verified) tags += '<span class="tag test">테스트 시드</span>';
+      if(a.is_self) tags += '<span class="tag self">내 명함</span>';
+      if(!a.card_verified) tags += '<span class="tag test">테스트</span>';
       if(a.d_code) tags += '<span class="tag">'+esc(a.d_code)+'</span>';
       html += '<button class="part'+on+'" data-action="part" data-id="'+esc(a.internal_agent_id)+'" data-checked="'+(on?'1':'0')+'">'
         + '<span class="dot"></span>'+esc(a.owner_name)+' '+tags+'</button>';
     });
     html += '</div></details>';
-    html += '<button class="startbtn" data-action="start"'+(selected.length<2?' disabled':'')+'>AI끼리 조율 시작</button>';
-    /* 접힘: 기준 보기·수정 */
-    html += '<details class="details"><summary>⚙️ 참여자 기준 보기·수정 (접힘)</summary>';
-    html += '<div class="notice" style="margin:4px 0 2px">기준은 1:1 격리되어 각 내부 AI에만 적용됩니다. 기본값으로도 바로 시작됩니다.</div>';
+    html += '<details class="details"><summary>⚙️ 기준 보기·수정 ▾</summary>';
+    html += '<div class="notice" style="margin:4px 0 2px">기준은 참여자별 1:1 격리됩니다. 기본값으로도 바로 시작됩니다.</div>';
     (d.agents||[]).filter(function(a){return selected.indexOf(a.internal_agent_id)>=0;}).forEach(function(a){
-      var c = a.criteria;
+      var c = a.criteria || {};
       var bits = [];
       if(c.allowed_dates && c.allowed_dates.length) bits.push('일정 '+(c.allowed_dates.length)+'일');
       if(c.budget_cap_krw!=null) bits.push('예산 '+won(c.budget_cap_krw));
       if(c.approval_limit_krw!=null) bits.push('승인 '+won(c.approval_limit_krw));
       if(c.preferred_place) bits.push(c.preferred_place);
       html += '<div style="margin-top:8px"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><b style="font-size:13px">'+esc(a.owner_name)+'</b>'
-        + '<span class="notice" style="font-size:11.5px">'+esc(a.owner_title||'')+'</span>'
-        + '<button class="editlink" data-action="open-sheet" data-id="'+esc(a.internal_agent_id)+'">기준 수정</button></div>'
+        + '<button class="editlink" data-action="open-sheet" data-kind="criteria" data-id="'+esc(a.internal_agent_id)+'">기준 수정</button></div>'
         + '<div class="crit-mini">'+bits.map(function(b){return '<span>'+esc(b)+'</span>';}).join('')+'</div></div>';
     });
     html += '</details>';
     html += '</div>';
 
-    /* 방 목록 */
+    /* 방 목록: 카톡 채팅방 목록 */
     html += '<div class="sec-title">방 목록 <span class="count">'+(d.rooms||[]).length+'</span></div>';
     if(!(d.rooms||[]).length){ html += '<div class="empty">아직 방이 없습니다.</div>'; }
-    (d.rooms||[]).forEach(function(r){
-      var names = (r.participant_ids||[]).map(function(id){ var a=agentById(id); return a?a.owner_name:id; }).join(', ');
-      var cls = r.status==='pending' ? ' pending':'';
-      html += '<button class="room-item'+cls+'" data-action="open-room" data-id="'+esc(r.room_id)+'">'
-        + '<div class="r1"><span class="topic">'+esc(r.topic)+'</span>'+statusChip(r)+'</div>'
-        + '<div class="r2"><span>'+esc(r.preset_label||'사용자 방')+'</span><span>·</span><span>'+esc(names)+'</span></div>'
-        + '<div class="headline">'+esc(r.headline||'')+'</div>'
-        + '</button>';
-    });
-    html += '<div class="footnote">'+esc(m.proto_notice)+'</div>';
+    else {
+      html += '<div class="room-list">';
+      (d.rooms||[]).forEach(function(r){
+        var cls = r.status==='pending' ? ' pending':'';
+        html += '<button class="room-item'+cls+'" data-action="open-room" data-id="'+esc(r.room_id)+'">'
+          + '<div class="room-main"><span class="topic">'+esc(r.topic)+'</span>'
+          + '<span class="headline">'+esc(shortHeadline(r)||r.status_label||'')+'</span></div>'
+          + statusChip(r)+'</button>';
+      });
+      html += '</div>';
+    }
+    html += '<div class="footnote">시연용 테스트 데이터 · 계약·발주 아님</div>';
     html += '</div>';
     document.getElementById('app').innerHTML = html;
   }
 
   /* ---------------- ROOM ---------------- */
-  function bubbleHtml(msg){
-    if(msg.speaker_kind==='system'){
-      return '<div class="sys"><span>'+esc(msg.text)+'</span></div>';
+  function compactMoney(text){
+    return String(text).replace(/(\d{1,3}(?:,\d{3})+|\d+)원/g, function(_, num){
+      var n = Number(String(num).replace(/,/g,''));
+      if(!isFinite(n) || n < 10000) return num+'원';
+      var man = Math.round(n/1000)/10;
+      return man+'만원';
+    });
+  }
+  function cleanBubbleText(text){
+    var t = String(text||'');
+    var isDecl = /^「[^」]+」\s*전용 내부 AI입니다\./.test(t);
+    t = t.replace(/^「[^」]+」\s*전용 내부 AI입니다\.\s*주인 기준만 말씀드립니다\s*—\s*/, '');
+    if(isDecl){
+      var bits = [];
+      var md = t.match(/가능 일정 ([^,]+),/);
+      var mp = t.match(/장소 ([^,]+?) 선호/);
+      var mb = t.match(/예산 상한 ([0-9,]+원?)/);
+      var ma = t.match(/승인 한도 ([0-9,]+원?)/);
+      var mo = t.match(/제시 견적: (.+?) (\d[\d,]*원)(\/1인)? · 부가세 (포함|별도) · 유효기간 ([^ ]+) · 납기 ([^·]+?)(?: · 조건:.*)?$/);
+      if(md || mp) bits.push([md?'가능 '+md[1]:'', mp?mp[1]:''].filter(Boolean).join(' · '));
+      if(mb || ma) bits.push([mb?'예산 '+compactMoney(mb[1]):'', ma?'승인 한도 '+compactMoney(ma[1]):''].filter(Boolean).join(' · '));
+      if(mo) bits.push('견적 '+mo[1]+' '+compactMoney(mo[2])+(mo[3]||'')+' · 부가세 '+mo[4]+' · '+mo[5]+'까지 · '+mo[6]);
+      if(bits.length) return bits.join('\n');
     }
-    var isSelf = msg.badge==='내 내부 AI';
+    t = t.replace(/^교차 확인했습니다\s*—\s*/, '');
+    t = t.replace(/^\[주인 승인 항목\]\s*/, '승인 필요 · ');
+    t = t.replace(/^\[미결\]\s*/, '미결 · ');
+    t = t.replace(/^「[^」]+」\s*방을 열었습니다\.\s*참여:\s*/, '방 열었습니다 · ');
+    t = t.replace(/^(.+?) 내부 AI의 기준을 수정했습니다 — /, '$1 기준 수정 · ');
+    t = t.replace(/^(.+?)\s*님이\s*(승인|반려)했습니다\s*—\s*(.+?)\s*\(([^()]+)\)\s*·\s*기록\s+AR-TRACE-\d+.*$/, function(_, actor, verb, title, owner){
+      return (actor.indexOf('시연')>=0 ? '(시연) ' : '') + verb + ' · ' + title + ' · ' + owner;
+    });
+    t = t.replace(/\s*·\s*기록\s+AR-TRACE-\d+\s*\(시제품 로컬 기록\)/g, '');
+    t = t.replace(/ — 제 가능 일정에 있어 전원 합의됩니다\.?/g, ' 합의.');
+    t = t.replace(/ — 제 선호 장소 안입니다\.?/g, ' 합의.');
+    t = t.replace(/ — 제 선호 장소\([^)]*\)입니다 — 주인 승인 항목으로 올립니다\.?/g, ' → 주인 승인');
+    t = t.replace(/ — 제 승인 한도\([^)]+\) 밖이라 주인 승인 항목입니다\.?/g, ' → 주인 승인');
+    t = t.replace(/ — 제 승인 한도\([^)]+\) 이내입니다\.?/g, ' → 기준 이내');
+    t = t.replace(/ — 예산·승인 한도 이내입니다\.?/g, ' → 기준 이내');
+    t = t.replace(/ — 예산 상한을 초과해 미결로 둡니다\.?/g, ' → 미결');
+    t = t.replace(/가능 일정 교집합이 없습니다 — 일정은 미결로 둡니다\.?/g, '가능 일정 없음 → 미결');
+    t = t.replace(/제 견적은 [\s\S]+?입니다\.?\s*/g, '견적 유지. ');
+    t = t.replace(/\.\s*제 승인 한도 밖이라 제 판단으로 확정하지 않고\s*(.+?)\s*님께 올립니다\.?/g, ' · $1 님 승인 필요');
+    t = t.replace(/\.\s*제 기준 밖 일정이라\s*(.+?)\s*님 승인 없이는 확정하지 않습니다\.?/g, ' · $1 님 승인 필요');
+    t = t.replace(/\.\s*(.+?)\s*님 승인 없이는 확정하지 않습니다\.?/g, ' · $1 님 승인 필요');
+    t = t.replace(/\.\s*이건 합의로 적지 않고 주인 확인 항목으로 남깁니다\.?/g, ' · 주인 확인 필요');
+    t = t.replace(/^승인 필요 · 지출 승인 · ([0-9,]+원) — (.+?) 승인 한도 [0-9,]+원 초과 \(([^)]+)\)(?: — [^·]+)? · (.+?) 님 승인 필요$/, '승인 필요 · 지출 $1 · $2 한도 초과 ($3)');
+    t = t.replace(/^사람 메모 확인했습니다 — 「([\s\S]+?)」\.\s*제 주인 기준[\s\S]*$/, '확인했습니다 — 「$1」');
+    t = t.replace(/^사람 지시 (일정|예산|장소)\s*/, '$1 ');
+    return compactMoney(t.trim());
+  }
+  function bubbleHtml(msg){
+    if(msg.speaker_kind==='system') return '';
+    var isSelf = (msg.badge==='내 내부 AI'||msg.badge==='내 AI');
     var isHuman = msg.speaker_kind==='human';
     var cls = 'msg ' + (isHuman ? 'human right' : (isSelf ? 'right' : 'left'));
-    var lg = (msg.generator && msg.generator!=='sim') ? (' · '+(msg.generator==='llm'?'LLM':'LLM→시뮬')) : '';
-    var digest = msg.context_digest ? ' · 격리 ✓ '+esc(msg.context_digest.slice(0,6)) : '';
+    var text = cleanBubbleText(msg.text);
+    if(!text) return '';
+    var tip = (msg.ts||'') + (msg.context_digest ? ' · 격리 ✓ '+msg.context_digest.slice(0,6) : '');
     return '<div class="'+cls+'">'
       + '<div class="meta">'+badgeHtml(msg.badge)+(msg.owner_name?'<span class="who">'+esc(msg.owner_name)+'</span>':'')+'</div>'
-      + '<div class="bub">'+esc(msg.text)+'</div>'
-      + '<div class="foot">'+esc(msg.ts||'')+digest+lg+'</div>'
+      + '<div class="bub" title="'+esc(tip)+'">'+esc(text)+'</div>'
       + '</div>';
   }
 
@@ -780,33 +976,180 @@
 
   function renderRoom(){
     var room = S.room; if(!room) return renderHome();
+    var app = document.getElementById('app');
+    app.classList.add('room-mode');
+    var cp = (room.summary && room.summary.credit_preview) || {};
+    var total = cp.total_credits || 0;
+    var pend = room.pending_count || 0;
     var html = '<div class="room-wrap">';
-    html += '<div class="room-sticky">';
-    html += '<div class="room-head">'
-      + '<button class="back" data-action="home">← 목록</button>'
-      + '<div class="rt"><b>'+esc(room.topic)+'</b><small>'+esc(room.preset_label||'사용자 방')+' · 참여 '+room.participants.length+'명 · '+(room.run_seq>1?('재조율 #'+room.run_seq):'1차 조율')+'</small></div>'
-      + statusChip({status:room.status,status_label:room.status_label,pending_count:room.pending_count})
+    html += '<div class="chat-head">'
+      + '<button class="back-icon" data-action="home" aria-label="목록">←</button>'
+      + '<div class="room-title">'+esc(room.topic)+'</div>'
+      + statusChip({status:room.status,status_label:room.status_label,pending_count:room.pending_count,conflict_count:room.conflict_count})
       + '</div>';
-    html += topCard(room);
-    html += '</div>';
-    html += '<div class="timeline" id="timeline">';
+    html += '<div class="chat-timeline" id="timeline">';
+    html += '<div class="sys-line"><span>1:1 격리 · 시연 모드</span></div>';
     (room.messages||[]).forEach(function(m){ html += bubbleHtml(m); });
     html += '</div>';
-    html += '<div class="composer-bar">'
-      + '<div class="who-row"><span class="badge human">사람</span><b>이영도</b> 님이 이 방에 함께 입장해 있습니다 — 조율 중 끼어들어 방향·조건을 바꿀 수 있습니다.</div>'
-      + '<div class="row"><input type="text" id="noteInput" maxlength="300" placeholder="직접 말하기 — 예: 날짜는 1/16으로 맞춰 주세요 · 예산 400만 원까지">'
-      + '<button class="send" data-action="send-note">직접 말하기</button></div>'
-      + '<div class="tools"><button class="toolbtn" data-action="open-sheet">⚙️ 내부 AI 기준 수정</button>'
-      + '<button class="toolbtn" data-action="rerun">🔁 지금 기준으로 다시 조율</button></div>'
+    html += '<div class="chat-composer">'
+      + '<div class="tool-chips">'
+      + '<button class="tool-chip'+(pend?' attention':'')+'" data-action="open-sheet" data-kind="summary">📋 요약·승인'+(pend?' <span class="nbadge">'+pend+'</span>':'')+'</button>'
+      + '<button class="tool-chip" data-action="open-sheet" data-kind="compare">📊 비교표</button>'
+      + '<button class="tool-chip" data-action="open-sheet" data-kind="credit">💳 '+total+'크레딧 <span class="free">시연 무료</span></button>'
+      + '<button class="tool-chip" data-action="open-sheet" data-kind="criteria">⚙️ 기준</button>'
+      + '</div>'
+      + '<div class="chat-input-row"><input type="text" id="noteInput" maxlength="300" autocomplete="off" placeholder="메시지 입력..." aria-label="메시지 입력">'
+      + '<button class="send" data-action="send-note">전송</button></div>'
+      + '<div class="demo-foot">시연용 · 계약·발주 아님</div>'
       + '</div>';
     html += '</div>';
-    document.getElementById('app').innerHTML = html;
-    window.scrollTo(0,0);
+    app.innerHTML = html;
+    if(!S.sheet) document.body.classList.remove('sheet-open');
+    var tl = document.getElementById('timeline');
+    if(tl){
+      if(S.scrollBottom){ tl.scrollTop = tl.scrollHeight; S.scrollBottom = false; }
+      else tl.scrollTop = 0;
+    }
   }
 
-  /* ---------------- 기준 수정 시트 ---------------- */
+  /* ---------------- 바텀시트: 요약·승인 / 비교표 / 크레딧 / 기준 ---------------- */
+  function sheetShell(title, body){
+    return '<div class="sheet-bg" data-action="sheet-bg"><div class="sheet" role="dialog" aria-modal="true">'
+      + '<div class="sheet-handle"></div>'
+      + '<div class="sheet-head"><h2>'+esc(title)+'</h2><button class="sheet-close" data-action="sheet-close" aria-label="닫기">✕</button></div>'
+      + body + '</div></div>';
+  }
+  function badgeShort(b){ return b==='내 내부 AI' ? '내 AI' : b==='상대 내부 AI' ? '상대 AI' : (b||''); }
+  function creditRow(label, value){
+    return '<div class="credit-row"><span>'+esc(label)+'</span><b>'+esc(value)+'</b></div>';
+  }
+  function cmpKv(label, value){
+    return '<div class="cmp-kv"><small>'+esc(label)+'</small><b>'+esc(value||'-')+'</b></div>';
+  }
   function renderSheet(){
     var sh = S.sheet; if(!sh) return '';
+    var kind = sh.kind || 'criteria';
+    if(kind==='summary') return summarySheet();
+    if(kind==='compare') return compareSheet();
+    if(kind==='credit') return creditSheet();
+    return criteriaSheet(sh);
+  }
+  function summarySheet(){
+    var room = S.room; if(!room) return '';
+    var s = room.summary || {}, m = S.data.meta;
+    var h = '';
+    h += '<div class="sheet-legal">⚠ '+esc(m.legal_notice)+'</div>';
+    h += '<div class="sheet-source">'+esc(m.source_notice)+'</div>';
+    h += '<div class="sheet-headline">'+esc(s.headline||'')+'</div>';
+    if((s.items||[]).length){
+      h += '<div class="items">';
+      (s.items||[]).forEach(function(it){
+        var cls = it.state==='agreed'?'agreed': it.state==='approval'?'approval': it.state==='provisional'?'provisional':'conflict';
+        h += '<span class="it '+cls+'"><b>'+esc(it.label)+'</b>'+esc(it.value)+'</span>';
+      });
+      h += '</div>';
+    }
+    if(s.directive && s.directive.label && s.directive.kind!=='note'){
+      h += '<div style="margin-top:7px"><span class="it provisional"><b>🙋 사람 직접 지시</b>'+esc(s.directive.label)+'</span></div>';
+    }
+    h += '<div class="sheet-reason"><b>판단 이유</b>'+esc(judgeReason(room))+'</div>';
+
+    var aprs = s.approvals || [];
+    if(aprs.length){
+      h += '<div class="sheet-sec-title">승인 필요</div>';
+      aprs.forEach(function(a){
+        h += '<div class="apr-card"><div class="apr-title">'+esc(a.title)+' · '+esc(a.owner_name)+'</div>'
+          + '<div class="apr-reason">'+esc(a.reason)+'</div>';
+        if(a.status==='pending'){
+          var pre = a.is_self_owner ? '' : '(시연) ';
+          h += '<div class="apr-actions">'
+            + '<button class="btn-approve" data-action="decide" data-aid="'+esc(a.approval_id)+'" data-d="approved">'+pre+'승인</button>'
+            + '<button class="btn-reject" data-action="decide" data-aid="'+esc(a.approval_id)+'" data-d="rejected">반려</button>'
+            + '</div>';
+        } else if(a.status==='approved'){
+          h += '<span class="decided">승인됨 · '+esc(a.trace_id||'')+'</span>';
+        } else {
+          h += '<span class="decided rej">반려됨</span>';
+        }
+        h += '</div>';
+      });
+    }
+    if((s.conflicts||[]).length){
+      h += '<div class="sheet-sec-title">미결</div>';
+      (s.conflicts||[]).forEach(function(c){
+        h += '<div class="conflict"><b>미결 · '+esc(c.title)+'</b>'+esc(c.detail)+'</div>';
+      });
+    }
+    h += '<div class="sheet-close-row"><button data-action="sheet-close">닫기</button></div>';
+    return sheetShell('📋 요약·승인', h);
+  }
+  function compareSheet(){
+    var room = S.room; if(!room) return sheetShell('📊 비교표', '<div class="empty">비교할 견적이 없습니다.</div>');
+    var rows = (room.summary && room.summary.compare) || [];
+    var h = '';
+    if(!rows.length) h += '<div class="empty">비교할 견적이 없습니다.</div>';
+    else {
+      h += '<div class="sheet-source">유효기간 · 납기 · 부가세 포함 조건을 한눈에 비교합니다.</div>';
+      h += '<div class="cmp-list">';
+      rows.forEach(function(r){
+        var vc = r.tone==='ok'?'ok':r.tone==='warn'?'warn':r.tone==='bad'?'bad':'';
+        var bcls = (r.badge==='내 내부 AI'||r.badge==='내 AI') ? '' : ' other';
+        var isOffer = r.kind==='offer';
+        var grid = isOffer
+          ? cmpKv('금액',r.amount)+cmpKv('부가세',r.vat)+cmpKv('유효기간',r.valid_until)+cmpKv('납기',r.lead_time)
+          : cmpKv('승인 한도',r.amount)+cmpKv('제시 견적','없음');
+        h += '<div class="cmp-card">'
+          + '<div class="cc-top"><div class="cc-who"><b>'+esc(r.owner)+'</b>'
+          + (r.d_code?'<small>'+esc(r.d_code)+'</small>':'')
+          + '<span class="cmp-inline-badge'+bcls+'">'+esc(badgeShort(r.badge))+'</span></div>'
+          + '<span class="cc-verdict '+vc+'">판정 · '+esc(r.verdict||'')+'</span></div>'
+          + '<div class="cc-item">'+esc(r.item)+'</div>'
+          + (r.condition?'<div class="cc-cond">'+esc(r.condition)+'</div>':'')
+          + '<div class="cmp-grid">'+grid+'</div>'
+          + '</div>';
+      });
+      h += '</div>';
+    }
+    h += '<div class="sheet-close-row"><button data-action="sheet-close">닫기</button></div>';
+    return sheetShell('📊 비교표', h);
+  }
+  function creditSheet(){
+    var room = S.room;
+    var cp = (room && room.summary && room.summary.credit_preview) || null;
+    var h = '';
+    if(cp){
+      var total = cp.total_credits || 0;
+      var by = {};
+      (cp.lines||[]).forEach(function(l){ by[l.key]=l; });
+      var unit = cp.unit_krw_est || E.CREDIT_UNIT_KRW_EST || 100;
+      h += '<div class="credit-top"><span class="credit-total">'+total+'크레딧</span><span class="credit-free">시연 무료</span></div>';
+      h += '<div class="credit-rows">'
+        + creditRow('대화', '0크레딧')
+        + creditRow('실패·미응답', '0크레딧')
+        + creditRow('비교표', (by.compare_table ? by.compare_table.credits : 0)+'크레딧')
+        + creditRow('견적 응답'+(by.quote_response?' · '+by.quote_response.count+'곳':''), (by.quote_response ? by.quote_response.credits : 0)+'크레딧')
+        + creditRow('승인'+(by.approval?' · '+by.approval.count+'건':''), (by.approval ? by.approval.credits : 0)+'크레딧')
+        + '</div>';
+      h += '<div class="credit-total-row"><span>합계(추정)</span><span>'+total+'크레딧 · '+esc(won(total*unit))+'</span></div>';
+      h += '<div class="credit-note">'+esc(cp.note || E.CREDIT_PREVIEW_NOTE)+'</div>';
+      h += '<div class="credit-note">1크레딧='+unit+'원(추정) · 실제 결제는 없으며, 끝난 결과 단위로만 차감하는 방식 미리보기입니다.</div>';
+    } else {
+      var m = S.data.meta.credit_preview || {};
+      h += '<div class="credit-top"><span class="credit-total">미리보기</span><span class="credit-free">시연 무료</span></div>';
+      h += '<div class="credit-rows">'
+        + creditRow('대화', '0크레딧')
+        + creditRow('실패·미응답', '0크레딧')
+        + creditRow('비교표', '50크레딧')
+        + creditRow('견적 응답', '20크레딧 · 1곳당')
+        + creditRow('승인', '20크레딧 · 1건당')
+        + '</div>';
+      h += '<div class="credit-note">'+esc(m.note || E.CREDIT_PREVIEW_NOTE)+'</div>';
+      h += '<div class="credit-note">1크레딧='+esc(m.unit_krw_est||100)+'원(추정) · 실제 과금은 없으며, 끝난 결과 단위로만 차감하는 방식 미리보기입니다.</div>';
+    }
+    h += '<div class="sheet-close-row"><button data-action="sheet-close">닫기</button></div>';
+    return sheetShell('💳 크레딧', h);
+  }
+  function criteriaSheet(sh){
     var room = S.room;
     var plist = room ? room.participants : (S.data.agents||[]).filter(function(a){return (S.sel.ids||[]).indexOf(a.internal_agent_id)>=0;});
     if(!sh.agentId && plist.length) sh.agentId = plist[0].internal_agent_id;
@@ -821,16 +1164,16 @@
     var selDates = sh.draft ? sh.draft.allowed_dates : (c.allowed_dates||[]);
     var val = sh.draft || c;
 
-    var h = '<div class="sheet-bg" data-action="sheet-bg"><div class="sheet" data-stop="1">';
-    h += '<h2>⚙️ 기준 수정 — 참여자 선택</h2>';
+    var h = '';
     h += '<div class="rule-note">🔒 기준 변경은 주인 승인 후에만 반영됩니다.</div>';
-    h += '<div class="sub">기준은 1:1 격리되어 그 참여자의 전용 내부 AI에만 적용됩니다. 다른 참여자 AI에는 보이지 않습니다.</div>';
+    if(room) h += '<button class="criteria-rerun" data-action="rerun">🔁 지금 기준으로 다시 조율</button>';
+    h += '<div class="sub">기준은 1:1 격리되어 그 참여자의 전용 AI에만 적용됩니다.</div>';
     h += '<div class="agchips">';
     plist.forEach(function(p){
-      h += '<button class="agchip'+(p.internal_agent_id===ag.internal_agent_id?' on':'')+'" data-action="sheet-pick" data-id="'+esc(p.internal_agent_id)+'">'+esc(p.owner_name)+' · '+(p.badge||'')+'</button>';
+      h += '<button class="agchip'+(p.internal_agent_id===ag.internal_agent_id?' on':'')+'" data-action="sheet-pick" data-id="'+esc(p.internal_agent_id)+'">'+esc(p.owner_name)+' · '+esc(badgeShort(p.badge||''))+'</button>';
     });
     h += '</div>';
-    h += '<div style="margin-top:8px;font-size:12.5px;color:#334155"><b>'+esc(ag.owner_name)+'</b> '+esc(ag.owner_title||'')+' <span class="chip '+(ag.is_self?'agreed':'sim')+'">'+esc(ag.badge||'')+'</span></div>';
+    h += '<div style="margin-top:8px;font-size:12.5px;color:#334155"><b>'+esc(ag.owner_name)+'</b> '+esc(ag.owner_title||'')+' <span class="chip '+(ag.is_self?'agreed':'sim')+'">'+esc(badgeShort(ag.badge||''))+'</span></div>';
     h += '<div class="fgrid">'
       + field('budget_cap_krw','예산 상한 (원)', val.budget_cap_krw, '제한 없음')
       + field('approval_limit_krw','승인 한도 (원)', val.approval_limit_krw, '한도 없음')
@@ -847,8 +1190,7 @@
       + '</div>';
     h += '<div class="actions"><button class="cancel" data-action="sheet-close">취소</button>'
       + '<button class="save" data-action="sheet-save">저장하고 다시 조율</button></div>';
-    h += '</div></div>';
-    return h;
+    return sheetShell('⚙️ 기준', h);
   }
   function field(key, label, value, ph, type, full){
     return '<label'+(full?' class="full"':'')+'>'+esc(label)+'<input data-k="'+esc(key)+'" type="'+(type||'number')+'" inputmode="'+(type==='text'?'text':'numeric')+'" value="'+esc(value==null?'':value)+'" placeholder="'+esc(ph||'')+'"></label>';
@@ -856,9 +1198,10 @@
 
   function drawSheetOnly(){
     var old = document.getElementById('sheetWrap'); if(old) old.remove();
-    if(!S.sheet) return;
+    if(!S.sheet){ document.body.classList.remove('sheet-open'); return; }
     var div = document.createElement('div'); div.id='sheetWrap'; div.innerHTML = renderSheet();
     document.body.appendChild(div);
+    document.body.classList.add('sheet-open');
   }
   function refreshData(){ S.data = loadInitial(); }
   function refreshAfterChange(){
@@ -872,7 +1215,6 @@
     if(!t) return;
     var act = t.getAttribute('data-action');
     if(act==='sheet-bg' && ev.target===t){ S.sheet=null; drawSheetOnly(); return; }
-    if(t.closest('.sheet') && act!=='sheet-pick' && act!=='date-chip' && act!=='sheet-close' && act!=='sheet-save') return;
 
     if(act==='quick'){ S.sel.topic = t.getAttribute('data-t'); var ta=document.getElementById('topic'); if(ta){ ta.value=S.sel.topic; } return; }
     if(act==='stage'){
@@ -898,23 +1240,27 @@
         var rid = createRoom(S.state, topic, S.sel.ids, st2?st2.id:null, st2?st2.label:null, 0, E.SELF_OWNER);
         saveStore();
         refreshAfterChange();
-        S.room = buildRoomDetail(S.state, rid); S.view='room'; S.openTable=false;
+        S.room = buildRoomDetail(S.state, rid); S.view='room'; S.openTable=false; S.scrollBottom=false;
         sessionStorage.setItem('acr_view','room');
-        renderRoom(); toast('조율 완료 — 타임라인을 확인하세요');
+        try{ history.replaceState(null,'',location.pathname); }catch(e){}
+        renderRoom(); toast('조율 완료');
       }catch(e){ toast('실패: '+e.message); renderHome(); }
       return;
     }
     if(act==='open-room'){
       var rid2 = t.getAttribute('data-id');
       try{
-        S.room = buildRoomDetail(S.state, rid2); S.view='room'; S.openTable=false;
+        S.room = buildRoomDetail(S.state, rid2); S.view='room'; S.openTable=false; S.scrollBottom=false;
         sessionStorage.setItem('acr_view','room');
+        try{ history.replaceState(null,'',location.pathname); }catch(e){}
         renderRoom();
       }catch(e){ toast('실패: '+e.message); }
       return;
     }
     if(act==='home'){
-      S.view='home'; S.room=null; sessionStorage.setItem('acr_view','home');
+      S.view='home'; S.room=null; S.sheet=null; drawSheetOnly();
+      sessionStorage.setItem('acr_view','home');
+      try{ history.replaceState(null,'',location.pathname+'#home'); }catch(e){}
       refreshData(); renderHome(); return;
     }
     if(act==='toggle-table'){ S.openTable = !S.openTable; renderRoom(); return; }
@@ -926,7 +1272,9 @@
         saveStore();
         refreshAfterChange();
         S.room = buildRoomDetail(S.state, S.room.room_id);
+        S.scrollBottom = true;
         renderRoom();
+        if(S.sheet) drawSheetOnly();
         toast(dec==='approved'?'승인 기록을 남겼습니다 ('+tid+')':'반려 기록을 남겼습니다');
       }catch(e){ toast('실패: '+e.message); renderRoom(); }
       return;
@@ -940,7 +1288,8 @@
         saveStore();
         refreshAfterChange();
         S.room = buildRoomDetail(S.state, ridN);
-        renderRoom(); toast('사람 직접 발언을 반영해 다시 조율했습니다');
+        S.scrollBottom = true;
+        renderRoom(); toast('메시지를 반영해 다시 조율했습니다');
       }catch(e){ toast('실패: '+e.message); }
       return;
     }
@@ -953,11 +1302,13 @@
         saveStore();
         refreshAfterChange();
         S.room = buildRoomDetail(S.state, ridR);
+        S.scrollBottom = true;
+        S.sheet = null; drawSheetOnly();
         renderRoom(); toast('현재 기준으로 다시 조율했습니다');
       }catch(e){ toast('실패: '+e.message); renderRoom(); }
       return;
     }
-    if(act==='open-sheet'){ S.sheet = {agentId: t.getAttribute('data-id')||null}; drawSheetOnly(); return; }
+    if(act==='open-sheet'){ S.sheet = {kind: t.getAttribute('data-kind')||'criteria', agentId: t.getAttribute('data-id')||null}; drawSheetOnly(); return; }
     if(act==='sheet-close'){ S.sheet=null; drawSheetOnly(); return; }
     if(act==='sheet-pick'){ S.sheet.agentId = t.getAttribute('data-id'); S.sheet.draft = null; drawSheetOnly(); return; }
     if(act==='date-chip'){
@@ -1018,9 +1369,10 @@
       var st = S.data.stages && S.data.stages[0];
       S.sel.stage = st ? st.id : null;
       S.sel.ids = st ? (st.participant_ids||[]).slice() : [];
-      S.sel.topic = st ? (st.default_topic||'') : '';
+      S.sel.topic = '';
       var lastView = null;
       try{ lastView = sessionStorage.getItem('acr_view'); }catch(e){}
+      if(location.hash==='#home') lastView = 'home';
       if(S.data.room && lastView !== 'home'){ S.room = S.data.room; S.view='room'; }
       if(S.view==='room') renderRoom(); else renderHome();
     }catch(e){
