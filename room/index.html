@@ -1755,34 +1755,41 @@
       saveStore();
     }
     var ctl = null, to = null;
-    try{ ctl = new AbortController(); to = setTimeout(function(){ try{ ctl.abort(); }catch(e){} }, 25000); }catch(e){}
-    try{
-      fetch(PANC_ASK_URL, {
-        method:'POST', headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({ cardId: responder.panc_card_id, message: txt, sessionKey: room.panc_session_key, lang:'ko' }),
-        signal: ctl ? ctl.signal : undefined
-      }).then(function(res){
-        return res.json().catch(function(){ return null; }).then(function(j){ return {status: res.status, json: j}; });
-      }).then(function(r){
+    var retried = 0; /* 서버 앞단 502·네트워크 순단만 1번 재시도(판크 응답 JSON이 없는 경우) */
+    function attempt(){
+      try{
+        ctl = new AbortController();
+        to = setTimeout(function(){ try{ ctl.abort(); }catch(e){} }, 25000);
+        fetch(PANC_ASK_URL, {
+          method:'POST', headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({ cardId: responder.panc_card_id, message: txt, sessionKey: room.panc_session_key, lang:'ko' }),
+          signal: ctl ? ctl.signal : undefined
+        }).then(function(res){
+          return res.json().catch(function(){ return null; }).then(function(j){ return {status: res.status, json: j}; });
+        }).then(function(r){
+          if(to) clearTimeout(to);
+          var j = r.json;
+          if(r.status === 200 && j && j.ok && j.reply){
+            finish(String(j.reply).slice(0, 1200), 'panc', null);
+            return;
+          }
+          if(!j && retried < 1){ retried += 1; setTimeout(attempt, 1200); return; }
+          var code = (j && (j.error || '')) || ('http_' + r.status);
+          var det = (j && j.detail) || '';
+          var why = code === 'rate_limited' ? '요청이 잠시 몰림' : code === 'panc_human_check' ? '사람 확인 요청' : (det || code);
+          finish(localReply(responder, txt), 'local', why);
+        }).catch(function(err){
+          if(to) clearTimeout(to);
+          if(err && err.name === 'AbortError'){ finish(localReply(responder, txt), 'local', '응답 시간 초과'); return; }
+          if(retried < 1){ retried += 1; setTimeout(attempt, 1200); return; }
+          finish(localReply(responder, txt), 'local', '네트워크 연결 실패');
+        });
+      }catch(e){
         if(to) clearTimeout(to);
-        var j = r.json;
-        if(r.status === 200 && j && j.ok && j.reply){
-          finish(String(j.reply).slice(0, 1200), 'panc', null);
-          return;
-        }
-        var code = (j && (j.error || '')) || ('http_' + r.status);
-        var det = (j && j.detail) || '';
-        var why = code === 'rate_limited' ? '요청이 잠시 몰림' : code === 'panc_human_check' ? '사람 확인 요청' : (det || code);
-        finish(localReply(responder, txt), 'local', why);
-      }).catch(function(err){
-        if(to) clearTimeout(to);
-        var why = (err && err.name === 'AbortError') ? '응답 시간 초과' : '네트워크 연결 실패';
-        finish(localReply(responder, txt), 'local', why);
-      });
-    }catch(e){
-      if(to) clearTimeout(to);
-      finish(localReply(responder, txt), 'local', '연결 실패');
+        finish(localReply(responder, txt), 'local', '연결 실패');
+      }
     }
+    attempt();
   }
   function directTalk(rawText){
     var inp = document.getElementById('noteInput');
