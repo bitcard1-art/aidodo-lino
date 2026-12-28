@@ -5,14 +5,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>도도 오피스 · DODO OFFICE — 🏛️ 도도 광장 · CS에서 영업, 협의·기록·결재·TRACE까지 | AIDODO</title>
-<meta name="description" content="도도 오피스(DODO OFFICE)는 AIDODO의 독립 업무 오피스입니다. CS·영업에서 넘어온 일이 판크(PANC)·PPR·Agent Hub·TRACE를 거쳐 🏛️ 도도 광장과 결재함으로 이어지는 전 과정을 한 화면에서 확인하고, 판크 AI에 일을 넘겨 도도 광장 기록으로 자동 적재합니다.">
+<meta name="description" content="도도 오피스(DODO OFFICE)는 AIDODO의 독립 업무 오피스입니다. CS·영업에서 넘어온 일이 판크(PANC · 공개 명함 창구)·PPR·Agent Hub·TRACE를 거쳐 🏛️ 도도 광장과 결재함으로 이어지는 전 과정을 한 화면에서 확인하고, 마이도도(MyDODO)에게 일을 넘겨 도도톡·도도 광장 기록으로 잇습니다.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://aidodo.kr/office/">
 <meta name="theme-color" content="#0F172A">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AIDODO · 도도 오피스">
 <meta property="og:title" content="도도 오피스 — CS·영업에서 오피스까지 한 줄기로">
-<meta property="og:description" content="CS·영업 유입 → 판크·피클 전달 → 🏛️ 도도 광장 → 결재함·TRACE. AIDODO 도도 오피스에서 전체 흐름을 직접 확인하세요.">
+<meta property="og:description" content="CS·영업 유입 → 마이도도 연결 → 도도톡 · 🏛️ 도도 광장 → 결재함·TRACE. AIDODO 도도 오피스에서 전체 흐름을 직접 확인하세요.">
 <meta property="og:url" content="https://aidodo.kr/office/">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -418,39 +418,6 @@
   .wl-event.opened{border-left-color:var(--navy);background:var(--soft)}
   .wl-event.opinion{border-left-color:var(--accent)}
   .wl-event.status{border-left-color:var(--ok);background:#F7FCFB}
-  .wl-event.rsi{border-left-color:#7C5CBF;background:#FAF8FF}
-  .wl-badges .badge.rsi{background:#F1ECFF;color:#5B3E86}
-  .wl-rsi-box{margin-top:12px;border:1px solid #DDD3F5;border-radius:12px;padding:11px;background:#FBFAFF}
-  .wl-rsi-box .wl-consult-cta input,.wl-rsi-box .wl-consult-cta select{flex:1 1 140px;min-width:0;font-family:inherit;font-size:12.5px;border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#fff}
-  .wl-rsi-sum{display:flex;flex-wrap:wrap;gap:5px 8px;align-items:center;font-size:12px;color:var(--slate)}
-  .wl-rsi-sum b{color:var(--ink)}
-  .rsi-item{border-bottom:1px solid var(--line-2);padding:13px 14px}
-  .rsi-item:last-child{border-bottom:0}
-  .rsi-badges{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
-  .rsi-badges .badge{display:inline-flex;align-items:center;font-size:10.5px;font-weight:750;border-radius:999px;padding:2px 8px;background:var(--soft);color:var(--muted);border:1px solid var(--line)}
-  .rsi-badges .badge.awaiting_chair{background:#F1EFFB;color:#463A8C}
-  .rsi-badges .badge.applied{background:var(--ok-soft);color:var(--ok)}
-  .rsi-badges .badge.hold{background:#FFF5E6;color:#9A6212}
-  .rsi-badges .badge.rejected{background:#FDECEA;color:#A3342B}
-  .rsi-badges .badge.proposed{background:#EEF3FE;color:#1F3FA0}
-  .rsi-badges .badge.chair{background:#F1EFFB;color:#463A8C}
-  .rsi-badges .badge.score{background:#F4F0FA;color:#5B3E86}
-  .rsi-badges .badge.step{background:#EAF6F4;color:#0F5F58}
-  .rsi-title{font-size:13.5px;font-weight:800;color:var(--ink);overflow-wrap:anywhere}
-  .rsi-sum{font-size:12px;color:var(--slate);margin-top:4px;white-space:pre-wrap;overflow-wrap:anywhere}
-  .rsi-crit{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
-  .rsi-crit span{font-size:10.5px;font-weight:700;color:#5B3E86;background:#F1ECFF;border-radius:999px;padding:2px 8px}
-  .rsi-meta{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-size:11px;color:var(--muted)}
-  .rsi-act{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;align-items:center}
-  .rsi-act input{flex:1 1 130px;min-width:0;font-family:inherit;font-size:12px;border:1px solid var(--line);border-radius:9px;padding:7px 9px}
-  .rsi-act .btn{font-size:11.5px;padding:6px 10px}
-  .rsi-flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11.5px;font-weight:700;color:var(--muted);padding:12px 14px 0}
-  .rsi-flow span{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
-  @media (max-width:719px){
-    .rsi-item{padding:12px 12px}
-    .rsi-act .btn{flex:1 1 auto}
-    .rsi-flow{font-size:11px;padding:10px 12px 0}
-  }
   .wl-event .who{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-bottom:3px;font-size:11px;color:var(--muted)}
   .wl-event .who b{font-size:11.5px;color:var(--ink)}
   .wl-event .who .st{font-size:9.5px;padding:1px 6px}
@@ -467,6 +434,30 @@
     .plaza-tabs{padding:10px 12px 0}
     .plaza-tab{font-size:12px;padding:6px 10px}
     .wl-consult-cta .btn{flex:1 1 auto}
+  }
+  /* ── DODO HADES · 판크↔마이도도 단방향 Push · 도도톡 승격 ── */
+  .hades-card{margin:0 0 14px}
+  .hades-card summary{cursor:pointer;padding:13px 16px;font-size:14px;font-weight:800;list-style:none;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+  .hades-card summary::-webkit-details-marker{display:none}
+  .hades-card summary:after{content:"펼치기 ▾";margin-left:auto;font-size:11px;font-weight:700;color:var(--muted-2)}
+  .hades-card[open] summary:after{content:"접기 ▴"}
+  .hades-card .hades-body{padding:0 16px 15px;border-top:1px solid var(--line-2);font-size:12.5px;color:var(--slate)}
+  .hades-card .hint{font-size:12px;color:var(--muted);margin:10px 0 0;line-height:1.55}
+  .hades-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 0}
+  .hades-step{border:1px solid var(--line-2);border-radius:11px;padding:9px 11px;background:var(--soft);font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+  .hades-step b{display:block;font-size:12.5px;color:var(--ink);margin-bottom:2px}
+  .run-cols{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 0}
+  .run-cols span{font-size:10.5px;font-weight:700;color:var(--slate);background:var(--soft-2);border:1px solid var(--line);border-radius:999px;padding:2px 8px}
+  .sync-card .hint,.talk-card .hint{font-size:12.5px;color:var(--slate);line-height:1.6}
+  .sync-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .sync-col{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.55;overflow-wrap:anywhere;color:var(--slate)}
+  .sync-col.ok{background:var(--ok-soft);border-color:#CDE8E2}
+  .sync-col.no{background:var(--bad-soft);border-color:#F0D3CE}
+  .sync-col b{display:block;font-size:12.5px;margin-bottom:5px;color:var(--ink)}
+  .sync-col ol{margin:0;padding-left:18px}
+  .sync-col li{margin:0 0 3px}
+  @media (max-width:719px){
+    .hades-grid,.sync-cols{grid-template-columns:1fr}
   }
 </style>
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/aidodo-favicon-64.png">
@@ -506,7 +497,7 @@
     <a class="rail-a" href="#pipeline"><b>0</b><span>연결 흐름</span></a>
     <a class="rail-a" href="#collab"><b>1</b><span>🏛️ 도도 광장 · 타임라인</span></a>
     <a class="rail-a" href="#worklog"><b>2</b><span>🏛️ 도도 광장 · 협의·기록</span><span class="rail-new">TRACE</span></a>
-    <a class="rail-a" href="#dispatch"><b>3</b><span>외부 일 → 판크·피클</span></a>
+    <a class="rail-a" href="#dispatch"><b>3</b><span>외부 일 → 마이도도</span></a>
     <a class="rail-a" href="#hr"><b>4</b><span>HR · 인사</span></a>
     <a class="rail-a" href="#finance"><b>5</b><span>Finance · 재무</span></a>
     <a class="rail-a" href="#governance"><b>6</b><span>결재함 · TRACE</span></a>
@@ -514,6 +505,7 @@
     <a class="rail-a" href="https://aidodo.kr/"><span>AIDODO 허브</span></a>
     <a class="rail-a" href="https://cs.aidodo.kr/"><span>통합 고객센터</span></a>
     <a class="rail-a" href="https://b2b.aidodo.kr/"><span>B2B 무역</span></a>
+    <a class="rail-a" href="https://dodotalk.aidodo.kr/"><span>💬 도도톡</span></a>
   </nav>
   <div class="rail-foot">AIDODO의 독립 업무 오피스<br>🏛️ 도도 광장 · AIDODO TRACE</div>
 </aside>
@@ -524,14 +516,16 @@
     <p class="kicker">AIDODO · DODO OFFICE · 🏛️ 도도 광장</p>
     <h1>CS·영업에서 <em>🏛️ 도도 광장</em>까지 —<br>일이 흘러가는 길을 한 화면에서 확인합니다</h1>
     <p class="lede">
-      고객센터(CS)와 영업(B2B)에서 시작된 일이 <b>판크(PANC)</b>의 명함 AI와 <b>피클</b>을 거쳐
-      <b>🏛️ 도도 광장</b>에 쌓이고, 돈·법률이 걸린 건은 <b>결재함</b>과 <b>TRACE</b>로 이어집니다.
-      도도 오피스는 AIDODO 11대 플랫폼·판크 276명 패밀리가 일하는 전 과정을 직접 눌러 보고 확인하는 독립 업무 오피스입니다.
+      고객센터(CS)와 영업(B2B)에서 시작된 일이 <b>판크(PANC · 공개 명함 창구)</b> → <b>마이도도(MyDODO · 1:1 내 AI)</b> → <b>도도톡(DODO Talk · 사람·마이도도 협업 톡방)</b>을 거쳐
+      <b>🏛️ 도도 광장</b>에 사건 카드로 쌓이고, 돈·법률이 걸린 건은 <b>결재함</b>과 <b>TRACE</b>로 이어집니다.
+      도도 오피스는 AIDODO 11대 플랫폼과 핵심 100명 · 대기석 176명(총 276명, 판크 명함 1장 = 마이도도 1개)이 일하는 전 과정을 직접 눌러 보고 확인하는 독립 업무 오피스입니다.
     </p>
     <div class="hero-meta">
-      <span class="chip panc">PANC · 명함 AI 협업</span>
+      <span class="chip panc">PANC · 공개 명함 창구</span>
+      <span class="chip dodo">MyDODO · 1:1 내 AI</span>
+      <span class="chip dodo">💬 도도톡 · 협업 톡방</span>
       <span class="chip ppr">PPR · 의도·맥락·권한</span>
-      <span class="chip hub">AIDODO · 11대 플랫폼 · 판크 276명 패밀리</span>
+      <span class="chip hub">AIDODO · 11대 플랫폼 · 핵심 100명 · 대기석 176명</span>
       <span class="chip trace">TRACE · 게이트·6단계 기록</span>
       <span class="chip dodo">도도 오피스 · 🏛️ 도도 광장·결재</span>
     </div>
@@ -545,20 +539,20 @@
     <div class="pipe-grid" id="pipeGrid" aria-live="polite">
       <div class="stage"><div class="no">STEP 1</div><div class="lb">CS 접수</div><div class="ct">—</div><div class="md AGENT_HUB">Agent Hub</div></div>
       <div class="stage"><div class="no">STEP 2</div><div class="lb">영업 기회</div><div class="ct">—</div><div class="md AGENT_HUB">Agent Hub</div></div>
-      <div class="stage"><div class="no">STEP 3</div><div class="lb">판크·피클 전달</div><div class="ct">—</div><div class="md PANC">PANC</div></div>
+      <div class="stage"><div class="no">STEP 3</div><div class="lb">마이도도 연결·도도톡 승격</div><div class="ct">—</div><div class="md">MyDODO · DODO Talk</div></div>
       <div class="stage"><div class="no">STEP 4</div><div class="lb">🏛️ 도도 광장</div><div class="ct">—</div><div class="md DODO">도도 오피스</div></div>
       <div class="stage"><div class="no">STEP 5</div><div class="lb">결재 대기</div><div class="ct">—</div><div class="md TRACE">TRACE</div></div>
       <div class="stage"><div class="no">STEP 6</div><div class="lb">TRACE 사건</div><div class="ct">—</div><div class="md TRACE">PPR · TRACE</div></div>
     </div>
-    <p class="pipe-note" id="pipeNote">각 단계는 어느 모듈을 거쳐 들어왔는지 배지로 표시합니다 — PANC(정체성·명함 AI) · PPR(의도·권한) · Agent Hub(직무 Agent 실행) · TRACE(게이트·기록) · 도도 오피스(🏛️ 도도 광장·결재).</p>
+    <p class="pipe-note" id="pipeNote">각 단계는 어느 모듈을 거쳐 들어왔는지 배지로 표시합니다 — PANC(공개 명함 창구) · MyDODO(1:1 내 AI) · 도도톡(사람·마이도도 협업 톡방) · PPR(의도·권한) · Agent Hub(직무 Agent 실행) · TRACE(게이트·기록) · 도도 오피스(🏛️ 도도 광장·결재).</p>
   </section>
 
   <!-- ① 🏛️ 도도 광장 · 실시간 협업 타임라인 -->
   <section class="block" id="collab">
     <div class="block-head">
       <div class="t">
-        <h2><span>①</span>🏛️ 도도 광장 · 실시간 협업 타임라인 <span class="wl-trace-tag">판크·피클·CS·영업</span></h2>
-        <p>이영도 의장 · 판크 AI · 피클 · AIDODO 본부 사이의 소통, 그리고 CS·영업·판크에서 넘어온 일이 한 타임라인에 쌓입니다. 출처 배지(영업 유입 · CS 유입 · 판크 경유 · 직접 기록)로 구분합니다.</p>
+        <h2><span>①</span>🏛️ 도도 광장 · 실시간 협업 타임라인 <span class="wl-trace-tag">마이도도·도도톡·CS·영업</span></h2>
+        <p>이영도 의장 · 빅토리아p · 마이도도(MyDODO) · AIDODO 본부 사이의 소통, 그리고 CS·영업·판크 명함에서 넘어온 일이 한 타임라인에 쌓입니다. 출처 배지(영업 유입 · CS 유입 · 마이도도 경유 · 직접 기록)로 구분합니다.</p>
       </div>
       <div class="spacer"></div>
       <button class="btn btn-sm" id="collabRefresh" type="button">새로고침</button>
@@ -571,7 +565,8 @@
           <select id="fParticipant" aria-label="참여자">
             <option value="">참여자 전체</option>
             <option value="이영도">이영도 의장</option>
-            <option value="판크">판크 AI</option>
+            <option value="마이도도">마이도도</option>
+            <option value="판크">판크 명함</option>
             <option value="피클">피클</option>
             <option value="운영 관리자">운영 관리자</option>
           </select>
@@ -591,7 +586,7 @@
         <div class="card detail" id="detailCard">
           <div class="card-h"><b>기록 상세</b><span class="tag" id="detailTag">선택 없음</span></div>
           <div class="card-pad" id="detailBody">
-            <p class="form-note">왼쪽 타임라인에서 기록을 고르면, 어느 모듈을 거쳐 들어왔는지·판크 AI 응답·다음 행동·TRACE 연결까지 그대로 보여 줍니다.</p>
+            <p class="form-note">왼쪽 타임라인에서 기록을 고르면, 어느 모듈을 거쳐 들어왔는지·마이도도 응답·다음 행동·TRACE 연결까지 그대로 보여 줍니다.</p>
           </div>
         </div>
 
@@ -600,10 +595,10 @@
           <div class="card-pad">
             <form id="entryForm">
               <label class="field"><span>안건</span><input name="topic" maxlength="160" placeholder="예: KAMF 매장 3개월 무료 시범 — 첫 안내 문구" required></label>
-              <label class="field"><span>협업 내용</span><textarea name="content" maxlength="4000" placeholder="판크 AI·본부와 맞춘 내용, 결정 사항, 다음 행동을 적어 주세요." required></textarea></label>
+              <label class="field"><span>협업 내용</span><textarea name="content" maxlength="4000" placeholder="마이도도·본부와 맞춘 내용, 결정 사항, 다음 행동을 적어 주세요." required></textarea></label>
               <div class="field-row">
                 <label class="field"><span>도도 광장 영역</span><select name="space_key" data-space-select></select></label>
-                <label class="field"><span>참여자</span><input name="participants" placeholder="이영도 의장, 판크 AI, 피클"></label>
+                <label class="field"><span>참여자</span><input name="participants" placeholder="이영도 의장, 빅토리아p, 마이도도"></label>
               </div>
               <div class="form-foot">
                 <button class="btn btn-gold" type="submit" id="entryGo">기록 저장</button>
@@ -622,17 +617,32 @@
     <div class="block-head">
       <div class="t">
         <h2><span>②</span>🏛️ 도도 광장 <span class="wl-trace-tag">TRACE 원장 직결</span></h2>
-        <p>부서·본부가 서로 <b>협의 안건을 열고 의견을 모으는 협의 공간</b>이자, 전 직원이 <b>어떤 일을 어떻게 처리했는지</b> 남기고 공유하는 곳입니다. <b>① 협의 안건(주관 본부) → ② 협조 본부 의견·검토·조건·산출물 → ③ 합의완료·이관·의장 승인 요청 → ④ 통합 TRACE 6단계 기록</b> — 모두 <b>AIDODO TRACE 원장(trace_logs + 통합 TRACE 사건)</b>에 한 줄기로 쌓입니다. 어드민(cloud.aidodo.kr)의 🏛️ 도도 광장과 같은 원장을 봅니다.</p>
+        <p>부서·본부가 서로 <b>협의 안건을 열고 의견을 모으는 협의 공간</b>이자, 전 직원이 <b>어떤 일을 어떻게 처리했는지</b> 남기고 공유하는 곳입니다. <b>① 협의 안건(주관 본부) → ② 협조 본부 의견·검토·조건·산출물 → ③ 합의완료·이관·의장 승인 요청 → ④ 통합 TRACE 6단계 기록</b> — 모두 <b>AIDODO TRACE 원장(trace_logs + 통합 TRACE 사건)</b>에 한 줄기로 쌓입니다. 어드민(cloud.aidodo.kr)의 🏛️ 도도 광장과 같은 원장을 봅니다. <b>법률·돈·큰 예외(되돌리기 힘든 일)만 의장 승인함으로 올리고</b>, 일반 외부 민원·실고객 요청은 <b>담당 본부장·팀장이 1차 책임으로 직접 처리</b>해 결과를 TRACE에 남깁니다. 내부 전략·결정은 의장 ↔ 빅토리아p(대표 비서) 사이에서 정합니다.</p>
       </div>
       <div class="spacer"></div>
       <button class="btn btn-sm" id="wlRefresh" type="button">새로고침</button>
     </div>
 
+    <details class="card hades-card">
+      <summary>🗿 DODO HADES (도도 하데스) — 처리 규칙 4관문</summary>
+      <div class="hades-body">
+        <p class="hint" style="margin:0">공식 처리 방식 <b>DODO HADES (도도 하데스)</b> = 문서 먼저(<b>Doc-First</b>) · <b>.hades/state.md</b> 단일 현황판 · <b>04_DEPENDENCY_MAP.md</b> 영향도 사전 확인 · 고정 <b>RUN</b> 완료표 + AIDODO 병렬 실행·라이브 실측 눈 검수.</p>
+        <div class="hades-grid">
+          <div class="hades-step"><b>① 결정 &amp; 정본 저장</b>이영도 ↔ 빅토리아p 결정을 <span class="mono">work/docs/</span> 정본에 먼저 씁니다(Doc-First).</div>
+          <div class="hades-step"><b>② 도도 광장 TRACE 정본 등록</b>같은 결정·실행을 통합 TRACE 원장에 남깁니다.</div>
+          <div class="hades-step"><b>③ 담당 본부 자동 귀속</b>본부명 + 담당자 실명으로 붙입니다 — 코드(예: d11) 단독 표기 금지.</div>
+          <div class="hades-step"><b>④ 고도희 체크 &amp; 라이브 실측</b>09:30·18:00 점검 + 라이브 실측 증거로 확인합니다.</div>
+        </div>
+        <p class="wl-share-title" style="margin:12px 0 0">고정 RUN 완료표 칸</p>
+        <div class="run-cols"><span>RUN</span><span>Domain</span><span>Owner Division</span><span>Goal</span><span>Implemented</span><span>Files/Commits</span><span>DB/API</span><span>Cross-domain impact</span><span>Tests/Live Proof</span><span>TRACE</span><span>Docs/state.md</span><span>Issues/Limits</span><span>Next RUN</span></div>
+      </div>
+    </details>
+
     <div class="mod-stats wl-stats" id="wlStats">
       <div class="mstat"><div class="k">전체 기록·안건</div><div class="v">—</div><div class="s">TRACE 원장 기준</div></div>
       <div class="mstat ok"><div class="k">완료·합의</div><div class="v">—</div><div class="s">처리 완료 · 합의완료</div></div>
       <div class="mstat"><div class="k">진행중·협의중</div><div class="v">—</div><div class="s">초안 · 의견 수렴 중</div></div>
-      <div class="mstat warn"><div class="k">보류·이관·승인요청</div><div class="v">—</div><div class="s">대기 · 이관 · 의장 승인</div></div>
+      <div class="mstat warn"><div class="k">보류·이관·승인요청</div><div class="v">—</div><div class="s">대기 · 이관 · 의장 승인(법률·돈·예외만)</div></div>
     </div>
 
     <div class="wl-grid">
@@ -722,6 +732,7 @@
               <button class="btn btn-sm btn-ghost" type="button" id="wlClearLink" hidden>연결 해제</button>
             </div>
             <p class="form-note" id="wlFormNote">운영자 모드에서는 실제 TRACE 원장 기록(internal)으로, 체험 모드에서는 데모 표시 기록으로 저장됩니다.</p>
+            <p class="form-note">결정·실행은 <b>문서 먼저(Doc-First)</b> — 정본 경로와 <span class="mono">.hades/state.md</span> 반영 여부를 함께 남깁니다. 다른 도메인(판크 명함·도도톡·boardroom)을 바꾸면 <span class="mono">04_DEPENDENCY_MAP.md</span> 영향도를 먼저 확인합니다.</p>
             <div class="result" id="wlResult" role="status"></div>
           </form>
           </div>
@@ -730,55 +741,59 @@
     </div>
   </section>
 
-  <!-- ②-2 ♻️ 도도 광장 → RSI 자기개선 루프 — 합리적 판단 → 개선 후보 → 게이트 → 적용 → 효과 측정 → 도도 광장·TRACE 환류 -->
-  <section class="block" id="rsi">
-    <div class="block-head">
-      <div class="t">
-        <h2><span>♻️</span>도도 광장 → RSI 자기개선 루프 <span class="wl-trace-tag">합리적 판단 → 개선 후보 → 게이트 → 환류</span></h2>
-        <p><b>🏛️ 도도 광장</b>의 협의 안건·의견 스레드·합의/이관 결과와 <b>통합 TRACE</b>의 판단(Judgment)·피드백(Feedback)에서 <b>합리적 판단 기준</b>(반복 장애·클레임, 수치·기준 불일치, 본부 간 다수 합의, 효율·품질 개선 근거, 명시적 상정)으로 <b>RSI 개선 후보</b>를 뽑아 기존 <b>RSI 1~9단계</b> 학습 루프로 잇습니다. 요금·수수료·정책·고액·외부 발송·구조 변경은 <b>의장 PPR 승인선(의장 승인 대기)</b>을 거치고, 저위험 개선은 자동으로 반영됩니다. 처리 결과(적용·보류·반려·효과 측정)는 원래 안건과 통합 TRACE의 Result·Feedback 단계로 <b>환류</b>됩니다.</p>
-      </div>
-      <div class="spacer"></div>
-      <button class="btn btn-sm" id="rsiRefresh" type="button">새로고침</button>
-      <button class="btn btn-sm btn-dark" id="rsiScan" type="button">♻️ 지금 스캔 (운영자)</button>
-    </div>
-
-    <div class="rsi-flow" aria-hidden="true">
-      <span>🏛️ 도도 광장 협의·의견·합의</span>→<span>⚖️ 합리적 판단 기준</span>→<span>♻️ RSI 개선 후보</span>→<span>🛡️ 저위험 자동 / 의장 PPR 승인선(A4·A5)</span>→<span>✅ 적용 반영</span>→<span>📈 효과 측정</span>→<span>🔄 도도 광장·통합 TRACE 환류</span>
-    </div>
-
-    <div class="mod-stats wl-stats" id="rsiStats">
-      <div class="mstat"><div class="k">RSI 개선 후보</div><div class="v" id="rsiStatTotal">—</div><div class="s">합리적 판단으로 등록</div></div>
-      <div class="mstat warn"><div class="k">의장 승인 대기</div><div class="v" id="rsiStatChair">—</div><div class="s">A4·A5 · 의장 고유 권한</div></div>
-      <div class="mstat ok"><div class="k">적용·반영</div><div class="v" id="rsiStatApplied">—</div><div class="s">저위험 자동 + 의장 승인</div></div>
-      <div class="mstat"><div class="k">효과 측정</div><div class="v" id="rsiStatMeasured">—</div><div class="s" id="rsiStatFeedback">환류 —</div></div>
-    </div>
-
-    <div class="card">
-      <div class="card-h"><b>♻️ RSI 개선 후보 — 도도 광장 협의·판단에서 추출</b><span class="tag" id="rsiScope">—</span></div>
-      <div class="toolbar wl-toolbar">
-        <select id="rsiStatus" aria-label="RSI 상태 필터"></select>
-        <select id="rsiStep" aria-label="RSI 단계 필터"></select>
-        <input id="rsiQ" type="search" placeholder="후보 제목·근거·단계 검색" aria-label="RSI 후보 검색">
-        <button class="btn btn-sm btn-dark" id="rsiGo" type="button">검색</button>
-      </div>
-      <div class="toolbar wl-toolbar2">
-        <label class="wl-check"><input type="checkbox" id="rsiIncludeTest"><span>테스트 포함</span></label>
-        <span class="wl-ledger-note">원장: <b>RSI 개선 후보 원장</b>(suite-state/rsi/proposals.json) · <span id="rsiCount">—</span></span>
-      </div>
-      <div class="wl-list" id="rsiList" aria-live="polite"><div class="empty">불러오는 중…</div></div>
-    </div>
-  </section>
-
   <!-- ③ 외부 일 전달 -->
   <section class="block" id="dispatch">
     <div class="block-head">
       <div class="t">
-        <h2><span>③</span>외부 일 → 판크·피클 전달 &amp; 판크 AI 자동 적재</h2>
-        <p>아래 두 경로를 직접 눌러 보세요. 실행하면 <b>실제 저장소</b>에 기록이 생기고, 위 타임라인에 바로 나타납니다.</p>
+        <h2><span>③</span>외부 일 → 마이도도 연결 → 도도톡 승격</h2>
+        <p>아래 두 경로를 직접 눌러 보세요. 실행하면 <b>실제 저장소</b>에 기록이 생기고, 위 타임라인에 바로 나타납니다. 외부 일은 <b>판크(공개 명함 창구) → 마이도도(1:1 내 AI)</b>로 이어지고, 조율이 필요하면 <b>도도톡</b> 방으로 승격됩니다.</p>
       </div>
     </div>
 
-    <div class="dispatch-grid">
+    <div class="card sync-card">
+      <div class="card-h"><b>🔒 판크 ↔ 마이도도 동기화 원칙 — 단방향 Push</b><span class="tag">허용 6 · 금지 6</span></div>
+      <div class="card-pad">
+        <p class="hint" style="margin:0 0 10px"><b>판크(PANC)</b>는 AIDODO 데이터를 <b>Pull하지 않습니다</b>. 마이도도(MyDODO)에서 공개 정체성이 늘면 아래 <b>허용 6개</b>만, 변경안을 먼저 보여 주고 <b>주인(본인/회사) 승인</b> 후에만 AIDODO → 판크로 <b>단방향 Push</b>합니다(<span class="mono">PUT /api/v1/panc/cards/{id}</span>). 자동 Push 금지.</p>
+        <div class="sync-cols">
+          <div class="sync-col ok">
+            <b>✅ Push 허용 6개</b>
+            <ol>
+              <li>표시 이름·직책·소속</li>
+              <li>한 줄 소개(<span class="mono">bio</span>, 최대 200자)</li>
+              <li>공개 업무 범위·전문 분야(1~3줄)</li>
+              <li>공개 가능한 스킬·자격 <b>항목명</b>만</li>
+              <li>공개 연락 채널(회사 대표메일·홈페이지·도도톡 초대 링크)</li>
+              <li>기본 공개 안내(영업시간·위치·응대 언어)</li>
+            </ol>
+          </div>
+          <div class="sync-col no">
+            <b>🚫 Push 절대 금지 6개</b>
+            <ol>
+              <li>단가·견적·할인율·마진·계약 조건</li>
+              <li>예산·승인 한도(PPR 수치)·내부 규정</li>
+              <li>고객·거래처 명단·연락처·비공개 이메일</li>
+              <li>도도톡 대화 원문·사건 카드(<span class="mono">case_id</span>)·<span class="mono">TRACE</span></li>
+              <li>내부 판단 이유·실패·복기·학습 메모</li>
+              <li>API 키·토큰·인증정보·개인 신상정보</li>
+            </ol>
+          </div>
+        </div>
+        <p class="form-note" style="margin-top:10px"><b>수집 경계</b> — AIDODO 생태계에서 발송한 메일·링크를 통해 유입된 판크 명함 질의·답변 로그만 마이도도 서랍(<span class="mono">case_id</span>)·도도톡으로 연결합니다. AIDODO 밖 다른 플랫폼의 독립 판크 명함 대화는 관할하지 않습니다.</p>
+      </div>
+    </div>
+
+    <div class="card talk-card" style="margin-top:14px">
+      <div class="card-h"><b>💬 도도톡(DODO Talk) — 사람과 마이도도가 모이는 톡방</b><span class="tag">승격 흐름</span></div>
+      <div class="card-pad">
+        <p class="hint" style="margin:0 0 10px">조율·견적·예약·발주가 감지되면 <b>사건 카드(<span class="mono">case_id</span>)</b>를 발급하고 <b>도도톡 초대 링크(<span class="mono">?case=CASE_ID</span>)</b>를 전달합니다. 로그인 1회로 <span class="mono">panc_card_id ↔ internal_agent_id</span>가 자동 연결되고, 방 첫 화면에 사건 카드 1장이 핀 고정되며, 방 우측 <b>☰ → 요약·승인</b> 시트에 인과관계 5줄(<span class="mono">why / evidence / decision / terms / outcome_next</span>)이 열립니다. 사람이 없어도 마이도도끼리 조율한 내용이 방에 그대로 열려 나중에 확인·승인할 수 있습니다.</p>
+        <div class="form-foot">
+          <a class="btn btn-gold btn-sm" href="https://dodotalk.aidodo.kr/" target="_blank" rel="noopener">💬 도도톡 열기 ↗</a>
+          <span class="form-note">🏛️ 도도 광장 = 협의·업무 처리 기록·TRACE 원장 / 💬 도도톡 = 사람과 마이도도가 모여 대화·협상·확인·승인하는 톡방 · <a href="https://aidodo.kr/talk/">도도톡 소개</a></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dispatch-grid" style="margin-top:14px">
       <div class="card path">
         <div class="card-h"><span class="no">A</span><b>영업·CS 유입 테스트</b><span class="tag">경로 A</span></div>
         <div class="card-pad">
@@ -805,12 +820,12 @@
       </div>
 
       <div class="card path">
-        <div class="card-h"><span class="no">B</span><b>판크 명함 AI 경유</b><span class="tag">경로 B</span></div>
+        <div class="card-h"><span class="no">B</span><b>마이도도 경유 (판크 명함 1장 = 마이도도 1개)</b><span class="tag">경로 B</span></div>
         <div class="card-pad">
-          <p class="hint">외부 일을 판크 명함 AI에게 전달하고, 판크가 정리한 답을 <b>그대로 🏛️ 도도 광장에 자동 적재</b>합니다. 피클 전달 큐에도 함께 남습니다. <b>단순 질문은 1~3문장</b>으로, 견적·검토 같은 일 요청은 협업 정리(쟁점·판단·다음 행동)로 답합니다.</p>
+          <p class="hint">외부 일을 <b>마이도도(MyDODO)</b>에게 전달하면, 마이도도가 정리한 답을 <b>사건 카드(<span class="mono">case_id</span>)</b>로 묶어 🏛️ 도도 광장에 적재하고, 조율이 필요하면 도도톡 방으로 승격합니다. <b>단순 질문은 1~3문장</b>으로, 견적·검토 같은 일 요청은 협업 정리(쟁점·판단·다음 행동)로 답합니다.</p>
           <form id="dispatchForm">
             <div class="field-row">
-              <label class="field"><span>전달할 판크 명함</span><select name="card_id" id="cardSelect"></select></label>
+              <label class="field"><span>전달할 판크 명함 (= 마이도도)</span><select name="card_id" id="cardSelect"></select></label>
               <label class="field"><span>유입 경로</span>
                 <select name="channel">
                   <option value="sales">영업 유입</option>
@@ -820,9 +835,9 @@
                 </select>
               </label>
             </div>
-            <label class="field"><span>판크에게 넘길 일 · 질문</span><textarea name="work" maxlength="3000" placeholder="질문은 그대로 — 예: KAMF 매장 시범은 어떤 기준으로 고르나요? / 일은 구체적으로 — 예: KAMF 매장 10곳 3개월 무료 시범 안내 — 범위·납기 확인 필요." required></textarea></label>
+            <label class="field"><span>마이도도에게 넘길 일 · 질문</span><textarea name="work" maxlength="3000" placeholder="질문은 그대로 — 예: KAMF 매장 시범은 어떤 기준으로 고르나요? / 일은 구체적으로 — 예: KAMF 매장 10곳 3개월 무료 시범 안내 — 범위·납기 확인 필요." required></textarea></label>
             <div class="form-foot">
-              <button class="btn btn-gold" type="submit" id="dispatchGo">판크에 전달 → 자동 적재</button>
+              <button class="btn btn-gold" type="submit" id="dispatchGo">마이도도에게 전달 → 사건 카드 적재</button>
             </div>
             <div class="result" id="dispatchResult" role="status"></div>
           </form>
@@ -847,9 +862,12 @@
       <div class="mstat"><div class="k">처리 완료</div><div class="v">—</div><div class="s">승인·반려 종결</div></div>
       <div class="mstat"><div class="k">봇 실행 기록</div><div class="v">—</div><div class="s">이 공간 전체</div></div>
       <div class="mstat"><div class="k">가동 AI봇</div><div class="v">4<small>기</small></div><div class="s">휴가 · 초과근로 · 연차촉진 · 근태마감</div></div>
+      <div class="mstat"><div class="k">핵심 100명</div><div class="v">100<small>명</small></div><div class="s">실무 active_core · 의장 포함(AI 직원 99명) · 5층 정체성 완비</div></div>
+      <div class="mstat"><div class="k">대기석 176명</div><div class="v">176<small>명</small></div><div class="s">오픈 전 standby · 실리드 배정 0</div></div>
     </div>
+    <p class="form-note" id="hrRosterNote">판크 명함 1장 = 마이도도 1개 · 핵심 100명과 대기석 176명 분리(총 276명) · 근거: <b>TRACE-1591</b> · <a href="https://aidodo.kr/org/" target="_blank" rel="noopener">통합 조직도 ↗</a></p>
 
-    <div class="mod-grid">
+    <div class="mod-grid" style="margin-top:14px">
       <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
         <div class="card">
           <div class="card-h"><b>AI봇 활동 현황</b><span class="tag" id="hrScope">—</span></div>
@@ -978,7 +996,7 @@
     <div class="block-head">
       <div class="t">
         <h2><span>⑥</span>결재함 · 판단코어 · 통합 TRACE</h2>
-        <p>돈(A4)·법률(A5)에 걸린 일은 AI가 확정하지 않습니다. TRACE 중앙 게이트가 사람 승인으로 넘기고, 승인·반려 결과는 같은 trace_id 의 Feedback 단계로 돌아옵니다.</p>
+        <p>돈(A4)·법률(A5)에 걸린 일은 AI가 확정하지 않습니다. TRACE 중앙 게이트가 사람 승인으로 넘기고, 승인·반려 결과는 같은 trace_id 의 Feedback 단계로 돌아옵니다. 일반 외부 민원은 <b>담당 본부장·팀장</b>이 직접 맡아 끝까지 종결하고, 결재함에는 <b>돈(A4)·법률(A5)·큰 예외</b>만 올라옵니다.</p>
       </div>
       <div class="spacer"></div>
       <button class="btn btn-sm" id="govRefresh" type="button">새로고침</button>
@@ -1005,12 +1023,15 @@
   <footer class="foot">
     <div><b>도도 오피스(DODO OFFICE)</b> — AIDODO의 독립 업무 오피스 · 🏛️ 도도 광장 · AIDODO TRACE</div>
     <div>AI가 일하고 사람이 결정합니다. 결재·계약·결제는 사람 승인 없이 확정되지 않으며, 이 화면은 외부로 메일·메시지를 보내지 않습니다.</div>
+    <div>처리 규칙: <b>DODO HADES (도도 하데스)</b> — Doc-First · <span class="mono">.hades/state.md</span> · <span class="mono">04_DEPENDENCY_MAP.md</span> · 고정 RUN 완료표</div>
     <div class="links">
       <a href="https://aidodo.kr/">AIDODO 허브</a>
+      <a href="https://dodotalk.aidodo.kr/">💬 도도톡</a>
       <a href="https://b2b.aidodo.kr/">B2B 무역</a>
       <a href="https://cs.aidodo.kr/">통합 고객센터</a>
       <a href="https://cloud.aidodo.kr/">AX Cloud</a>
       <a href="https://panc.krsys.net/">판크(PANC)</a>
+      <a href="https://aidodo.kr/org/">통합 조직도</a>
       <a href="/terms.html">이용약관</a>
       <a href="/privacy.html">개인정보처리방침</a>
     </div>
@@ -1078,16 +1099,6 @@
       includeTest: false,
       limit: 30,
       expanded: null,
-    },
-    rsi: {
-      meta: null,
-      items: [],
-      summary: null,
-      total: 0,
-      status: "",
-      step: "",
-      q: "",
-      includeTest: false,
     },
   };
 
@@ -1211,7 +1222,7 @@
     $("#fSpace").innerHTML = '<option value="">🏛️ 도도 광장 전체</option>' + opts;
     $$("[data-space-select]").forEach((el) => { el.innerHTML = opts; });
 
-    // 출처 칩 — 타임라인 배지와 같은 코드(판크 경유·피클·결재 필요 포함)
+    // 출처 칩 — 타임라인 배지와 같은 코드(마이도도 경유·피클·결재 필요 포함)
     paintChips();
 
     // 판크 명함 선택
@@ -1337,7 +1348,7 @@
     const body = $("#detailBody");
     if (!item) {
       tag.textContent = "선택 없음";
-      body.innerHTML = '<p class="form-note">왼쪽 타임라인에서 기록을 고르면, 어느 모듈을 거쳐 들어왔는지·판크 AI 응답·다음 행동·TRACE 연결까지 그대로 보여 줍니다.</p>';
+      body.innerHTML = '<p class="form-note">왼쪽 타임라인에서 기록을 고르면, 어느 모듈을 거쳐 들어왔는지·마이도도 응답·다음 행동·TRACE 연결까지 그대로 보여 줍니다.</p>';
       return;
     }
     tag.textContent = item.space_key || "기록";
@@ -1373,7 +1384,7 @@
       "<dt>피클 전달</dt><dd>" + esc(item.delivery ? (item.delivery.target + " · " + item.delivery.status) : "—") + "</dd>" +
       "</dl>" +
       '<div class="reply" style="background:var(--soft);border-color:var(--line);color:var(--slate)"><span class="who">협업 내용</span>' + nl(item.content || "") + "</div>" +
-      (item.panc_reply ? '<div class="reply"><span class="who">판크 AI 응답 · ' + esc(item.panc_card_name || item.panc_card_id) + "</span>" + nl(item.panc_reply) + "</div>" : "") +
+      (item.panc_reply ? '<div class="reply"><span class="who">마이도도 응답 · ' + esc(item.panc_card_name || item.panc_card_id) + "</span>" + nl(item.panc_reply) + "</div>" : "") +
       acts +
       '<div class="gate"><span class="badge trace">' + esc(gate.level || "A2") + " · " + esc(DECISION_KO[gate.decision] || gate.decision || "자동 협업") + "</span>" + (gate.d_gate ? '<span class="badge">' + esc(gate.d_gate) + "</span>" : "") + (gate.reasons && gate.reasons[0] ? '<span class="badge">' + esc(gate.reasons[0]) + "</span>" : "") + "</div>" +
       '<div class="mods">' + mods + "</div>" +
@@ -1405,7 +1416,7 @@
   }
 
   const DECISION_KO = { AUTO_EXECUTE_BOUNDED: "자동 협업", REQUIRE_APPROVAL: "사람 승인", BATCH_APPROVAL: "묶음 승인", DENY: "차단", HOLD: "보류" };
-  const PATH_LABEL = { cs: "CS 유입", sales: "영업 유입", panc_ai: "판크 경유", pickle: "피클", external_work: "직접 기록", mcp: "MCP 유입", owner: "대표 기록" };
+  const PATH_LABEL = { cs: "CS 유입", sales: "영업 유입", panc_ai: "마이도도 경유", pickle: "피클", external_work: "직접 기록", mcp: "MCP 유입", owner: "대표 기록" };
 
   // ── 전송 중 상태 — 버튼 문구를 유지하며 스피너만 돌린다 ─────────────────
   function setBusy(btn, label) {
@@ -1474,7 +1485,9 @@
         statCard("AI봇 승인 대기", esc(st.waiting ?? "—") + "<small>건</small>", "결재함에서 처리", st.waiting ? "warn" : "") +
         statCard("처리 완료", esc(st.decided ?? "—") + "<small>건</small>", "승인·반려 종결", "ok") +
         statCard("봇 실행 기록", esc(st.runs ?? "—") + "<small>건</small>", d.scope === "all" ? "실제 기록 기준" : "데모 기록 기준") +
-        statCard("가동 AI봇", "4<small>기</small>", "휴가 · 초과근로 · 연차촉진 · 근태마감");
+        statCard("가동 AI봇", "4<small>기</small>", "휴가 · 초과근로 · 연차촉진 · 근태마감") +
+        statCard("핵심 100명", "100<small>명</small>", "실무 active_core · 의장 포함(AI 직원 99명) · 5층 정체성 완비") +
+        statCard("대기석 176명", "176<small>명</small>", "오픈 전 standby · 실리드 배정 0");
       $("#hrScope").textContent = d.scope === "all" ? "운영자 모드" : "체험 모드";
       const body = (d.bots || [])
         .map(
@@ -1866,13 +1879,6 @@
               "</div>"
             );
           }
-          if (ev.type === "rsi") {
-            return (
-              '<div class="wl-event rsi"><div class="who"><span class="st">♻️ RSI ' + esc(ev.status_label || "기록") + "</span>" + who + when + (ev.proposal_id ? '<span class="mono" style="font-size:10px">' + esc(ev.proposal_id) + "</span>" : "") + "</div>" +
-              '<div class="tx">' + esc((ev.step ? "RSI " + ev.step + "단계 · " : "") + (ev.step_name ? ev.step_name : "") + (ev.score != null ? " · 합리성 " + ev.score + "점" : "") + (ev.note ? " — " + ev.note : "")) + "</div>" +
-              "</div>"
-            );
-          }
           return "";
         })
         .join("") +
@@ -1901,7 +1907,7 @@
       "</div>" +
       '<div class="field-row">' +
       '<label class="field"><span>의견 유형</span><select data-op-stance>' + stanceOpts + "</select></label>" +
-      '<div class="form-note" style="padding-top:24px">의견은 통합 TRACE Evidence 단계와 trace_logs 원장에 함께 기록됩니다.</div>' +
+      '<div class="form-note" style="padding-top:24px">의견은 통합 TRACE Evidence 단계와 trace_logs 원장에 함께 기록됩니다. 의장 승인 요청은 법률·돈·예외 건만.</div>' +
       "</div>" +
       '<label class="field"><span>의견 내용 (답변·검토·조건·산출물)</span><textarea data-op-text maxlength="4000" placeholder="검토 결과·조건·산출물을 적어 주세요."></textarea></label>' +
       '<div class="form-foot"><button class="btn btn-sm btn-dark" type="button" data-opinion-save="' + esc(item.root_id) + '">협의 의견 등록 → TRACE 기록</button></div>' +
@@ -1949,6 +1955,7 @@
       "</dl>" +
       (canAct
         ? '<div class="wl-status-actions">' +
+          '<p class="form-note" style="margin:0 0 6px">의장 승인 요청은 법률·돈·큰 예외 건만 올립니다 — 일반 외부 민원은 담당 본부장·팀장이 직접 처리합니다.</p>' +
           '<input data-consult-note maxlength="600" placeholder="합의·이관·승인 요청 메모(선택)">' +
           '<div class="wl-actions">' + statusBtns + "</div>" +
           '<div class="result" data-consult-resultbox role="status"></div>' +
@@ -1958,24 +1965,10 @@
       wlConsultThreadHtml(c) +
       histHtml +
       (canAct ? wlOpinionFormHtml(item) : '<p class="form-note" style="margin-top:8px">협의 의견·상태 변경은 운영자 모드에서 합니다.</p>') +
-      wlConsultRsiHtml(item, canAct) +
       '<div class="wl-trace-box" data-wl-tracebox hidden></div>' +
       "</div>"
     );
   }
-
-  function wlConsultRsiHtml(item, canAct) {
-    const r = item.consult && item.consult.rsi;
-    const root = esc(item.root_id);
-    const sum = r
-      ? '<div class="wl-rsi-sum"><span class="badge rsi">♻️ RSI ' + esc(r.status_label || "기록") + "</span><span>합리성 <b>" + esc(r.score ?? "—") + "점</b></span><span>" + esc(r.step ? "RSI " + r.step + "단계 " + (r.step_name || "") : (r.step_name || "공통")) + "</span>" + (r.proposal_id ? '<span class="mono" style="font-size:10.5px">' + esc(r.proposal_id) + "</span>" : "") + '<button class="btn btn-sm btn-ghost" type="button" data-rsi-goto="1">♻️ RSI 루프 보기</button></div>'
-      : '<div class="form-note">아직 RSI 개선 후보로 등록되지 않았습니다 — 합리적 판단 기준에 맞으면 자동 등록되고, 운영자가 직접 상정할 수 있습니다.</div>';
-    const cta = canAct
-      ? '<div class="wl-consult-cta"><input data-rsi-title maxlength="140" placeholder="RSI 상정 제목(선택 · 비우면 안건 제목)"><select data-rsi-step aria-label="RSI 단계">' + rsiStepOptions("") + '</select><button class="btn btn-sm btn-gold" type="button" data-rsi-propose="' + root + '">♻️ RSI 개선 상정 →</button></div><div class="result" data-rsi-resultbox role="status"></div>'
-      : "";
-    return '<div class="wl-rsi-box"><p class="wl-share-title" style="margin:0 0 6px">♻️ RSI 개선 루프 — 합리적 판단 → 개선 후보 → 게이트 → 환류</p>' + sum + cta + "</div>";
-  }
-
   function wlConsultItemHtml(item) {
     const w = state.worklog;
     const open = w.expanded === item.root_id;
@@ -1992,7 +1985,6 @@
     ];
     if (item.visibility === "demo") badges.push('<span class="badge demo">데모</span>');
     if (item.is_test) badges.push('<span class="badge demo">테스트</span>');
-    if (c.rsi) badges.push('<span class="badge rsi">♻️ RSI ' + esc(c.rsi.status_label || c.rsi.status || "") + "</span>");
     return (
       '<article class="wl-item' + (open ? " open" : "") + '" data-wl-root="' + esc(item.root_id) + '">' +
       '<button type="button" class="wl-head" data-wl-toggle="' + esc(item.root_id) + '" aria-expanded="' + (open ? "true" : "false") + '">' +
@@ -2062,123 +2054,6 @@
       return;
     }
     box.innerHTML = w.items.map(wlItemHtml).join("");
-  }
-
-  // ── ♻️ 도도 광장 → RSI 자기개선 루프 ───────────────
-  const RSI_STATUS_LABEL = { proposed: "개선 후보", awaiting_chair: "의장 승인 대기", applied: "적용·반영", hold: "보류", rejected: "반려" };
-
-  async function loadRsiMeta() {
-    try {
-      const m = await api("/v1/dodo/rsi/meta");
-      state.rsi.meta = m;
-      const st = $("#rsiStatus");
-      if (st) st.innerHTML = '<option value="">상태 전체</option>' + (m.statuses || []).map((s) => wlOption(s.code, s.label)).join("");
-      const sp = $("#rsiStep");
-      if (sp) sp.innerHTML = '<option value="">단계 전체</option>' + (m.steps || []).map((s) => wlOption(String(s.step), s.step === 0 ? "공통 · " + s.name : "RSI " + s.step + "단계 · " + s.name)).join("");
-      if (st) st.value = state.rsi.status || "";
-      if (sp) sp.value = state.rsi.step === "" ? "" : String(state.rsi.step);
-    } catch (err) {
-      const box = $("#rsiList");
-      if (box && !state.rsi.items.length) box.innerHTML = '<div class="empty">RSI 안내를 불러오지 못했습니다 — ' + esc(err.message) + "</div>";
-    }
-  }
-
-  function rsiStepOptions(selected) {
-    const m = state.rsi.meta;
-    const opts = (m && m.steps) || [];
-    return '<option value="">단계 자동 감지</option>' + opts.map((s) => '<option value="' + esc(s.step) + '"' + (String(selected ?? "") === String(s.step) ? " selected" : "") + ">" + esc(s.step === 0 ? "공통 · " + s.name : "RSI " + s.step + "단계 · " + s.name) + "</option>").join("");
-  }
-
-  async function loadRsi() {
-    const r = state.rsi;
-    const qs = new URLSearchParams();
-    if (r.status) qs.set("status", r.status);
-    if (r.step !== "") qs.set("step", r.step);
-    if (r.q) qs.set("q", r.q);
-    if (r.includeTest) qs.set("include_test", "1");
-    qs.set("limit", "60");
-    try {
-      const [data, sum] = await Promise.all([
-        api("/v1/dodo/rsi/proposals?" + qs.toString()),
-        api("/v1/dodo/rsi/summary" + (r.includeTest ? "?include_test=1" : "")),
-      ]);
-      r.items = data.items || [];
-      r.total = data.total || 0;
-      r.summary = sum || null;
-      renderRsi();
-    } catch (err) {
-      const box = $("#rsiList");
-      if (box) box.innerHTML = '<div class="empty">RSI 개선 후보를 불러오지 못했습니다 — ' + esc(err.message) + "</div>";
-      const cnt = $("#rsiCount");
-      if (cnt) cnt.textContent = "오류";
-    }
-  }
-
-  function rsiItemHtml(p) {
-    const crit = (p.criteria || []).filter((c) => c.hit);
-    const src = p.source || {};
-    const stepTxt = p.step && Number(p.step.step) > 0 ? "RSI " + p.step.step + "단계 · " + p.step.name : "공통 · " + ((p.step && p.step.name) || "운영·지침");
-    const badges = [
-      '<span class="badge ' + esc(p.status) + '">' + esc(p.status_label || RSI_STATUS_LABEL[p.status] || p.status) + "</span>",
-      '<span class="badge score">합리성 ' + esc(p.score) + "점</span>",
-      '<span class="badge step">' + esc(stepTxt) + "</span>",
-    ];
-    if (p.authority && p.authority.requires_chair) badges.push('<span class="badge chair">🛡️ 의장 승인선 ' + esc(p.authority.level) + " · " + esc((p.authority.matched || []).map((m) => m.label).join(", ")) + "</span>");
-    if (p.applied_mode === "auto" && p.status === "applied") badges.push('<span class="badge">A2 자동 반영</span>');
-    if (src.consult_root_id) badges.push('<span class="badge">🏛️ TRACE-' + esc(src.consult_root_id) + "</span>");
-    else if (src.unified_trace_id) badges.push('<span class="badge">통합 TRACE ' + esc(src.unified_trace_id) + "</span>");
-    if (p.is_test) badges.push('<span class="badge">테스트</span>');
-    if (p.visibility === "demo") badges.push('<span class="badge">데모</span>');
-    const act = [];
-    if (state.admin) {
-      if (["awaiting_chair", "proposed", "hold"].includes(p.status)) {
-        act.push('<button class="btn btn-sm btn-dark" type="button" data-rsi-decide="approve" data-rsi-id="' + esc(p.id) + '">' + (p.status === "awaiting_chair" ? "의장 승인·반영" : "적용·반영") + "</button>");
-        if (p.status !== "hold") act.push('<button class="btn btn-sm" type="button" data-rsi-decide="hold" data-rsi-id="' + esc(p.id) + '">보류</button>');
-        act.push('<button class="btn btn-sm btn-ghost" type="button" data-rsi-decide="reject" data-rsi-id="' + esc(p.id) + '">반려</button>');
-      }
-      if (p.status === "applied") {
-        act.push('<input data-rsi-metric="' + esc(p.id) + '" placeholder="측정 지표 (예: 1차 해결률)" maxlength="120"><input data-rsi-measured="' + esc(p.id) + '" placeholder="측정값 (예: 50% → 80%)" maxlength="200"><button class="btn btn-sm btn-dark" type="button" data-rsi-measure="' + esc(p.id) + '">📈 효과 측정 기록</button>');
-      }
-      if (src.consult_root_id) act.push('<button class="btn btn-sm btn-ghost" type="button" data-rsi-open="' + esc(src.consult_root_id) + '">🏛️ 원래 안건 보기</button>');
-    }
-    const fb = p.feedback || {};
-    const fbBits = [];
-    if (fb.consult_event_logged) fbBits.push("🏛️ 도도 광장 안건 반영" + (fb.trace_log_id ? " (TRACE-" + fb.trace_log_id + ")" : ""));
-    if (fb.unified_recorded) fbBits.push("🧭 통합 TRACE Result/Feedback 기록");
-    if (!fbBits.length) fbBits.push("환류 대기");
-    const effect = p.effect || {};
-    const effTxt = effect.status === "measured" ? "📈 효과 측정 — " + (effect.metric || "") + ": " + (effect.measured || "") : effect.expected ? "기대 효과: " + effect.expected : "";
-    return '<article class="rsi-item" data-rsi-item="' + esc(p.id) + '">' +
-      '<div class="rsi-badges">' + badges.join("") + "</div>" +
-      '<div class="rsi-title">' + esc(p.title) + "</div>" +
-      (p.summary ? '<div class="rsi-sum">' + esc(p.summary) + "</div>" : "") +
-      (crit.length ? '<div class="rsi-crit">' + crit.map((c) => "<span>" + esc(c.label) + (c.note ? " · " + esc(c.note) : "") + "</span>").join("") + "</div>" : "") +
-      '<div class="rsi-meta"><span>' + esc(whenText(p.created_at)) + "</span>" + (src.division_name ? "<span>" + esc(src.division_name) + (src.employee_name ? " · " + esc(src.employee_name) : "") + "</span>" : "") + (src.origin_title ? "<span>출처: " + esc(src.origin_title) + "</span>" : "") + (p.status_note ? "<span>" + esc(p.status_note) + "</span>" : "") + "</div>" +
-      '<div class="rsi-meta"><span>환류: ' + esc(fbBits.join(" · ")) + "</span>" + (effTxt ? "<span>" + esc(effTxt) + "</span>" : "") + "</div>" +
-      (act.length ? '<div class="rsi-act">' + act.join("") + "</div>" : "") +
-      "</article>";
-  }
-
-  function renderRsi() {
-    const r = state.rsi;
-    const s = r.summary || {};
-    const set = (sel, v) => { const el = $(sel); if (el) el.textContent = String(v ?? 0); };
-    set("#rsiStatTotal", s.total ?? 0);
-    set("#rsiStatChair", s.awaiting_chair ?? 0);
-    set("#rsiStatApplied", s.applied ?? 0);
-    set("#rsiStatMeasured", s.measured ?? 0);
-    if ($("#rsiStatFeedback")) $("#rsiStatFeedback").textContent = "환류 " + (s.closed_loop ?? 0) + "건 · 자동 반영 " + (s.auto_applied ?? 0) + "건";
-    if ($("#rsiScope")) $("#rsiScope").textContent = "♻️ RSI · " + (state.admin ? "운영자 모드" : "체험 모드(데모)");
-    if ($("#rsiCount")) $("#rsiCount").textContent = (r.total ?? 0) + "건" + (state.admin && r.includeTest ? " (테스트 포함)" : "");
-    const box = $("#rsiList");
-    if (!box) return;
-    if (!r.items.length) {
-      box.innerHTML = '<div class="wl-empty">' + (state.admin
-        ? "아직 도도 광장에서 뽑힌 RSI 개선 후보가 없습니다. 협의 안건에 의견이 쌓이거나 합의되면 합리적 판단 기준으로 자동 등록되고, 안건 상세의 「♻️ RSI 개선 상정」으로 직접 올릴 수도 있습니다."
-        : "체험 모드에서는 데모 표시가 붙은 후보만 보입니다.") + "</div>";
-      return;
-    }
-    box.innerHTML = r.items.map(rsiItemHtml).join("");
   }
 
   async function showUnifiedTrace(traceId, box) {
@@ -2254,7 +2129,7 @@
     if (!form) return;
     switchWlFormTab("consult");
     form.title.value = item.topic || "";
-    const reply = item.panc_reply ? "\n\n[판크 AI 정리]\n" + item.panc_reply : "";
+    const reply = item.panc_reply ? "\n\n[마이도도 정리]\n" + item.panc_reply : "";
     form.ask.value = ((item.content || "") + reply).trim().slice(0, 4000);
     form.basis.value = item.approval_ref ? "결재 " + item.approval_ref : "";
     const sec = $("#worklog");
@@ -2272,7 +2147,7 @@
     if (!form) return;
     switchWlFormTab("record");
     form.title.value = item.topic || "";
-    const reply = item.panc_reply ? "\n\n[판크 응답]\n" + item.panc_reply : "";
+    const reply = item.panc_reply ? "\n\n[마이도도 응답]\n" + item.panc_reply : "";
     form.how.value = ((item.content || "") + reply).trim().slice(0, 4000);
     form.result.value = item.approval_ref ? "결재 " + item.approval_ref : "";
     $("#wlCollabEntry").value = item.id || "";
@@ -2358,80 +2233,6 @@
     $("#wlRefresh").addEventListener("click", () => loadWorklog());
     $("#wlMore").addEventListener("click", () => { state.worklog.limit += 30; loadWorklog(); });
 
-    // ── ♻️ 도도 광장 → RSI 자기개선 루프 ──
-    const rsiFilterChange = () => {
-      const r = state.rsi;
-      r.status = $("#rsiStatus").value;
-      r.step = $("#rsiStep").value;
-      r.q = ($("#rsiQ").value || "").trim();
-      r.includeTest = Boolean($("#rsiIncludeTest").checked);
-      loadRsi();
-    };
-    ["#rsiStatus", "#rsiStep", "#rsiIncludeTest"].forEach((sel) => { const el = $(sel); if (el) el.addEventListener("change", rsiFilterChange); });
-    $("#rsiGo").addEventListener("click", rsiFilterChange);
-    $("#rsiQ").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); rsiFilterChange(); } });
-    $("#rsiRefresh").addEventListener("click", () => { loadRsiMeta().then(loadRsi); });
-    $("#rsiScan").addEventListener("click", async () => {
-      const btn = $("#rsiScan");
-      if (!state.admin) { toast("지금 스캔은 운영자 모드(관리자 키·통합 로그인)에서 합니다.", "err"); return; }
-      setBusy(btn, "스캔 중…");
-      try {
-        const res = await api("/v1/admin/rsi/scan", { method: "POST", body: { consult_limit: 60, trace_limit: 80 } });
-        toast("도도 광장·통합 TRACE 스캔 — 새 후보 " + (res.created_total ?? 0) + "건 · 확인 " + ((res.consulted ?? 0) + (res.trace_scanned ?? 0)) + "건", "ok");
-        await Promise.all([loadRsi(), loadWorklog()]);
-      } catch (err) {
-        toast(err.message, "err");
-      } finally {
-        clearBusy(btn);
-      }
-    });
-    $("#rsiList").addEventListener("click", async (e) => {
-      const dec = e.target.closest("[data-rsi-decide]");
-      if (dec) {
-        const id = dec.dataset.rsiId;
-        const decision = dec.dataset.rsiDecide;
-        setBusy(dec, "처리 중…");
-        try {
-          const res = await api("/v1/admin/rsi/proposals/" + encodeURIComponent(id) + "/decide", { method: "POST", body: { decision } });
-          const p = res.item || {};
-          toast("RSI 후보 → " + (p.status_label || p.status || decision), "ok");
-          await Promise.all([loadRsi(), loadWorklog()]);
-        } catch (err) {
-          toast(err.message, "err");
-        } finally {
-          clearBusy(dec);
-        }
-        return;
-      }
-      const ms = e.target.closest("[data-rsi-measure]");
-      if (ms) {
-        const id = ms.dataset.rsiMeasure;
-        const itemEl = ms.closest("[data-rsi-item]");
-        const metricEl = itemEl ? itemEl.querySelector('[data-rsi-metric="' + id + '"]') : null;
-        const measuredEl = itemEl ? itemEl.querySelector('[data-rsi-measured="' + id + '"]') : null;
-        const metric = metricEl ? metricEl.value.trim() : "";
-        const measured = measuredEl ? measuredEl.value.trim() : "";
-        if (!metric || !measured) { toast("측정 지표와 측정값을 적어 주세요.", "err"); return; }
-        setBusy(ms, "기록 중…");
-        try {
-          await api("/v1/admin/rsi/proposals/" + encodeURIComponent(id) + "/measure", { method: "POST", body: { metric, measured } });
-          toast("효과 측정을 기록했습니다.", "ok");
-          await Promise.all([loadRsi(), loadWorklog()]);
-        } catch (err) {
-          toast(err.message, "err");
-        } finally {
-          clearBusy(ms);
-        }
-        return;
-      }
-      const openBtn = e.target.closest("[data-rsi-open]");
-      if (openBtn) {
-        state.worklog.expanded = Number(openBtn.dataset.rsiOpen);
-        loadWorklog().then(() => { const el = document.querySelector("#wlList .wl-item.open"); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "center" }); });
-        return;
-      }
-    });
-
     $("#wlList").addEventListener("click", async (e) => {
       if (e.target.closest("[data-wl-reset]")) {
         resetPlazaFilters();
@@ -2458,41 +2259,6 @@
         showUnifiedTrace(traceBtn.dataset.wlTrace, box);
         return;
       }
-      const rsiBtn = e.target.closest("[data-rsi-propose]");
-      if (rsiBtn) {
-        const itemEl = rsiBtn.closest(".wl-item");
-        const box = itemEl ? itemEl.querySelector("[data-rsi-resultbox]") : null;
-        const titleEl = itemEl ? itemEl.querySelector("[data-rsi-title]") : null;
-        const stepEl = itemEl ? itemEl.querySelector("[data-rsi-step]") : null;
-        const body = { title: titleEl ? titleEl.value.trim() : "" };
-        if (stepEl && stepEl.value !== "") body.rsi_step = Number(stepEl.value);
-        setBusy(rsiBtn, "RSI 상정 중…");
-        try {
-          const res = await api("/v1/dodo/worklog/" + encodeURIComponent(rsiBtn.dataset.rsiPropose) + "/rsi", { method: "POST", body });
-          const p = res.item || {};
-          if (box) paintResult(box, "ok", res.created ? "RSI 개선 후보로 상정했습니다" : "이미 RSI 개선 후보에 연결된 안건입니다", [
-            "후보: <b>" + esc(p.title || "") + "</b> · 합리성 <b>" + esc(p.score ?? "—") + "점</b>",
-            "상태: <b>" + esc(p.status_label || p.status || "") + "</b>" + (p.authority && p.authority.requires_chair ? " · 🛡️ 의장 승인선(" + esc(p.authority.level) + ")" : " · 저위험 자동 반영"),
-            "RSI: " + esc(p.step ? (Number(p.step.step) > 0 ? "RSI " + p.step.step + "단계 · " + p.step.name : "공통 · " + p.step.name) : "—") + (p.id ? " · " + esc(p.id) : ""),
-          ]);
-          toast(res.created ? "RSI 개선 후보로 상정했습니다." : "이미 연결된 RSI 후보를 열었습니다.", "ok");
-          state.worklog.expanded = res.root_id || state.worklog.expanded;
-          await Promise.all([loadWorklog(), loadRsi()]);
-        } catch (err) {
-          if (box) paintResult(box, "err", "RSI 상정 실패", [esc(err.message)]);
-          else toast(err.message, "err");
-        } finally {
-          clearBusy(rsiBtn);
-        }
-        return;
-      }
-      const rsiGoto = e.target.closest("[data-rsi-goto]");
-      if (rsiGoto) {
-        const sec = $("#rsi");
-        if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: "smooth", block: "start" });
-        loadRsi();
-        return;
-      }
       const csBtn = e.target.closest("[data-consult-status]");
       if (csBtn) {
         const itemEl = csBtn.closest(".wl-item");
@@ -2508,7 +2274,7 @@
             "원장 행: <b>TRACE-" + esc(res.trace_log_id) + "</b>" + (res.unified_recorded ? " · 통합 TRACE " + esc(res.unified_trace_id) : res.unified_error ? " · 통합 TRACE 경고: " + esc(res.unified_error) : "") + (res.approval && res.approval.external_id ? " · 의장 결재함 상신 " + esc(res.approval.external_id) : ""),
           ]);
           state.worklog.expanded = res.root_id;
-          await Promise.all([loadWorklog(), loadRsi()]);
+          await loadWorklog();
         } catch (err) {
           if (box) paintResult(box, "err", "상태 변경 실패", [esc(err.message)]);
           else toast(err.message, "err");
@@ -2544,7 +2310,7 @@
           ]);
           toast("협의 의견을 TRACE에 기록했습니다.", "ok");
           state.worklog.expanded = res.root_id;
-          await Promise.all([loadWorklog(), loadRsi()]);
+          await loadWorklog();
         } catch (err) {
           if (box) paintResult(box, "err", "의견 등록 실패", [esc(err.message)]);
           else toast(err.message, "err");
@@ -2635,7 +2401,7 @@
         $$("#wlCFormTargets input:checked").forEach((i) => { i.checked = false; });
         resetPlazaFilters();
         state.worklog.expanded = res.root_id;
-        await Promise.all([loadWorklog(), loadRsi()]);
+        await loadWorklog();
       } catch (err) {
         paintResult(box, "err", "협의 안건 열기 실패", [esc(err.message)]);
       } finally {
@@ -2812,7 +2578,7 @@
       const box = $("#dispatchResult");
       const body = { card_id: form.card_id.value, channel: form.channel.value, work: form.work.value.trim() };
       if (!body.work) return;
-      setBusy(btn, "판크 AI에 전달 중…");
+      setBusy(btn, "마이도도에 전달 중…");
       try {
         const res = await api("/v1/dodo/collab/dispatch", { method: "POST", body });
         const reply = res.panc && res.panc.reply ? nl(res.panc.reply) : "응답 없음 (" + esc((res.panc && res.panc.error) || "") + ")";
@@ -2824,9 +2590,9 @@
         paintResult(
           box,
           res.panc && res.panc.ok ? "ok" : "err",
-          res.panc && res.panc.ok ? (brief ? "경로 B 완료 — 판크 AI 짧은 답변(1~3문장)을 적재했습니다" : "경로 B 완료 — 판크 AI 응답을 자동 적재했습니다") : "판크 응답을 받지 못했습니다(전달 내용만 기록)",
+          res.panc && res.panc.ok ? (brief ? "경로 B 완료 — 마이도도 짧은 답변(1~3문장)을 사건 카드로 적재했습니다" : "경로 B 완료 — 마이도도 응답을 사건 카드로 적재했습니다") : "마이도도 응답을 받지 못했습니다(전달 내용만 기록)",
           [
-            "판크 명함: <b>" + esc((res.panc && res.panc.card && res.panc.card.displayName) || body.card_id) + "</b> · " + (brief ? "단순 질문 → 짧은 답변" : "일 요청 → 협업 정리"),
+            "판크 명함(= 마이도도): <b>" + esc((res.panc && res.panc.card && res.panc.card.displayName) || body.card_id) + "</b> · " + (brief ? "단순 질문 → 짧은 답변" : "일 요청 → 협업 정리"),
             "응답 요약: " + reply.slice(0, 900),
             "기록: " + esc(res.item.topic) + (res.delivery ? " · 피클 전달 <b>" + esc(res.delivery.status) + "</b>" : ""),
           ].concat(salesLine ? [salesLine] : []),
@@ -2977,8 +2743,7 @@
       return;
     }
     await loadWorklogMeta().catch(() => {});
-    await loadRsiMeta();
-    await Promise.all([loadPipeline(), loadCollab(), loadHr(), loadFinance(), loadApprovals(), loadTrace(), loadWorklog(), loadRsi()]);
+    await Promise.all([loadPipeline(), loadCollab(), loadHr(), loadFinance(), loadApprovals(), loadTrace(), loadWorklog()]);
   }
 
   bind();
