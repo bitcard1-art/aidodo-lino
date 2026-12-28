@@ -1,0 +1,1033 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>💬 AI 협업방 · 판크 1:1 내부 AI (시제품) — AIDODO</title>
+<meta name="description" content="AIDODO AI 협업방 시제품 — 판크 명함 1장과 전용 내부 AI 1개(1:1)가 일정·장소·예산·견적을 먼저 조율하고, 기준을 넘는 것만 주인 승인으로 올립니다. 시뮬레이션 모드 · 시연용 테스트 데이터.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f3f4f8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIDODO">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="💬 AI 협업방 · 판크 1:1 내부 AI (시제품) — AIDODO">
+<meta property="og:description" content="판크 명함 1장 = 전용 내부 AI 1개(1:1). 일정·장소·예산·견적을 먼저 조율하고, 기준을 넘는 것만 주인 승인으로 올립니다. 시뮬레이션 모드 시제품.">
+<link rel="icon" type="image/png" href="/assets/aidodo-favicon-64.png">
+<style>
+  :root{
+    --bg:#f3f4f8; --card:#ffffff; --ink:#111827; --muted:#6b7280; --line:#e5e7eb;
+    --indigo:#4f46e5; --indigo-soft:#eef2ff; --amber:#b45309; --amber-soft:#fef3c7;
+    --green:#047857; --green-soft:#d1fae5; --red:#b91c1c; --red-soft:#fee2e2;
+    --slate:#334155; --slate-soft:#e2e8f0; --talk-bg:#e9ebf2;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+    font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%;}
+  button,input,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  a{color:var(--indigo)}
+  #app{max-width:760px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);}
+  .pad{padding:12px 14px}
+  .topbar{display:flex;align-items:center;gap:8px;padding:12px 14px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+  .topbar h1{font-size:17px;margin:0;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+  .topbar .sp{flex:1;min-width:0}
+  .toplink{font-size:12px;font-weight:700;color:var(--indigo);text-decoration:none;white-space:nowrap}
+  .chip{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+  .chip.sim{background:var(--slate-soft);color:var(--slate)}
+  .chip.pending{background:var(--amber-soft);color:var(--amber)}
+  .chip.agreed{background:var(--green-soft);color:var(--green)}
+  .chip.conflict{background:var(--red-soft);color:var(--red)}
+  .chip.hold{background:var(--slate-soft);color:var(--slate)}
+  .notice{font-size:12px;color:var(--muted);line-height:1.5}
+  .notice-source{background:var(--indigo-soft);color:#3730a3;border-radius:10px;padding:8px 10px;font-size:12.5px;font-weight:600;word-break:keep-all;overflow-wrap:anywhere}
+  .credit-home{display:flex;align-items:flex-start;gap:5px;background:#f5f3ff;border:1px solid #ddd6fe;color:#4c1d95;border-radius:10px;padding:7px 10px;font-size:12px;font-weight:700;line-height:1.45;min-width:0;overflow-wrap:anywhere}
+  .credit-home .cb-line{min-width:0;flex:1;word-break:keep-all}
+  .credit-badge{margin-top:7px;border:1px solid #ddd6fe;background:#f5f3ff;border-radius:10px;padding:6px 8px;min-width:0}
+  .credit-badge .cb-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+  .credit-badge .cb-total{font-size:12px;font-weight:800;color:#3730a3;line-height:1.4}
+  .credit-badge .cb-break{font-size:11.5px;color:#475569;margin-top:3px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+  .credit-badge .cb-note{font-size:10.5px;color:#6b7280;margin-top:2px;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+  .judge-reason{font-size:11.5px;color:#334155;margin-top:5px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+  .judge-reason b{font-weight:800;color:#1e293b;margin-right:4px}
+  .rule-note{background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;border-radius:8px;padding:6px 8px;font-size:11.5px;font-weight:700;line-height:1.45;margin-bottom:8px;word-break:keep-all;overflow-wrap:anywhere}
+  .card{background:var(--card);border-radius:14px;border:1px solid var(--line);padding:12px;min-width:0}
+  .sec-title{font-size:13px;font-weight:800;color:var(--muted);margin:14px 4px 6px;display:flex;align-items:center;gap:6px}
+  .sec-title .count{font-weight:700;color:#9ca3af}
+
+  /* ---------- 새 방 만들기 ---------- */
+  .composer textarea{width:100%;min-height:48px;resize:none;border:1.5px solid #c7d2fe;border-radius:12px;padding:10px 12px;font-size:15px;background:#fff;outline:none}
+  .composer textarea:focus{border-color:var(--indigo)}
+  .quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .quick button{border:1px solid var(--line);background:#f8fafc;border-radius:999px;padding:5px 10px;font-size:12.5px;color:#334155}
+  .stage-row{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+  .stage-row::-webkit-scrollbar{display:none}
+  .stage{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:7px 10px;text-align:left;max-width:230px}
+  .stage b{display:block;font-size:13px;font-weight:800}
+  .stage span{display:block;font-size:11px;color:var(--muted)}
+  .stage.on{border-color:var(--indigo);background:var(--indigo-soft)}
+  .stage[disabled]{opacity:.55;cursor:not-allowed}
+  .parts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .part{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 10px 6px 8px;font-size:12.5px;max-width:100%}
+  .part.on{border-color:var(--indigo);background:var(--indigo-soft);color:#312e81;font-weight:700}
+  .part .dot{width:9px;height:9px;border-radius:50%;background:#cbd5e1;flex:0 0 auto}
+  .part.on .dot{background:var(--indigo)}
+  .part .tag{font-size:10.5px;padding:1px 5px;border-radius:6px;background:#e5e7eb;color:#374151;font-weight:700}
+  .part .tag.self{background:#e0e7ff;color:#3730a3}
+  .part .tag.test{background:var(--amber-soft);color:var(--amber)}
+  .startbtn{width:100%;margin-top:10px;border:0;border-radius:12px;background:var(--indigo);color:#fff;font-weight:800;font-size:16px;padding:13px 12px;min-height:48px}
+  .startbtn:disabled{background:#a5b4fc;cursor:not-allowed}
+  .details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+  .details summary{font-size:13px;font-weight:700;color:var(--slate);cursor:pointer;padding:4px 0}
+  .crit-mini{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+  .crit-mini span{font-size:11.5px;background:#f1f5f9;border-radius:8px;padding:2px 7px;color:#334155}
+  .editlink{font-size:12.5px;border:0;background:none;color:var(--indigo);font-weight:700;padding:4px 2px;text-decoration:underline}
+
+  /* ---------- 방 목록 ---------- */
+  .room-item{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:8px}
+  .room-item.pending{border-color:#fcd34d;box-shadow:0 0 0 1px #fcd34d inset}
+  .room-item .r1{display:flex;align-items:center;gap:6px}
+  .room-item .topic{font-weight:800;font-size:15px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .room-item .r2{font-size:12.5px;color:var(--muted);margin-top:3px;display:flex;gap:6px;flex-wrap:wrap}
+  .room-item .headline{font-size:12.5px;color:#374151;margin-top:4px}
+
+  /* ---------- 방 화면 ---------- */
+  .room-wrap{display:flex;flex-direction:column;min-height:100vh}
+  .room-sticky{position:sticky;top:0;z-index:40;background:#fff;min-width:0}
+  .room-head{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--card);border-bottom:1px solid var(--line)}
+  .back{border:0;background:#f1f5f9;border-radius:10px;padding:8px 10px;font-size:13px;font-weight:700;min-height:40px}
+  .room-head .rt{flex:1;min-width:0}
+  .room-head .rt b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .room-head .rt small{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topcard{background:#fff;border-bottom:1px solid var(--line);padding:9px 12px 10px;box-shadow:0 3px 8px rgba(15,23,42,.05);max-height:62vh;overflow-y:auto}
+  .legal{background:var(--amber-soft);color:#78350f;border-radius:8px;padding:6px 8px;font-size:11.5px;font-weight:700;line-height:1.45}
+  .topcard .headline{font-size:13.5px;font-weight:800;margin-top:7px;line-height:1.4}
+  .items{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+  .it{font-size:11.5px;border-radius:8px;padding:3px 7px;border:1px solid var(--line);background:#f8fafc}
+  .it b{font-weight:800;margin-right:3px}
+  .it.agreed{background:var(--green-soft);border-color:#a7f3d0;color:#065f46}
+  .it.approval{background:var(--amber-soft);border-color:#fde68a;color:#92400e}
+  .it.provisional{background:#fff7ed;border-color:#fdba74;color:#9a3412}
+  .it.conflict{background:var(--red-soft);border-color:#fecaca;color:#991b1b}
+  .aprbox{margin-top:7px;border-top:1px dashed var(--line);padding-top:6px}
+  .apr{display:flex;gap:6px;align-items:flex-start;padding:6px 0;border-bottom:1px solid #f1f5f9}
+  .apr:last-child{border-bottom:0}
+  .apr .txt{flex:1;min-width:0;font-size:12px}
+  .apr .txt b{display:block;font-size:12.5px}
+  .apr .txt span{color:var(--muted);font-size:11.5px;display:block;line-height:1.4}
+  .btn-s{border:0;border-radius:9px;padding:7px 10px;font-size:12px;font-weight:800;min-height:36px;white-space:nowrap}
+  .btn-ok{background:var(--indigo);color:#fff}
+  .btn-no{background:#e5e7eb;color:#374151}
+  .btn-ok[disabled],.btn-no[disabled]{opacity:.5}
+  .decided{font-size:11.5px;font-weight:700;color:var(--green)}
+  .decided.rej{color:var(--red)}
+  .toggle-table{margin-top:7px;display:flex;align-items:center;gap:6px;border:0;background:#f1f5f9;border-radius:9px;padding:6px 10px;font-size:12.5px;font-weight:700;width:100%;justify-content:space-between}
+  .tablewrap{overflow-x:auto;margin-top:6px;border:1px solid var(--line);border-radius:10px;max-width:100%}
+  table.cmp{border-collapse:collapse;min-width:640px;width:100%;font-size:11.5px}
+  table.cmp th{background:#f8fafc;text-align:left;padding:6px 7px;font-size:11px;color:#475569;border-bottom:1px solid var(--line);white-space:nowrap;position:sticky;top:0}
+  table.cmp td{padding:6px 7px;border-bottom:1px solid #f1f5f9;vertical-align:top}
+  table.cmp tr:last-child td{border-bottom:0}
+  table.cmp .who{font-weight:800;white-space:nowrap}
+  table.cmp .who small{display:block;font-weight:700;font-size:10px;color:var(--indigo)}
+  table.cmp .badge-inline{display:inline-block;margin-top:2px;font-size:10px;border-radius:5px;padding:1px 4px;background:#e0e7ff;color:#3730a3;font-weight:700}
+  table.cmp .badge-inline.other{background:#e2e8f0;color:#334155}
+  table.cmp .vd{font-weight:800;white-space:nowrap}
+  table.cmp .vd.ok{color:var(--green)} table.cmp .vd.warn{color:var(--amber)} table.cmp .vd.bad{color:var(--red)}
+  .conflict{font-size:12px;color:#991b1b;background:var(--red-soft);border-radius:8px;padding:6px 8px;margin-top:6px}
+  .conflict b{display:block}
+
+  .timeline{flex:1;background:var(--talk-bg);padding:12px 10px 24px;display:flex;flex-direction:column;gap:10px;min-width:0}
+  .sys{text-align:center}
+  .sys span{display:inline-block;background:rgba(15,23,42,.07);color:#334155;font-size:11.5px;border-radius:999px;padding:6px 12px;max-width:94%;line-height:1.5}
+  .msg{display:flex;flex-direction:column;max-width:86%;min-width:0}
+  .msg.left{align-self:flex-start}
+  .msg.right{align-self:flex-end;align-items:flex-end}
+  .msg .meta{display:flex;align-items:center;gap:5px;margin-bottom:3px;flex-wrap:wrap}
+  .msg .who{font-size:12px;font-weight:800;color:#334155}
+  .badge{font-size:10.5px;font-weight:800;border-radius:6px;padding:1px 6px;white-space:nowrap}
+  .badge.self{background:var(--indigo);color:#fff}
+  .badge.other{background:var(--slate-soft);color:var(--slate)}
+  .badge.human{background:var(--green-soft);color:var(--green)}
+  .badge.sysb{background:#e2e8f0;color:#475569}
+  .bub{border-radius:14px;padding:9px 11px;font-size:14px;line-height:1.55;white-space:pre-wrap;word-break:break-word;max-width:100%}
+  .msg.left .bub{background:#fff;border:1px solid #dbe1ea;border-top-left-radius:4px}
+  .msg.right .bub{background:#e0e7ff;border:1px solid #c7d2fe;border-top-right-radius:4px}
+  .msg.human .bub{background:var(--green-soft);border:1px solid #a7f3d0}
+  .msg .foot{font-size:10px;color:#94a3b8;margin-top:2px}
+
+  .composer-bar{position:sticky;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+  .composer-bar .who-row{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:11.5px;color:#334155;margin-bottom:6px;line-height:1.4}
+  .composer-bar .row{display:flex;gap:6px}
+  .composer-bar input[type=text]{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;outline:none}
+  .composer-bar input[type=text]:focus{border-color:var(--indigo)}
+  .composer-bar .send{border:0;border-radius:12px;background:var(--indigo);color:#fff;font-weight:800;padding:0 14px;min-height:44px;font-size:14px}
+  .composer-bar .tools{display:flex;gap:6px;margin-top:6px}
+  .toolbtn{flex:1;border:1px solid var(--line);background:#f8fafc;border-radius:10px;padding:8px 6px;font-size:12.5px;font-weight:700;min-height:40px}
+
+  /* ---------- 기준 수정 시트 ---------- */
+  .sheet-bg{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+  .sheet{background:#fff;width:100%;max-width:760px;border-radius:18px 18px 0 0;max-height:88vh;overflow-y:auto;padding:14px 14px calc(16px + env(safe-area-inset-bottom))}
+  .sheet h2{font-size:16px;margin:0 0 4px}
+  .sheet .sub{font-size:12px;color:var(--muted);margin-bottom:10px}
+  .agchips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+  .agchip{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 10px;font-size:12.5px;font-weight:700}
+  .agchip.on{border-color:var(--indigo);background:var(--indigo-soft)}
+  .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .fgrid label{display:flex;flex-direction:column;gap:3px;font-size:11.5px;font-weight:700;color:#475569;min-width:0}
+  .fgrid input{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;font-size:14px;outline:none;min-width:0}
+  .fgrid input:focus{border-color:var(--indigo)}
+  .fgrid .full{grid-column:1/-1}
+  .datechips{display:flex;flex-wrap:wrap;gap:5px;margin-top:3px}
+  .dchip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 9px;font-size:12px}
+  .dchip.on{border-color:var(--indigo);background:var(--indigo-soft);color:#312e81;font-weight:800}
+  .sheet .actions{display:flex;gap:8px;margin-top:14px}
+  .sheet .actions button{flex:1;border:0;border-radius:12px;padding:12px;font-weight:800;font-size:15px;min-height:48px}
+  .sheet .actions .cancel{background:#e5e7eb;color:#374151}
+  .sheet .actions .save{background:var(--indigo);color:#fff}
+  .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:#111827;color:#fff;font-size:12.5px;padding:8px 14px;border-radius:999px;z-index:99;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%}
+  .toast.on{opacity:.94}
+  .empty{text-align:center;color:var(--muted);font-size:13px;padding:18px 8px}
+  .footnote{padding:10px 14px 26px;font-size:11.5px;color:#94a3b8;line-height:1.5}
+  @media (min-width:900px){
+    .topcard{max-height:none}
+    #app{max-width:820px}
+  }
+</style>
+</head>
+<body>
+<div id="app"><div class="empty">불러오는 중…</div></div>
+<div class="toast" id="toast"></div>
+<script src="/room/engine.js"></script>
+<script>
+(function(){
+  var E = window.AICREngine;
+  var STORE_KEY = 'aidodo_collab_room_v1';
+  var S = { data:null, state:null, view:'home', room:null, sheet:null, openTable:false, sel:{stage:'stage1', ids:[], topic:''} };
+
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function won(n){ return E.won(n); }
+  function toast(t){ var el=document.getElementById('toast'); el.textContent=t; el.classList.add('on'); clearTimeout(el._t); el._t=setTimeout(function(){el.classList.remove('on');},2200); }
+  function pad2(n){ return (n<10?'0':'')+n; }
+  function jcopy(o){ return JSON.parse(JSON.stringify(o)); }
+  function nowKst(){
+    var d = new Date(Date.now() + 9*3600*1000);
+    return d.getUTCFullYear()+'-'+pad2(d.getUTCMonth()+1)+'-'+pad2(d.getUTCDate())+' '+pad2(d.getUTCHours())+':'+pad2(d.getUTCMinutes());
+  }
+  function newId(prefix){
+    var h = '';
+    for(var i=0;i<8;i++){ h += Math.floor(Math.random()*16).toString(16); }
+    return prefix + h;
+  }
+
+  /* ================= 브라우저 로컬 저장 + 결정론 조율 상태 ================= */
+  function freshStore(){ return { v:1, agents:jcopy(E.SEED.agents), rooms:[], trace_seq:0, criteria_history:[] }; }
+  function loadStoredStore(){
+    try{
+      var raw = localStorage.getItem(STORE_KEY);
+      if(raw){
+        var st = JSON.parse(raw);
+        if(st && st.v===1 && Array.isArray(st.agents) && st.agents.length && Array.isArray(st.rooms)) return st;
+      }
+    }catch(e){}
+    return null;
+  }
+  function saveStore(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(S.state)); }catch(e){} }
+
+  function trace(state, kind, actor, roomId, detail){
+    state.trace_seq = (state.trace_seq||0)+1;
+    var s = String(state.trace_seq); while(s.length<4) s = '0'+s;
+    return 'AR-TRACE-'+s;
+  }
+  function agentOrder(a){
+    if(a.is_self) return -1000;
+    if(a.group==='seed') return -500 + ['ia_leedongsu','ia_hwangkyeonghyeon','ia_mabeomseok'].indexOf(a.internal_agent_id);
+    if(a.d_code) return parseInt(String(a.d_code).replace(/\D/g,''),10)||0;
+    return 500;
+  }
+  function getAgents(state){ return state.agents.slice().sort(function(a,b){ return agentOrder(a)-agentOrder(b); }); }
+  function badgeFor(ag){ return (ag && ag.is_self) ? '내 내부 AI' : '상대 내부 AI'; }
+  function roomStateFromApprovals(aprs){
+    if(aprs.some(function(a){return a.status==='pending';})) return 'pending';
+    if(aprs.some(function(a){return a.status==='rejected';})) return 'hold';
+    return null;
+  }
+
+  function roomSummaryRow(state, room){
+    var summary = room.summary || {};
+    var aprs = room.approvals.filter(function(a){ return a.run_seq===room.run_seq; });
+    var pending_n = aprs.filter(function(a){ return a.status==='pending'; }).length;
+    var conflict_n = (summary.conflicts||[]).length;
+    var stt;
+    if(pending_n) stt='pending';
+    else if(aprs.some(function(a){return a.status==='rejected';})) stt='hold';
+    else if(conflict_n) stt='conflict';
+    else stt='agreed';
+    var label = stt==='pending' ? ('승인 대기 '+pending_n+'건') : stt==='hold' ? '보류(반려)' : stt==='conflict' ? ('미결 '+conflict_n+'건') : '합의 완료';
+    var core = summary.headline_core || '';
+    var headline = core ? (core + ' — ' + label) : (summary.headline || '');
+    return {
+      room_id: room.room_id, topic: room.topic, status: stt, status_label: label,
+      pending_count: pending_n, conflict_count: conflict_n,
+      participant_ids: room.participant_ids.slice(), preset_id: room.preset_id, preset_label: room.preset_label,
+      pinned: !!room.pinned, run_seq: room.run_seq,
+      created_at: room.created_at, updated_at: room.updated_at, headline: headline
+    };
+  }
+
+  function listRooms(state){
+    var rows = state.rooms.slice().sort(function(a,b){
+      return a.updated_at < b.updated_at ? 1 : a.updated_at > b.updated_at ? -1 : 0;
+    });
+    var items = rows.map(function(r){ return roomSummaryRow(state, r); });
+    var order = {pending:0, hold:1, conflict:2, agreed:3};
+    items.sort(function(a,b){
+      var oa = order[a.status]===undefined?9:order[a.status];
+      var ob = order[b.status]===undefined?9:order[b.status];
+      if(oa!==ob) return oa-ob;
+      return (a.pinned?0:1)-(b.pinned?0:1);
+    });
+    return items;
+  }
+
+  function findRoom(state, roomId){
+    for(var i=0;i<state.rooms.length;i++){ if(state.rooms[i].room_id===roomId) return state.rooms[i]; }
+    return null;
+  }
+
+  function buildRoomDetail(state, roomId){
+    var room = findRoom(state, roomId);
+    if(!room) return null;
+    var agents = {}; state.agents.forEach(function(a){ agents[a.internal_agent_id]=a; });
+    var parts = room.participant_ids.map(function(id){ return agents[id]; }).filter(Boolean);
+    var summary = jcopy(room.summary || {});
+    var aprs = room.approvals.filter(function(a){ return a.run_seq===room.run_seq; }).sort(function(a,b){ return a.seq-b.seq; });
+    var aprList = aprs.map(function(a){
+      var ag = agents[a.owner_agent_id] || {};
+      return {
+        approval_id: a.approval_id, owner_agent_id: a.owner_agent_id, owner_name: a.owner_name,
+        kind: a.kind, title: a.title, reason: a.reason, amount_krw: a.amount_krw,
+        status: a.status, decided_at: a.decided_at, decided_by: a.decided_by, trace_id: a.trace_id,
+        is_self_owner: !!ag.is_self
+      };
+    });
+    summary.approvals = aprList;
+    summary.credit_preview = E.creditPreview(summary.compare || [], aprList);
+    var conflict_n = (summary.conflicts||[]).length;
+    var stt = roomStateFromApprovals(aprList);
+    if(stt===null) stt = conflict_n ? 'conflict' : 'agreed';
+    var pending_n = aprList.filter(function(a){ return a.status==='pending'; }).length;
+    var label = stt==='pending' ? ('승인 대기 '+pending_n+'건') : stt==='hold' ? '보류(반려)' : stt==='conflict' ? ('미결 '+conflict_n+'건') : '합의 완료';
+    summary.verdict = stt; summary.verdict_label = label;
+    if(summary.headline_core) summary.headline = summary.headline_core + ' — ' + label;
+    (summary.compare||[]).forEach(function(row){
+      var ag = agents[row.agent_id] || {};
+      row.badge = badgeFor(ag);
+      row.owner_title = ag.owner_title;
+      row.group = ag.group;
+      row.d_code = ag.d_code;
+    });
+    var msgs = room.messages.filter(function(m){ return m.run_seq===room.run_seq; }).sort(function(a,b){ return a.seq-b.seq; });
+    return {
+      room_id: room.room_id, topic: room.topic, kind: room.kind, status: stt, status_label: label,
+      pending_count: pending_n, conflict_count: conflict_n, run_seq: room.run_seq,
+      preset_id: room.preset_id, preset_label: room.preset_label, pinned: !!room.pinned,
+      created_by: room.created_by, created_at: room.created_at, updated_at: room.updated_at,
+      participant_ids: room.participant_ids.slice(),
+      participants: parts.map(function(a){
+        return {
+          internal_agent_id: a.internal_agent_id, owner_name: a.owner_name, owner_title: a.owner_title,
+          organization: a.organization, card_text: a.card_text, is_self: !!a.is_self, badge: badgeFor(a),
+          card_verified: !!a.card_verified, binding_status: a.binding_status,
+          panc_card_id: a.panc_card_id, panc_card_url: a.panc_card_url,
+          criteria: a.criteria, criteria_hash: a.criteria_hash, d_code: a.d_code, group: a.group
+        };
+      }),
+      messages: msgs.map(function(m){
+        return {
+          seq: m.seq, speaker_kind: m.speaker_kind, agent_id: m.agent_id,
+          badge: m.speaker_kind==='agent' ? badgeFor(agents[m.agent_id] || {}) : m.badge,
+          owner_name: m.owner_name, text: m.text, context_digest: m.context_digest,
+          generator: m.generator, ts: m.created_at
+        };
+      }),
+      summary: summary,
+      notes: room.notes.map(function(n){ return {id:n.id, text:n.text, created_by:n.created_by, created_at:n.created_at}; })
+    };
+  }
+
+  function runRoom(state, room, reason, actor){
+    var agents = {}; state.agents.forEach(function(a){ agents[a.internal_agent_id]=a; });
+    var parts = room.participant_ids.map(function(id){ return agents[id]; }).filter(Boolean);
+    var topic = room.topic;
+    var prevSnapshot = room.criteria_snapshot || {};
+    var changes = [];
+    parts.forEach(function(p){
+      var old = prevSnapshot[p.internal_agent_id];
+      if(old !== undefined && JSON.stringify(old) !== JSON.stringify(p.criteria)){
+        changes = changes.concat(E.criteriaDiff(old, p.criteria, p.owner_name));
+      }
+    });
+    var newSeq = room.run_seq + (reason==='initial' ? 0 : 1);
+    if(reason==='initial') newSeq = 1;
+    var notes = room.notes.map(function(n){ return {text:n.text}; });
+    var directive = notes.length ? E.parseDirective(notes[notes.length-1].text, parts) : null;
+    var ev = E.evaluate(parts, topic, directive);
+    delete ev.votes;
+    if(directive) ev.directive = directive;
+    var timeline = E.buildTimeline({topic: topic, created_by: room.created_by || E.SELF_OWNER}, parts, ev,
+      {notes: notes, changes: changes, run_seq: newSeq, directive: directive});
+    var ts = nowKst();
+    var ctxHashes = {}; parts.forEach(function(p){ ctxHashes[p.internal_agent_id] = E.criteriaHash(p.criteria); });
+    room.messages = room.messages.filter(function(m){ return m.run_seq !== newSeq; });
+    room.approvals = room.approvals.filter(function(a){ return a.run_seq !== newSeq; });
+    timeline.forEach(function(msg, i){
+      room.messages.push({
+        seq: i+1, run_seq: newSeq, speaker_kind: msg.speaker_kind, agent_id: msg.agent_id || null,
+        badge: msg.badge || null, owner_name: msg.owner_name || null, text: msg.text,
+        context_digest: msg.agent_id ? (ctxHashes[msg.agent_id] || null) : null,
+        generator: msg.generator || null, created_at: ts
+      });
+    });
+    var prevDecisions = {};
+    if(newSeq > 1){
+      room.approvals.filter(function(a){ return a.run_seq < newSeq && (a.status==='approved'||a.status==='rejected'); })
+        .sort(function(a,b){ return a.run_seq-b.run_seq; })
+        .forEach(function(a){ prevDecisions[a.fingerprint] = a; });
+    }
+    (ev.approvals||[]).forEach(function(a, i){
+      var aid = newId('apr_');
+      var fp = a.owner_agent_id+'|'+a.kind+'|'+a.title;
+      var prev = prevDecisions[fp];
+      room.approvals.push({
+        approval_id: aid, room_id: room.room_id, run_seq: newSeq, seq: i+1, fingerprint: fp,
+        owner_agent_id: a.owner_agent_id, owner_name: a.owner_name, kind: a.kind, title: a.title,
+        reason: a.reason, amount_krw: (a.amount_krw===undefined ? null : a.amount_krw),
+        status: prev ? prev.status : 'pending', created_at: ts,
+        decided_at: prev ? prev.decided_at : null, decided_by: prev ? prev.decided_by : null,
+        trace_id: prev ? prev.trace_id : null
+      });
+    });
+    room.summary = ev;
+    room.run_seq = newSeq;
+    room.kind = ev.kind;
+    var snap = {}; parts.forEach(function(p){ snap[p.internal_agent_id] = jcopy(p.criteria); });
+    room.criteria_snapshot = snap;
+    room.updated_at = ts;
+    trace(state, 'room_run', actor, room.room_id, {run_seq:newSeq, reason:reason, verdict:ev.verdict,
+      approvals:(ev.approvals||[]).length, conflicts:(ev.conflicts||[]).length});
+    return newSeq;
+  }
+
+  function createRoom(state, topic, participantIds, presetId, presetLabel, pinned, actor){
+    topic = String(topic||'').trim().slice(0,160);
+    if(!topic) throw new Error('topic_required');
+    var seen = [];
+    (participantIds||[]).forEach(function(p){ if(p && seen.indexOf(p)<0) seen.push(p); });
+    if(seen.length<2) throw new Error('need_at_least_two_participants');
+    if(seen.length>12) throw new Error('too_many_participants');
+    var known = state.agents.map(function(a){ return a.internal_agent_id; });
+    var bad = seen.filter(function(p){ return known.indexOf(p)<0; });
+    if(bad.length) throw new Error('unknown_agent:'+bad.join(','));
+    var roomId = newId('room_');
+    var ts = nowKst();
+    var room = {
+      room_id: roomId, topic: topic, kind: null, participant_ids: seen, preset_id: presetId||null,
+      preset_label: presetLabel||null, status:'pending', run_seq:1, criteria_snapshot:{},
+      pinned: pinned?1:0, created_by: actor||E.SELF_OWNER, created_at: ts, updated_at: ts,
+      summary:null, messages:[], approvals:[], notes:[]
+    };
+    state.rooms.push(room);
+    runRoom(state, room, 'initial', actor||E.SELF_OWNER);
+    trace(state, 'room_create', actor||E.SELF_OWNER, roomId, {topic: topic, participants: seen, preset: presetId||null});
+    return roomId;
+  }
+
+  function decideApproval(state, roomId, approvalId, decision){
+    var room = findRoom(state, roomId);
+    if(!room) throw new Error('room_not_found');
+    var a = null;
+    room.approvals.forEach(function(x){ if(x.approval_id===approvalId && x.room_id===roomId) a = x; });
+    if(!a) throw new Error('approval_not_found');
+    if(a.status!=='pending') throw new Error('already_decided');
+    var ag = null; state.agents.forEach(function(x){ if(x.internal_agent_id===a.owner_agent_id) ag = x; });
+    var isSelf = !!(ag && ag.is_self);
+    var actor = isSelf ? E.SELF_OWNER : (E.SELF_OWNER+'(시연: '+a.owner_name+' 주인 대리)');
+    var tid = trace(state, 'approval_decision', actor, roomId, {approval_id:approvalId, decision:decision, owner:a.owner_name, title:a.title, reason:a.reason});
+    var ts = nowKst();
+    a.status = decision; a.decided_at = ts; a.decided_by = actor; a.trace_id = tid;
+    var word = decision==='approved' ? '승인했습니다' : '반려했습니다';
+    var mx = 0;
+    room.messages.forEach(function(m){ if(m.run_seq===room.run_seq && m.seq>mx) mx = m.seq; });
+    var txt = actor+' 님이 '+word+' — '+a.title+' ('+a.owner_name+') · 기록 '+tid+' (시제품 로컬 기록)';
+    room.messages.push({seq:mx+1, run_seq:room.run_seq, speaker_kind:'human', agent_id:null, badge:'사람',
+      owner_name: isSelf ? actor : E.SELF_OWNER, text:txt, context_digest:null, generator:null, created_at:ts});
+    room.updated_at = ts;
+    return tid;
+  }
+
+  function addNote(state, roomId, text){
+    text = String(text||'').trim().slice(0,300);
+    if(!text) throw new Error('text_required');
+    var room = findRoom(state, roomId);
+    if(!room) throw new Error('room_not_found');
+    var ts = nowKst();
+    room.notes.push({id: room.notes.length+1, text: text, created_by: E.SELF_OWNER, created_at: ts});
+    runRoom(state, room, 'note', E.SELF_OWNER);
+    trace(state, 'human_note', E.SELF_OWNER, roomId, {text: text});
+    return room;
+  }
+
+  function patchCriteria(state, agentId, body){
+    var ag = null; state.agents.forEach(function(x){ if(x.internal_agent_id===agentId) ag = x; });
+    if(!ag) throw new Error('agent_not_found');
+    var old = ag.criteria;
+    var nc = jcopy(old);
+    var allowed = ['budget_cap_krw','per_person_cap_krw','approval_limit_krw','allowed_dates','preferred_place','forbidden','notes','proposal_krw'];
+    allowed.forEach(function(k){
+      if(!(k in (body||{}))) return;
+      var v = body[k];
+      if(k==='budget_cap_krw'||k==='per_person_cap_krw'||k==='approval_limit_krw'||k==='proposal_krw'){
+        if(v===''||v===null||v===undefined){ nc[k]=null; }
+        else {
+          var iv = Number(v);
+          if(!isFinite(iv) || Math.floor(iv)!==iv) throw new Error('bad_number:'+k);
+          if(iv<0 || iv>1000000000000) throw new Error('out_of_range:'+k);
+          nc[k]=iv;
+        }
+      } else if(k==='allowed_dates'){
+        if(typeof v==='string') v = v.split(',').map(function(s){return s.trim();}).filter(Boolean);
+        var dates = [];
+        (v||[]).forEach(function(d){
+          if(!/^\d{4}-\d{2}-\d{2}$/.test(String(d))) throw new Error('bad_date:'+d);
+          if(dates.indexOf(String(d))<0) dates.push(String(d));
+        });
+        nc[k]=dates.sort();
+      } else if(k==='forbidden'){
+        if(typeof v==='string') v = v.split(',').map(function(s){return s.trim();}).filter(Boolean);
+        nc[k]=(v||[]).map(function(x){ return String(x).trim().slice(0,40); }).filter(Boolean).slice(0,10);
+      } else {
+        nc[k]=String(v||'').trim().slice(0,200);
+      }
+    });
+    if(JSON.stringify(nc)===JSON.stringify(old)) return {changed:false, agent:ag};
+    var ts = nowKst();
+    ag.criteria = nc;
+    ag.criteria_hash = E.criteriaHash(nc);
+    ag.criteria_updated_at = ts;
+    var diffs = E.criteriaDiff(old, nc, ag.owner_name);
+    diffs.forEach(function(ch){
+      state.criteria_history.push({internal_agent_id:agentId, ts:ts, field:ch.field, before:ch.before, after:ch.after, actor:E.SELF_OWNER});
+    });
+    trace(state, 'criteria_update', E.SELF_OWNER, null, {agent:agentId, changes:diffs});
+    return {changed:true, agent:ag};
+  }
+
+  function ensureStore(){
+    if(S.state) return S.state;
+    var st = loadStoredStore();
+    if(!st){
+      st = freshStore();
+      S.state = st;
+      var stage = E.STAGES[0];
+      createRoom(st, stage.default_topic, stage.participant_ids, stage.id, stage.label, 1, E.SELF_OWNER);
+      saveStore();
+    } else {
+      S.state = st;
+    }
+    return S.state;
+  }
+
+  function loadInitial(){
+    var st = ensureStore();
+    var rooms = listRooms(st);
+    var defaultRoom = null;
+    rooms.some(function(r){ if(r.pinned){ defaultRoom = r.room_id; return true; } return false; });
+    if(!defaultRoom && rooms.length) defaultRoom = rooms[0].room_id;
+    var detail = defaultRoom ? buildRoomDetail(st, defaultRoom) : null;
+    return {
+      meta: {
+        title: 'AI 협업방 — 판크 1:1 내부 AI (1단계 시제품)',
+        legal_notice: E.LEGAL_NOTICE, source_notice: E.SOURCE_NOTICE, proto_notice: E.PROTO_NOTICE,
+        self_agent_id: E.SELF_AGENT_ID, self_owner: E.SELF_OWNER,
+        llm_adapter_configured: false, llm_enabled: false, engine_mode: 'sim', today: '2026-12-28',
+        credit_preview: {
+          preview: true, estimated: true, free_demo: true,
+          home_line: E.CREDIT_PREVIEW_HOME, note: E.CREDIT_PREVIEW_NOTE,
+          unit_krw_est: E.CREDIT_UNIT_KRW_EST, rates: E.CREDIT_PREVIEW_RATES
+        }
+      },
+      stages: E.STAGES,
+      agents: getAgents(st),
+      rooms: rooms,
+      defaultRoomId: defaultRoom,
+      room: detail
+    };
+  }
+
+  /* ================= 화면 ================= */
+  function agentById(id){ var a = (S.data.agents||[]).filter(function(x){return x.internal_agent_id===id;}); return a[0]||null; }
+  function stageById(id){ var s=(S.data.stages||[]).filter(function(x){return x.id===id;}); return s[0]||null; }
+  function statusChip(r){
+    var cls = r.status==='pending'?'pending': r.status==='agreed'?'agreed': r.status==='conflict'?'conflict':'hold';
+    var label = r.status==='pending' ? ('승인 대기'+(r.pending_count?' '+r.pending_count+'건':'')) : r.status_label || r.status;
+    return '<span class="chip '+cls+'">'+esc(label)+'</span>';
+  }
+  function badgeHtml(badge){
+    var c = badge==='내 내부 AI' ? 'self' : badge==='사람' ? 'human' : badge==='시스템' ? 'sysb' : 'other';
+    return '<span class="badge '+c+'">'+esc(badge)+'</span>';
+  }
+  function creditNote(m){
+    return (m && m.credit_preview && m.credit_preview.note) || E.CREDIT_PREVIEW_NOTE;
+  }
+  function creditBadge(room, m){
+    var cp = (room && room.summary && room.summary.credit_preview) || null;
+    if(!cp) return '';
+    var note = cp.note || creditNote(m);
+    var badge = cp.badge_label || ('예상 차감(추정) '+(cp.total_credits||0)+'크레딧 · 시연 기간 무료');
+    var brk = cp.breakdown_label || '대화 0 · 실패·미응답 0';
+    return '<div class="credit-badge" id="creditBadge" title="'+esc(note)+'">'
+      + '<div class="cb-top"><span class="cb-total">💳 '+esc(badge)+'</span></div>'
+      + '<div class="cb-break">내역(추정): '+esc(brk)+'</div>'
+      + '<div class="cb-note">'+esc(note)+'</div>'
+      + '</div>';
+  }
+
+  /* ---------------- HOME ---------------- */
+  function renderHome(){
+    var d = S.data, m = d.meta;
+    var selected = S.sel.ids;
+    var html = '';
+    html += '<div class="topbar"><h1>💬 AI 협업방</h1><span class="chip sim">'+(m.engine_mode==='llm'?'LLM 모드':'시뮬레이션 모드')+'</span><span class="sp"></span><a class="toplink" href="https://aidodo.kr/">aidodo.kr →</a></div>';
+    html += '<div class="pad" style="display:flex;flex-direction:column;gap:8px">';
+    html += '<div class="notice-source">'+esc(m.source_notice)+'</div>';
+    var cpH = (m.credit_preview && m.credit_preview.home_line) || E.CREDIT_PREVIEW_HOME;
+    html += '<div class="credit-home" id="creditPreviewHome" title="'+esc(creditNote(m))+'" data-est="1"><span aria-hidden="true">💳</span><span class="cb-line">'+esc(cpH)+'</span></div>';
+
+    /* 새 방 */
+    html += '<div class="card composer">';
+    html += '<div style="font-size:13px;font-weight:800;margin-bottom:6px">새 방 만들기 — 한 줄로 바로 시작</div>';
+    html += '<textarea id="topic" rows="2" maxlength="160" placeholder="예: 신년 모임 일정·장소·예산 조율">'+esc(S.sel.topic||'')+'</textarea>';
+    html += '<div class="quick">'
+      + '<button data-action="quick" data-t="2027년 1분기 오픈테스트 일정·예산 조율">오픈테스트 일정·예산</button>'
+      + '<button data-action="quick" data-t="신년 모임 일정·장소·예산 조율">신년 모임 일정·장소·예산</button>'
+      + '<button data-action="quick" data-t="사무실 인테리어 견적 비교">인테리어 견적 비교</button>'
+      + '</div>';
+    html += '<div class="stage-row">';
+    (d.stages||[]).forEach(function(s){
+      var on = S.sel.stage===s.id ? ' on':'';
+      html += '<button class="stage'+on+'" data-action="stage" data-id="'+esc(s.id)+'" '+(s.disabled?'disabled':'')+'>'
+        + '<b>'+esc(s.label)+'</b><span>'+esc(s.desc||'')+'</span></button>';
+    });
+    html += '</div>';
+    var selNames = selected.map(function(id){ var a=agentById(id); return a?a.owner_name:id; }).join(', ');
+    html += '<details class="details" style="margin-top:8px;border-top:0;padding-top:0"><summary style="font-size:12.5px;color:#475569">👥 참여 명함 선택 — 현재 '+selected.length+'명: '+esc(selNames)+' ▾</summary>';
+    html += '<div class="parts">';
+    (d.agents||[]).forEach(function(a){
+      var on = selected.indexOf(a.internal_agent_id)>=0 ? ' on':'';
+      var tags = '';
+      if(a.is_self) tags += '<span class="tag self">내 명함 · 내부 AI</span>';
+      if(!a.card_verified) tags += '<span class="tag test">테스트 시드</span>';
+      if(a.d_code) tags += '<span class="tag">'+esc(a.d_code)+'</span>';
+      html += '<button class="part'+on+'" data-action="part" data-id="'+esc(a.internal_agent_id)+'" data-checked="'+(on?'1':'0')+'">'
+        + '<span class="dot"></span>'+esc(a.owner_name)+' '+tags+'</button>';
+    });
+    html += '</div></details>';
+    html += '<button class="startbtn" data-action="start"'+(selected.length<2?' disabled':'')+'>AI끼리 조율 시작</button>';
+    /* 접힘: 기준 보기·수정 */
+    html += '<details class="details"><summary>⚙️ 참여자 기준 보기·수정 (접힘)</summary>';
+    html += '<div class="notice" style="margin:4px 0 2px">기준은 1:1 격리되어 각 내부 AI에만 적용됩니다. 기본값으로도 바로 시작됩니다.</div>';
+    (d.agents||[]).filter(function(a){return selected.indexOf(a.internal_agent_id)>=0;}).forEach(function(a){
+      var c = a.criteria;
+      var bits = [];
+      if(c.allowed_dates && c.allowed_dates.length) bits.push('일정 '+(c.allowed_dates.length)+'일');
+      if(c.budget_cap_krw!=null) bits.push('예산 '+won(c.budget_cap_krw));
+      if(c.approval_limit_krw!=null) bits.push('승인 '+won(c.approval_limit_krw));
+      if(c.preferred_place) bits.push(c.preferred_place);
+      html += '<div style="margin-top:8px"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><b style="font-size:13px">'+esc(a.owner_name)+'</b>'
+        + '<span class="notice" style="font-size:11.5px">'+esc(a.owner_title||'')+'</span>'
+        + '<button class="editlink" data-action="open-sheet" data-id="'+esc(a.internal_agent_id)+'">기준 수정</button></div>'
+        + '<div class="crit-mini">'+bits.map(function(b){return '<span>'+esc(b)+'</span>';}).join('')+'</div></div>';
+    });
+    html += '</details>';
+    html += '</div>';
+
+    /* 방 목록 */
+    html += '<div class="sec-title">방 목록 <span class="count">'+(d.rooms||[]).length+'</span></div>';
+    if(!(d.rooms||[]).length){ html += '<div class="empty">아직 방이 없습니다.</div>'; }
+    (d.rooms||[]).forEach(function(r){
+      var names = (r.participant_ids||[]).map(function(id){ var a=agentById(id); return a?a.owner_name:id; }).join(', ');
+      var cls = r.status==='pending' ? ' pending':'';
+      html += '<button class="room-item'+cls+'" data-action="open-room" data-id="'+esc(r.room_id)+'">'
+        + '<div class="r1"><span class="topic">'+esc(r.topic)+'</span>'+statusChip(r)+'</div>'
+        + '<div class="r2"><span>'+esc(r.preset_label||'사용자 방')+'</span><span>·</span><span>'+esc(names)+'</span></div>'
+        + '<div class="headline">'+esc(r.headline||'')+'</div>'
+        + '</button>';
+    });
+    html += '<div class="footnote">'+esc(m.proto_notice)+'</div>';
+    html += '</div>';
+    document.getElementById('app').innerHTML = html;
+  }
+
+  /* ---------------- ROOM ---------------- */
+  function bubbleHtml(msg){
+    if(msg.speaker_kind==='system'){
+      return '<div class="sys"><span>'+esc(msg.text)+'</span></div>';
+    }
+    var isSelf = msg.badge==='내 내부 AI';
+    var isHuman = msg.speaker_kind==='human';
+    var cls = 'msg ' + (isHuman ? 'human right' : (isSelf ? 'right' : 'left'));
+    var lg = (msg.generator && msg.generator!=='sim') ? (' · '+(msg.generator==='llm'?'LLM':'LLM→시뮬')) : '';
+    var digest = msg.context_digest ? ' · 격리 ✓ '+esc(msg.context_digest.slice(0,6)) : '';
+    return '<div class="'+cls+'">'
+      + '<div class="meta">'+badgeHtml(msg.badge)+(msg.owner_name?'<span class="who">'+esc(msg.owner_name)+'</span>':'')+'</div>'
+      + '<div class="bub">'+esc(msg.text)+'</div>'
+      + '<div class="foot">'+esc(msg.ts||'')+digest+lg+'</div>'
+      + '</div>';
+  }
+
+  function compareTable(room){
+    var rows = (room.summary && room.summary.compare) || [];
+    if(!rows.length) return '';
+    var h = '<div class="tablewrap"><table class="cmp"><thead><tr>'
+      + '<th>내부 AI (명함)</th><th>제시 조건·견적</th><th>금액</th><th>부가세 포함</th><th>유효기간</th><th>납기</th><th>판정</th>'
+      + '</tr></thead><tbody>';
+    rows.forEach(function(r){
+      var bcls = r.badge==='내 내부 AI' ? '' : ' other';
+      h += '<tr>'
+        + '<td class="who">'+esc(r.owner)+(r.d_code?' <small>'+esc(r.d_code)+'</small>':'')
+        + '<span class="badge-inline'+bcls+'">'+esc(r.badge||'')+'</span>'
+        + (r.owner_title?'<div style="font-weight:500;color:#64748b;font-size:10.5px;white-space:normal;max-width:110px">'+esc(r.owner_title)+'</div>':'')+'</td>'
+        + '<td>'+esc(r.item)+(r.condition?'<div style="color:#64748b;font-size:10.5px">'+esc(r.condition)+'</div>':'')+'</td>'
+        + '<td style="white-space:nowrap">'+esc(r.amount)+'</td>'
+        + '<td>'+esc(r.vat)+'</td>'
+        + '<td style="white-space:nowrap">'+esc(r.valid_until)+'</td>'
+        + '<td>'+esc(r.lead_time)+'</td>'
+        + '<td class="vd '+esc(r.tone||'')+'">'+esc(r.verdict||'')+'</td>'
+        + '</tr>';
+    });
+    h += '</tbody></table></div>';
+    return h;
+  }
+
+  function judgeReason(room){
+    var s = room.summary || {};
+    var aprs = s.approvals || [];
+    var cfs = s.conflicts || [];
+    var st = room.status;
+    if(st==='pending' && aprs.length){
+      var pend = aprs.filter(function(a){ return a.status==='pending'; });
+      var a0 = pend[0] || aprs[0];
+      var tail = (aprs.length>1) ? (' 외 '+(aprs.length-1)+'건') : '';
+      return a0.reason+tail;
+    }
+    if(st==='hold') return '주인 반려가 있어 보류 상태입니다';
+    if(st==='conflict' && cfs.length) return cfs[0].detail + (cfs.length>1 ? (' 외 '+(cfs.length-1)+'건') : '');
+    var good = (s.items||[]).filter(function(it){ return it.state==='agreed'||it.state==='provisional'; });
+    if(good.length) return good.map(function(it){ return it.label+' '+it.value; }).join(' · ') + ' — 모든 참여 기준 이내, 승인 필요 없음';
+    return '모든 참여 기준 이내 — 승인 필요 없음';
+  }
+
+  function topCard(room){
+    var s = room.summary || {};
+    var m = S.data.meta;
+    var h = '<div class="topcard">';
+    h += '<div class="legal">⚠ '+esc(m.legal_notice)+'</div>';
+    h += '<div class="notice" style="font-size:11px;margin-top:4px">'+esc(m.source_notice)+'</div>';
+    h += '<div class="headline">'+esc(s.headline||'')+'</div>';
+    h += creditBadge(room, m);
+    h += '<div class="judge-reason" id="judgeReason" title="왜 이 판정인지 한 줄"><b>판단 이유</b>'+esc(judgeReason(room))+'</div>';
+    if(s.directive && s.directive.label && s.directive.kind!=='note'){
+      h += '<div class="it provisional" style="display:inline-block;margin-top:6px"><b>🙋 사람 직접 지시</b>'+esc(s.directive.label)+'</div>';
+    }
+    h += '<div class="items">';
+    (s.items||[]).forEach(function(it){
+      var cls = it.state==='agreed'?'agreed': it.state==='approval'?'approval': it.state==='provisional'?'provisional':'conflict';
+      h += '<span class="it '+cls+'"><b>'+esc(it.label)+'</b>'+esc(it.value)+'</span>';
+    });
+    h += '</div>';
+
+    /* 승인 필요 */
+    var aprs = s.approvals||[];
+    if(aprs.length){
+      h += '<div class="aprbox">';
+      aprs.forEach(function(a){
+        h += '<div class="apr"><div class="txt"><b>'+esc(a.title)+' · '+esc(a.owner_name)+'</b><span>'+esc(a.reason)+'</span></div>';
+        if(a.status==='pending'){
+          var label = a.is_self_owner ? '' : '(시연) ';
+          h += '<button class="btn-s btn-ok" data-action="decide" data-aid="'+esc(a.approval_id)+'" data-d="approved">'+label+'승인</button>'
+             + '<button class="btn-s btn-no" data-action="decide" data-aid="'+esc(a.approval_id)+'" data-d="rejected">반려</button>';
+        } else if(a.status==='approved'){
+          h += '<span class="decided">승인됨 · '+esc(a.trace_id||'')+'</span>';
+        } else {
+          h += '<span class="decided rej">반려됨</span>';
+        }
+        h += '</div>';
+      });
+      h += '</div>';
+    }
+    /* 미결(충돌) */
+    (s.conflicts||[]).forEach(function(c){
+      h += '<div class="conflict"><b>미결 · '+esc(c.title)+'</b>'+esc(c.detail)+'</div>';
+    });
+
+    /* 비교표 토글 */
+    h += '<button class="toggle-table" data-action="toggle-table"><span>조건·견적 비교표 ('+((s.compare||[]).length)+'행 · 유효기간·납기·부가세 포함)</span><span>'+(S.openTable?'접기 ▴':'펼치기 ▾')+'</span></button>';
+    if(S.openTable) h += '<div class="notice" style="font-size:11px;margin-top:4px">← 표를 좌우로 밀면 부가세 포함·유효기간·납기·판정까지 보입니다.</div>' + compareTable(room);
+    h += '</div>';
+    return h;
+  }
+
+  function renderRoom(){
+    var room = S.room; if(!room) return renderHome();
+    var html = '<div class="room-wrap">';
+    html += '<div class="room-sticky">';
+    html += '<div class="room-head">'
+      + '<button class="back" data-action="home">← 목록</button>'
+      + '<div class="rt"><b>'+esc(room.topic)+'</b><small>'+esc(room.preset_label||'사용자 방')+' · 참여 '+room.participants.length+'명 · '+(room.run_seq>1?('재조율 #'+room.run_seq):'1차 조율')+'</small></div>'
+      + statusChip({status:room.status,status_label:room.status_label,pending_count:room.pending_count})
+      + '</div>';
+    html += topCard(room);
+    html += '</div>';
+    html += '<div class="timeline" id="timeline">';
+    (room.messages||[]).forEach(function(m){ html += bubbleHtml(m); });
+    html += '</div>';
+    html += '<div class="composer-bar">'
+      + '<div class="who-row"><span class="badge human">사람</span><b>이영도</b> 님이 이 방에 함께 입장해 있습니다 — 조율 중 끼어들어 방향·조건을 바꿀 수 있습니다.</div>'
+      + '<div class="row"><input type="text" id="noteInput" maxlength="300" placeholder="직접 말하기 — 예: 날짜는 1/16으로 맞춰 주세요 · 예산 400만 원까지">'
+      + '<button class="send" data-action="send-note">직접 말하기</button></div>'
+      + '<div class="tools"><button class="toolbtn" data-action="open-sheet">⚙️ 내부 AI 기준 수정</button>'
+      + '<button class="toolbtn" data-action="rerun">🔁 지금 기준으로 다시 조율</button></div>'
+      + '</div>';
+    html += '</div>';
+    document.getElementById('app').innerHTML = html;
+    window.scrollTo(0,0);
+  }
+
+  /* ---------------- 기준 수정 시트 ---------------- */
+  function renderSheet(){
+    var sh = S.sheet; if(!sh) return '';
+    var room = S.room;
+    var plist = room ? room.participants : (S.data.agents||[]).filter(function(a){return (S.sel.ids||[]).indexOf(a.internal_agent_id)>=0;});
+    if(!sh.agentId && plist.length) sh.agentId = plist[0].internal_agent_id;
+    var ag = null;
+    for(var i=0;i<plist.length;i++){ if(plist[i].internal_agent_id===sh.agentId) ag=plist[i]; }
+    if(!ag) ag = agentById(sh.agentId);
+    if(!ag) return '';
+    var c = ag.criteria || {};
+    var pool = {};
+    (S.data.agents||[]).forEach(function(a){ (a.criteria.allowed_dates||[]).forEach(function(d){ pool[d]=1; }); });
+    var dates = Object.keys(pool).sort();
+    var selDates = sh.draft ? sh.draft.allowed_dates : (c.allowed_dates||[]);
+    var val = sh.draft || c;
+
+    var h = '<div class="sheet-bg" data-action="sheet-bg"><div class="sheet" data-stop="1">';
+    h += '<h2>⚙️ 기준 수정 — 참여자 선택</h2>';
+    h += '<div class="rule-note">🔒 기준 변경은 주인 승인 후에만 반영됩니다.</div>';
+    h += '<div class="sub">기준은 1:1 격리되어 그 참여자의 전용 내부 AI에만 적용됩니다. 다른 참여자 AI에는 보이지 않습니다.</div>';
+    h += '<div class="agchips">';
+    plist.forEach(function(p){
+      h += '<button class="agchip'+(p.internal_agent_id===ag.internal_agent_id?' on':'')+'" data-action="sheet-pick" data-id="'+esc(p.internal_agent_id)+'">'+esc(p.owner_name)+' · '+(p.badge||'')+'</button>';
+    });
+    h += '</div>';
+    h += '<div style="margin-top:8px;font-size:12.5px;color:#334155"><b>'+esc(ag.owner_name)+'</b> '+esc(ag.owner_title||'')+' <span class="chip '+(ag.is_self?'agreed':'sim')+'">'+esc(ag.badge||'')+'</span></div>';
+    h += '<div class="fgrid">'
+      + field('budget_cap_krw','예산 상한 (원)', val.budget_cap_krw, '제한 없음')
+      + field('approval_limit_krw','승인 한도 (원)', val.approval_limit_krw, '한도 없음')
+      + field('per_person_cap_krw','1인당 상한 (원)', val.per_person_cap_krw, '제한 없음')
+      + field('preferred_place','선호 장소·지역', val.preferred_place, '예: 광명·온라인 화상', 'text')
+      + '<div class="full"><div style="font-size:11.5px;font-weight:700;color:#475569">가능 일정 (눌러서 켜고 끄기)</div><div class="datechips" id="dateChips">';
+    dates.forEach(function(d){
+      var on = selDates.indexOf(d)>=0;
+      h += '<button class="dchip'+(on?' on':'')+'" data-action="date-chip" data-d="'+esc(d)+'">'+esc(d)+'</button>';
+    });
+    h += '</div></div>'
+      + field('forbidden','금지 조건 (쉼표로 구분)', Array.isArray(val.forbidden)?val.forbidden.join(', '):(val.forbidden||''), '예: 일요일, 해외 출장', 'text', true)
+      + field('notes','메모', val.notes, '', 'text', true)
+      + '</div>';
+    h += '<div class="actions"><button class="cancel" data-action="sheet-close">취소</button>'
+      + '<button class="save" data-action="sheet-save">저장하고 다시 조율</button></div>';
+    h += '</div></div>';
+    return h;
+  }
+  function field(key, label, value, ph, type, full){
+    return '<label'+(full?' class="full"':'')+'>'+esc(label)+'<input data-k="'+esc(key)+'" type="'+(type||'number')+'" inputmode="'+(type==='text'?'text':'numeric')+'" value="'+esc(value==null?'':value)+'" placeholder="'+esc(ph||'')+'"></label>';
+  }
+
+  function drawSheetOnly(){
+    var old = document.getElementById('sheetWrap'); if(old) old.remove();
+    if(!S.sheet) return;
+    var div = document.createElement('div'); div.id='sheetWrap'; div.innerHTML = renderSheet();
+    document.body.appendChild(div);
+  }
+  function refreshData(){ S.data = loadInitial(); }
+  function refreshAfterChange(){
+    refreshData();
+    S.data.rooms = listRooms(S.state);
+  }
+
+  /* ---------------- 이벤트 ---------------- */
+  document.addEventListener('click', function(ev){
+    var t = ev.target.closest('[data-action]');
+    if(!t) return;
+    var act = t.getAttribute('data-action');
+    if(act==='sheet-bg' && ev.target===t){ S.sheet=null; drawSheetOnly(); return; }
+    if(t.closest('.sheet') && act!=='sheet-pick' && act!=='date-chip' && act!=='sheet-close' && act!=='sheet-save') return;
+
+    if(act==='quick'){ S.sel.topic = t.getAttribute('data-t'); var ta=document.getElementById('topic'); if(ta){ ta.value=S.sel.topic; } return; }
+    if(act==='stage'){
+      var sid = t.getAttribute('data-id'); var st = stageById(sid); if(!st || st.disabled) return;
+      S.sel.stage = sid; S.sel.ids = (st.participant_ids||[]).slice(); S.sel.topic = st.default_topic || S.sel.topic;
+      renderHome(); return;
+    }
+    if(act==='part'){
+      var id = t.getAttribute('data-id'); var ix = S.sel.ids.indexOf(id);
+      if(ix>=0) S.sel.ids.splice(ix,1); else S.sel.ids.push(id);
+      S.sel.stage = null;
+      var ta2=document.getElementById('topic'); S.sel.topic = ta2? ta2.value : S.sel.topic;
+      renderHome(); return;
+    }
+    if(act==='start'){
+      var topicEl=document.getElementById('topic'); var topic = (topicEl? topicEl.value : '').trim() || (stageById(S.sel.stage)||{}).default_topic || '';
+      if(!topic){ toast('주제를 한 줄 적어 주세요'); return; }
+      if(S.sel.ids.length<2){ toast('참여 명함을 2개 이상 골라 주세요'); return; }
+      if(S.sel.ids.length>12){ toast('한 방에는 최대 12명까지'); return; }
+      t.disabled = true; t.textContent = 'AI끼리 조율 중…';
+      try{
+        var st2 = stageById(S.sel.stage);
+        var rid = createRoom(S.state, topic, S.sel.ids, st2?st2.id:null, st2?st2.label:null, 0, E.SELF_OWNER);
+        saveStore();
+        refreshAfterChange();
+        S.room = buildRoomDetail(S.state, rid); S.view='room'; S.openTable=false;
+        sessionStorage.setItem('acr_view','room');
+        renderRoom(); toast('조율 완료 — 타임라인을 확인하세요');
+      }catch(e){ toast('실패: '+e.message); renderHome(); }
+      return;
+    }
+    if(act==='open-room'){
+      var rid2 = t.getAttribute('data-id');
+      try{
+        S.room = buildRoomDetail(S.state, rid2); S.view='room'; S.openTable=false;
+        sessionStorage.setItem('acr_view','room');
+        renderRoom();
+      }catch(e){ toast('실패: '+e.message); }
+      return;
+    }
+    if(act==='home'){
+      S.view='home'; S.room=null; sessionStorage.setItem('acr_view','home');
+      refreshData(); renderHome(); return;
+    }
+    if(act==='toggle-table'){ S.openTable = !S.openTable; renderRoom(); return; }
+    if(act==='decide'){
+      var aid = t.getAttribute('data-aid'), dec = t.getAttribute('data-d');
+      t.disabled = true;
+      try{
+        var tid = decideApproval(S.state, S.room.room_id, aid, dec);
+        saveStore();
+        refreshAfterChange();
+        S.room = buildRoomDetail(S.state, S.room.room_id);
+        renderRoom();
+        toast(dec==='approved'?'승인 기록을 남겼습니다 ('+tid+')':'반려 기록을 남겼습니다');
+      }catch(e){ toast('실패: '+e.message); renderRoom(); }
+      return;
+    }
+    if(act==='send-note'){
+      var inp = document.getElementById('noteInput'); var txt = (inp? inp.value : '').trim();
+      if(!txt){ return; }
+      try{
+        var ridN = S.room.room_id;
+        addNote(S.state, ridN, txt);
+        saveStore();
+        refreshAfterChange();
+        S.room = buildRoomDetail(S.state, ridN);
+        renderRoom(); toast('사람 직접 발언을 반영해 다시 조율했습니다');
+      }catch(e){ toast('실패: '+e.message); }
+      return;
+    }
+    if(act==='rerun'){
+      t.disabled = true; t.textContent = '다시 조율 중…';
+      try{
+        var ridR = S.room.room_id;
+        var roomR = findRoom(S.state, ridR);
+        runRoom(S.state, roomR, 'rerun', E.SELF_OWNER);
+        saveStore();
+        refreshAfterChange();
+        S.room = buildRoomDetail(S.state, ridR);
+        renderRoom(); toast('현재 기준으로 다시 조율했습니다');
+      }catch(e){ toast('실패: '+e.message); renderRoom(); }
+      return;
+    }
+    if(act==='open-sheet'){ S.sheet = {agentId: t.getAttribute('data-id')||null}; drawSheetOnly(); return; }
+    if(act==='sheet-close'){ S.sheet=null; drawSheetOnly(); return; }
+    if(act==='sheet-pick'){ S.sheet.agentId = t.getAttribute('data-id'); S.sheet.draft = null; drawSheetOnly(); return; }
+    if(act==='date-chip'){
+      collectDraft();
+      var d = t.getAttribute('data-d'); var arr = S.sheet.draft.allowed_dates||[];
+      var i2 = arr.indexOf(d); if(i2>=0) arr.splice(i2,1); else arr.push(d);
+      drawSheetOnly(); return;
+    }
+    if(act==='sheet-save'){
+      collectDraft();
+      var aid2 = S.sheet.agentId; var body = S.sheet.draft;
+      try{
+        patchCriteria(S.state, aid2, body);
+        S.sheet = null; drawSheetOnly();
+        if(S.view==='room' && S.room){
+          var ridS = S.room.room_id;
+          var roomS = findRoom(S.state, ridS);
+          runRoom(S.state, roomS, 'rerun', E.SELF_OWNER);
+          saveStore();
+          refreshAfterChange();
+          S.room = buildRoomDetail(S.state, ridS);
+          renderRoom(); toast('기준을 저장하고 다시 조율했습니다');
+        } else {
+          saveStore();
+          refreshData(); renderHome(); toast('기준을 저장했습니다');
+        }
+      }catch(e){ toast('실패: '+e.message); }
+      return;
+    }
+  });
+
+  function collectDraft(){
+    if(!S.sheet) return;
+    var ag = agentById(S.sheet.agentId);
+    var d = S.sheet.draft || jcopy((ag && ag.criteria) || {});
+    if(!Array.isArray(d.allowed_dates)) d.allowed_dates = ((ag && ag.criteria && ag.criteria.allowed_dates) || []).slice();
+    document.querySelectorAll('.sheet [data-k]').forEach(function(el){
+      var k = el.getAttribute('data-k');
+      if(k==='forbidden') d[k] = el.value.split(',').map(function(s){return s.trim();}).filter(Boolean);
+      else if(k==='notes'||k==='preferred_place') d[k] = el.value;
+      else d[k] = (el.value.trim()==='') ? null : Number(el.value.replace(/[^0-9]/g,''));
+    });
+    S.sheet.draft = d;
+  }
+
+  document.addEventListener('input', function(ev){
+    if(ev.target && ev.target.id==='topic'){ S.sel.topic = ev.target.value; }
+  });
+  document.addEventListener('keydown', function(ev){
+    if(ev.key==='Enter' && ev.target && ev.target.id==='topic'){ ev.preventDefault(); var b=document.querySelector('[data-action=start]'); if(b && !b.disabled) b.click(); }
+    if(ev.key==='Enter' && ev.target && ev.target.id==='noteInput'){ ev.preventDefault(); var sb=document.querySelector('[data-action=send-note]'); if(sb) sb.click(); }
+  });
+
+  /* ---------------- 시작 ---------------- */
+  (function init(){
+    try{
+      S.data = loadInitial();
+      var st = S.data.stages && S.data.stages[0];
+      S.sel.stage = st ? st.id : null;
+      S.sel.ids = st ? (st.participant_ids||[]).slice() : [];
+      S.sel.topic = st ? (st.default_topic||'') : '';
+      var lastView = null;
+      try{ lastView = sessionStorage.getItem('acr_view'); }catch(e){}
+      if(S.data.room && lastView !== 'home'){ S.room = S.data.room; S.view='room'; }
+      if(S.view==='room') renderRoom(); else renderHome();
+    }catch(e){
+      document.getElementById('app').innerHTML = '<div class="empty">불러오지 못했습니다: '+esc(e.message)+'</div>';
+    }
+  })();
+})();
+</script>
+</body>
+</html>
