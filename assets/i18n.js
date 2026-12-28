@@ -2835,11 +2835,11 @@ window.AIDODO_I18N = {
 /* 2026-12-28 — AI 협업방 (/room/) 메뉴 연결 (5개국어) */
 (function(){
   var addRoom = {
-    ko: {"rail.room": "💬 AI 협업방"},
-    en: {"rail.room": "💬 AI Collab Room"},
-    vi: {"rail.room": "💬 Phòng cộng tác AI"},
-    ja: {"rail.room": "💬 AI 協業ルーム"},
-    zh: {"rail.room": "💬 AI 协作室"}
+    ko: {"rail.room": "💬 도도톡"},
+    en: {"rail.room": "💬 DODO Talk"},
+    vi: {"rail.room": "💬 DODO Talk"},
+    ja: {"rail.room": "💬 DODO Talk"},
+    zh: {"rail.room": "💬 DODO Talk"}
   };
   Object.keys(addRoom).forEach(function(l){ if(!window.AIDODO_I18N[l]) window.AIDODO_I18N[l]={}; Object.assign(window.AIDODO_I18N[l], addRoom[l]); });
 })();
