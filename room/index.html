@@ -294,6 +294,15 @@
   .chat-timeline .gen-tag.live{background:#dcfce7;color:#166534}
   .chat-timeline .gen-tag.demo{background:#fef3c7;color:#92400e}
   .chat-timeline .msg.typing .bub{display:inline-flex;gap:4px;align-items:center;padding:11px 13px}
+  .chat-timeline .typing-label{font-size:10.5px;font-weight:800;color:#64748b}
+  .chat-timeline .msg.hasav{flex-direction:row;align-items:flex-end;gap:6px;max-width:92%}
+  .chat-timeline .msg.hasav .mcol{display:flex;flex-direction:column;min-width:0;max-width:100%}
+  .chat-timeline .msg.left.hasav .mcol{align-items:flex-start}
+  .chat-timeline .msg.right.hasav .mcol{align-items:flex-end}
+  .chat-timeline .msg .avatar{flex:0 0 auto;width:36px;height:36px;font-size:13.5px;margin-bottom:2px}
+  .avatar.av-photo{background:#e5e7eb}
+  .avatar.av-photo .av-txt{display:none}
+  .avatar .av-img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
   .chat-timeline .tdot{width:6px;height:6px;border-radius:50%;background:#94a3b8;display:inline-block;animation:tdBlink 1.2s infinite ease-in-out}
   .chat-timeline .tdot:nth-child(2){animation-delay:.2s}
   .chat-timeline .tdot:nth-child(3){animation-delay:.4s}
@@ -416,7 +425,7 @@
   var STORE_KEY = 'aidodo_collab_room_v1';
   var S = { data:null, state:null, view:'home', room:null, sheet:null, openTable:false,
     tab:'friends', searchOpen:false, search:'', boardOpen:false, _focusSearch:false, noteDraft:'',
-    listening:false, rec:null, voiceBase:'', voiceFinal:'',
+    listening:false, rec:null, voiceBase:'', voiceFinal:'', voiceSnap:'',
     sel:{stage:'stage1', ids:[], topic:''} };
 
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
@@ -891,8 +900,51 @@
     for(var i=0;i<id.length;i++) h = (h*31 + id.charCodeAt(i)) % 8;
     return 'av-c'+h;
   }
-  function avatarHtml(name, extraCls){
+  function pancAvatarUrl(ag){
+    if(!ag || !ag.panc_card_id) return null;
+    return 'https://panc.krsys.net/api/v1/panc/public/cards/' + encodeURIComponent(ag.panc_card_id) + '/avatar';
+  }
+  var AVATAR_CACHE_KEY = 'aidodo_room_avatar_photo_v1';
+  var avatarPhotoMap = null;
+  function loadAvatarPhoto(){ if(avatarPhotoMap === null){ try{ avatarPhotoMap = JSON.parse(localStorage.getItem(AVATAR_CACHE_KEY)||'{}')||{}; }catch(e){ avatarPhotoMap = {}; } } return avatarPhotoMap; }
+  function saveAvatarPhoto(){ try{ localStorage.setItem(AVATAR_CACHE_KEY, JSON.stringify(avatarPhotoMap||{})); }catch(e){} }
+  function dropPhotoAvatarDom(cardId){
+    var avs = document.querySelectorAll('.avatar[data-card="'+cardId+'"]');
+    Array.prototype.forEach.call(avs, function(av){
+      if(av.classList.contains('av-photo')){ av.classList.remove('av-photo'); var im = av.querySelector('img.av-img'); if(im && im.parentNode) im.parentNode.removeChild(im); }
+    });
+  }
+  /* 판크 공개 명함에 실제 사진이 있는지 확인 — 없으면 302(→ 기본 실루엣)이라 이니셜 아바타로 전환 */
+  function probeAvatarPhoto(cardId){
+    var m = loadAvatarPhoto();
+    if(m[cardId] === 0 || m[cardId] === 1 || m[cardId] === 'p') return;
+    m[cardId] = 'p';
+    var url = 'https://panc.krsys.net/api/v1/panc/public/cards/' + encodeURIComponent(cardId) + '/avatar';
+    try{
+      fetch(url, { method:'HEAD', redirect:'manual' }).then(function(res){
+        var mm = loadAvatarPhoto();
+        if(res.type === 'opaqueredirect' || (res.status >= 300 && res.status < 400)){
+          mm[cardId] = 0; saveAvatarPhoto(); dropPhotoAvatarDom(cardId);
+        } else if(res.status === 200){
+          mm[cardId] = 1; saveAvatarPhoto();
+        } else {
+          delete mm[cardId];
+        }
+      }).catch(function(){ var mm = loadAvatarPhoto(); delete mm[cardId]; });
+    }catch(e){}
+  }
+  function avatarHtml(name, extraCls, agentId){
     var ch = String(name||'?').trim().slice(0,1) || '?';
+    var ag = null; try{ if(agentId) ag = agentById(agentId); }catch(e){}
+    var url = pancAvatarUrl(ag);
+    if(url && ag && ag.panc_card_id){
+      var st = loadAvatarPhoto()[ag.panc_card_id];
+      if(st === 0){ url = null; } else { probeAvatarPhoto(ag.panc_card_id); }
+    }
+    if(url){
+      /* 판크 공개 명함의 실제 사진(원형) — 로드 실패 시 이니셜로 자동 전환 */
+      return '<span class="avatar av-photo '+(extraCls||'')+'" data-card="'+esc(ag.panc_card_id)+'"><img class="av-img" src="'+esc(url)+'" alt="" loading="lazy" onerror="this.onerror=null;var p=this.parentNode;if(p){p.classList.remove(\'av-photo\');p.removeChild(this);}"><span class="av-txt">'+esc(ch)+'</span></span>';
+    }
     return '<span class="avatar '+(extraCls||'')+'">'+esc(ch)+'</span>';
   }
   function friendRow(a, opts){
@@ -901,7 +953,7 @@
     var dc = (a.d_code && !opts.shortRole) ? '<span class="dc">'+esc(a.d_code)+'</span>' : '';
     var tag = a.is_self ? '' : (a.card_verified ? '<span class="ftag">판크</span>' : '<span class="ftag test">테스트 시드</span>');
     return '<button class="friend-row" data-action="open-friend" data-id="'+esc(a.internal_agent_id)+'" data-search="'+esc(searchKey(a)+' '+role)+'">'
-      + avatarHtml(a.owner_name, avatarColor(a.internal_agent_id)+(a.is_self?' me':''))
+      + avatarHtml(a.owner_name, avatarColor(a.internal_agent_id)+(a.is_self?' me':''), a.internal_agent_id)
       + '<span class="fmain"><b>'+esc(a.owner_name)+'</b><small>'+dc+esc(role)+'</small></span>'
       + tag + '</button>';
   }
@@ -928,7 +980,7 @@
     h += '<div class="fsec" data-sec="me">';
     if(me){
       h += '<button class="friend-row" data-action="open-profile" data-id="'+esc(me.internal_agent_id)+'" data-search="'+esc(searchKey(me)+' 내 프로필')+'">'
-        + avatarHtml(me.owner_name, avatarColor(me.internal_agent_id)+' me')
+        + avatarHtml(me.owner_name, avatarColor(me.internal_agent_id)+' me', me.internal_agent_id)
         + '<span class="fmain"><b>'+esc(me.owner_name)+'</b><small>'+esc(me.owner_title || '내 프로필')+'</small></span>'
         + '<span class="ftag">내 프로필</span></button>';
     }
@@ -961,7 +1013,7 @@
     var others = ids.filter(function(x){ return x !== E.SELF_AGENT_ID; });
     if(ids.length === 2 && ids.indexOf(E.SELF_AGENT_ID) >= 0 && others.length === 1){
       var a = agentById(others[0]);
-      if(a) return avatarHtml(a.owner_name, avatarColor(a.internal_agent_id));
+      if(a) return avatarHtml(a.owner_name, avatarColor(a.internal_agent_id), a.internal_agent_id);
     }
     return '<span class="avatar grp">👥</span>';
   }
@@ -1126,18 +1178,27 @@
     if(msg.generator==='local') return '<span class="gen-tag demo">오프라인 시연</span>';
     return '';
   }
+  function bubbleAvatarHtml(msg, isHuman){
+    var aid = isHuman ? E.SELF_AGENT_ID : (msg.agent_id || null);
+    if(!aid) return '';
+    var nm = isHuman ? (msg.owner_name || E.SELF_OWNER) : (msg.owner_name || '');
+    return avatarHtml(nm, avatarColor(aid) + (isHuman ? ' me' : ''), aid);
+  }
   function bubbleHtml(msg){
     if(msg.speaker_kind==='system') return '';
     var isSelf = (msg.badge==='내 내부 AI'||msg.badge==='내 AI');
     var isHuman = msg.speaker_kind==='human';
-    var cls = 'msg ' + (isHuman ? 'human right' : (isSelf ? 'right' : 'left'));
+    var side = isHuman ? 'human right' : (isSelf ? 'right' : 'left');
     var text = cleanBubbleText(msg.text);
     if(!text) return '';
     var tip = (msg.ts||'') + (msg.context_digest ? ' · 격리 ✓ '+msg.context_digest.slice(0,6) : '');
-    return '<div class="'+cls+'">'
+    var av = bubbleAvatarHtml(msg, isHuman);
+    var core = '<div class="mcol">'
       + '<div class="meta">'+badgeHtml(msg.badge)+(msg.owner_name?'<span class="who">'+esc(msg.owner_name)+'</span>':'')+genTagHtml(msg)+'</div>'
       + '<div class="bub" title="'+esc(tip)+'">'+esc(text)+'</div>'
       + '</div>';
+    if(!av) return '<div class="msg '+side+'">'+core+'</div>';
+    return '<div class="msg '+side+' hasav">' + (isHuman ? core + av : av + core) + '</div>';
   }
   function connInfo(room){
     var cps = (room.participants||[]).filter(function(p){ return !p.is_self; });
@@ -1362,7 +1423,7 @@
       var tag = a.card_verified ? '<span class="ftag">판크</span>' : '<span class="ftag test">테스트 시드</span>';
       h += '<button class="ng-pick'+(on?' on':'')+'" data-action="ng-toggle" data-id="'+esc(a.internal_agent_id)+'" role="checkbox" aria-checked="'+(on?'true':'false')+'">'
         + '<span class="ck" aria-hidden="true">'+(on?'✓':'')+'</span>'
-        + avatarHtml(a.owner_name, avatarColor(a.internal_agent_id)+(a.is_self?' me':''))
+        + avatarHtml(a.owner_name, avatarColor(a.internal_agent_id)+(a.is_self?' me':''), a.internal_agent_id)
         + '<span class="fmain"><b>'+esc(a.owner_name)+(a.is_self?' <span style="font-size:11px;color:#64748b;font-weight:700">(나)</span>':'')+'</b><small>'+esc(role)+'</small></span>'
         + tag + '</button>';
     });
@@ -1398,7 +1459,7 @@
     if(c.approval_limit_krw!=null) bits.push('승인 '+won(c.approval_limit_krw));
     if(c.preferred_place) bits.push(c.preferred_place);
     var h = '';
-    h += '<div class="pf-head">'+avatarHtml(a.owner_name, avatarColor(a.internal_agent_id)+' me')+'<div><b>'+esc(a.owner_name)+'</b><small>'+esc(a.owner_title||'')+(a.organization?' · '+esc(a.organization):'')+'</small></div></div>';
+    h += '<div class="pf-head">'+avatarHtml(a.owner_name, avatarColor(a.internal_agent_id)+' me', a.internal_agent_id)+'<div><b>'+esc(a.owner_name)+'</b><small>'+esc(a.owner_title||'')+(a.organization?' · '+esc(a.organization):'')+'</small></div></div>';
     h += '<div class="pf-row"><span>판크 명함</span><b>'+(a.card_verified?'인증됨':'미확인')+'</b></div>';
     if(a.role_summary) h += '<div class="pf-row"><span>역할</span><b>'+esc(a.role_summary)+'</b></div>';
     if(bits.length) h += '<div class="pf-row"><span>기준</span><b>'+esc(bits.join(' · '))+'</b></div>';
@@ -1621,6 +1682,39 @@
     try{ if(S.rec) S.rec.stop(); }catch(e){}
     S.listening = false; S.rec = null; applyVoiceUI(false);
   }
+  /* 삼성 인터넷 등에서 continuous+interimResults 가 같은 결과를 매 이벤트마다 다시 보내 두 번 붙는 버그 방지:
+     ① 이벤트의 results 스냅샷을 처음부터 다시 이어 붙이고(겹침 제거)
+     ② 직전 스냅샷과 접두·접미 비교해 한 번만 남긴다. */
+  function joinSpeechResults(results){
+    var parts = [];
+    for(var i=0;i<(results||[]).length;i++){
+      var r = results[i];
+      var tr = (r && r[0] && r[0].transcript) ? String(r[0].transcript).replace(/^\s+|\s+$/g,'') : '';
+      if(tr) parts.push(tr);
+    }
+    var acc = '';
+    parts.forEach(function(p){
+      if(!acc){ acc = p; return; }
+      var max = Math.min(acc.length, p.length), k = 0;
+      for(var n=max;n>0;n--){ if(acc.slice(-n) === p.slice(0,n)){ k = n; break; } }
+      if(k >= p.length) return;
+      var rest = p.slice(k);
+      if(k === 0) acc += ' ';
+      acc += rest;
+    });
+    return acc;
+  }
+  function mergeSpeechSnap(prev, snap){
+    if(!snap) return prev || '';
+    if(!prev) return snap;
+    if(snap.indexOf(prev) === 0) return snap;
+    if(prev.indexOf(snap) === 0) return prev;
+    if(prev.length >= snap.length && prev.slice(-snap.length) === snap) return prev;
+    var max = Math.min(prev.length, snap.length), k = 0;
+    for(var n=max;n>0;n--){ if(prev.slice(-n) === snap.slice(0,n)){ k = n; break; } }
+    if(k > 0) return prev + snap.slice(k);
+    return prev + (/[\s]$/.test(prev) || /^\s/.test(snap) ? '' : ' ') + snap;
+  }
   function startVoice(){
     var Ctor = speechRecCtor();
     if(!Ctor){ toast('이 브라우저는 키보드 마이크를 이용해 주세요'); return; }
@@ -1634,17 +1728,17 @@
       rec.interimResults = true;
       rec.continuous = true;
       rec.maxAlternatives = 1;
-      S.rec = rec; S.voiceBase = base; S.voiceFinal = ''; S.listening = true;
+      S.rec = rec; S.voiceBase = base; S.voiceFinal = ''; S.voiceSnap = ''; S.listening = true;
       rec.onresult = function(ev){
-        var interim = '';
-        for(var i = ev.resultIndex || 0; i < ev.results.length; i++){
-          var r = ev.results[i];
-          var tr = (r && r[0] && r[0].transcript) ? r[0].transcript : '';
-          if(r && r.isFinal) S.voiceFinal += tr; else interim += tr;
-        }
-        var cur = (S.voiceBase || '') + (S.voiceFinal || '') + interim;
-        var el = document.getElementById('noteInput');
-        if(el){ el.value = cur; S.noteDraft = cur; try{ el.scrollLeft = el.scrollWidth; }catch(e){} }
+        try{
+          var snap = joinSpeechResults(ev && ev.results);
+          var full = mergeSpeechSnap(S.voiceSnap || '', snap);
+          S.voiceSnap = full;
+          S.voiceFinal = full;
+          var cur = (S.voiceBase || '') + full;
+          var el = document.getElementById('noteInput');
+          if(el){ el.value = cur; S.noteDraft = cur; try{ el.scrollLeft = el.scrollWidth; }catch(e){} }
+        }catch(e){}
       };
       rec.onerror = function(ev){
         var code = ev && ev.error;
@@ -1664,7 +1758,7 @@
   /* 사람 직접 말하기 — 내 말은 오른쪽 누적, 상대의 진짜 답(판크 AI → 실패 시 정직한 오프라인 시연)은 왼쪽에 이어 붙인다.
      이전 대화 말풍선은 절대 삭제·재생성하지 않는다. */
   var PANC_ASK_URL = 'https://api.aidodo.kr/v1/pro/panc/ask';
-  var replyBusy = {}, replyQueue = {};
+  var replyBusy = {}, replyQueue = {}, replyAgent = {}, degradedUntil = {};
   function localReply(agent, text){
     var t = String(text||'');
     var c = agent.criteria || {};
@@ -1702,22 +1796,37 @@
     return '네, 확인했습니다. 말씀하신 내용은 기억해 두고 이어서 맞춰 보겠습니다.';
   }
   function appendBubbleDom(msg){
-    var tl = document.getElementById('timeline'); if(!tl || !msg) return;
+    var tl = document.getElementById('timeline'); if(!tl || !msg) return false;
     var box = document.createElement('div');
     box.innerHTML = bubbleHtml(msg);
     var el = box.firstElementChild;
-    if(el) tl.appendChild(el);
+    if(!el) return false;
+    tl.appendChild(el);
+    return true;
   }
-  function showTyping(name){
-    hideTyping();
+  function showTyping(name, agentId){
     var tl = document.getElementById('timeline'); if(!tl) return;
-    var d = document.createElement('div'); d.id = 'typingBubble'; d.className = 'msg left typing';
-    d.innerHTML = '<div class="meta"><span class="who">'+esc(name||'')+'</span></div><div class="bub"><span class="tdot"></span><span class="tdot"></span><span class="tdot"></span></div>';
-    tl.appendChild(d); scrollTimelineToBottom();
+    var d = document.getElementById('typingBubble');
+    if(!d){ d = document.createElement('div'); d.id = 'typingBubble'; }
+    d.className = 'msg left typing hasav';
+    var av = agentId ? avatarHtml(name, avatarColor(agentId), agentId) : '';
+    d.innerHTML = av + '<div class="mcol"><div class="meta"><span class="who">'+esc(name||'')+'</span><span class="typing-label">응답 중…</span></div>'
+      + '<div class="bub"><span class="tdot"></span><span class="tdot"></span><span class="tdot"></span></div></div>';
+    tl.appendChild(d); /* 항상 타임라인 맨 아래 */
+    scrollTimelineToBottom();
   }
   function hideTyping(){ var e = document.getElementById('typingBubble'); if(e && e.parentNode) e.parentNode.removeChild(e); }
+  function ensureTypingFor(rid, name, agentId){
+    if(!S.room || S.room.room_id !== rid) return;
+    showTyping(name, agentId);
+  }
   function requestReply(rid, txt){
-    if(replyBusy[rid]){ (replyQueue[rid] = replyQueue[rid] || []).push(txt); return; }
+    if(replyBusy[rid]){
+      (replyQueue[rid] = replyQueue[rid] || []).push(txt);
+      var cur = replyAgent[rid];
+      if(cur) ensureTypingFor(rid, cur.name, cur.id);
+      return;
+    }
     var room = findRoom(S.state, rid); if(!room) return;
     var detail = (S.room && S.room.room_id === rid) ? S.room : buildRoomDetail(S.state, rid);
     if(!detail) return;
@@ -1726,28 +1835,45 @@
     var responder = cps.filter(function(p){ return p.panc_card_id; })[0] || cps[0];
     var usePanc = (cps.length === 1 && !!responder.panc_card_id);
     replyBusy[rid] = true;
-    showTyping(responder.owner_name);
+    replyAgent[rid] = { name: responder.owner_name, id: responder.internal_agent_id };
+    if(S.room && S.room.room_id === rid) showTyping(responder.owner_name, responder.internal_agent_id);
+    var done = false;
     function finish(reply, gen, reason){
+      if(done) return; done = true;
       replyBusy[rid] = false;
       hideTyping();
-      var rm = findRoom(S.state, rid); if(!rm) return;
-      var m = pushMsg(rm, { speaker_kind:'agent', agent_id: responder.internal_agent_id, badge:'상대 내부 AI',
-        owner_name: responder.owner_name, text: reply, generator: gen });
-      rm.last_gen = gen; rm.last_gen_reason = reason || null;
-      saveStore();
-      if(S.room && S.room.room_id === rid){
-        S.room = buildRoomDetail(S.state, rid);
-        var dm = null; (S.room.messages||[]).forEach(function(x){ if(x.id === m.id) dm = x; });
-        appendBubbleDom(dm);
-        updateConnPill();
-        scrollTimelineToBottom();
-      }
+      try{
+        var rm = findRoom(S.state, rid);
+        if(rm){
+          var m = pushMsg(rm, { speaker_kind:'agent', agent_id: responder.internal_agent_id, badge:'상대 내부 AI',
+            owner_name: responder.owner_name, text: reply, generator: gen });
+          rm.last_gen = gen; rm.last_gen_reason = reason || null;
+          saveStore();
+          if(S.room && S.room.room_id === rid){
+            S.room = buildRoomDetail(S.state, rid);
+            var dm = null; (S.room.messages||[]).forEach(function(x){ if(x.id === m.id) dm = x; });
+            var ok = false;
+            try{ ok = appendBubbleDom(dm); }catch(e1){ ok = false; }
+            if(!ok){ /* DOM 삽입이 어떤 이유로든 실패하면 전체 다시 그리기 — 답변은 반드시 보인다 */
+              try{ S.scrollBottom = true; renderRoom(); }catch(e2){}
+            }
+            updateConnPill();
+            scrollTimelineToBottom();
+          }
+        }
+      }catch(e){}
+      /* 다음 대기 질문 처리 — 어떤 경우에도 큐가 멈추지 않게 */
       var q = replyQueue[rid];
       if(q && q.length){ var nextTxt = q.shift(); if(!q.length) delete replyQueue[rid]; requestReply(rid, nextTxt); }
     }
+    function fallback(reason){ finish(localReply(responder, txt), 'local', reason); }
     if(!usePanc){
       var why0 = responder.panc_card_id ? null : '판크 명함 미확인';
-      setTimeout(function(){ finish(localReply(responder, txt), 'local', why0 || '그룹 방 시연'); }, 450);
+      setTimeout(function(){ fallback(why0 || '그룹 방 시연'); }, 350);
+      return;
+    }
+    if(degradedUntil[rid] && Date.now() < degradedUntil[rid]){
+      setTimeout(function(){ fallback('연결 제한 시간 중'); }, 250);
       return;
     }
     if(!room.panc_session_key){
@@ -1759,7 +1885,7 @@
     function attempt(){
       try{
         ctl = new AbortController();
-        to = setTimeout(function(){ try{ ctl.abort(); }catch(e){} }, 25000);
+        to = setTimeout(function(){ try{ ctl.abort(); }catch(e){} }, 15000);
         fetch(PANC_ASK_URL, {
           method:'POST', headers:{'Content-Type':'application/json'},
           body: JSON.stringify({ cardId: responder.panc_card_id, message: txt, sessionKey: room.panc_session_key, lang:'ko' }),
@@ -1773,20 +1899,21 @@
             finish(String(j.reply).slice(0, 1200), 'panc', null);
             return;
           }
-          if(!j && retried < 1){ retried += 1; setTimeout(attempt, 1200); return; }
+          if(!j && retried < 1){ retried += 1; setTimeout(attempt, 1000); return; }
           var code = (j && (j.error || '')) || ('http_' + r.status);
           var det = (j && j.detail) || '';
           var why = code === 'rate_limited' ? '요청이 잠시 몰림' : code === 'panc_human_check' ? '사람 확인 요청' : (det || code);
-          finish(localReply(responder, txt), 'local', why);
+          degradedUntil[rid] = Date.now() + 30000;
+          fallback(why);
         }).catch(function(err){
           if(to) clearTimeout(to);
-          if(err && err.name === 'AbortError'){ finish(localReply(responder, txt), 'local', '응답 시간 초과'); return; }
-          if(retried < 1){ retried += 1; setTimeout(attempt, 1200); return; }
-          finish(localReply(responder, txt), 'local', '네트워크 연결 실패');
+          if(err && err.name === 'AbortError'){ degradedUntil[rid] = Date.now() + 30000; fallback('응답 시간 초과'); return; }
+          if(retried < 1){ retried += 1; setTimeout(attempt, 1000); return; }
+          degradedUntil[rid] = Date.now() + 30000; fallback('네트워크 연결 실패');
         });
       }catch(e){
         if(to) clearTimeout(to);
-        finish(localReply(responder, txt), 'local', '연결 실패');
+        degradedUntil[rid] = Date.now() + 30000; fallback('연결 실패');
       }
     }
     attempt();
@@ -1829,7 +1956,6 @@
         S.room = buildRoomDetail(S.state, rid);
         var dm = null; (S.room.messages||[]).forEach(function(x){ if(x.id === myMsg.id) dm = x; });
         appendBubbleDom(dm);
-        hideTyping();
       }
       var inp2 = document.getElementById('noteInput');
       if(inp2){
