@@ -1664,7 +1664,7 @@
   /* 사람 직접 말하기 — 내 말은 오른쪽 누적, 상대의 진짜 답(판크 AI → 실패 시 정직한 오프라인 시연)은 왼쪽에 이어 붙인다.
      이전 대화 말풍선은 절대 삭제·재생성하지 않는다. */
   var PANC_ASK_URL = 'https://api.aidodo.kr/v1/pro/panc/ask';
-  var replyBusy = {};
+  var replyBusy = {}, replyQueue = {};
   function localReply(agent, text){
     var t = String(text||'');
     var c = agent.criteria || {};
@@ -1717,7 +1717,7 @@
   }
   function hideTyping(){ var e = document.getElementById('typingBubble'); if(e && e.parentNode) e.parentNode.removeChild(e); }
   function requestReply(rid, txt){
-    if(replyBusy[rid]) return;
+    if(replyBusy[rid]){ (replyQueue[rid] = replyQueue[rid] || []).push(txt); return; }
     var room = findRoom(S.state, rid); if(!room) return;
     var detail = (S.room && S.room.room_id === rid) ? S.room : buildRoomDetail(S.state, rid);
     if(!detail) return;
@@ -1742,6 +1742,8 @@
         updateConnPill();
         scrollTimelineToBottom();
       }
+      var q = replyQueue[rid];
+      if(q && q.length){ var nextTxt = q.shift(); if(!q.length) delete replyQueue[rid]; requestReply(rid, nextTxt); }
     }
     if(!usePanc){
       var why0 = responder.panc_card_id ? null : '판크 명함 미확인';
