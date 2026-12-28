@@ -286,6 +286,18 @@
   .back-icon{flex:0 0 auto;border:0;background:transparent;border-radius:50%;width:38px;height:38px;font-size:21px;font-weight:600;line-height:1;color:#334155;display:inline-flex;align-items:center;justify-content:center}
   .chat-head .room-title{flex:1;min-width:0;font-size:15.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .chat-head .chip{flex:0 0 auto}
+  .chat-head .conn-pill{flex:0 0 auto;font-size:9.5px;font-weight:800;border-radius:999px;padding:2px 7px;white-space:nowrap;line-height:1.45}
+  .conn-pill.live{background:#dcfce7;color:#166534}
+  .conn-pill.demo{background:#fef3c7;color:#92400e}
+  .conn-pill.idle{background:#eef2f7;color:#475569}
+  .chat-timeline .gen-tag{font-size:9.5px;font-weight:800;border-radius:6px;padding:1px 5px;line-height:1.35;white-space:nowrap}
+  .chat-timeline .gen-tag.live{background:#dcfce7;color:#166534}
+  .chat-timeline .gen-tag.demo{background:#fef3c7;color:#92400e}
+  .chat-timeline .msg.typing .bub{display:inline-flex;gap:4px;align-items:center;padding:11px 13px}
+  .chat-timeline .tdot{width:6px;height:6px;border-radius:50%;background:#94a3b8;display:inline-block;animation:tdBlink 1.2s infinite ease-in-out}
+  .chat-timeline .tdot:nth-child(2){animation-delay:.2s}
+  .chat-timeline .tdot:nth-child(3){animation-delay:.4s}
+  @keyframes tdBlink{0%,80%,100%{opacity:.25}40%{opacity:1}}
   .chat-timeline{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;background:#d9e2ec;padding:10px 10px 18px;display:flex;flex-direction:column;gap:9px;min-width:0}
   .sys-line{text-align:center;flex:0 0 auto}
   .sys-line span{display:inline-block;background:rgba(15,23,42,.09);color:#475569;font-size:10.5px;font-weight:700;border-radius:999px;padding:4px 10px;line-height:1.25;white-space:nowrap}
@@ -423,7 +435,8 @@
   }
 
   /* ================= 브라우저 로컬 저장 + 결정론 조율 상태 ================= */
-  function freshStore(){ return { v:1, agents:jcopy(E.SEED.agents), rooms:[], trace_seq:0, criteria_history:[] }; }
+  var CHAT_V = 2; /* v2: 대화 말풍선은 누적 전용 — 자동 조율 문구·앵무새 삭제 */
+  function freshStore(){ return { v:1, chat_v:CHAT_V, agents:jcopy(E.SEED.agents), rooms:[], trace_seq:0, criteria_history:[] }; }
   function loadStoredStore(){
     try{
       var raw = localStorage.getItem(STORE_KEY);
@@ -435,6 +448,70 @@
     return null;
   }
   function saveStore(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(S.state)); }catch(e){} }
+
+  /* ---------- 대화 말풍선: 영구 누적(append-only) ---------- */
+  function agentsMapOf(state){
+    var m = {}; (state.agents||[]).forEach(function(a){ m[a.internal_agent_id]=a; });
+    return m;
+  }
+  function greetingText(ag){
+    return '안녕하세요, ' + ag.owner_name + '입니다. 편하게 말 걸어 주세요.';
+  }
+  function pushMsg(room, msg, ts){
+    room.messages = room.messages || [];
+    room.msg_seq = (room.msg_seq||0) + 1;
+    var m = {
+      id: newId('msg_'), seq: room.msg_seq,
+      speaker_kind: msg.speaker_kind, agent_id: msg.agent_id || null, badge: msg.badge || null,
+      owner_name: msg.owner_name || null, text: String(msg.text||''),
+      context_digest: msg.context_digest || null, generator: msg.generator || null,
+      created_at: ts || msg.created_at || nowKst()
+    };
+    room.messages.push(m);
+    room.updated_at = m.created_at;
+    return m;
+  }
+  function seedRoomGreeting(state, room){
+    room.messages = [];
+    room.msg_seq = 0;
+    var m = agentsMapOf(state);
+    var parts = (room.participant_ids||[]).map(function(id){ return m[id]; }).filter(Boolean);
+    var others = parts.filter(function(p){ return !p.is_self; });
+    /* 카톡 빈 방처럼: 1:1 방은 상대 인사 1줄만. 그룹 방은 빈 방으로 시작. */
+    if(parts.length === 2 && others.length === 1){
+      pushMsg(room, { speaker_kind:'agent', agent_id: others[0].internal_agent_id, badge:'상대 내부 AI',
+        owner_name: others[0].owner_name, text: greetingText(others[0]), generator:'greet' }, room.created_at);
+    }
+  }
+  /* 기존 저장소의 자동 조율 타임라인 노이즈를 걷어내고, 내가 실제로 쓴 말 + 상대 인사 1줄만 남긴다. */
+  function migrateStore(st){
+    if(st.chat_v === CHAT_V) return false;
+    var m = agentsMapOf(st);
+    (st.rooms||[]).forEach(function(room){
+      var others = (room.participant_ids||[]).map(function(id){ return m[id]; }).filter(function(a){ return a && !a.is_self; });
+      var msgs = [], seq = 0;
+      var baseTs = room.created_at || nowKst();
+      if((room.participant_ids||[]).length === 2 && others.length === 1){
+        seq += 1;
+        msgs.push({ id:newId('msg_'), seq:seq, speaker_kind:'agent', agent_id:others[0].internal_agent_id,
+          badge:'상대 내부 AI', owner_name:others[0].owner_name, text:greetingText(others[0]),
+          context_digest:null, generator:'greet', created_at:baseTs });
+      }
+      (room.notes||[]).forEach(function(n){
+        if(!n || !n.text) return;
+        seq += 1;
+        msgs.push({ id:newId('msg_'), seq:seq, speaker_kind:'human', agent_id:null, badge:'사람',
+          owner_name:E.SELF_OWNER, text:String(n.text), context_digest:null, generator:null,
+          created_at:n.created_at || baseTs });
+      });
+      room.messages = msgs;
+      room.msg_seq = seq;
+      if(!room.panc_session_key) room.panc_session_key = 'room-' + String(room.room_id||'').replace(/[^a-zA-Z0-9]/g,'') + Date.now().toString(36);
+      delete room.last_gen; delete room.last_gen_reason;
+    });
+    st.chat_v = CHAT_V;
+    return true;
+  }
 
   function trace(state, kind, actor, roomId, detail){
     state.trace_seq = (state.trace_seq||0)+1;
@@ -529,9 +606,11 @@
       row.group = ag.group;
       row.d_code = ag.d_code;
     });
-    var msgs = room.messages.filter(function(m){ return m.run_seq===room.run_seq; }).sort(function(a,b){ return a.seq-b.seq; });
+    var msgs = (room.messages||[]).slice().sort(function(a,b){ return a.seq-b.seq; });
     return {
       room_id: room.room_id, topic: room.topic, kind: room.kind, status: stt, status_label: label,
+      last_gen: room.last_gen || null, last_gen_reason: room.last_gen_reason || null,
+      panc_session_key: room.panc_session_key || null,
       pending_count: pending_n, conflict_count: conflict_n, run_seq: room.run_seq,
       preset_id: room.preset_id, preset_label: room.preset_label, pinned: !!room.pinned,
       created_by: room.created_by, created_at: room.created_at, updated_at: room.updated_at,
@@ -547,7 +626,7 @@
       }),
       messages: msgs.map(function(m){
         return {
-          seq: m.seq, speaker_kind: m.speaker_kind, agent_id: m.agent_id,
+          id: m.id, seq: m.seq, speaker_kind: m.speaker_kind, agent_id: m.agent_id,
           badge: m.speaker_kind==='agent' ? badgeFor(agents[m.agent_id] || {}) : m.badge,
           owner_name: m.owner_name, text: m.text, context_digest: m.context_digest,
           generator: m.generator, ts: m.created_at
@@ -577,20 +656,10 @@
     var ev = E.evaluate(parts, topic, directive);
     delete ev.votes;
     if(directive) ev.directive = directive;
-    var timeline = E.buildTimeline({topic: topic, created_by: room.created_by || E.SELF_OWNER}, parts, ev,
-      {notes: notes, changes: changes, run_seq: newSeq, directive: directive});
     var ts = nowKst();
-    var ctxHashes = {}; parts.forEach(function(p){ ctxHashes[p.internal_agent_id] = E.criteriaHash(p.criteria); });
-    room.messages = room.messages.filter(function(m){ return m.run_seq !== newSeq; });
+    /* 대화 말풍선(room.messages)은 누적 전용 — 조율 재계산은 요약·승인만 갱신하고
+       말풍선은 절대 지우거나 다시 쓰지 않는다(이전 대화 유지). */
     room.approvals = room.approvals.filter(function(a){ return a.run_seq !== newSeq; });
-    timeline.forEach(function(msg, i){
-      room.messages.push({
-        seq: i+1, run_seq: newSeq, speaker_kind: msg.speaker_kind, agent_id: msg.agent_id || null,
-        badge: msg.badge || null, owner_name: msg.owner_name || null, text: msg.text,
-        context_digest: msg.agent_id ? (ctxHashes[msg.agent_id] || null) : null,
-        generator: msg.generator || null, created_at: ts
-      });
-    });
     var prevDecisions = {};
     if(newSeq > 1){
       room.approvals.filter(function(a){ return a.run_seq < newSeq && (a.status==='approved'||a.status==='rejected'); })
@@ -641,6 +710,7 @@
     };
     state.rooms.push(room);
     runRoom(state, room, 'initial', actor||E.SELF_OWNER);
+    seedRoomGreeting(state, room);
     trace(state, 'room_create', actor||E.SELF_OWNER, roomId, {topic: topic, participants: seen, preset: presetId||null});
     return roomId;
   }
@@ -658,12 +728,7 @@
     var tid = trace(state, 'approval_decision', actor, roomId, {approval_id:approvalId, decision:decision, owner:a.owner_name, title:a.title, reason:a.reason});
     var ts = nowKst();
     a.status = decision; a.decided_at = ts; a.decided_by = actor; a.trace_id = tid;
-    var word = decision==='approved' ? '승인했습니다' : '반려했습니다';
-    var mx = 0;
-    room.messages.forEach(function(m){ if(m.run_seq===room.run_seq && m.seq>mx) mx = m.seq; });
-    var txt = actor+' 님이 '+word+' — '+a.title+' ('+a.owner_name+') · 기록 '+tid+' (시제품 로컬 기록)';
-    room.messages.push({seq:mx+1, run_seq:room.run_seq, speaker_kind:'human', agent_id:null, badge:'사람',
-      owner_name: isSelf ? actor : E.SELF_OWNER, text:txt, context_digest:null, generator:null, created_at:ts});
+    /* 승인·반려는 대화 말풍선이 아니라 승인 기록(요약·승인 시트)에만 남긴다. */
     room.updated_at = ts;
     return tid;
   }
@@ -736,6 +801,7 @@
       saveStore();
     } else {
       S.state = st;
+      if(migrateStore(st)) saveStore();
     }
     return S.state;
   }
@@ -910,8 +976,8 @@
         var tm = String(r.updated_at||'').slice(11,16);
         h += '<button class="room-item'+(r.status==='pending'?' pending':'')+'" data-action="open-room" data-id="'+esc(r.room_id)+'">'
           + roomAvatar(r)
-          + '<div class="room-main"><span class="topic">'+esc(r.topic)+'</span>'
-          + '<span class="headline">'+esc(shortHeadline(r) || r.status_label || '')+'</span></div>'
+          + '<div class="room-main"><span class="topic">'+esc(roomDisplayName(r))+'</span>'
+          + '<span class="headline">'+esc(roomPreview(r))+'</span></div>'
           + '<span class="rt">'+(tm?'<span class="room-time">'+esc(tm)+'</span>':'')+statusChip(r)+'</span>'
           + '</button>';
       });
@@ -920,6 +986,34 @@
     h += '<button class="chats-foot" data-action="open-sheet" data-kind="notice">시연용 · 크레딧 무료 · 정본 AIDODO DB</button>';
     h += '</div>';
     return h;
+  }
+  function otherOfRoom(r){
+    var ids = r.participant_ids || [];
+    var others = ids.filter(function(x){ return x !== E.SELF_AGENT_ID; });
+    if(ids.length === 2 && others.length === 1) return agentById(others[0]);
+    return null;
+  }
+  function roomDisplayName(r){
+    var a = otherOfRoom(r);
+    return a ? a.owner_name : (r.topic || '대화방');
+  }
+  function roomTitle(room){
+    var ids = room.participant_ids || [];
+    var others = ids.filter(function(x){ return x !== E.SELF_AGENT_ID; });
+    if(ids.length === 2 && others.length === 1){
+      var a = agentById(others[0]);
+      if(a) return a.owner_name;
+    }
+    return room.topic || '대화방';
+  }
+  function roomPreview(r){
+    var rm = findRoom(S.state, r.room_id);
+    var msgs = (rm && rm.messages) || [];
+    for(var i=msgs.length-1;i>=0;i--){
+      var t = cleanBubbleText(msgs[i].text).replace(/\s+/g,' ').trim();
+      if(t) return t.slice(0,80);
+    }
+    return r.status_label || '';
   }
   function applyFriendFilter(){
     var q = String(S.search||'').trim().toLowerCase();
@@ -1024,9 +1118,13 @@
     t = t.replace(/\.\s*(.+?)\s*님 승인 없이는 확정하지 않습니다\.?/g, ' · $1 님 승인 필요');
     t = t.replace(/\.\s*이건 합의로 적지 않고 주인 확인 항목으로 남깁니다\.?/g, ' · 주인 확인 필요');
     t = t.replace(/^승인 필요 · 지출 승인 · ([0-9,]+원) — (.+?) 승인 한도 [0-9,]+원 초과 \(([^)]+)\)(?: — [^·]+)? · (.+?) 님 승인 필요$/, '승인 필요 · 지출 $1 · $2 한도 초과 ($3)');
-    t = t.replace(/^사람 메모 확인했습니다 — 「([\s\S]+?)」\.\s*제 주인 기준[\s\S]*$/, '확인했습니다 — 「$1」');
     t = t.replace(/^사람 지시 (일정|예산|장소)\s*/, '$1 ');
     return compactMoney(t.trim());
+  }
+  function genTagHtml(msg){
+    if(msg.generator==='panc') return '<span class="gen-tag live">실제 AI 응답</span>';
+    if(msg.generator==='local') return '<span class="gen-tag demo">오프라인 시연</span>';
+    return '';
   }
   function bubbleHtml(msg){
     if(msg.speaker_kind==='system') return '';
@@ -1037,9 +1135,23 @@
     if(!text) return '';
     var tip = (msg.ts||'') + (msg.context_digest ? ' · 격리 ✓ '+msg.context_digest.slice(0,6) : '');
     return '<div class="'+cls+'">'
-      + '<div class="meta">'+badgeHtml(msg.badge)+(msg.owner_name?'<span class="who">'+esc(msg.owner_name)+'</span>':'')+'</div>'
+      + '<div class="meta">'+badgeHtml(msg.badge)+(msg.owner_name?'<span class="who">'+esc(msg.owner_name)+'</span>':'')+genTagHtml(msg)+'</div>'
       + '<div class="bub" title="'+esc(tip)+'">'+esc(text)+'</div>'
       + '</div>';
+  }
+  function connInfo(room){
+    var cps = (room.participants||[]).filter(function(p){ return !p.is_self; });
+    var pc = cps.filter(function(p){ return p.panc_card_id; })[0] || cps[0] || null;
+    if(!pc) return {cls:'idle', label:'대화', tip:''};
+    if(room.last_gen === 'panc') return {cls:'live', label:'● 실제 AI', tip:'판크 ' + pc.owner_name + ' 명함 AI의 실제 응답을 받고 있습니다.'};
+    if(room.last_gen === 'local') return {cls:'demo', label:'● 오프라인 시연', tip:'판크 AI 연결이 지금은 제한되어(' + (room.last_gen_reason||'연결 제한') + ') 시연 응답으로 답하고 있습니다.'};
+    if(cps.length === 1 && pc.panc_card_id) return {cls:'idle', label:'● 판크 AI', tip:'메시지를 보내면 판크 ' + pc.owner_name + ' 명함 AI가 실제로 답합니다. 연결이 제한되면 오프라인 시연 응답으로 답합니다.'};
+    return {cls:'idle', label:'● 시연', tip:'오프라인 시연 응답으로 답합니다.'};
+  }
+  function updateConnPill(){
+    var el = document.getElementById('connPill'); if(!el || !S.room) return;
+    var ci = connInfo(S.room);
+    el.className = 'conn-pill ' + ci.cls; el.textContent = ci.label; el.title = ci.tip;
   }
 
   function compareTable(room){
@@ -1142,13 +1254,14 @@
     var total = cp.total_credits || 0;
     var pend = room.pending_count || 0;
     var html = '<div class="room-wrap">';
+    var ci = connInfo(room);
     html += '<div class="chat-head">'
       + '<button class="back-icon" data-action="home" aria-label="목록">←</button>'
-      + '<div class="room-title">'+esc(room.topic)+'</div>'
+      + '<div class="room-title">'+esc(roomTitle(room))+'</div>'
+      + '<span class="conn-pill '+ci.cls+'" id="connPill" title="'+esc(ci.tip)+'">'+esc(ci.label)+'</span>'
       + statusChip({status:room.status,status_label:room.status_label,pending_count:room.pending_count,conflict_count:room.conflict_count})
       + '</div>';
     html += '<div class="chat-timeline" id="timeline">';
-    html += '<div class="sys-line"><span>1:1 격리 · 시연 모드</span></div>';
     (room.messages||[]).forEach(function(m){ html += bubbleHtml(m); });
     html += '</div>';
     html += '<div class="chat-composer">'
@@ -1481,7 +1594,7 @@
   function enterRoom(rid){
     if(S.listening){ stopVoice(); }
     S.room = buildRoomDetail(S.state, rid);
-    S.view = 'room'; S.openTable = false; S.scrollBottom = false; S.sheet = null; drawSheetOnly();
+    S.view = 'room'; S.openTable = false; S.scrollBottom = true; S.sheet = null; drawSheetOnly();
     try{ sessionStorage.setItem('acr_view','room'); }catch(e){}
     try{ history.replaceState(null,'',location.pathname); }catch(e){}
     renderRoom();
@@ -1548,7 +1661,127 @@
     }
   }
 
-  /* 사람 직접 말하기 — 평범한 문장도 사람 말풍선 + 내부 AI 응답으로 타임라인 맨 끝에 추가 */
+  /* 사람 직접 말하기 — 내 말은 오른쪽 누적, 상대의 진짜 답(판크 AI → 실패 시 정직한 오프라인 시연)은 왼쪽에 이어 붙인다.
+     이전 대화 말풍선은 절대 삭제·재생성하지 않는다. */
+  var PANC_ASK_URL = 'https://api.aidodo.kr/v1/pro/panc/ask';
+  var replyBusy = {};
+  function localReply(agent, text){
+    var t = String(text||'');
+    var c = agent.criteria || {};
+    var name = agent.owner_name || '';
+    var org = agent.organization || '';
+    var role = agent.role_summary || agent.owner_title || '';
+    function has(re){ return re.test(t); }
+    if(has(/안녕|반가|하이|hello|\bhi\b|잘\s*지내|요즘|안부|지냈/i)){
+      return '네, 잘 지내고 있어요. ' + (org ? org + ' 쪽 일은 차질 없이 돌아가고 있습니다. ' : '') + '오늘은 어떤 이야기를 나눠 볼까요?';
+    }
+    if(has(/고마|감사|thank/i)) return '천만에요. 더 필요한 게 있으면 언제든 말씀해 주세요.';
+    if(has(/일정|시간|언제|날짜|내일|오늘|모레|오후|오전|약속|미팅|회의|가능/)){
+      var ds = (c.allowed_dates||[]);
+      if(ds.length) return '제가 가능한 날은 ' + ds.slice(0,4).map(function(d){ return E.fmtDate(d); }).join(', ') + '입니다. 어느 쪽이 편하세요?';
+      return '일정은 아직 비어 있지 않습니다. 원하시는 날짜를 말씀해 주시면 가능한 시간대를 바로 확인해 드릴게요.';
+    }
+    if(has(/예산|견적|비용|가격|얼마|금액|지출|결제|단가/)){
+      var bits = [];
+      if(c.offer && c.offer.item) bits.push(c.offer.item + ' ' + won(c.offer.price_krw) + (c.offer.vat_included ? ' (VAT 포함)' : ' (VAT 별도)'));
+      if(c.proposal_krw) bits.push('제시 금액 ' + won(c.proposal_krw));
+      if(c.budget_cap_krw) bits.push('제 예산 상한은 ' + won(c.budget_cap_krw));
+      if(bits.length) return bits.join(' · ') + ' 기준으로 보고 있습니다. 범위를 조정하시면 다시 맞춰 드릴게요.';
+      return '금액은 아직 정해진 견적이 없습니다. 조건을 알려 주시면 기준 안에서 바로 정리해 드릴게요.';
+    }
+    if(has(/누구|역할|뭐\s*하|무슨\s*일|소개|담당|전문|어떤 일/)){
+      return '저는 ' + name + '입니다. ' + (role ? role : '') + (org ? ' · ' + org : '') + (role||org ? '로 일하고 있습니다.' : '입니다.');
+    }
+    if(has(/장소|어디|지역|온라인|화상|광명/)){
+      if(c.preferred_place) return '장소는 ' + c.preferred_place + ' 쪽을 기준으로 보고 있습니다. 다른 곳이 좋으시면 말씀해 주세요.';
+      return '장소는 온라인 화상도 괜찮습니다. 원하시는 곳이 있으면 알려 주세요.';
+    }
+    if(/\?\s*$/.test(t) || has(/어때|어떻게|왜|뭐|있어|없어|할까|될까/)){
+      return '네, 말씀하신 건 확인했습니다. 제 기준 안에서 바로 정리해 드릴게요. 조금 더 구체적으로 알려 주시면 답을 드리겠습니다.';
+    }
+    return '네, 확인했습니다. 말씀하신 내용은 기억해 두고 이어서 맞춰 보겠습니다.';
+  }
+  function appendBubbleDom(msg){
+    var tl = document.getElementById('timeline'); if(!tl || !msg) return;
+    var box = document.createElement('div');
+    box.innerHTML = bubbleHtml(msg);
+    var el = box.firstElementChild;
+    if(el) tl.appendChild(el);
+  }
+  function showTyping(name){
+    hideTyping();
+    var tl = document.getElementById('timeline'); if(!tl) return;
+    var d = document.createElement('div'); d.id = 'typingBubble'; d.className = 'msg left typing';
+    d.innerHTML = '<div class="meta"><span class="who">'+esc(name||'')+'</span></div><div class="bub"><span class="tdot"></span><span class="tdot"></span><span class="tdot"></span></div>';
+    tl.appendChild(d); scrollTimelineToBottom();
+  }
+  function hideTyping(){ var e = document.getElementById('typingBubble'); if(e && e.parentNode) e.parentNode.removeChild(e); }
+  function requestReply(rid, txt){
+    if(replyBusy[rid]) return;
+    var room = findRoom(S.state, rid); if(!room) return;
+    var detail = (S.room && S.room.room_id === rid) ? S.room : buildRoomDetail(S.state, rid);
+    if(!detail) return;
+    var cps = (detail.participants||[]).filter(function(p){ return !p.is_self; });
+    if(!cps.length) return;
+    var responder = cps.filter(function(p){ return p.panc_card_id; })[0] || cps[0];
+    var usePanc = (cps.length === 1 && !!responder.panc_card_id);
+    replyBusy[rid] = true;
+    showTyping(responder.owner_name);
+    function finish(reply, gen, reason){
+      replyBusy[rid] = false;
+      hideTyping();
+      var rm = findRoom(S.state, rid); if(!rm) return;
+      var m = pushMsg(rm, { speaker_kind:'agent', agent_id: responder.internal_agent_id, badge:'상대 내부 AI',
+        owner_name: responder.owner_name, text: reply, generator: gen });
+      rm.last_gen = gen; rm.last_gen_reason = reason || null;
+      saveStore();
+      if(S.room && S.room.room_id === rid){
+        S.room = buildRoomDetail(S.state, rid);
+        var dm = null; (S.room.messages||[]).forEach(function(x){ if(x.id === m.id) dm = x; });
+        appendBubbleDom(dm);
+        updateConnPill();
+        scrollTimelineToBottom();
+      }
+    }
+    if(!usePanc){
+      var why0 = responder.panc_card_id ? null : '판크 명함 미확인';
+      setTimeout(function(){ finish(localReply(responder, txt), 'local', why0 || '그룹 방 시연'); }, 450);
+      return;
+    }
+    if(!room.panc_session_key){
+      room.panc_session_key = 'room-' + Math.random().toString(36).slice(2,10) + Date.now().toString(36);
+      saveStore();
+    }
+    var ctl = null, to = null;
+    try{ ctl = new AbortController(); to = setTimeout(function(){ try{ ctl.abort(); }catch(e){} }, 25000); }catch(e){}
+    try{
+      fetch(PANC_ASK_URL, {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ cardId: responder.panc_card_id, message: txt, sessionKey: room.panc_session_key, lang:'ko' }),
+        signal: ctl ? ctl.signal : undefined
+      }).then(function(res){
+        return res.json().catch(function(){ return null; }).then(function(j){ return {status: res.status, json: j}; });
+      }).then(function(r){
+        if(to) clearTimeout(to);
+        var j = r.json;
+        if(r.status === 200 && j && j.ok && j.reply){
+          finish(String(j.reply).slice(0, 1200), 'panc', null);
+          return;
+        }
+        var code = (j && (j.error || '')) || ('http_' + r.status);
+        var det = (j && j.detail) || '';
+        var why = code === 'rate_limited' ? '요청이 잠시 몰림' : code === 'panc_human_check' ? '사람 확인 요청' : (det || code);
+        finish(localReply(responder, txt), 'local', why);
+      }).catch(function(err){
+        if(to) clearTimeout(to);
+        var why = (err && err.name === 'AbortError') ? '응답 시간 초과' : '네트워크 연결 실패';
+        finish(localReply(responder, txt), 'local', why);
+      });
+    }catch(e){
+      if(to) clearTimeout(to);
+      finish(localReply(responder, txt), 'local', '연결 실패');
+    }
+  }
   function directTalk(rawText){
     var inp = document.getElementById('noteInput');
     var val;
@@ -1560,21 +1793,42 @@
     if(!S.room){ return false; }
     if(S.listening){ stopVoice(); }
     try{
-      var ridN = S.room.room_id;
-      addNote(S.state, ridN, txt);
+      var rid = S.room.room_id;
+      var room = findRoom(S.state, rid);
+      if(!room){ return false; }
+      var myMsg = pushMsg(room, { speaker_kind:'human', agent_id:null, badge:'사람', owner_name:E.SELF_OWNER, text:txt, generator:null });
+      room.notes = room.notes || [];
+      room.notes.push({ id: room.notes.length+1, text: txt, created_by: E.SELF_OWNER, created_at: myMsg.created_at });
+      /* 날짜·예산·장소 같은 지시가 들어오면 요약·승인만 다시 계산(말풍선은 그대로 둠) */
+      var rerun = false;
+      try{
+        var parts = room.participant_ids.map(function(id){ return agentById(id); }).filter(Boolean);
+        var d = E.parseDirective(txt, parts);
+        if(d && (d.kind === 'date' || d.kind === 'budget' || d.kind === 'place')){
+          runRoom(S.state, room, 'note', E.SELF_OWNER);
+          rerun = true;
+        }
+      }catch(e0){}
       saveStore();
-      refreshAfterChange();
-      S.room = buildRoomDetail(S.state, ridN);
-      S.scrollBottom = true;
       S.noteDraft = '';
-      renderRoom();
+      if(rerun){
+        refreshAfterChange();
+        S.room = buildRoomDetail(S.state, rid);
+        S.scrollBottom = true;
+        renderRoom();
+      } else {
+        S.room = buildRoomDetail(S.state, rid);
+        var dm = null; (S.room.messages||[]).forEach(function(x){ if(x.id === myMsg.id) dm = x; });
+        appendBubbleDom(dm);
+        hideTyping();
+      }
       var inp2 = document.getElementById('noteInput');
       if(inp2){
-        inp2.value = ''; S.noteDraft = '';
+        inp2.value = '';
         try{ inp2.focus({ preventScroll: true }); }catch(e){ try{ inp2.focus(); }catch(e2){} }
       }
       scrollTimelineToBottom();
-      toast('전송됨');
+      requestReply(rid, txt);
       return true;
     }catch(e){ toast('실패: '+e.message); return false; }
   }
