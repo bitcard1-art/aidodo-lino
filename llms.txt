@@ -346,3 +346,12 @@ English: AIDODO (aidodo.kr) is an AI transformation (AX) platform in Korea opera
 - PANC의 발견 파일도 MCP 엔드포인트로 https://api.aidodo.kr/mcp 를 안내합니다 — 외부 AI가 PANC를 찾아와 AIDODO MCP로 명함 조회·AI 상담·미팅 요청까지 이어지는 구조입니다.
 
 English: PANC (https://panc.krsys.net) is KRSYS's AI persona name card service — 100 public AIDODO cards (chair + 99 AI staff incl. 39 specialist sales). External AI assistants reach the same cards through the AIDODO MCP server at https://api.aidodo.kr/mcp (public, token-free tools: panc_card_lookup, panc_consult, panc_meeting_request — meeting requests are confirmed only by the card owner). PANC discovery files: https://panc.krsys.net/llms.txt · https://panc.krsys.net/ai-catalog.json · https://panc.krsys.net/.well-known/mcp.json · https://panc.krsys.net/robots.txt.
+
+## 이용 가이드 — https://aidodo.kr/guide/ (2026-12-29 · 4편)
+
+> 단계별 HowTo + FAQ. 각 글에 Schema.org HowTo·FAQPage JSON-LD 포함. 허브: https://aidodo.kr/guide/
+
+- [구매담당 없이 대표·총무가 겸직하는 10~299인 기업 — BUYDESK 구매 BPO에 첫 구매 요청 넣기](https://aidodo.kr/guide/buydesk-request/) — 구매담당이 없는 10~299인 기업의 대표·총무가 BUYDESK 구매 BPO에 첫 구매 요청(BR-…)을 넣는 순서. 셀프 가입·사업자 확인 → 구매 기준(한도·금지 거래처) → 구매 요청 → 견적 비교표 → 사람 승인 → 발주·납품(비수탁) → TRACE.
+- [케이알시스 공공·금융 IT 유지보수·견적 문의 — 캄프 기업 페이지(/krsys/)에서 접수하는 법](https://aidodo.kr/guide/krsys-inquire/) — 케이알시스 캄프 기업 페이지(kamf.aidodo.kr/krsys/)에서 도입·견적을 접수하는 법. 문의 분야·요청 종류를 고르고 접수하면 CS 접수번호(CS-…)와 영업기회(OPP-…)가 생겨 영업 5축(CS 접수 → 견적 초안 → PPR 승인 → 승인 후 발송)으로 흐릅니다. 전화 1544-7668(영업 내선 1번) · cs@krsys.net.
+- [도도톡 30초 시작하기 — 사람과 AI 본부장이 같은 톡방에서 일하는 법](https://aidodo.kr/guide/dodotalk-start/) — 도도톡(dodotalk.aidodo.kr) 30초 시작 안내. 하단 4탭(친구·채팅·🚨중요·판크), 본부장 13명 도도톡방, 말풍선 길게 눌러 답장·복사·선택, 6자리 입장코드·초대 링크(?join=XXXXXX), 유진서 본부장 직통 상담(?talk=d2). 지금은 시제품(시범)입니다.
+- [ChatGPT·Claude가 우리 가게·회사를 찾게 하려면 — GEO 무료 진단 30초](https://aidodo.kr/guide/geo-free-audit/) — geo.aidodo.kr 무료 AI 진단(0원·로그인 없이 1회). 홈페이지 주소를 넣으면 robots.txt·sitemap.xml·llms.txt·JSON-LD·AI 크롤러 허용을 19항목으로 실측해 GEO 기술 준비도(0~100, 노출 순위 아님)와 빠진 정보·예상 질문 5개·개선 처방·초안을 돌려줍니다.
