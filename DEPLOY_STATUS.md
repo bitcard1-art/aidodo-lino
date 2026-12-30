@@ -1,5 +1,17 @@
 # 배포·검증 기록 — aidodo.kr (aidodo-lino)
 
+## 2026-12-30 — 🧭 A안 허브 IA 재설계 — 홈 8섹션 · ☰ 서랍 3그룹+접힘 · 지도 브리지·실시간 지표 바 · 요금 3줄 · DB 1.12억+ 통일 (커밋 `ed401cb`)
+
+- **지시(의장 2026-12-30 10:09→10:23→10:26)**: 기획미×마케미 정본 `work/pmm-worker/plans/aidodo-kr-hub-ia-redesign-20261230.md` **A안(추천)** 로컬 구현 → 캡처 확인 후 **"로컬에서 멈추지 말고 다 적용(배포)해"** → 추가 지적 *"지금 계속 채굴하는데 aidodo.kr 수치가 하나도 안 바뀐 것 같다"* → 지도 아래 **실시간 숫자 바** 반영.
+- **커밋 `ed401cb`** → origin/main push → GitHub Pages built(`ed401cb`) → 라이브 sha256 로컬 일치(5개 파일 200: index.html 375,490B · assets/i18n.js · assets/aidodo-brand.js · llms.txt · llms-full.txt).
+- **변경 5파일**: `index.html` · `assets/i18n.js`(?v=20261230aplan1 · 끝에 5개국어 오버라이드 97+6키 추가, 전 언어 DB 숫자 통일) · `assets/aidodo-brand.js`(?v=20261230aplan1 · 법인 표기 통일 + `#brandStorySlot` 삽입) · `llms.txt` · `llms-full.txt`.
+- **홈 8섹션(보이는 섹션 12 → 8)**: ①hero(주 버튼 `내 가게 무료로 시작`→kamf · `0원·카드 없음·1분·로그인 한 번` · 보조 링크 2(GEO 무료 진단 · BPO 10분 데모) · 주력 3숫자 0원/19개 항목/2주 · 검색·칩·11개 나열·옛 숫자 3개는 접힘 `하고 싶은 일로 찾기`) ②`#axes` 세 갈래 3카드(캄프 무료 · GEO 199,000/월 99,000 · BPO 병의원 CS·BUYDESK 2주 파일럿) ③`#world` 지도 유지 + 브리지 3버튼 + 11칩 접힘 + **실시간 지표 바** ④`#cases-proof` ⑤`#fees` 주력 3줄 + `전체 11개 플랫폼 요금 보기` 접힘(GEO `별도 유료 구독 없음` 삭제→유료 라인업 199,000/99,000/프로 290,000 예정) ⑥`#knowledge` ⑦`#hub-faq` ⑧`#more` 더 보기 접힘 4개(`#purpose`+`#axc` · `#assets` · `#directors` · `#brand-story`) — 텍스트 삭제 0 · 기존 앵커 id 80개 전부 보존(+13 신규). 해시 이동 시 조상 `<details>` 전부 자동 열기(딥링크 11개 검증).
+- **☰ 서랍(41항목 → 보이는 12줄 + 더 보기 접힘 1 + 하단 CTA)**: 3그룹(지금 시작하는 세 갈래 3 · 알아보기 5 · 회사 4) + 접힘(다른 플랫폼 8개·자료·유틸 18) + 하단 고정 `내 가게 무료로 시작 →`(kamf). 서랍 스크롤 0(데스크톱 758px·모바일 702px = client 높이와 동일). 헤더 CTA도 `내 가게 무료로 시작`(kamf) 교체 + 모바일(≤600px) 노출(390px 우측 376px 안).
+- **P0 정합 3건**: ① DB 대표 숫자 정적 `1.16억+` 19곳 → **`1.12억+`**(라이브 API `unified_total 112,001,362`, 기준일 2026-12-30 표기, breakdown 372만/513만/382만/공공·G2B 30만/9,902만으로 정정) + paintLive가 `unified_total`로 main 본문 문구까지 갱신 ② GEO 유료 라인업 반영(옛 `유료 구독 없음`·`첫 3개월 무료` 잔재 0) ③ 법인 표기 `AIDODO (aidodo.kr) · 운영: 주식회사 케이알시스` 통일(`주식회사 에이아이도도` 0). JSON-LD OfferCatalog(GEO Offer 2개 추가)·FAQPage·ItemList·llms.txt·llms-full.txt 동기화.
+- **실시간 지표 바 신설(`#worldLiveBar`, 지도 바로 아래)**: `리드 5,286,927 · 오늘 +416 · 이메일 54,126 · SNS 80,252 · 실시간 · 12. 30. 10:31:24 갱신` — `/v1/public/stats`의 `mining.total`·`today.new_leads`·`carry.email`·`carry.sns`·`updated_at` 30초 자동 갱신, 실패 시 정적 fallback(5,127,721/+399/54,062/80,124).
+- **검증(라이브 Playwright 1440·390)**: 콘솔 오류 **0** · 페이지 오류 **0** · 실패 요청 **0** · 깨진 이미지 0 · 링크 437 · 가로 넘침 0px(모바일 `scrollWidth 390`, 전체 details 열고 58,689px에서도 390) · 문서 높이 10,877→6,280 / 17,336→8,549 · `bitcard1` 0 · `RSI` 0 · `1.16억` 0 · 헤더 CTA·hero 버튼(모바일 bottom 413 < 844) 확인.
+- **캡처**: `work/pmm-worker/plans/shots-aidodo-kr-a-local-20261230/` (`desktop-1440-*.png` · `mobile-390-*.png` 로컬 17장, `live-desktop-1440-*.png` · `live-mobile-390-*.png` 라이브 11장, `_verify_a-local.json` · `_verify_live.json`).
+
 
 ## 2026-12-25 — 🚀 /mcp/geo · /mcp/bpo · /mcp/b2b 공식 엔드포인트 표·설명 추가 — 슬림 무토큰 엔드포인트 8종 (커밋 `16018bd`)
 
