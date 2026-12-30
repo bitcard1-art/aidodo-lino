@@ -1505,6 +1505,19 @@
   .axis--focus .axis-links{margin-top:auto;}
   .axis--focus .axis-link.is-primary{min-height:46px;font-size:14px;font-weight:800;padding:11px 16px;}
   .axis--focus .axis-link{min-height:40px;font-size:12.5px;}
+  /* 2026-12-30 14:12 의장 제보 · 네 가지 번호 카드(01~04) — 데스크톱 4열 · 태블릿 2열 · 모바일 1열 */
+  .axes-grid--focus{grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;}
+  .axis--focus .axis-n{display:flex;align-items:center;flex-wrap:wrap;font-size:11.5px;}
+  .axis-no{display:inline-flex;align-items:center;justify-content:center;height:22px;padding:0 7px;margin-right:7px;border-radius:7px;background:var(--navy);color:#fff;font-size:11.5px;font-weight:850;letter-spacing:.02em;line-height:1;font-variant-numeric:tabular-nums;}
+  /* 03 병의원 — 두 제품(CS 1차 응대 · 소모품·장비 구매 대행) + 각 실제 사례 */
+  .axis-subs{flex:1;display:flex;flex-direction:column;gap:8px;}
+  .axis-sub{display:flex;flex-direction:column;gap:5px;padding:10px 11px 11px;border:1px solid var(--line);border-radius:11px;background:var(--soft);}
+  .axis-sub-t{margin:0;font-size:13px;font-weight:850;line-height:1.45;letter-spacing:-.015em;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;}
+  .axis-sub-d{margin:0;font-size:12.2px;line-height:1.55;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere;}
+  .axis-sub .axis-link{align-self:flex-start;margin-top:1px;}
+  .axis-eg{margin:0;font-size:12.2px;line-height:1.55;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere;}
+  @media (max-width:1120px){ .axes-grid--focus{grid-template-columns:repeat(2,minmax(0,1fr));} }
+  @media (max-width:640px){ .axes-grid--focus{grid-template-columns:1fr;} }
   .world-livebar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;margin-top:12px;padding:10px 14px;border:1px solid rgba(125,213,255,.22);border-radius:12px;background:rgba(6,13,26,.62);font-size:12px;line-height:1.5;color:#9FB6CE;}
   .world-livebar .wlb-k{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;color:#7DD3FC;}
   .world-livebar .wlb-k::before{content:"";width:6px;height:6px;border-radius:50%;background:#34D3C0;box-shadow:0 0 0 3px rgba(52,211,192,.16);}
@@ -1776,45 +1789,62 @@
     </div>
   </section>
 
-  <!-- 2026-12-30 · 세 갈래 주력 3카드 (캄프 무료 · GEO · BPO 병의원 CS·BUYDESK) — 기존 3축 안내는 접힘으로 이동 -->
+  <!-- 2026-12-30 14:12 의장 제보 · 네 가지 번호 카드(01 동네 가게 · 02 AI 검색 진단 · 03 병의원 AI 상담 · 04 기업 구매 대행) — 기존 3축 안내는 접힘으로 이동 -->
   <section class="section axes" id="axes" aria-labelledby="axesTitle">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow" data-i18n="axes.eyebrow">START HERE · 세 가지 주력</p>
-        <h2 id="axesTitle" data-i18n="axes.title">지금 바로 시작하는 세 갈래</h2>
+        <p class="eyebrow" data-i18n="axes.eyebrow">START HERE · 네 가지 주력</p>
+        <h2 id="axesTitle" data-i18n="axes.title">지금 바로 시작하는 네 가지</h2>
       </div>
       <div class="axes-grid axes-grid--focus">
         <article class="axis axis--focus">
-          <p class="axis-n" data-i18n="axes.f1.tag">무료로 시작</p>
+          <p class="axis-n"><span class="axis-no" aria-hidden="true">01</span><span data-i18n="axes.f1.tag">동네 가게</span></p>
           <h3 data-i18n="axes.f1.t">AI가 찾아주는 무료 지도</h3>
-          <p class="axis-d" data-i18n="axes.f1.d">사장님 로그인 한 번이면 ChatGPT·Claude·Perplexity 같은 AI가 내 가게를 찾아 예약·주문·견적까지 받아 줍니다.</p>
-          <p class="axis-price" data-i18n="axes.f1.price">기본 캄프 <b>0원</b> · 카드 없음</p>
+          <p class="axis-d" data-i18n="axes.f1.d">AI가 내 가게를 찾아 예약·주문·견적까지 받아 줍니다.</p>
+          <p class="axis-price" data-i18n="axes.f1.price">기본 <b>0원</b> · 카드 없음</p>
           <div class="axis-links">
             <a class="axis-link is-primary" href="https://kamf.aidodo.kr/"><span data-i18n="axes.f1.cta">내 가게 무료로 시작</span> <b aria-hidden="true">→</b></a>
           </div>
           <p class="axis-dom">kamf.aidodo.kr</p>
         </article>
         <article class="axis axis--focus">
-          <p class="axis-n" data-i18n="axes.f2.tag">AI 검색 진단</p>
-          <h3 data-i18n="axes.f2.t">AI 검색에 내 가게가 나오는지, 19개 항목으로 실측</h3>
-          <p class="axis-d" data-i18n="axes.f2.d">ChatGPT·Gemini·Perplexity·Claude 등에 내 가게를 물어본 결과를 무료로 보여 드립니다.</p>
-          <p class="axis-price" data-i18n="axes.f2.price">무료 진단 <b>0원</b> · 정비 199,000원(1회) · 모니터링 월 99,000원</p>
+          <p class="axis-n"><span class="axis-no" aria-hidden="true">02</span><span data-i18n="axes.f2.tag">AI 검색 진단</span></p>
+          <h3 data-i18n="axes.f2.t">AI 검색에 내 가게가 나오는지 확인</h3>
+          <p class="axis-d" data-i18n="axes.f2.d">ChatGPT·Gemini·Claude 등에 직접 물어본 결과를 보여 드립니다.</p>
+          <p class="axis-price" data-i18n="axes.f2.price">무료 진단 <b>0원</b> · 정비 199,000원(1회) · 월 99,000원</p>
           <div class="axis-links">
             <a class="axis-link is-primary" href="https://geo.aidodo.kr/"><span data-i18n="axes.f2.cta">무료 진단 받기</span> <b aria-hidden="true">→</b></a>
           </div>
           <p class="axis-dom">geo.aidodo.kr</p>
         </article>
         <article class="axis axis--focus">
-          <p class="axis-n" data-i18n="axes.f3.tag">2주 파일럿</p>
-          <h3 data-i18n="axes.f3.t">병원 문의 응대·기업 구매 업무, 2주 파일럿으로</h3>
-          <p class="axis-d" data-i18n="axes.f3.d">병의원 인바운드 CS와 BUYDESK 구매 업무 — 딱 두 가지를 2주 동안 기존 방식과 나란히 돌려 결과를 보여 드립니다.</p>
-          <p class="axis-price" data-i18n="axes.f3.price">2주 파일럿 <b>99만~150만 원</b> · 2027년 1~3월 플랫폼 이용료 0원</p>
-          <div class="axis-links">
-            <a class="axis-link is-primary" href="https://bpo.aidodo.kr/pilot-2week/"><span data-i18n="axes.f3.cta">병의원 CS 10분 데모</span> <b aria-hidden="true">→</b></a>
-            <a class="axis-link" href="https://kamf.aidodo.kr/clinic/" data-i18n="axes.f3.link1">병의원 콘솔 데모</a>
-            <a class="axis-link" href="https://trade.aidodo.kr/buydesk/" data-i18n="axes.f3.link2">BUYDESK 구매 BPO</a>
+          <p class="axis-n"><span class="axis-no" aria-hidden="true">03</span><span data-i18n="axes.f3.tag">병의원 AI</span></p>
+          <h3 data-i18n="axes.f3.t">병원 안 두 가지 — 문의 응대와 소모품 구매</h3>
+          <div class="axis-subs">
+            <div class="axis-sub">
+              <p class="axis-sub-t" data-i18n="axes.f3.s1.t">① 병의원 CS 1차 응대</p>
+              <p class="axis-sub-d" data-i18n="axes.f3.s1.d">사례: 밤중 외국인 시술 문의를 영어로 1차 응대하고 원장님께 3줄 요약으로 넘깁니다.</p>
+              <a class="axis-link is-primary" href="https://kamf.aidodo.kr/clinic/mio/"><span data-i18n="axes.f3.s1.cta">병의원 음성 체험</span> <b aria-hidden="true">→</b></a>
+            </div>
+            <div class="axis-sub">
+              <p class="axis-sub-t" data-i18n="axes.f3.s2.t">② 병의원 소모품·장비 구매 대행</p>
+              <p class="axis-sub-d" data-i18n="axes.f3.s2.d">사례: 피부과 니트릴 장갑 20박스 등 소모품 견적 비교·단가 조율.</p>
+              <a class="axis-link" href="https://trade.aidodo.kr/buydesk/"><span data-i18n="axes.f3.s2.cta">구매 대행 예시 보기</span> <b aria-hidden="true">→</b></a>
+            </div>
           </div>
-          <p class="axis-dom">bpo.aidodo.kr · kamf.aidodo.kr/clinic · trade.aidodo.kr/buydesk</p>
+          <p class="axis-price" data-i18n="axes.f3.price">월 <b>49만 / 99만 / 199만 원</b> · 2주 파일럿 상담</p>
+          <p class="axis-dom">kamf.aidodo.kr/clinic/mio · trade.aidodo.kr/buydesk</p>
+        </article>
+        <article class="axis axis--focus">
+          <p class="axis-n"><span class="axis-no" aria-hidden="true">04</span><span data-i18n="axes.f4.tag">기업 구매 대행</span></p>
+          <h3 data-i18n="axes.f4.t">견적 비교·협상을 정리하는 AI 구매 담당</h3>
+          <p class="axis-d" data-i18n="axes.f4.d">공급사 조건을 비교·조율해 담당자 승인 직전까지 준비합니다.</p>
+          <p class="axis-eg" data-i18n="axes.f4.eg">사례: 택배박스 3호 2,000개 분할 협상 — 병원 외 제조·유통·사무 기업</p>
+          <p class="axis-price" data-i18n="axes.f4.price">월 <b>49만 / 99만 / 199만 원</b> · 2주 파일럿 상담</p>
+          <div class="axis-links">
+            <a class="axis-link is-primary" href="https://trade.aidodo.kr/buydesk/"><span data-i18n="axes.f4.cta">구매 대행(BUYDESK) 보기</span> <b aria-hidden="true">→</b></a>
+          </div>
+          <p class="axis-dom">trade.aidodo.kr/buydesk</p>
         </article>
       </div>
       <details class="hub-fold axes-legacy" id="axesLegacy">
@@ -3489,7 +3519,7 @@
 
 </main>
 
-<script src="/assets/i18n.js?v=20261230lock1"></script>
+<script src="/assets/i18n.js?v=20261230cards4"></script>
 <script src="/assets/eco-world.js?v=20261222countries50"></script>
 <script>
 (function(){
