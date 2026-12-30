@@ -1,5 +1,18 @@
 # 배포·검증 기록 — aidodo.kr (aidodo-lino)
 
+## 2026-12-30 (2) — 📊 첫 화면 대표 숫자 3칸 실시간 API 연동 — `0원 · 19개 항목 · 2주` → `1.12억+ · 528만+ · 50개국` (커밋 `d5c9948`)
+
+- **지시(의장 2026-12-30 12:07)**: "대외적으로 볼 때에는 데이터를 갖고 있는 게 훨씬 더 회사가 커 보이지, GEO 19개·BPO 2주가 뭐가 더 커 보여. 그리고 우리가 실적이 데이터에 대한 부분을 왜 다 뺐어?" — 히어로 3칸을 데이터 규모 수치로 즉시 복구.
+- **커밋 `d5c9948`** → origin/main push → GitHub Pages 반영 (라이브 `index.html` sha256 = 로컬 `09717e3f…` 일치 · `assets/i18n.js?v=20261230herostats1` sha256 일치).
+- **히어로 3칸(`#heroLiveFacts`)**: ① `1.12억+` — `통합 매장·기업 DB` ② `528만+` — `글로벌 영업 리드` ③ `50개국` — `글로벌 수집·매장 풀`.
+  - ①·②는 `#worldLiveBar`와 **같은 `/v1/public/stats` 응답 · 같은 `paintLive()`** 안에서 채움(추가 호출 0 · 30초 자동 갱신 · 언어 전환 시 재도색). 실측 `unified_total 112,160,643` → `1.12억+`, `mining.total 5,287,002` → `528만+`(floor/1만). 하드코딩 부풀리기 없음(정적 값은 API 실패 시 fallback).
+  - ③은 API에 `countries` 필드 없음 → 정본 `50개국` 유지(응답에 `countries` 생기면 `paintLive()`가 자동 대체, 5개국어 단위 처리).
+  - 5개국어 `assets/i18n.js` `addA30`의 `hero.focus1~3.v/l` 갱신(ko·en·vi·ja·zh) — en `112.1M+ / 5.28M+ / 50 countries`, vi `5,28 triệu+`, ja `528万+ / 50か国`, zh `528万+ / 50国`.
+- **`0원 · 19개 항목 · 2주` 유지**: 버튼 아래 작은 보조 줄 **`캄프 0원 · GEO 19개 무료 진단 · BPO 2주 파일럿`**(`hero.cta.note`, 5개국어)로 이동 — 정보 삭제 0.
+- **모바일 390 각주 가림 수정**: `AI 상담` 플로팅 버튼(283~380 × 782~834)이 각주 1행 끝을 실제로 덮던 문제(수정 전 rect 겹침 측정) → ≤720px `.hero{padding-bottom:84px}` + `.hero-datacaveat{padding-right:112px}` (각주 텍스트 rect 18~249 · 버튼 283~ → 겹침 0).
+- **검증(라이브 Playwright 390×844 · 1440×900 × ko·en·vi·ja·zh = 10회)**: 콘솔 오류 **0** · 페이지 오류 **0** · 실패 요청 **0** · 가로 넘침 **0px** · 3칸 값·라벨과 `#worldLiveBar`(`wlbLeads 5,287,002 · +491 · 54,355 · 80,770 · 실시간 · 12. 30. 12:18 갱신`) API 실측 일치 · 각주↔버튼 rect 겹침 **0**.
+- **캡처**: `downloads/aidodo-kr-hero-stats-390.png` · `downloads/aidodo-kr-hero-stats-1440.png` · QA `work/.scratch/aidodo-hero-stats-20261230/live_qa.json` (로컬 `local_qa.json`).
+
 ## 2026-12-30 — 🧭 A안 허브 IA 재설계 — 홈 8섹션 · ☰ 서랍 3그룹+접힘 · 지도 브리지·실시간 지표 바 · 요금 3줄 · DB 1.12억+ 통일 (커밋 `ed401cb`)
 
 - **지시(의장 2026-12-30 10:09→10:23→10:26)**: 기획미×마케미 정본 `work/pmm-worker/plans/aidodo-kr-hub-ia-redesign-20261230.md` **A안(추천)** 로컬 구현 → 캡처 확인 후 **"로컬에서 멈추지 말고 다 적용(배포)해"** → 추가 지적 *"지금 계속 채굴하는데 aidodo.kr 수치가 하나도 안 바뀐 것 같다"* → 지도 아래 **실시간 숫자 바** 반영.
