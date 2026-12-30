@@ -1548,6 +1548,9 @@
     .fee-row{grid-template-columns:1fr;gap:8px;}
   }
   @media (max-width:720px){
+    .hero{padding-bottom:84px;}
+    /* 2026-12-30 · 첫 화면 각주가 우하단 「AI 상담」 플로팅 버튼(고정)에 가리지 않게 — 버튼 폭만큼 오른쪽 여백 확보 */
+    .hero-datacaveat{padding-right:112px;}
     .hero-cta-main{width:100%;min-height:54px;padding:15px 18px;}
     .hero-alt{font-size:13px;}
     .hub-fold > summary{padding:14px 15px;font-size:14px;}
@@ -1750,17 +1753,17 @@
       <div class="hero-cta-row">
         <a class="hero-cta-main" href="https://kamf.aidodo.kr/"><span data-i18n="hero.cta">내 가게 무료로 시작 →</span></a>
       </div>
-      <p class="hero-cta-note" data-i18n="hero.cta.note">0원 · 카드 없음 · 1분 · 로그인 한 번</p>
+      <p class="hero-cta-note" data-i18n="hero.cta.note">캄프 0원 · GEO 19개 무료 진단 · BPO 2주 파일럿</p>
       <p class="hero-alt">
         <a href="https://geo.aidodo.kr/" data-i18n="hero.alt1">AI 검색 무료 진단 →</a>
         <span aria-hidden="true">·</span>
         <a href="https://bpo.aidodo.kr/pilot-2week/" data-i18n="hero.alt2">병원 CS·구매 위탁 10분 데모 →</a>
       </p>
 
-      <ul class="hero-facts hero-facts--focus">
-        <li><b data-i18n="hero.focus1.v">0원</b><span data-i18n="hero.focus1.l">캄프 기본 무료</span></li>
-        <li><b data-i18n="hero.focus2.v">19개 항목</b><span data-i18n="hero.focus2.l">GEO 무료 진단</span></li>
-        <li><b data-i18n="hero.focus3.v">2주</b><span data-i18n="hero.focus3.l">BPO 파일럿</span></li>
+      <ul class="hero-facts hero-facts--focus" id="heroLiveFacts">
+        <li><b data-i18n="hero.focus1.v" id="heroFocusUnified">1.12억+</b><span data-i18n="hero.focus1.l">통합 매장·기업 DB</span></li>
+        <li><b data-i18n="hero.focus2.v" id="heroFocusLeads">528만+</b><span data-i18n="hero.focus2.l">글로벌 영업 리드</span></li>
+        <li><b data-i18n="hero.focus3.v" id="heroFocusCountries">50개국</b><span data-i18n="hero.focus3.l">글로벌 수집·매장 풀</span></li>
       </ul>
       <p class="hero-datacaveat" data-i18n="hero.datacaveat">※ 매장·바이어·기업 수치는 공개 데이터·자체 구축 풀 기준이며, 유료 계약·도입 실적이 아닙니다.</p>
 
@@ -3509,7 +3512,7 @@
 
 </main>
 
-<script src="/assets/i18n.js?v=20261230aplan1"></script>
+<script src="/assets/i18n.js?v=20261230herostats1"></script>
 <script src="/assets/eco-world.js?v=20261222countries50"></script>
 <script>
 (function(){
@@ -3812,6 +3815,24 @@
       /* 2026-12-30 · 지도 아래 실시간 숫자 바 + 정적 1.12억+ 문구를 API unified_total 값으로 갱신 */
       var liveLeadsN = (liveData.mining && liveData.mining.total != null) ? liveData.mining.total : (ub.leads != null ? ub.leads : null);
       if (liveLeadsN != null) liveFill('wlbLeads', liveNum(liveLeadsN));
+      /* 2026-12-30 · 첫 화면 3칸 대표 숫자 — 같은 응답(한 번 호출)에서 채워 지표 바·통합 DB와 절대 어긋나지 않게 */
+      var heroUniEl = document.getElementById('heroFocusUnified');
+      if (heroUniEl) heroUniEl.textContent = shortTxt;
+      var heroLeadsEl = document.getElementById('heroFocusLeads');
+      if (heroLeadsEl && liveLeadsN != null) {
+        var lcHero = (document.documentElement.lang || 'ko').toLowerCase().split('-')[0];
+        var leadShortTxt = koLang ? Math.floor(liveLeadsN / 1e4).toLocaleString('en-US') + '만+'
+          : (lcHero === 'ja' || lcHero === 'zh') ? Math.floor(liveLeadsN / 1e4).toLocaleString('en-US') + '万+'
+          : (lcHero === 'vi') ? (Math.floor(liveLeadsN / 1e4) / 100).toFixed(2).replace('.', ',') + ' triệu+'
+          : (Math.floor(liveLeadsN / 1e4) / 100).toFixed(2) + 'M+';
+        heroLeadsEl.textContent = leadShortTxt;
+      }
+      var heroCountryEl = document.getElementById('heroFocusCountries');
+      if (heroCountryEl && typeof liveData.countries === 'number' && isFinite(liveData.countries)) {
+        var lcC = (document.documentElement.lang || 'ko').toLowerCase().split('-')[0];
+        var cn = liveData.countries;
+        heroCountryEl.textContent = lcC === 'ko' ? cn + '개국' : lcC === 'en' ? cn + ' countries' : lcC === 'vi' ? cn + ' quốc gia' : lcC === 'ja' ? cn + 'か国' : cn + '国';
+      }
       var liveTodayN = (liveData.today && liveData.today.new_leads != null) ? liveData.today.new_leads : (liveData.mining && liveData.mining.today != null ? liveData.mining.today : null);
       if (liveTodayN != null) liveFill('wlbToday', '+' + liveNum(liveTodayN));
       if (liveData.carry) {
