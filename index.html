@@ -394,7 +394,6 @@
   .btn-ghost{background:#fff;color:var(--ink);border-color:var(--line);}
   .btn-ghost:hover{border-color:#C9D2DE;box-shadow:var(--shadow-sm);}
   .btn-sm{padding:9px 14px;font-size:13px;border-radius:9px;}
-  .nav-cta{flex:0 0 auto;white-space:nowrap;padding:9px 16px;}
   .menu-btn{display:none;margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:9px;
     padding:8px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;}
 
@@ -782,7 +781,6 @@
     .nav-links.open{display:flex;}
     .nav-links a{padding:11px 12px;font-size:14.5px;}
     .menu-btn{display:block;}
-    .nav-cta{display:none;}
     .vision-grid,.tech-grid,.assets-band .asset-grid,.infra-grid,.eco-grid,.fly-grid,.fly-pillars{grid-template-columns:repeat(2,minmax(0,1fr));}
     .axc-wrap{grid-template-columns:1fr;gap:24px;}
     .foot-grid{grid-template-columns:1fr;gap:22px;}
@@ -1558,13 +1556,9 @@
     .hub-fold-body .assets-band{padding:22px 14px;}
     .world-bridge-main{width:100%;padding:13px 16px;font-size:15px;}
   }
-  /* 헤더 모바일 주 CTA 노출 (2026-12-30) */
-  @media (max-width:1120px){
-    .nav-cta{display:inline-flex;padding:8px 11px;font-size:12.5px;border-radius:9px;}
-  }
+  /* 헤더 우측 중복 CTA(내 가게 무료로 시작) 제거 — 2026-12-30 의장 지시(중복임) · 히어로 금색 버튼 1개만 유지 */
   @media (max-width:600px){
     .site-header .brand-name{display:none;}
-    .nav-cta{padding:9px 10px;font-size:11.5px;letter-spacing:-.02em;}
     body.has-rail .nav-inner{gap:7px;}
   }
   /* ☰ 서랍 A안 — 3그룹 + 접힘 1 + 하단 CTA */
@@ -1735,7 +1729,6 @@
     </label>
     <div id="aidodoAccount" data-aidodo-account data-site="aidodo" data-theme="light"></div>
     <a class="acct-fallback" href="https://cloud.aidodo.kr/account/?site=aidodo&next=https%3A%2F%2Faidodo.kr%2F&lang=ko" data-aidodo-fallback aria-label="로그인 · AIDODO 통합 회원">로그인</a>
-    <a class="btn btn-primary btn-sm nav-cta" href="https://kamf.aidodo.kr/" data-i18n="nav.cta">내 가게 무료로 시작</a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" data-i18n="nav.menu">메뉴</button>
   </div>
 </header>
@@ -1762,7 +1755,7 @@
 
       <ul class="hero-facts hero-facts--focus" id="heroLiveFacts">
         <li><b data-i18n="hero.focus1.v" id="heroFocusUnified">1.12억+</b><span data-i18n="hero.focus1.l">통합 매장·기업 DB</span></li>
-        <li><b data-i18n="hero.focus2.v" id="heroFocusLeads">528만+</b><span data-i18n="hero.focus2.l">글로벌 영업 리드</span></li>
+        <li><b data-i18n="hero.focus2.v" id="heroFocusLeads">512만+</b><span data-i18n="hero.focus2.l">글로벌 영업 리드</span></li>
         <li><b data-i18n="hero.focus3.v" id="heroFocusCountries">50개국</b><span data-i18n="hero.focus3.l">글로벌 수집·매장 풀</span></li>
       </ul>
       <p class="hero-datacaveat" data-i18n="hero.datacaveat">※ 매장·바이어·기업 수치는 공개 데이터·자체 구축 풀 기준이며, 유료 계약·도입 실적이 아닙니다.</p>
@@ -3512,7 +3505,7 @@
 
 </main>
 
-<script src="/assets/i18n.js?v=20261230herostats1"></script>
+<script src="/assets/i18n.js?v=20261230dedup1"></script>
 <script src="/assets/eco-world.js?v=20261222countries50"></script>
 <script>
 (function(){
