@@ -10,7 +10,7 @@
 - **P0 정합 3건**: ① DB 대표 숫자 정적 `1.16억+` 19곳 → **`1.12억+`**(라이브 API `unified_total 112,001,362`, 기준일 2026-12-30 표기, breakdown 372만/513만/382만/공공·G2B 30만/9,902만으로 정정) + paintLive가 `unified_total`로 main 본문 문구까지 갱신 ② GEO 유료 라인업 반영(옛 `유료 구독 없음`·`첫 3개월 무료` 잔재 0) ③ 법인 표기 `AIDODO (aidodo.kr) · 운영: 주식회사 케이알시스` 통일(`주식회사 에이아이도도` 0). JSON-LD OfferCatalog(GEO Offer 2개 추가)·FAQPage·ItemList·llms.txt·llms-full.txt 동기화.
 - **실시간 지표 바 신설(`#worldLiveBar`, 지도 바로 아래)**: `리드 5,286,927 · 오늘 +416 · 이메일 54,126 · SNS 80,252 · 실시간 · 12. 30. 10:31:24 갱신` — `/v1/public/stats`의 `mining.total`·`today.new_leads`·`carry.email`·`carry.sns`·`updated_at` 30초 자동 갱신, 실패 시 정적 fallback(5,127,721/+399/54,062/80,124).
 - **검증(라이브 Playwright 1440·390)**: 콘솔 오류 **0** · 페이지 오류 **0** · 실패 요청 **0** · 깨진 이미지 0 · 링크 437 · 가로 넘침 0px(모바일 `scrollWidth 390`, 전체 details 열고 58,689px에서도 390) · 문서 높이 10,877→6,280 / 17,336→8,549 · `bitcard1` 0 · `RSI` 0 · `1.16억` 0 · 헤더 CTA·hero 버튼(모바일 bottom 413 < 844) 확인.
-- **캡처**: `work/pmm-worker/plans/shots-aidodo-kr-a-local-20261230/` (`desktop-1440-*.png` · `mobile-390-*.png` 로컬 17장, `live-desktop-1440-*.png` · `live-mobile-390-*.png` 라이브 11장, `_verify_a-local.json` · `_verify_live.json`).
+- **캡처**: `work/pmm-worker/plans/shots-aidodo-kr-a-local-20261230/` (`desktop-1440-*.png` 11장 · `mobile-390-*.png` 7장 = 로컬 18장(+`_local-api-mock-world.png`), `live-desktop-1440-*.png` 6장 · `live-mobile-390-*.png` 5장 = 라이브 11장, `_verify_a-local.json` · `_verify_live.json`).
 
 
 ## 2026-12-25 — 🚀 /mcp/geo · /mcp/bpo · /mcp/b2b 공식 엔드포인트 표·설명 추가 — 슬림 무토큰 엔드포인트 8종 (커밋 `16018bd`)
