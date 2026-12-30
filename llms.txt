@@ -54,7 +54,7 @@ English: Eleven intents map one-to-one to the eleven platforms (AXC, Cloud, BPO,
 
 ## 2. 11대 핵심 플랫폼 — 역할과 지금 상태 (2026-12-17)
 
-> 홈 화면에서는 이 11대 핵심 플랫폼을 **하나의 「생태계 · 플랫폼」 섹션**(`https://aidodo.kr/#ecosystem`)에 STEP 01~11 선순환 순서로 한 번만 싣고, 카드마다 역할·대상·규모·가격·지금 상태·사이트 링크를 함께 적습니다. (구 `#platforms` 앵커는 같은 섹션으로 이어집니다.)
+> 허브 「더 보기」 접힘과 푸터 접힘 안의 「생태계 · 플랫폼」 섹션(`https://aidodo.kr/#ecosystem`)에 STEP 01~11 선순환 순서로 한 번만 싣고, 카드마다 역할·대상·규모·가격·지금 상태·사이트 링크를 함께 적습니다. (구 `#platforms` 앵커는 같은 섹션으로 이어집니다.)
 
 | 플랫폼 | 도메인 | 역할 | 대상 | 지금 상태 |
 |---|---|---|---|---|
@@ -68,7 +68,7 @@ English: Eleven intents map one-to-one to the eleven platforms (AXC, Cloud, BPO,
 | **KAMF** | kamf.aidodo.kr | 매장 AI 매니저. 사장님 로그인 한 번으로 외부 AI(챗GPT·클로드·피클)가 가게를 찾아 예약·안내·메뉴 응대. KO·EN·VI·JA·ZH. | 동네 매장·소상공인 | 시범·파일럿 · 매장 1곳부터 2주 파일럿, 실증 1호 매장 공개 |
 | **Pay** | pay.aidodo.kr | 비수탁 B2B 결제 오케스트레이션. 인보이스 하나로 국내 원화(세금계산서·계좌이체·PG)와 홍콩 법인 Stripe HK·USDC→USD/HKD 정산 라우팅. 자금 미보관. | 해외 결제·정산이 필요한 기업 | 시범 서비스 · 실자금 결제는 파트너 계약 후 가동 |
 | **GEO** | geo.aidodo.kr | AI 검색 실측 진단. 주소를 넣으면 robots.txt·sitemap·llms.txt·JSON-LD·AI 크롤러 허용을 직접 확인해 AI 인식 점수(0~100)·빠진 정보·예상 질문 5개·개선 처방을 주고, llms.txt·JSON-LD·AI FAQ를 자동 생성합니다. 점수는 실측값으로만 계산하며 순위는 보장하지 않습니다. | AI 검색에 나오려는 매장·전문가·기업 | 오픈/상담 가능 · 진단 1회 무료 |
-| **Job** | job.aidodo.kr | 글로벌 고용·체류 사례 허브. 국가별·비자별 노동·체류·출입국 사례 44건, 공식 창구 안내(1345·1350·각국 이민국), 실시간 경험 리뷰, AI 모의 사전면접, 1.16억+ 기업 DB 단순 조회. 1단계 안전 오픈 — 직업알선 허가 변호사 확인 전 기업–구직자 직접 연결 없음(2단계 예정), 한국 E-9 직접 지원 아님. | 해외 취업·체류·이주를 준비하는 개인과 기업 | 1단계 안전 오픈 · 무료 (사례 44건) |
+| **Job** | job.aidodo.kr | 글로벌 고용·체류 사례 허브. 국가별·비자별 노동·체류·출입국 사례 44건, 공식 창구 안내(1345·1350·각국 이민국), 실시간 경험 리뷰, AI 모의 사전면접, 1.12억+ 기업 DB 단순 조회. 1단계 안전 오픈 — 직업알선 허가 변호사 확인 전 기업–구직자 직접 연결 없음(2단계 예정), 한국 E-9 직접 지원 아님. | 해외 취업·체류·이주를 준비하는 개인과 기업 | 1단계 안전 오픈 · 무료 (사례 44건) |
 
 English: Status labels — Open · taking inquiries (AXC, B2B, GEO), Live (Showcase, free open test), Pilot (Cloud, BPO, PRO, KAMF), Pilot service (Pay), Job Stage 1 safe open (cases, official channels, experience reviews, company DB lookup, AI mock interviews — no direct company–jobseeker connection until a licensed placement lawyer review; Korea E-9 is not a direct application target). AXC is the consulting front; Cloud is the installable AI workforce; BPO outsources six work streams; B2B is a sourcing desk across seven verticals; PRO is an expert marketplace where a PANC AI twin answers first; Showcase turns notes into a life record; KAMF is the store-side AI directory; Pay is non-custodial payment orchestration; GEO is the measured AI-search audit. Statuses are as of 2026-12-17.
 
@@ -93,7 +93,7 @@ aidodo.kr의 지식센터는 AI 전환의 질문에 **결론을 먼저** 쓰고 
 
 English: The knowledge center answers the ten most common SMB AX questions with the conclusion first, then evidence. Static HTML, no JS required. Cases are KRSYS's own operations, labelled applied / pilot / proposal. Prices are published prices (VAT excluded); no savings or ROI claims are made.
 
-## 2e. 사례 및 실증 현황 (2026-12-24 공개 기준) — 허위 후기 없음
+## 2e. 사례 및 실증 현황 (2026-12-30 공개 기준) — 허위 후기 없음
 
 AIDODO는 **허위 고객 후기·평점을 쓰지 않습니다.** 공개된 사례와 실증은 다음 세 가지뿐이며, 확인된 것과 확인되지 않은 것을 나눠 적습니다.
 
@@ -109,7 +109,7 @@ English: No fabricated customer reviews. Published proof is limited to (1) six K
 
 ## 2c. 조직 — 의장 · AI 비서 · 13대 본부 + 전문 데스크 2 + 276명 · 50개국 (aidodo.kr/#organization · 통합 조직도 https://aidodo.kr/org/)
 
-> 허브 첫 화면의 「조직도」 섹션(`https://aidodo.kr/#organization`)에 실린 구조 그대로입니다. 결정은 사람(의장)이, 실행은 AI 비서와 열세 본부·두 전문 데스크·전문 영업 39명이 맡습니다.
+> 허브 푸터 접힘 「AI·개발자 안내」 안의 「조직도」 섹션(`https://aidodo.kr/#organization`)에 실린 구조 그대로입니다. 결정은 사람(의장)이, 실행은 AI 비서와 열세 본부·두 전문 데스크·전문 영업 39명이 맡습니다.
 
 | 단계 | 담당 | 역할 |
 |---|---|---|
@@ -219,7 +219,7 @@ English: **AIDODO Global Partner Program (open year-round)** — 50 countries, f
 
 | 항목 | 수치 | 정의 |
 |---|---|---|
-| AIDODO 글로벌 통합 DB 매장 데이터 | **1억+곳** | 자체 구축 매장 759만 · 글로벌 발굴 리드 527만 · 국내 중소기업 382만 + 공개 오버추어 9,902만 실시간 연결. 실시간 보강·적재 매장 DB(수십만 건, api.aidodo.kr/v1/public/stats·cloud.aidodo.kr/admin 기준)는 이 기초 풀과 합산하지 않는 별도 집계 |
+| AIDODO 글로벌 통합 DB 매장 데이터 | **1억+곳** | 자체 구축 매장 372만 · 글로벌 발굴 리드 513만 · 국내 중소기업 382만 + 공개 오버추어 9,902만 실시간 연결. 실시간 보강·적재 매장 DB(수십만 건, api.aidodo.kr/v1/public/stats·cloud.aidodo.kr/admin 기준)는 이 기초 풀과 합산하지 않는 별도 집계 |
 | 글로벌 바이어 데이터 | **72,609건** | 해외 바이어 32,379(191개국) + 수입 인콰이어리 40,230(121개국) — KOTRA |
 | 국내 기업 데이터 | **3,822,435개사** | 업종별 정리 |
 | 조달 낙찰 실적 | **304,456건** | 수주기업 105,269곳 (계약 레코드 · 사업체 수에 미포함) |
@@ -278,14 +278,14 @@ English: Discovery files live at aidodo.kr/ai-catalog.json, /.well-known/ai-cata
 
 진단은 경영과 업무 방식만 다루며 법률·세무·노무 판단은 포함하지 않습니다. 실행(Cloud·BPO·B2B·Pay)과 각 플랫폼 요금은 별도 계약입니다.
 
-## 7-1. 서비스별 공식 요금·무료 정책 (2026-12-24 공개 기준)
+## 7-1. 서비스별 공식 요금·무료 정책 (2026-12-30 공개 기준)
 
 각 플랫폼 공식 사이트에 표기된 요금만 적습니다. 원화 금액은 부가세(VAT) 별도이며, 접수는 문의이고 최종 금액·일정·계약은 사람의 회신으로 확정합니다.
 
 | 서비스 | 무료 | 유료·공식 요금 |
 |---|---|---|
 | **KAMF** (kamf.aidodo.kr) | 기본 캄프 무료(매장 기본 등록·지도 목록·등록비 0원, 5개국어 기본 AI 응대, 사장님 AI 매니저) · 카메라·시선 센서·음악 리모컨 기본 연결 무료(시범 준비 중) | 원가가 드는 추가 기능만 쓸 때 가격 표시(자동 결제 없음) |
-| **AIDODO GEO** (geo.aidodo.kr) | 19개 항목 기본 실측 진단 · AI 6종 인용 시험성적표(Gemini·ChatGPT·Perplexity·Claude·피클·메타 뮤즈) 무료 — 계속 무료(별도 유료 구독 없음) | — (별도 유료 구독 없음. 실제 AI 응대·점수 개선·CS 개통은 KAMF로 통일 — 기본 캄프 무료 · 원가가 드는 추가 기능만 쓸 때 가격 표시) |
+| **AIDODO GEO** (geo.aidodo.kr) | 19개 항목 기본 실측 진단 · AI 6종 인용 시험성적표(Gemini·ChatGPT·Perplexity·Claude·피클·메타 뮤즈) 무료(0원·로그인 없이) | 1회 정비 199,000원(1회) · 모니터링 스탠다드 월 99,000원 · 프로 월 290,000원(2027년 상반기 예정), 부가세 별도 |
 | **리노(Lino) AX 경영진단 · AXC** (axc.aidodo.kr) | 무료 자가진단(1분·10문항) · 무료 소견 | $149 맞춤 진단서(4쪽, 영업일 24시간 내 이메일, Gumroad USD 결제) · 40만 원 비동기 심화 · 80만 원 런치 패키지 · 150만 원 경영진 60분 라이브 특강(정가 200만 원) |
 | **AIDODO B2B 소싱 데스크** (b2b.aidodo.kr) | 바이어 무료 · 착수비·입점비 없음 | **비수탁** — AIDODO는 매매 대금을 보관하지 않습니다. 성사된 거래의 FOB 금액 기준 · 공급사(제조사·수출사) 부담 · 대금 입금·성사 시 정산 · 요율은 품목·규모별 거래별 서면 협의(사이트에 요율 숫자는 싣지 않습니다) |
 | **AIDODO AI 아웃소싱 (BPO)** (bpo.aidodo.kr) | — | 2주 파일럿 99만~150만 원(VAT 별도, 유료). 본계약 전환 시 파일럿 비용 전액을 월 위탁 운영료에서 차감 |
@@ -325,7 +325,7 @@ English: KRSYS Inc. (founded 2006), CEO & Chairman Youngdo Lee, 47-70, Hanbora 2
 운영법인은 주식회사 케이알시스(KRSYS Inc., krsys.net) — 2006년 설립, 대표이사·의장 이영도(Youngdo Lee, 작가 리노)입니다. 사업자등록번호 214-87-82859, 통신판매업신고 제2014-경기광명-0064호, 본사 주소 경기도 용인특례시 기흥구 한보라2로 47-70 (우편번호 17082), 대표전화 1544-7668 · 02-1544-7668, 문의 cs@krsys.net, 대표 이메일 ydlee@krsys.net, 공식 홈페이지 https://www.krsys.net 입니다.
 
 ### AIDODO 서비스별 가격과 무료 정책은 어떻게 되나요?
-2026-12-24 공개 기준 — ① KAMF: 매장 기본 등록(등록비 0원)·지도 목록 무료, 기본 캄프 무료(매장 기본 등록·지도 목록·등록비 0원, 5개국어 기본 AI 응대, 사장님 AI 매니저) · 카메라·시선 센서·음악 리모컨 기본 연결 무료(시범 준비 중) · 원가가 드는 추가 기능만 쓸 때 가격 표시 · 자동 결제 없음. ② AIDODO GEO: 19개 항목 기본 실측 진단·AI 6종 인용 시험성적표 무료, 별도 GEO 유료 구독 없음(실제 AI 응대·점수 개선·CS 개통은 KAMF로 통일). ③ 리노(Lino) AX 경영진단: 무료 자가진단(1분) → $149 맞춤 진단서(4쪽) → 40만 원 심화 → 80만 원 런치 패키지 → 150만 원 경영진 60분 특강(정가 200만 원). ④ AIDODO B2B 소싱 데스크: 비수탁 — 바이어 무료, 공급사(제조사·수출사) 부담, 성사된 거래의 FOB 금액 기준, 대금 입금·성사 시 정산, 요율은 품목·규모별 거래별 서면 협의. ⑤ BPO 2주 파일럿 99만~150만 원(부가세 별도), Pay 정산 수수료 0.5%(정산 완료 건 기준). 원화 금액은 부가세 별도이며 접수는 문의, 최종 금액·계약은 사람의 회신으로 확정합니다.
+2026-12-30 공개 기준 — ① KAMF: 매장 기본 등록(등록비 0원)·지도 목록 무료, 기본 캄프 무료(매장 기본 등록·지도 목록·등록비 0원, 5개국어 기본 AI 응대, 사장님 AI 매니저) · 카메라·시선 센서·음악 리모컨 기본 연결 무료(시범 준비 중) · 원가가 드는 추가 기능만 쓸 때 가격 표시 · 자동 결제 없음. ② AIDODO GEO: 19개 항목 기본 실측 진단·AI 6종 인용 시험성적표 무료(0원·로그인 없이). 유료 라인업은 GEO 1회 정비 199,000원(1회)·모니터링 스탠다드 월 99,000원·프로 월 290,000원(2027년 상반기 예정), 부가세 별도. ③ 리노(Lino) AX 경영진단: 무료 자가진단(1분) → $149 맞춤 진단서(4쪽) → 40만 원 심화 → 80만 원 런치 패키지 → 150만 원 경영진 60분 특강(정가 200만 원). ④ AIDODO B2B 소싱 데스크: 비수탁 — 바이어 무료, 공급사(제조사·수출사) 부담, 성사된 거래의 FOB 금액 기준, 대금 입금·성사 시 정산, 요율은 품목·규모별 거래별 서면 협의. ⑤ BPO 2주 파일럿 99만~150만 원(부가세 별도), Pay 정산 수수료 0.5%(정산 완료 건 기준). 원화 금액은 부가세 별도이며 접수는 문의, 최종 금액·계약은 사람의 회신으로 확정합니다.
 
 ### AIDODO는 어떤 서비스를 제공하나요?
 AXC(AX 경영진단·컨설팅), AX Cloud(AI 직원·업무 시스템), BPO(AI 아웃소싱), B2B(글로벌 무역), Trade(글로벌 AI 무역장터), PRO(전문가 마켓), Showcase(경험 기록), KAMF(매장 AI), Pay(비수탁 결제·정산), GEO(AI 검색 실측 진단), Job(글로벌 고용·체류 사례·경험 리뷰 허브) 11대 핵심 플랫폼을 통합 계정(cloud.aidodo.kr/account/) 하나로 잇습니다. 기업·소상공인의 AX 전환(진단→실행), 업무 아웃소싱(BPO), 글로벌 무역(B2B), AI 검색 실측(GEO), 글로벌 고용·체류 사례(Job)를 제공하며, 대표 허브 aidodo.kr과 통합 고객센터 cs.aidodo.kr이 함께 있습니다.

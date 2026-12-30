@@ -31,7 +31,7 @@
       ],
       orgTitle: '법인 정보',
       intro: 'AI가 일하고 사람이 결정하는 글로벌 AI 비즈니스 플랫폼입니다.',
-      legal: '주식회사 에이아이도도 (AIDODO Inc.)',
+      legal: 'AIDODO (aidodo.kr) · 운영: 주식회사 케이알시스',
       address: '경기도 용인시 기흥구 한보라2로 47-70',
       storyBtn: '브랜드 스토리',
       homeBtn: '홈으로',
@@ -53,7 +53,7 @@
       ],
       orgTitle: 'Company',
       intro: 'A global AI business platform where AI works and people decide.',
-      legal: 'AIDODO Inc.',
+      legal: 'AIDODO (aidodo.kr) · operated by KRSYS Inc.',
       address: '47-70 Hanbora 2-ro, Giheung-gu, Yongin-si, Gyeonggi-do, Republic of Korea',
       storyBtn: 'Brand Story',
       homeBtn: 'Home',
@@ -75,7 +75,7 @@
       ],
       orgTitle: '法人情報',
       intro: 'AIが働き、人が決めるグローバルAIビジネスプラットフォームです。',
-      legal: 'AIDODO Inc.',
+      legal: 'AIDODO (aidodo.kr) · 運営: 株式会社 KRSYS',
       address: '京畿道龍仁市器興区ハンボラ2路 47-70',
       storyBtn: 'ブランドストーリー',
       homeBtn: 'ホームへ',
@@ -97,7 +97,7 @@
       ],
       orgTitle: 'Thông tin pháp nhân',
       intro: 'Nền tảng kinh doanh AI toàn cầu, nơi AI làm việc và con người quyết định.',
-      legal: 'AIDODO Inc.',
+      legal: 'AIDODO (aidodo.kr) · do Công ty KRSYS vận hành',
       address: '47-70 Hanbora 2-ro, Giheung-gu, Yongin-si, Gyeonggi-do, Hàn Quốc',
       storyBtn: 'Câu chuyện thương hiệu',
       homeBtn: 'Về trang chủ',
@@ -119,7 +119,7 @@
       ],
       orgTitle: '法人信息',
       intro: 'AI 工作、人来决定的全球 AI 商务平台。',
-      legal: 'AIDODO Inc.',
+      legal: 'AIDODO (aidodo.kr) · 运营：株式会社 KRSYS',
       address: '韩国京畿道龙仁市器兴区韩宝拉2路 47-70',
       storyBtn: '品牌故事',
       homeBtn: '返回首页',
@@ -503,7 +503,9 @@
         '<div class="ab-sec-org"><p data-ab-org></p></div>' +
         '<div class="ab-sec-actions"><button type="button" class="ab-btn" data-ab-open></button></div>' +
       '</div>';
-    if (foot && foot.parentNode) foot.parentNode.insertBefore(sec, foot);
+    var slot30 = document.getElementById('brandStorySlot');
+    if (slot30) slot30.appendChild(sec);
+    else if (foot && foot.parentNode) foot.parentNode.insertBefore(sec, foot);
     else document.body.appendChild(sec);
     sec.querySelector('[data-ab-open]').addEventListener('click', function () { openModal(); });
   }
