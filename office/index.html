@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>도도 오피스 · DODO OFFICE — 🏛️ 도도 광장 · CS에서 영업, 협의·기록·결재·TRACE까지 | AIDODO</title>
 <meta name="description" content="도도 오피스(DODO OFFICE)는 AIDODO의 독립 업무 오피스입니다. CS·영업에서 넘어온 일이 판크(PANC · 공개 명함 창구)·PPR·Agent Hub·TRACE를 거쳐 🏛️ 도도 광장과 결재함으로 이어지는 전 과정을 한 화면에서 확인하고, 마이도도(MyDODO)에게 일을 넘겨 도도톡·도도 광장 기록으로 잇습니다.">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://aidodo.kr/office/">
 <meta name="theme-color" content="#0F172A">
 <meta property="og:type" content="website">
@@ -54,6 +54,17 @@
   .pill.live{color:var(--ok);border-color:#CDE8E2;background:var(--ok-soft)}
   .pill.live .dot{background:var(--ok);box-shadow:0 0 0 3px rgba(15,118,110,.14)}
   .pill.demo{color:var(--warn);border-color:#F0DEC3;background:var(--warn-soft)}
+  /* 🔒 관리자 로그인 잠금 화면 (2026-12-30) — 비로그인에게는 기록·건수·필터·명단을 아예 보이지 않는다 */
+  body.is-locked .wrap,body.is-locked .office-rail,body.is-locked .rail-veil,body.is-locked .rail-toggle{display:none !important}
+  .locked-gate{display:none;min-height:calc(100vh - 60px);align-items:center;justify-content:center;padding:34px 18px;background:var(--soft)}
+  body.is-locked .locked-gate{display:flex}
+  .locked-card{width:100%;max-width:430px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px 22px;text-align:center;box-shadow:var(--shadow)}
+  .locked-ic{width:54px;height:54px;margin:0 auto 12px;border-radius:50%;background:var(--soft-2);display:flex;align-items:center;justify-content:center;font-size:26px}
+  .locked-card h1{font-size:22px;font-weight:850;color:var(--ink);margin:0 0 8px;letter-spacing:-.01em}
+  .locked-card p{margin:0 0 16px;font-size:14px;line-height:1.6;color:var(--slate)}
+  .locked-actions{display:flex;flex-direction:column;gap:8px}
+  .locked-actions .btn{width:100%;min-height:46px;font-size:15px;font-weight:800}
+  .locked-note{margin:12px 0 0 !important;font-size:12px !important;color:var(--muted-2) !important}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:13px;font-weight:700;padding:8px 13px;border-radius:10px;cursor:pointer;white-space:nowrap;transition:.15s}
   .btn:hover{border-color:#C9D3E1;background:var(--soft)}
   .btn-dark{background:var(--navy);border-color:var(--navy);color:#fff}
@@ -464,7 +475,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/aidodo-favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/aidodo-apple-touch-180.png">
 </head>
-<body>
+<body class="is-locked">
 
 <header class="top">
   <div class="top-in">
@@ -481,6 +492,21 @@
     </div>
   </div>
 </header>
+
+<!-- 🔒 관리자 로그인 잠금 화면 — 비로그인·비관리자는 이 화면만 본다 (기록·건수·필터 미노출) -->
+<section class="locked-gate" id="lockedGate" aria-labelledby="lockedTitle">
+  <div class="locked-card">
+    <div class="locked-ic" aria-hidden="true">🔒</div>
+    <h1 id="lockedTitle">관리자 로그인 필요</h1>
+    <p>도도 오피스 · 🏛️ 도도 광장은 AIDODO 내부 운영 화면입니다.<br>관리자 키 또는 통합 로그인(관리자 계정)으로 인증해야 열립니다.</p>
+    <div class="locked-actions">
+      <button class="btn btn-dark" id="lockedLogin" type="button">관리자 로그인</button>
+      <a class="btn" href="https://cloud.aidodo.kr/account/" target="_blank" rel="noopener">통합 로그인 열기 ↗</a>
+      <a class="btn btn-ghost" href="https://aidodo.kr/">AIDODO 홈으로</a>
+    </div>
+    <p class="locked-note">비로그인 상태에서는 기록·건수·명단을 불러오지 않습니다.</p>
+  </div>
+</section>
 
 <!-- ☰ 좌측 서랍 메뉴 — 기본 접힘 · 베일·✕·ESC·메뉴 클릭으로 닫힘 -->
 <div class="rail-veil" id="railVeil" hidden></div>
@@ -1074,6 +1100,9 @@
   const state = {
     key: sessionStorage.getItem("dodo_office_key") || "",
     admin: false,
+    // 🔒 2026-12-30 — 페이지를 열 때마다 잠금 화면에서 시작한다. '관리자 로그인'을 누른 탭(sessionStorage)에서만 열린다.
+    //    통합 로그인(관리자) 쿠키가 도메인에 남아 있어도 페이지가 자동으로 내용을 펼치지 않는다.
+    unlocked: sessionStorage.getItem("dodo_office_unlocked") === "1",
     via: null,
     config: null,
     source: "",
@@ -1158,6 +1187,13 @@
   // ── 운영자 모드 ─────────────────────────────────────────────
   function paintMode() {
     const pill = $("#modePill");
+    const locked = document.body.classList.contains("is-locked");
+    if (locked) {
+      pill.className = "pill demo";
+      pill.innerHTML = '<span class="dot"></span><span class="pill-full">🔒 관리자 로그인 필요</span><span class="pill-mini">잠금</span>';
+      $("#authBtn").textContent = "관리자 로그인";
+      return;
+    }
     if (state.admin) {
       const full = "운영자 모드" + (state.via === "sso" ? " · 통합 로그인" : state.via === "key" ? " · 관리자 키" : "");
       pill.className = "pill live";
@@ -1165,9 +1201,17 @@
       $("#authBtn").textContent = "운영자 모드 해제";
     } else {
       pill.className = "pill demo";
-      pill.innerHTML = '<span class="dot"></span><span class="pill-full">체험 모드 · 데모 기록</span><span class="pill-mini">체험</span>';
-      $("#authBtn").textContent = "운영자 모드";
+      pill.innerHTML = '<span class="dot"></span><span class="pill-full">🔒 관리자 로그인 필요</span><span class="pill-mini">잠금</span>';
+      $("#authBtn").textContent = "관리자 로그인";
     }
+  }
+
+  /** 잠금/해제 상태를 몸통(body.is-locked)에 반영한다 — 잠겼으면 본문·서랍이 통째로 숨는다. */
+  function applyGate() {
+    const open = Boolean(state.admin) && Boolean(state.unlocked);
+    document.body.classList.toggle("is-locked", !open);
+    paintMode();
+    return open;
   }
 
   // ── 관리자 키 입력 — 기본은 가림(••••), '보기'를 누를 때만 보임 ─────────
@@ -1215,7 +1259,7 @@
     state.config = cfg;
     state.admin = Boolean(cfg.auth && cfg.auth.admin);
     state.via = (cfg.auth && cfg.auth.via) || null;
-    paintMode();
+    applyGate();
 
     // 공간 선택
     const opts = (cfg.spaces || []).map((s) => '<option value="' + esc(s.key) + '">' + esc(s.label) + "</option>").join("");
@@ -2166,6 +2210,26 @@
   }
 
   // ── 이벤트 ──────────────────────────────────────────────────
+  /** 잠금 화면의 '관리자 로그인' — 통합 로그인(관리자) 세션이 있으면 바로 열고, 없으면 관리자 키 모달을 연다. */
+  async function onLockedLogin() {
+    try {
+      await loadConfig();
+      if (state.admin) {
+        state.unlocked = true;
+        sessionStorage.setItem("dodo_office_unlocked", "1");
+        applyGate();
+        toast("관리자 세션을 확인했습니다.", "ok");
+        await reloadAll();
+        return;
+      }
+    } catch (err) {
+      toast(err.message || "인증 확인에 실패했습니다.", "err");
+    }
+    $("#authVeil").classList.add("show");
+    resetKeyEye();
+    $("#keyInput").focus();
+  }
+
   function bind() {
     // ☰ 좌측 서랍 메뉴 — 기본 접힘 · 베일·✕·ESC·메뉴 클릭으로 닫힘
     const setRail = (open) => {
@@ -2466,21 +2530,27 @@
     });
 
     $("#authBtn").addEventListener("click", () => {
-      if (state.admin && state.key) {
+      if (document.body.classList.contains("is-locked")) {
+        onLockedLogin();
+        return;
+      }
+      if (state.key) {
         state.key = "";
+        state.unlocked = false;
         sessionStorage.removeItem("dodo_office_key");
+        sessionStorage.removeItem("dodo_office_unlocked");
         reloadAll();
-        toast("관리자 키를 지웠습니다.");
+        toast("관리자 키를 지웠습니다 — 잠금 화면으로 돌아갑니다.");
         return;
       }
-      if (state.admin) {
-        toast("통합 로그인 세션으로 운영자 모드입니다. 해제는 cloud.aidodo.kr 계정에서 로그아웃하세요.");
-        return;
-      }
-      $("#authVeil").classList.add("show");
-      resetKeyEye();
-      $("#keyInput").focus();
+      // 통합 로그인 세션이어도 이 화면을 다시 잠근다(다음에 열 때는 '관리자 로그인'을 다시 눌러야 한다).
+      state.unlocked = false;
+      sessionStorage.removeItem("dodo_office_unlocked");
+      reloadAll();
+      toast("도도 오피스를 잠갔습니다.");
     });
+    const lockBtn = $("#lockedLogin");
+    if (lockBtn) lockBtn.addEventListener("click", () => onLockedLogin());
     $("#authCancel").addEventListener("click", () => { $("#authVeil").classList.remove("show"); resetKeyEye(); });
     $("#keyEye").addEventListener("click", () => {
       const input = $("#keyInput");
@@ -2500,14 +2570,18 @@
       $("#keyInput").value = "";
       resetKeyEye();
       try {
+        state.unlocked = true;
         const cfg = await loadConfig();
         if (!cfg.auth || !cfg.auth.admin) throw new Error("키가 확인되지 않았습니다.");
+        sessionStorage.setItem("dodo_office_unlocked", "1");
         toast("운영자 모드로 전환했습니다.", "ok");
         await reloadAll();
       } catch (err) {
         state.key = "";
+        state.unlocked = false;
         sessionStorage.removeItem("dodo_office_key");
-        paintMode();
+        sessionStorage.removeItem("dodo_office_unlocked");
+        applyGate();
         toast("관리자 키가 올바르지 않습니다.", "err");
       }
     });
@@ -2737,17 +2811,22 @@
     try {
       await loadConfig();
     } catch (err) {
+      document.body.classList.add("is-locked");
+      paintMode();
       $("#modePill").className = "pill";
       $("#modePill").innerHTML = '<span class="dot"></span>API 연결 실패';
       toast(err.message, "err");
       return;
     }
+    // 🔒 잠금 — 비로그인·비관리자이거나 이 탭에서 '관리자 로그인'을 누르기 전이면 아무 기록도 부르지 않는다.
+    if (document.body.classList.contains("is-locked")) return;
     await loadWorklogMeta().catch(() => {});
     await Promise.all([loadPipeline(), loadCollab(), loadHr(), loadFinance(), loadApprovals(), loadTrace(), loadWorklog()]);
   }
 
   bind();
   reloadAll().then(function () {
+    if (document.body.classList.contains("is-locked")) return;
     // 🔗 ?entry=<id> 직링크 — 영업 콘솔에서 넘어온 협업 건을 바로 연다.
     var deepEntry = params.get("entry");
     if (deepEntry) {
