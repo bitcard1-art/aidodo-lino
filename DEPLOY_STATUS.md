@@ -1,5 +1,17 @@
 # 배포·검증 기록 — aidodo.kr (aidodo-lino)
 
+## 2026-12-30 (4) — 🔒 모바일 화면고정·가로 밀림 완치 + 히어로 금색 CTA 제거 + 캄프 카드 타이틀 「AI가 찾아주는 무료 지도」 통일 (커밋 `c977923`)
+
+- **지시(의장 2026-12-30 13:45~13:50, 삼성 인터넷 캡처 `attachments/2026-12-30/16274·16272·16270-*.jpg`)**: "화면고정" · "왜 고치고 나서 화면을 고정을 안 시키는 거야?" · "캄프 들어가는 게 위에도 있고 바로 밑에도 또 있잖아." · "캄프 소개할 때 그렇게 캄프에 있는 타이틀을 써 줘." → 추가 지시: "타이틀을 AI가 찾아주는 무료 지도로." · "위에도 3개는 밑에 있잖아. 얘는 금색을 없애는 게 맞을 것 같은데."
+- **커밋 `c977923`** → origin/main push → GitHub Pages run success(headSha `c977923…`) → 라이브 sha256 로컬 일치 (`index.html` c40f13f2…, `assets/i18n.js` 188084fb… · `?v=20261230lock1`).
+- **변경(2파일)**:
+  - **화면고정(삼성 인터넷 가로 밀림·확대 잠금)**: `<meta name="viewport">` → `width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no, viewport-fit=cover` · `html,body{max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none}` + `body{touch-action:pan-y;text-size-adjust:100%}` · 가로 스크롤 칩 레일 `.org-gchips{touch-action:pan-x pan-y}`(의도된 가로 스크롤 유지) · 하단 JS 가드(scrollX≠0이면 `scrollTo({left:0,top:scrollY,behavior:'instant'})` 즉시 복귀 · `gesturestart` 차단 · coarse pointer에서 `dblclick` 차단).
+  - **히어로 정리**: 금색 `내 가게 무료로 시작 →` 버튼(`.hero-cta-row`) · 요약 줄(`.hero-cta-note`) · 보조 링크 2개(`.hero-alt`) 제거(아래 `#axes` 세 갈래 카드와 중복) + 관련 CSS 삭제. 데이터 3숫자(`1.13억+ · 512만+ · 50개국`)가 첫 화면에 크게 — 모바일 `.hero-facts--focus b` 26px·간격 24px.
+  - **캄프 카드 타이틀 통일**: `#axes` 첫 카드 `h3` = **`AI가 찾아주는 무료 지도`**(구: `내 가게를 AI가 찾고, 예약번호까지`) · 설명 `axes.f1.d`에 예약·주문·견적 유지(`…찾아 예약·주문·견적까지 받아 줍니다.`) · 5개국어 `assets/i18n.js` `addA30.axes.f1.t/d` 동일 반영(en `The free map where AI finds your shop` · vi `Bản đồ miễn phí để AI tìm thấy quán của bạn` · ja `AIがお店を見つけてくれる無料の地図` · zh `AI 找得到您店铺的免费地图`). 카드 CTA `내 가게 무료로 시작`(kamf)은 이제 첫 화면 1곳뿐이라 유지.
+- **검증(라이브 Playwright 390×844 · 1440×900 × ko·en·vi·ja·zh = 10회)**: `scrollWidth` 항상 390/1440(전체 스크롤 구간 최대값 390 · 1440, 라이브 높이 8,463 / 6,116) · 가로 넘침 요소 **0건**(클립 조상 제외 기준 0) · `window.scrollTo(9999,…)` 강제 후 `scrollX 0` · viewport meta 확인 · body `touch-action: pan-y` · 히어로 금색 CTA **0개**(`.hero a` 0) · `#axes` 카드 3개 · 3숫자 첫 화면 안(bottom 444/536/627 < 844) = API `unified_total 113,491,205`·`mining.total 5,127,874` → `1.13억+ · 512만+ · 50개국` · sticky 헤더 top 0(스크롤 1200) · 콘솔 오류 **0** · 페이지 오류 **0** · 실패 요청 **0**.
+- **원인 1줄**: 가로 넘침 요소 실측 0(390)인데도 `body{overflow-x:hidden}`만으로 방치 + `user-scalable` 미지정이라 삼성 인터넷이 가로 팬·핀치 확대를 허용 → `maximum-scale=1.0, user-scalable=no` + `overflow-x:clip` + `touch-action:pan-y` + scrollX 0 가드로 잠금.
+- **캡처**: `downloads/aidodo-kr-locked-hero-390.png` · `downloads/aidodo-kr-locked-axes-390.png`(+`-axes-cards-390.png`) · QA JSON `work/.scratch/aidodo-lockfix-20261230/{local,live}_qa.json`.
+
 ## 2026-12-30 (3) — ✂️ 헤더 우측 중복 `내 가게 무료로 시작` 버튼 제거 · 히어로 금색 CTA 1개만 유지 (커밋 `9952e02`)
 
 - **지시(의장 2026-12-30 13:27)**: 모바일 캡처 `attachments/2026-12-30/16266-70a7ec62d18d4207a58210f748c13f00.jpg` — 헤더 우측 검은 버튼과 히어로 금색 버튼이 같은 문구로 2번 노출 → **"중복임"**.
