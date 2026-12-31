@@ -2862,14 +2862,14 @@ window.AIDODO_I18N = {
   Object.keys(addCards4).forEach(function(l){ if(!window.AIDODO_I18N[l]) window.AIDODO_I18N[l]={}; Object.assign(window.AIDODO_I18N[l], addCards4[l]); });
 })();
 
-/* 2026-12-31 — #axes 4카드 그리드 아래 슬림 BPO 요약 1장(① 병의원·매장 AI CS ② BUYDESK 구매 BPO → bpo.aidodo.kr) 5개국어 */
+/* 2026-12-31 — #axes 4카드 그리드 아래 슬림 BPO 요약 1장(① 걸려오는 전화·인바운드 ② AI가 먼저 거는 전화·아웃바운드 · 2027년 1~3월 무료 → bpo.aidodo.kr) 5개국어 */
 (function(){
   var addBpoBar = {
-    "ko": {"axes.bpo.l1": "① 병의원·매장 AI CS", "axes.bpo.l2": "② BUYDESK 구매 BPO"},
-    "en": {"axes.bpo.l1": "① Clinic &amp; store AI CS", "axes.bpo.l2": "② BUYDESK purchasing BPO"},
-    "vi": {"axes.bpo.l1": "① CS AI cho phòng khám·cửa hàng", "axes.bpo.l2": "② BUYDESK mua hàng BPO"},
-    "ja": {"axes.bpo.l1": "① 病院·店舗のAI CS", "axes.bpo.l2": "② BUYDESK 購買BPO"},
-    "zh": {"axes.bpo.l1": "① 医院·门店 AI 客服", "axes.bpo.l2": "② BUYDESK 采购 BPO"}
+    "ko": {"axes.bpo.l1": "① 걸려오는 전화·인바운드", "axes.bpo.l2": "② AI가 먼저 거는 전화·아웃바운드", "axes.bpo.free": "2027년 1~3월 무료"},
+    "en": {"axes.bpo.l1": "① Calls coming in · inbound", "axes.bpo.l2": "② Calls AI places first · outbound", "axes.bpo.free": "Free Jan–Mar 2027"},
+    "vi": {"axes.bpo.l1": "① Cuộc gọi đến · inbound", "axes.bpo.l2": "② AI gọi trước · outbound", "axes.bpo.free": "Miễn phí tháng 1–3/2027"},
+    "ja": {"axes.bpo.l1": "① かかってくる電話・インバウンド", "axes.bpo.l2": "② AIが先にかける電話・アウトバウンド", "axes.bpo.free": "2027年1〜3月 無料"},
+    "zh": {"axes.bpo.l1": "① 来电·呼入", "axes.bpo.l2": "② AI 主动外呼·呼出", "axes.bpo.free": "2027年1~3月 免费"}
   };
   Object.keys(addBpoBar).forEach(function(l){ if(!window.AIDODO_I18N[l]) window.AIDODO_I18N[l]={}; Object.assign(window.AIDODO_I18N[l], addBpoBar[l]); });
 })();
