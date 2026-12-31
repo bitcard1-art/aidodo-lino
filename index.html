@@ -1518,6 +1518,18 @@
   .axis-eg{margin:0;font-size:12.2px;line-height:1.55;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere;}
   @media (max-width:1120px){ .axes-grid--focus{grid-template-columns:repeat(2,minmax(0,1fr));} }
   @media (max-width:640px){ .axes-grid--focus{grid-template-columns:1fr;} }
+  /* 2026-12-31 · 4카드 그리드 아래 슬림 BPO 요약 1장(번호 없음) — ① 병의원·매장 AI CS ② BUYDESK 구매 BPO → bpo.aidodo.kr */
+  .axis-bpo{margin-top:14px;display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;min-width:0;background:#fff;border:1px solid rgba(176,131,68,.55);border-radius:14px;padding:13px 18px;box-shadow:var(--shadow-sm);}
+  .axis-bpo-k{margin:0;display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:8px;background:var(--gold);color:#fff;font-size:12.5px;font-weight:850;letter-spacing:.06em;line-height:1;}
+  .axis-bpo-l{margin:0;display:flex;flex-wrap:wrap;gap:2px 16px;min-width:0;font-size:15px;font-weight:800;line-height:1.5;letter-spacing:-.02em;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;}
+  .axis-bpo-cta{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 16px;border-radius:10px;background:var(--navy);color:#fff;font-size:13.5px;font-weight:800;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;}
+  .axis-bpo-cta b{font-weight:800;}
+  .axis-bpo-cta:hover{background:var(--navy-2);}
+  @media (max-width:640px){
+    .axis-bpo{padding:13px 14px;}
+    .axis-bpo-l{width:100%;font-size:14px;gap:2px 12px;}
+    .axis-bpo-cta{margin-left:0;width:100%;min-height:46px;font-size:14px;}
+  }
   .world-livebar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;margin-top:12px;padding:10px 14px;border:1px solid rgba(125,213,255,.22);border-radius:12px;background:rgba(6,13,26,.62);font-size:12px;line-height:1.5;color:#9FB6CE;}
   .world-livebar .wlb-k{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;color:#7DD3FC;}
   .world-livebar .wlb-k::before{content:"";width:6px;height:6px;border-radius:50%;background:#34D3C0;box-shadow:0 0 0 3px rgba(52,211,192,.16);}
@@ -1847,6 +1859,15 @@
           <p class="axis-dom">trade.aidodo.kr/buydesk</p>
         </article>
       </div>
+      <!-- 2026-12-31 · 4카드 그리드 아래 슬림 BPO 요약 1장(번호 없음) — ① 병의원·매장 AI CS ② BUYDESK 구매 BPO → bpo.aidodo.kr -->
+      <aside class="axis-bpo" aria-label="BPO 요약 · BPO summary">
+        <p class="axis-bpo-k">BPO</p>
+        <p class="axis-bpo-l">
+          <span data-i18n="axes.bpo.l1">① 병의원·매장 AI CS</span>
+          <span data-i18n="axes.bpo.l2">② BUYDESK 구매 BPO</span>
+        </p>
+        <a class="axis-bpo-cta" href="https://bpo.aidodo.kr/"><b>bpo.aidodo.kr</b> <span aria-hidden="true">→</span></a>
+      </aside>
       <details class="hub-fold axes-legacy" id="axesLegacy">
         <summary data-i18n="axes.legacy.summary">이전 세 가지 축 안내 보기 — 업무 위탁 · 매장·AI 검색 · 글로벌 판로(B2B·Trade)</summary>
         <div class="hub-fold-body">
@@ -3519,7 +3540,7 @@
 
 </main>
 
-<script src="/assets/i18n.js?v=20261230cards4"></script>
+<script src="/assets/i18n.js?v=20261231bpo2line"></script>
 <script src="/assets/eco-world.js?v=20261222countries50"></script>
 <script>
 (function(){
