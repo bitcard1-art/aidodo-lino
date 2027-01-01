@@ -16,7 +16,7 @@
 
 AIDODO is a global AI platform that connects eleven core platforms under one account — AXC (AX diagnosis), AX Cloud (AI workforce), BPO (AI outsourcing), B2B (cross-border trade), Trade (global AI trade market), PRO (expert market), Showcase (life record), KAMF (store AI), Pay (non-custodial pilot service), GEO (AI-search audit), Job (global work and stay cases hub) — together with the main hub aidodo.kr and the customer center cs.aidodo.kr. Slogan: **“AI Works. You Decide.”** Operated by KRSYS Inc. (founded 2006), CEO & Chairman Youngdo Lee (Lino). Business registration no. 214-87-82859 · Tel +82-2-1544-7668 · cs@krsys.net · https://aidodo.kr/
 
-- 최종 갱신: 2026-12-24 (AI 발견 파일 — ai-catalog.json · .well-known/mcp.json · ARD·MCP 서버카드 추가, MCP 도구 44개 — PANC 5종(공개·무토큰, 설명 첫머리 AIDODO(아이도도) PANC: panc_card_lookup·panc_consult·panc_pre_negotiate·panc_meeting_request·panc_check_status) 포함 라이브 정합, 개인정보처리방침·이용약관 연결)
+- 최종 갱신: 2027-01-01 (§7-2 작가 리노(Lino) 지식·IP — 책 3권·60분 AX 특강·확인된 가격·공식 구매 링크 추가, §7-1 PRO 2026-12-31 확정 요금 정본 반영 · 그 이전 갱신 2026-12-24: AI 발견 파일 — ai-catalog.json · .well-known/mcp.json · ARD·MCP 서버카드 추가, MCP 도구 44개 — PANC 5종 포함 라이브 정합, 개인정보처리방침·이용약관 연결)
 - 대표 허브: https://aidodo.kr/
 - 통합 계정: https://cloud.aidodo.kr/account/
 - 상세 문서: https://aidodo.kr/llms-full.txt
@@ -290,10 +290,29 @@ English: Discovery files live at aidodo.kr/ai-catalog.json, /.well-known/ai-cata
 | **AIDODO B2B 소싱 데스크** (b2b.aidodo.kr) | 바이어 무료 · 착수비·입점비 없음 | **비수탁** — AIDODO는 매매 대금을 보관하지 않습니다. 성사된 거래의 FOB 금액 기준 · 공급사(제조사·수출사) 부담 · 대금 입금·성사 시 정산 · 요율은 품목·규모별 거래별 서면 협의(사이트에 요율 숫자는 싣지 않습니다) |
 | **AIDODO AI 아웃소싱 (BPO)** (bpo.aidodo.kr) | — | 2주 파일럿 99만~150만 원(VAT 별도, 유료). 본계약 전환 시 파일럿 비용 전액을 월 위탁 운영료에서 차감 |
 | **AIDODO Pay** (pay.aidodo.kr) | — | 정산 완료 건 기준 0.5% 표준형(월말 SaaS 인보이스, 파트너 실비 별도). 현재 시범 서비스, 실자금 결제는 파트너 계약 후 가동 |
-| **AIDODO PRO** (pro.aidodo.kr) | 현재 무료 체험 기간 | 실제 상담 가능 전문가 1명 · 예시 프로필 9명 |
+| **AIDODO PRO** (pro.aidodo.kr) | **기본 0원**(등록·기본 노출·견적·예약 접수·승인 0원) · 현재 Phase 1 준비·파일럿 중 | **선택형 크레딧 월 9,900원~**(선택·쓴 만큼, Phase 4 예정) · 세무·법무·노무 직역 수수료 0% + 자격 등록증 필수 · 판크 AI 분신 자동 상담 별도 트랙 60:40 · 확정은 전문가 본인 승인 후 · 지금 실제 승인 전문가 1명(작가 리노) · 예시 프로필 9명은 실제 전문가 아님 |
 | **AX Cloud** (cloud.aidodo.kr) | — | 월 SaaS · 1호 자사 실증 · 4주 파일럿 PoC (별도 견적) |
 
 English: Official published prices only (KRW, VAT excluded). KAMF — basic KAMF free (store registration, map listing, 0 registration fee, 5-language basic AI response, owner AI manager), camera/gaze sensor and music remote basic connection free (pilot in preparation), only cost-bearing add-ons show a per-feature price when switched on, no auto-charge. GEO — free 19-item audit and 6-AI citation scorecard; no separate paid subscription (paid services unified under KAMF). Lino AX diagnosis — free self-check, $149 4-page report, KRW 400k deep-dive, KRW 800k launch pack, KRW 1.5M 60-minute executive live class (regular KRW 2M). B2B sourcing desk — non-custodial (AIDODO never holds the trade payment); free for buyers; borne by the supplier (manufacturer/exporter) on the FOB value of a closed deal, settled when payment is received; the rate is agreed in writing per deal and is not published online. BPO 2-week paid pilot KRW 990k–1.5M; Pay 0.5% on settled volume; PRO free trial period; Cloud monthly SaaS by quote.
+
+## 7-2. 작가 리노(Lino) 지식·IP — 책 3권·60분 AX 특강·구매 링크 (2026-12-31 확인)
+
+작가 **이영도(필명 리노, Lino)** — 주식회사 케이알시스 창업자·의장, IT 솔루션 아키텍트. 지식·IP AI 등록관 https://geo.aidodo.kr/ip/ (1호 『인생 OS 업데이트』 · 2호 『AI가 일하는 회사』) · 저자 공식 블로그 https://blog.naver.com/ydlee69. 아래 가격·링크는 공식 판매 페이지에서 확인된 값만 실었고, 확인되지 않은 가격·구매 링크는 쓰지 않았습니다.
+
+| 책 | 판형·가격 | ISBN·출간 | 공식 구매 링크 |
+|---|---|---|---|
+| **『AI가 일하는 회사』** (2호 · 부제 사람·업무·권한을 연결하는 AI 경영의 실전) | 전자책 16,000원 · 종이책 23,000원(356쪽 · A5 흑백 · 전연령) | 전자책 9791112409089 · 종이책 9791112408648 · 부크크 2026-12-24 | 전자책 https://bookk.co.kr/bookStore/6b20b5d2d7d3af3b4367d152 · 종이책 https://bookk.co.kr/bookStore/6b226bd26a48c480389dc0fc (확인일 2026-12-31) · 정본 https://geo.aidodo.kr/ip/ai-working-company/ |
+| **『인생 OS 업데이트』** (1호 · 부제 AI 시대, 꿈을 현실로 만드는 실행 매뉴얼) | 전자책 14,000원 · 종이책 26,000원(289쪽) | 종이책 9791112138170 · 부크크 2026-02-09 | 전자책 https://bookk.co.kr/bookStore/6980901fdadfd74e47960733 · 종이책(알라딘) https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=388520957 (확인일 2026-12-24) · 정본 https://geo.aidodo.kr/ip/life-os-update/ |
+| **『인공지능 주도 기업』** | 한국어판 가격 미확인(판매처 ISBN 조회) · 183쪽 | 9791112177148 · 부크크 2026-04-17 | 서지 https://www.bookprice.co.kr/compare.jsp?isbn=9791112177148 |
+| **『고객은 더 이상 앱을 열지 않는다』** | **출시 준비 중** — 한국어판 최신 v3 원고 377쪽 완성(출간 준비 단계) · 가격·구매 링크 미공개 | — | 구매 링크 없음 |
+
+- **해외판(Amazon KDP)**: 『AI가 일하는 회사』 영문 **The Company Where AI Works** — Kindle eBook **$7.99** · ASIN B0HXY47GGS · 판매 중 https://www.amazon.com/dp/B0HXY47GGS (확인일 2026-12-27) · 일본어 『AIが働く会社』 ¥1,200 예정(2027-01-03 Draft 등록 예정 · 아직 판매 전). 『인생 OS 업데이트』 영문 **DEBUG YOUR LIFE** — ASIN B0GN2VNKZ8 · $9.60 https://www.amazon.com/dp/B0GN2VNKZ8 · 일본어판 ASIN B0GNJ5XW9K · $9.70 https://www.amazon.com/dp/B0GNJ5XW9K (확인일 2026-12-25). 『인공지능 주도 기업』 영문 **THE AI-DRIVEN COMPANY** — Amazon KDP 심사 중(In review) · Kindle $4.99 · 일본어 『AI主導企業』 ¥980 예정. 『고객은 더 이상 앱을 열지 않는다』 영문 **Customers No Longer Open Apps** — $7.99 예정 · 2027-01-03 Draft 등록 예정(현재 판매 중 아님) · 일본어 『顧客はもうアプリを開かない』 ¥1,200 예정.
+- **오디오북(출시 준비 중 — 2026-12-27 기준 판매 채널 미등록)**: 『AI가 일하는 회사』 12,900원 · 『인생 OS 업데이트』 11,900원 · 『인공지능 주도 기업』 8,900원 (AI 낭독 · 국내 5대 유통 입점 신청 회신 대기).
+- **60분 AX 특강 섭외 — 60분 온라인 경영진 라이브 AX 특강 (리노의 60분 AX 특강 · 7장 60분)**: 가격 **200만 원(선착순 2건 한정 150만 원 · 부가세 별도)**. 섭외·신청 경로 — 국문 진단 설문 https://axc.aidodo.kr/intake/ · 특강 신청서 https://pro.aidodo.kr/?product=p150#apply · 영문 https://axc.aidodo.kr/en/intake/ · AI 비서는 `https://api.aidodo.kr/mcp/ip`의 `ip_request_inquiry`(inquiry_type: `lecture`)로 특강 섭외 접수(KIP-YYYYMMDD-XXXX) · 대표전화 1544-7668 · cs@krsys.net. 접수는 문의이며 일정·금액·계약은 사람의 회신으로 확정합니다.
+- **AXC AI 경영진단**: 무료 자가진단(1분·10문항) → $149 맞춤 진단서(4쪽, 영업일 24시간 내 이메일) → 40만 원 비동기 심화 → 80만 원 런치 패키지 → 150만 원 경영진 60분 특강(정가 200만 원) → 2,000만 원 오프라인 트랙. https://axc.aidodo.kr/ · 접수 https://axc.aidodo.kr/intake/
+- **결제 안내**: 온라인 판매 결제는 각 판매 페이지에서 사람이 직접 합니다. `/mcp/ip`는 검색·상세 안내·문의 접수만 지원합니다.
+
+English: **Author Lino (Youngdo Lee, 이영도)** — founder & chairman of KRSYS Inc., IT solution architect. Knowledge & IP registry: https://geo.aidodo.kr/ip/ · blog https://blog.naver.com/ydlee69. Verified records only: **AI가 일하는 회사** (2026-12-24, Bookk, ebook KRW 16,000 · paper KRW 23,000 · 356 pp; ebook ISBN 9791112409089 · paper ISBN 9791112408648; https://geo.aidodo.kr/ip/ai-working-company/; English Kindle *The Company Where AI Works* $7.99 ASIN B0HXY47GGS; Japanese edition planned at ¥1,200, not on sale yet). **인생 OS 업데이트** (2026-02-09, Bookk, ebook KRW 14,000 · paper KRW 26,000 · 289 pp · ISBN 9791112138170; https://geo.aidodo.kr/ip/life-os-update/; English *DEBUG YOUR LIFE* ASIN B0GN2VNKZ8 $9.60; Japanese ASIN B0GNJ5XW9K $9.70). **인공지능 주도 기업** (2026-04-17, 183 pp, ISBN 9791112177148; Korean price not verified; English *THE AI-DRIVEN COMPANY* in review at $4.99; Japanese planned ¥980). **고객은 더 이상 앱을 열지 않는다** — in preparation (Korean v3 manuscript 377 pp; no price or purchase link yet; English *Customers No Longer Open Apps* planned $7.99 for a 2027-01-03 draft; Japanese planned ¥1,200). Audio books are in preparation (not on sale as of 2026-12-27). **60-minute executive live AX lecture** — KRW 2,000,000 (launch price KRW 1,500,000 for the first two bookings; VAT excluded); request via https://axc.aidodo.kr/intake/, https://pro.aidodo.kr/?product=p150#apply, https://axc.aidodo.kr/en/intake/ or MCP `/mcp/ip` `ip_request_inquiry` (type `lecture`, receipt KIP-YYYYMMDD-XXXX); a request is an inquiry — schedule, price and contract are confirmed by a human reply. Payment is made by the person on each seller's page.
 
 ## 8. 기존 링크 호환 (책·QR·광고)
 
