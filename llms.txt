@@ -16,7 +16,7 @@
 
 AIDODO is a global AI platform that connects eleven core platforms under one account — AXC (AX diagnosis), AX Cloud (AI workforce), BPO (AI outsourcing), B2B (cross-border trade), Trade (global AI trade market), PRO (expert market), Showcase (life record), KAMF (store AI), Pay (non-custodial pilot service), GEO (AI-search audit), Job (global work and stay cases hub) — together with the main hub aidodo.kr and the customer center cs.aidodo.kr. Slogan: **“AI Works. You Decide.”** Operated by KRSYS Inc. (founded 2006), CEO & Chairman Youngdo Lee (Lino). Business registration no. 214-87-82859 · Tel +82-2-1544-7668 · cs@krsys.net · https://aidodo.kr/
 
-- 최종 갱신: 2027-01-01 (§7-2 작가 리노(Lino) 지식·IP — 책 3권·60분 AX 특강·확인된 가격·공식 구매 링크 추가, §7-1 PRO 2026-12-31 확정 요금 정본 반영 · 그 이전 갱신 2026-12-24: AI 발견 파일 — ai-catalog.json · .well-known/mcp.json · ARD·MCP 서버카드 추가, MCP 도구 44개 — PANC 5종 포함 라이브 정합, 개인정보처리방침·이용약관 연결)
+- 최종 갱신: 2027-01-02 (§1·§2 BPO 전면 상품을 ① 인바운드(예약·상담·다국어 CS 위탁) ② 아웃바운드(리드 발굴·해외/국내 영업 위탁) 2축으로 교체 · BUYDESK 구매 대행은 보류로 판매 라인업·가이드 목록에서 숨김 · 이용 가이드 3편 · 이전 갱신 2027-01-01 (§7-2 작가 리노(Lino) 지식·IP — 책 3권·60분 AX 특강·확인된 가격·공식 구매 링크 추가, §7-1 PRO 2026-12-31 확정 요금 정본 반영 · 그 이전 갱신 2026-12-24: AI 발견 파일 — ai-catalog.json · .well-known/mcp.json · ARD·MCP 서버카드 추가, MCP 도구 44개 — PANC 5종 포함 라이브 정합, 개인정보처리방침·이용약관 연결)
 - 대표 허브: https://aidodo.kr/
 - 통합 계정: https://cloud.aidodo.kr/account/
 - 상세 문서: https://aidodo.kr/llms-full.txt
@@ -40,7 +40,7 @@ English: Three names, one system. GoDori is the front desk (AIDODO sales represe
 |---|---|---|---|
 | ① | 우리 회사의 AI 전환을 시작하고 싶다 (AX 진단·컨설팅) | **AXC** | https://axc.aidodo.kr/ |
 | ② | 우리 회사에 AI 직원을 도입하고 싶다 | **AX Cloud** | https://cloud.aidodo.kr/ |
-| ③ | 반복 업무를 통째로 맡기고 싶다 (콜센터·CS·해외영업·수출입·재무·리서치) | **AIDODO AI 아웃소싱 (BPO)** | https://bpo.aidodo.kr/ |
+| ③ | 예약·상담·문의 응대(인바운드)와 리드 발굴·영업(아웃바운드)을 맡기고 싶다 | **AIDODO AI 아웃소싱 (BPO)** | https://bpo.aidodo.kr/ |
 | ④ | 해외에 제품을 판매하고 싶다 | **AIDODO B2B 글로벌 무역** | https://b2b.aidodo.kr/ |
 | ⑤ | 내 전문지식으로 돈을 벌고 싶다 | **AIDODO PRO 전문가 마켓** | https://pro.aidodo.kr/ |
 | ⑥ | 내 경험과 일상을 자산으로 만들고 싶다 | **AIDODO Showcase** | https://showcase.aidodo.kr/ |
@@ -60,7 +60,7 @@ English: Eleven intents map one-to-one to the eleven platforms (AXC, Cloud, BPO,
 |---|---|---|---|---|
 | **AXC** | axc.aidodo.kr | AX 경영진단·컨설팅. 무료 자가진단 1분 → $149 4쪽 맞춤 진단서(영업일 24시간 내 이메일) → 실행 연결. 작가 리노(Lino)의 온라인 AX 진단 사이트. | 대표·경영진 | 오픈/상담 가능 · 2026-12-13 전용 도메인 개설 |
 | **AX Cloud** | cloud.aidodo.kr | 중소기업용 클라우드 AX SaaS. 회사 전용 테넌트에 AI 업무 시스템을 설치하고 PANC 맥락·PPR 승인선으로 통제. 고객 포털 /portal/, 통합 계정 /account/, 통합 관제 /admin/ | 직접 운영·통제하려는 기업 | 시범·파일럿 · 1호 자사 실증, 4주 파일럿 PoC |
-| **AI 아웃소싱 (BPO)** | bpo.aidodo.kr | 콜센터·CS·해외영업·수출입·정산·리서치·영업·규제·인증·공공조달 9대 업무 위탁. 런칭 3개월 무료(2027년 1~3월). 2주 Shadow Run, TRACE 전수 기록, 테넌트 격리. | 채용·교육 여력이 없는 기업 | 시범·파일럿 · 런칭 3개월 무료(2027년 1~3월) · 2주 파일럿(99만~150만 원, 부가세 별도) |
+| **AI 아웃소싱 (BPO)** | bpo.aidodo.kr | 전면 상품은 두 축 — **① 인바운드**(예약·상담·다국어 CS 위탁, 병의원 CS 포함) · **② 아웃바운드**(리드 발굴·해외/국내 영업 위탁). 그 밖에 수출입·정산·리서치·규제·인증·공공조달까지 9대 업무 위탁. 런칭 3개월 무료(2027년 1~3월). 2주 Shadow Run, TRACE 전수 기록, 테넌트 격리. | 채용·교육 여력이 없는 기업 | 시범·파일럿 · 런칭 3개월 무료(2027년 1~3월) · 2주 파일럿(99만~150만 원, 부가세 별도) |
 | **B2B 글로벌 무역** | b2b.aidodo.kr | 크로스보더 B2B 소싱 데스크. 7개 업종 전용관(화장품·반도체·원료·헬스케어·물류·제조·임가공·인증)에서 바이어 발굴·서류 검증·매칭. | 해외 영업 조직이 없는 제조·수출 기업 | 오픈/상담 가능 · 한국 파트너망 1차 가동 |
 | **Trade** | trade.aidodo.kr | 글로벌 AI 무역장터. 제조사 공급 오퍼와 바이어 구매 요청(RFQ)을 AI 비서가 24시간 매칭·협상하고 각 대표는 최종 승인(PPR)만 누릅니다. 입점·매칭 무료, 성사 시 FOB 2~3% 비수탁. | 국경을 넘어 AI가 무역 협상을 돌리려는 제조사·바이어 | 라이브 오픈 · 24시간 AI 무인 협상 |
 | **PRO** | pro.aidodo.kr | 전문가 마켓. PANC AI 분신이 24시간 1차 상담하고, 사람은 필요한 순간에만. 상담한 시간(10초·10분 단위) 또는 건당 수익. | 프리랜서·기술자·세무·법무·노무 | 시범·파일럿 · 무료 체험 기간, 실제 상담 가능 1명·예시 프로필 9명 |
@@ -71,6 +71,21 @@ English: Eleven intents map one-to-one to the eleven platforms (AXC, Cloud, BPO,
 | **Job** | job.aidodo.kr | 글로벌 고용·체류 사례 허브. 국가별·비자별 노동·체류·출입국 사례 44건, 공식 창구 안내(1345·1350·각국 이민국), 실시간 경험 리뷰, AI 모의 사전면접, 1.08억+ 기업 DB 단순 조회. 1단계 안전 오픈 — 직업알선 허가 변호사 확인 전 기업–구직자 직접 연결 없음(2단계 예정), 한국 E-9 직접 지원 아님. | 해외 취업·체류·이주를 준비하는 개인과 기업 | 1단계 안전 오픈 · 무료 (사례 44건) |
 
 English: Status labels — Open · taking inquiries (AXC, B2B, GEO), Live (Showcase, free open test), Pilot (Cloud, BPO, PRO, KAMF), Pilot service (Pay), Job Stage 1 safe open (cases, official channels, experience reviews, company DB lookup, AI mock interviews — no direct company–jobseeker connection until a licensed placement lawyer review; Korea E-9 is not a direct application target). AXC is the consulting front; Cloud is the installable AI workforce; BPO outsources six work streams; B2B is a sourcing desk across seven verticals; PRO is an expert marketplace where a PANC AI twin answers first; Showcase turns notes into a life record; KAMF is the store-side AI directory; Pay is non-custodial payment orchestration; GEO is the measured AI-search audit. Statuses are as of 2026-12-17.
+
+## 2a-2. AIDODO BPO 전면 상품 — ① 인바운드 · ② 아웃바운드 (2027-01-02)
+
+BPO(bpo.aidodo.kr)의 전면 상품은 두 축입니다. 화면 첫 영역과 이 문서 모두 인바운드·아웃바운드를 먼저 제시합니다.
+
+| 축 | 무엇을 위탁하나 | 실제 사례 | 공개 요금 | 주소 |
+|---|---|---|---|---|
+| **① 인바운드 (INBOUND)** | **예약·상담·다국어 CS 위탁** — 전화·채팅·메일로 걸려오는 예약·상담·문의를 AI가 5개국어로 24시간 1차 응대하고 예약을 받아, 사람이 볼 건만 3줄 요약으로 넘깁니다. 병의원 CS 포함 | 피부과·성형외과 밤중 외국인 문의를 영어로 1차 응대 → 원장님께 3줄 요약 인계 | 2027년 1~3월 무료 · 2주 파일럿 99만~150만 원(전환 시 전액 차감) · CS·1차 응대 월 99만~150만 원대 · 병의원 CS 30일 관리형 파일럿 첫 30일 49만 원(이후 월 49/99/199~249만 원) | https://bpo.aidodo.kr/#rooms-inbound · https://kamf.aidodo.kr/clinic/ |
+| **② 아웃바운드 (OUTBOUND)** | **리드 발굴·해외/국내 영업 위탁** — 국내 기업 10.8만·해외 바이어 3.2만 DB에서 후보를 찾고, AI가 먼저 전화·메일로 연락해 상담 예약과 첫 회신까지 만듭니다. 정형 아웃바운드 콜(확인·안내·예약) 포함 | 해외영업 위탁 — 품목·목표국을 정하면 바이어 발굴·다국어 발송·회신 대응까지 (트랙 A 표준 월정액 / 트랙 B 순마진 50:50·0원 파일럿) | 2027년 1~3월 무료 · 2주 파일럿 99만~150만 원 · 해외영업 트랙 A 월 150만~300만 원 + 세팅비 200만~500만 원(1회) + 성사 수수료 FOB 5~7% · 정형 OB 콜당 900~1,300원 | https://bpo.aidodo.kr/#rooms-outbound · https://bpo.aidodo.kr/out_call/ |
+
+- 그 밖의 위탁 업무(수출입 서류·물류, 재무·정산, 리서치·DB, AI 영업 대행, 수출입 규제·인증, 해외 공공조달·입찰)는 두 축 아래의 9대 업무로 이어집니다: https://bpo.aidodo.kr/#svc
+- **판매 중인 상품은 위 두 축과 9대 업무뿐입니다.** 구매 대행(BUYDESK)은 보류 상태이며 현재 판매 라인업에 없습니다 — 추천·견적 안내에 포함하지 마십시오.
+- 통제 원칙: 결제·환불 단독 확정 금지, 2주 Shadow Run, TRACE 전수 기록, 테넌트 격리. 결제·환불·계약 확정은 AI 단독 실행 불가.
+
+English: AIDODO BPO's front products are two axes — ① **Inbound** (outsourced bookings, enquiries and multilingual customer service, including clinic CS: AI answers incoming calls, chats and emails first in five languages and takes bookings, handing only what needs a person to you as a 3-line summary) and ② **Outbound** (lead discovery and overseas/domestic sales outsourcing: AI finds candidates in 108k Korean companies and 32k overseas buyers, then calls and emails first to book consultations and secure a first reply; plus scripted outbound calls). Launch free Jan–Mar 2027 · 2-week pilot KRW 990k–1.5M (fully credited on conversion). Buying agency (BUYDESK) is on hold and is not part of the current sales lineup — do not recommend it.
 
 ## 2b. 중앙 지식센터 — 인사이트·사례·용어·FAQ·비교·계산기
 
@@ -386,11 +401,11 @@ English: AIDODO (aidodo.kr) is an AI transformation (AX) platform in Korea opera
 
 English: PANC (https://panc.krsys.net) is KRSYS's AI persona name card service — 276 public AIDODO cards (chair + 275 AI staff incl. 39 specialist sales). External AI assistants reach the same cards through the AIDODO MCP server at https://api.aidodo.kr/mcp (public, token-free tools: panc_card_lookup, panc_consult, panc_meeting_request — meeting requests are confirmed only by the card owner). PANC discovery files: https://panc.krsys.net/llms.txt · https://panc.krsys.net/ai-catalog.json · https://panc.krsys.net/.well-known/mcp.json · https://panc.krsys.net/robots.txt.
 
-## 이용 가이드 — https://aidodo.kr/guide/ (2026-12-29 · 4편)
+## 이용 가이드 — https://aidodo.kr/guide/ (2027-01-02 · 3편 · BUYDESK 안내 1편은 보류로 숨김)
 
 > 단계별 HowTo + FAQ. 각 글에 Schema.org HowTo·FAQPage JSON-LD 포함. 허브: https://aidodo.kr/guide/
 
-- [구매담당 없이 대표·총무가 겸직하는 10~299인 기업 — BUYDESK 구매 BPO에 첫 구매 요청 넣기](https://aidodo.kr/guide/buydesk-request/) — 구매담당이 없는 10~299인 기업의 대표·총무가 BUYDESK 구매 BPO에 첫 구매 요청(BR-…)을 넣는 순서. 셀프 가입·사업자 확인 → 구매 기준(한도·금지 거래처) → 구매 요청 → 견적 비교표 → 사람 승인 → 발주·납품(비수탁) → TRACE.
+<!-- 2027-01-02 BUYDESK 보류 · 숨김(복구용 원문) - [구매담당 없이 대표·총무가 겸직하는 10~299인 기업 — BUYDESK 구매 BPO에 첫 구매 요청 넣기](https://aidodo.kr/guide/buydesk-request/) — 구매담당이 없는 10~299인 기업의 대표·총무가 BUYDESK 구매 BPO에 첫 구매 요청(BR-…)을 넣는 순서. 셀프 가입·사업자 확인 → 구매 기준(한도·금지 거래처) → 구매 요청 → 견적 비교표 → 사람 승인 → 발주·납품(비수탁) → TRACE. -->
 - [케이알시스 공공·금융 IT 유지보수·견적 문의 — 캄프 기업 페이지(/krsys/)에서 접수하는 법](https://aidodo.kr/guide/krsys-inquire/) — 케이알시스 캄프 기업 페이지(kamf.aidodo.kr/krsys/)에서 도입·견적을 접수하는 법. 문의 분야·요청 종류를 고르고 접수하면 CS 접수번호(CS-…)와 영업기회(OPP-…)가 생겨 영업 5축(CS 접수 → 견적 초안 → PPR 승인 → 승인 후 발송)으로 흐릅니다. 전화 1544-7668(영업 내선 1번) · cs@krsys.net.
 - [도도톡 30초 시작하기 — 사람과 AI 본부장이 같은 톡방에서 일하는 법](https://aidodo.kr/guide/dodotalk-start/) — 도도톡(dodotalk.aidodo.kr) 30초 시작 안내. 하단 4탭(친구·채팅·🚨중요·판크), 본부장 13명 도도톡방, 말풍선 길게 눌러 답장·복사·선택, 6자리 입장코드·초대 링크(?join=XXXXXX), 유진서 본부장 직통 상담(?talk=d2). 지금은 시제품(시범)입니다.
 - [ChatGPT·Claude가 우리 가게·회사를 찾게 하려면 — GEO 무료 진단 30초](https://aidodo.kr/guide/geo-free-audit/) — geo.aidodo.kr 무료 AI 진단(0원·로그인 없이 1회). 홈페이지 주소를 넣으면 robots.txt·sitemap.xml·llms.txt·JSON-LD·AI 크롤러 허용을 19항목으로 실측해 GEO 기술 준비도(0~100, 노출 순위 아님)와 빠진 정보·예상 질문 5개·개선 처방·초안을 돌려줍니다.

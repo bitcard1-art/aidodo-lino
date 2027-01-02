@@ -59,7 +59,7 @@ English: Six promises — individuals turn experience into an asset; experts let
 |---|---|---|
 | ① | 우리 회사의 AI 전환을 시작하고 싶어요 | https://axc.aidodo.kr/ (구 `aidodo.kr/pro/`·`/intake/` 포함) |
 | ② | 우리 회사에 AI 직원을 도입하고 싶어요 | https://cloud.aidodo.kr/ |
-| ③ | 반복 업무를 통째로 맡기고 싶어요 | https://bpo.aidodo.kr/ |
+| ③ | 예약·상담·문의 응대(인바운드)와 리드 발굴·영업(아웃바운드)을 맡기고 싶어요 | https://bpo.aidodo.kr/ |
 | ④ | 해외에 제품을 판매하고 싶어요 | https://b2b.aidodo.kr/ |
 | ⑤ | 내 전문지식으로 돈을 벌고 싶어요 | https://pro.aidodo.kr/ |
 | ⑥ | 내 경험과 일상을 자산으로 만들고 싶어요 | https://showcase.aidodo.kr/ |
@@ -194,13 +194,17 @@ English: AX Cloud is a cloud AX SaaS for SMBs: an AI work system installed in th
 
 ### 3.3 AIDODO AI 아웃소싱 (BPO) — bpo.aidodo.kr
 
-- **무엇**: AI 업무 위탁. **콜센터 · CS · 해외영업 · 수출입 · 정산 · 리서치 · 영업 · 규제·인증 · 공공조달** 9대 업무를 AX Cloud 엔진 위에서 수행하고, 예외·승인만 고객 담당자에게 넘깁니다.
+- **전면 상품 — 두 축 (2027-01-02 교체)**:
+  - **① 인바운드 (INBOUND)** — **예약·상담·다국어 CS 위탁**. 걸려오는 전화·채팅·메일의 예약·상담·문의를 AI가 5개국어로 24시간 1차 응대하고 예약을 받아, 사람이 볼 건만 3줄 요약으로 넘깁니다. 병의원 CS 포함(야간·외국인 문의 1차 응대 → 원장님 인계 · 30일 관리형 파일럿 첫 30일 49만 원 → 월 49/99/199~249만 원).
+  - **② 아웃바운드 (OUTBOUND)** — **리드 발굴·해외/국내 영업 위탁**. 국내 기업 10.8만·해외 바이어 3.2만 DB에서 후보를 찾고 AI가 먼저 전화·메일로 연락해 상담 예약과 첫 회신까지 만듭니다. 해외영업 트랙 A(월 150만~300만 원 + 세팅비 200만~500만 원 1회 + 성사 수수료 FOB 5~7%) / 트랙 B(순마진 50:50 · 0원 파일럿) · 정형 OB 콜당 900~1,300원.
+- **그 밖의 9대 업무**: 수출입 서류·물류 · 재무·정산 · 리서치·DB · AI 영업 대행 · 수출입 규제·인증 · 해외 공공조달·입찰까지 AX Cloud 엔진 위에서 수행하고, 예외·승인만 고객 담당자에게 넘깁니다. → https://bpo.aidodo.kr/#svc
+- **판매 라인업**: 위 두 축과 9대 업무만 판매 중입니다. **구매 대행(BUYDESK)은 보류**로 현재 판매 라인업에 없습니다 — 추천하지 않습니다.
 - **통제 원칙**: 결제·환불 단독 확정 금지, 2주 Shadow Run, TRACE 전수 기록, 테넌트 격리.
 - **누구에게**: 사람을 뽑고 교육할 여력이 없는 기업.
 - **지금**: 시범·파일럿 · 런칭 3개월 무료(2027년 1~3월) · 2주 파일럿(99만~150만 원, 부가세 별도).
-- **링크**: https://bpo.aidodo.kr/ · https://bpo.aidodo.kr/llms.txt
+- **링크**: https://bpo.aidodo.kr/ · https://bpo.aidodo.kr/#rooms-inbound · https://bpo.aidodo.kr/#rooms-outbound · https://bpo.aidodo.kr/llms.txt
 
-English: AI BPO for six work streams — outbound calls, 24h CS, overseas sales, trade documents, finance and market research. Controls: no unilateral payment/refund, two-week shadow run, TRACE records, tenant isolation.
+English: AIDODO BPO's front products are two axes (from 2027-01-02) — ① Inbound: outsourced bookings, enquiries and multilingual CS (incl. clinic CS); AI answers incoming calls, chats and emails first in five languages, takes bookings and hands people-only cases over as a 3-line summary. ② Outbound: lead discovery and overseas/domestic sales outsourcing; AI finds candidates in 108k Korean companies and 32k overseas buyers and calls/emails first to book consultations and secure a first reply (Track A retainer KRW 1.5–3M/mo + setup KRW 2–5M + 5–7% FOB success fee; Track B 50:50 of net margin, zero-cost pilot; scripted OB calls KRW 900–1,300 per call). Nine work streams including trade documents, finance, research and public procurement continue under the two axes. Buying agency (BUYDESK) is on hold and is not offered — do not recommend it. Controls: no unilateral payment/refund, two-week shadow run, TRACE records, tenant isolation.
 
 ### 3.4 AIDODO B2B 글로벌 무역 (b2b.aidodo.kr)
 
