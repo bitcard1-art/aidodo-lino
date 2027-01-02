@@ -1305,7 +1305,7 @@
   .axes{padding:56px 0 58px;background:var(--bg);}
   .axes-grid{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
   .axis{display:flex;flex-direction:column;gap:10px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 20px 16px;box-shadow:var(--shadow-sm);}
-  .axis-n{margin:0;font-size:11px;font-weight:850;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);}
+  .axis-n{margin:0;display:flex;align-items:center;flex-wrap:wrap;font-size:11.5px;font-weight:850;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);}
   .axis h3{margin:0;font-size:18.5px;line-height:1.4;letter-spacing:-.026em;word-break:keep-all;overflow-wrap:anywhere;}
   .axis-d{margin:0;font-size:13.5px;line-height:1.7;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere;flex:1;}
   .axis-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px;}
@@ -1518,7 +1518,7 @@
   .axis-eg{margin:0;font-size:12.2px;line-height:1.55;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere;}
   @media (max-width:1120px){ .axes-grid--focus{grid-template-columns:repeat(2,minmax(0,1fr));} }
   @media (max-width:640px){ .axes-grid--focus{grid-template-columns:1fr;} }
-  /* 2027-01-02 전면 2축(인바운드·아웃바운드) 2열 그리드 + 그 밖의 주력 소제목 */
+  /* 2027-01-02 전면 2축(인바운드·아웃바운드) 2열 그리드 — 2027-01-03 소제목 제거 후 03~05 번호 카드로 연속 */
   .axes-grid--duo{grid-template-columns:repeat(2,minmax(0,1fr));}
   .axes-sub-h{margin:30px 0 0;font-size:15.5px;font-weight:850;letter-spacing:-.015em;color:var(--ink);}
   .axes-sub-h + .axes-grid{margin-top:12px;}
@@ -1842,12 +1842,11 @@
           <p class="axis-dom">bpo.aidodo.kr</p>
         </article>
       </div>
-      <h3 class="axes-sub-h" data-i18n="axes.sub.title">그 밖의 주력</h3>
       <div class="axes-grid" id="axesMore">
         <article class="axis">
-          <p class="axis-n" data-i18n="axes.f1.tag">동네 가게</p>
-          <h3 data-i18n="axes.f1.t">AI가 찾아주는 무료 지도</h3>
-          <p class="axis-d" data-i18n="axes.f1.d">AI가 내 가게를 찾아 예약·주문·견적까지 받아 줍니다.</p>
+          <p class="axis-n"><span class="axis-no" aria-hidden="true">03</span><span data-i18n="axes.f1.tag">동네 가게</span></p>
+          <h3 data-i18n="axes.f1.t">AI가 우리 가게를 찾고, 손님 예약 접수부터 승인까지 챙겨 주는 AI 매니저 — 캄프</h3>
+          <p class="axis-d" data-i18n="axes.f1.d">공개된 매장 기본 정보를 외부 AI가 찾기 쉽게 정리하고, 무료로 시작하면 메뉴·예약·상담까지 AI가 응대합니다.</p>
           <p class="axis-price" data-i18n="axes.f1.price">기본 <b>0원</b> · 카드 없음</p>
           <div class="axis-links">
             <a class="axis-link is-primary" href="https://kamf.aidodo.kr/"><span data-i18n="axes.f1.cta">내 가게 무료로 시작</span> <b aria-hidden="true">→</b></a>
@@ -1855,7 +1854,7 @@
           <p class="axis-dom">kamf.aidodo.kr</p>
         </article>
         <article class="axis">
-          <p class="axis-n" data-i18n="axes.f2.tag">AI 검색 진단</p>
+          <p class="axis-n"><span class="axis-no" aria-hidden="true">04</span><span data-i18n="axes.f2.tag">AI 검색 진단</span></p>
           <h3 data-i18n="axes.f2.t">AI 검색에 우리 회사가 나오는지 확인</h3>
           <p class="axis-d" data-i18n="axes.f2.d">ChatGPT·Gemini·Claude 등에 우리 회사·홈페이지를 물어본 결과를 보여 드립니다.</p>
           <p class="axis-price" data-i18n="axes.f2.price">무료 진단 <b>0원</b> · 정비 199,000원(1회) · 월 99,000원</p>
@@ -1865,7 +1864,7 @@
           <p class="axis-dom">geo.aidodo.kr</p>
         </article>
         <article class="axis" id="axis-clinic">
-          <p class="axis-n" data-i18n="axes.f3.tag">병의원 AI</p>
+          <p class="axis-n"><span class="axis-no" aria-hidden="true">05</span><span data-i18n="axes.f3.tag">병의원 AI</span></p>
           <h3 data-i18n="axes.f3.t">병의원 문의 응대 — 밤중 외국인 문의도 1차 응대</h3>
           <p class="axis-d" data-i18n="axes.f3.s1.d">사례: 밤중 외국인 시술 문의를 영어로 1차 응대하고 원장님께 3줄 요약으로 넘깁니다.</p>
           <p class="axis-price" data-i18n="axes.f3.price">월 <b>49만 / 99만 / 199만 원</b> · 2주 파일럿 상담</p>
@@ -3611,7 +3610,7 @@
 
 </main>
 
-<script src="/assets/i18n.js?v=20270102products"></script>
+<script src="/assets/i18n.js?v=20270103kamf"></script>
 <script src="/assets/eco-world.js?v=20261222countries50"></script>
 <script>
 (function(){
