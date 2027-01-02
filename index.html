@@ -1520,6 +1520,10 @@
   @media (max-width:640px){ .axes-grid--focus{grid-template-columns:1fr;} }
   /* 2027-01-02 전면 2축(인바운드·아웃바운드) 2열 그리드 — 2027-01-03 소제목 제거 후 03~05 번호 카드로 연속 */
   .axes-grid--duo{grid-template-columns:repeat(2,minmax(0,1fr));}
+  /* 2027-01-03 03~06 번호 카드(캄프·GEO·쇼케이스·PRO) — 데스크톱 4열 · 태블릿 2열 · 모바일 1열 */
+  .axes-grid--four{grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;}
+  @media (max-width:1120px){ .axes-grid--four{grid-template-columns:repeat(2,minmax(0,1fr));} }
+  @media (max-width:640px){ .axes-grid--four{grid-template-columns:1fr;} }
   .axes-sub-h{margin:30px 0 0;font-size:15.5px;font-weight:850;letter-spacing:-.015em;color:var(--ink);}
   .axes-sub-h + .axes-grid{margin-top:12px;}
   @media (max-width:900px){ .axes-grid--duo{grid-template-columns:1fr;} .axes-sub-h{margin-top:24px;} }
@@ -1842,7 +1846,7 @@
           <p class="axis-dom">bpo.aidodo.kr</p>
         </article>
       </div>
-      <div class="axes-grid" id="axesMore">
+      <div class="axes-grid axes-grid--four" id="axesMore">
         <article class="axis">
           <p class="axis-n"><span class="axis-no" aria-hidden="true">03</span><span data-i18n="axes.f1.tag">동네 가게</span></p>
           <h3 data-i18n="axes.f1.t">AI가 우리 가게를 찾고, 손님 예약 접수부터 승인까지 챙겨 주는 AI 매니저 — 캄프</h3>
@@ -1863,6 +1867,7 @@
           </div>
           <p class="axis-dom">geo.aidodo.kr</p>
         </article>
+        <!-- hidden 2027-01-03 — 병의원 데모(미오) 카드 숨김(복구용 원문 유지)
         <article class="axis" id="axis-clinic">
           <p class="axis-n"><span class="axis-no" aria-hidden="true">05</span><span data-i18n="axes.f3.tag">병의원 AI</span></p>
           <h3 data-i18n="axes.f3.t">병의원 문의 응대 — 밤중 외국인 문의도 1차 응대</h3>
@@ -1872,6 +1877,27 @@
             <a class="axis-link is-primary" href="https://kamf.aidodo.kr/clinic/mio/"><span data-i18n="axes.f3.s1.cta">병의원 음성 체험</span> <b aria-hidden="true">→</b></a>
           </div>
           <p class="axis-dom">kamf.aidodo.kr/clinic/mio</p>
+        </article>
+        -->
+        <article class="axis" id="axis-showcase">
+          <p class="axis-n"><span class="axis-no" aria-hidden="true">05</span><span data-i18n="axes.f5.tag">경험 기록</span></p>
+          <h3 data-i18n="axes.f5.t">메모 한 줄로 남기는 전문가 판단 기록 — 쇼케이스</h3>
+          <p class="axis-d" data-i18n="axes.f5.d">로그인 없이 한 줄 메모로 시작합니다. 사진 한 장, 말 한마디를 쇼케이스가 기초정보와 묶어 하루 일기와 판단 기록으로 정리합니다.</p>
+          <p class="axis-price" data-i18n="axes.f5.price">오픈테스트 무료 · 이용료 0원 · 수수료 0%</p>
+          <div class="axis-links">
+            <a class="axis-link is-primary" href="https://showcase.aidodo.kr/"><span data-i18n="axes.f5.cta">쇼케이스 시작하기</span> <b aria-hidden="true">→</b></a>
+          </div>
+          <p class="axis-dom">showcase.aidodo.kr</p>
+        </article>
+        <article class="axis" id="axis-pro">
+          <p class="axis-n"><span class="axis-no" aria-hidden="true">06</span><span data-i18n="axes.f6.tag">전문가 마켓</span></p>
+          <h3 data-i18n="axes.f6.t">전문가 상담과 책 12권·특강 — 오픈테스트 기간 무료</h3>
+          <p class="axis-d" data-i18n="axes.f6.d">작가 리노(Lino)의 책 12권(KO·EN·JA)과 특강, 전문가 상담을 한곳에서. 지금 실제 상담 가능한 전문가는 작가 리노 1명이며, 상담 상품은 「리노 AX 진단 상담 30분 정액」 하나입니다.</p>
+          <p class="axis-price" data-i18n="axes.f6.price">오픈테스트 기간 무료(0원 · 결제 없음) · 정식 요금 49,000원(VAT 포함)</p>
+          <div class="axis-links">
+            <a class="axis-link is-primary" href="https://pro.aidodo.kr/"><span data-i18n="axes.f6.cta">PRO 둘러보기</span> <b aria-hidden="true">→</b></a>
+          </div>
+          <p class="axis-dom">pro.aidodo.kr</p>
         </article>
       </div>
       <!-- ===== BUYDESK HIDDEN (2027-01-02 보류 · 숨김 · 복구용 원문) =====
@@ -3610,7 +3636,7 @@
 
 </main>
 
-<script src="/assets/i18n.js?v=20270103kamf"></script>
+<script src="/assets/i18n.js?v=20270103cards"></script>
 <script src="/assets/eco-world.js?v=20261222countries50"></script>
 <script>
 (function(){
